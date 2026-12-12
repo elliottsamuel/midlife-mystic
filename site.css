@@ -514,3 +514,9 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .guide .guide-row input{background:#FBF8F3;color:#14241F;border-color:transparent}
 .guide .guide-row input::placeholder{color:#5E7A75}
+/* header is solid at all times, and its colour reaches past the top edge (notch, status bar, overscroll), so nothing shows through */
+.nav{background:#16111B}
+.nav.scrolled{backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav.scrolled.tone-dark{background:#16111B}
+.nav.scrolled.tone-light{background:#FBF8F3}
+.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:inherit;pointer-events:none}
