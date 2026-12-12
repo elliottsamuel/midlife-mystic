@@ -492,7 +492,7 @@
 
   /* testimonials under the introduction */
   .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:clamp(2.6rem,6vw,4rem)}
-  .quote{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.2rem}
+  .quote{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1.2rem}
   .quote .q-face{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}
   .quote blockquote{margin:0;flex:1}
   .quote blockquote p{margin:0;font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:300;font-size:1.2rem;line-height:1.45}
@@ -509,3 +509,6 @@
   #together .ways{margin-top:var(--hgap)}
   #signs .track{padding-top:var(--hgap)}
   #values .convos{margin-top:var(--hgap)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.guide .guide-row input{background:#FBF8F3;color:#14241F;border-color:transparent}
+.guide .guide-row input::placeholder{color:#5E7A75}
