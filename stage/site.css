@@ -281,7 +281,7 @@
   .arch .frame{position:relative}
   .arch .frame .face{position:absolute;inset:0;object-position:50% 22%;opacity:0;transition:opacity 1.8s ease}
   .arch .frame.show-face .face{opacity:1}
-  .note-grid h2 em{color:var(--clay)}
+  .note-grid h2 em,.quotes-head h2 em{color:var(--clay)}
 
   footer{border-top:1px solid var(--rule);padding:2rem 0 max(2rem,env(safe-area-inset-bottom))}
   footer .wide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.8rem;align-items:center}
