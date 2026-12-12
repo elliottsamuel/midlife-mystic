@@ -42,7 +42,7 @@
     <div class="fstep" data-step="3">
       <h2 id="q-format">Are you interested in <em>any of the following?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="q-format">
-        ${chips("checkbox", "format", ["One-on-one", "One of our group programs", "A custom group program tailored to your team"])}
+        ${chips("checkbox", "format", ["One-on-one coaching", "A group program", "A custom group program tailored to your team"])}
       </div>
     </div>
     <div class="fstep" data-step="4">
@@ -64,7 +64,7 @@
     </div>
     <div class="fstep" data-step="5">
       <h2>We look forward to <em>a stimulating conversation.</em></h2>
-      <div class="field"><label for="f-name">Your name <span class="opt">(optional)</span></label><input id="f-name" name="name" type="text" autocomplete="name"></div>
+      <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name"></div>
       <div class="field"><label for="f-msg">Message <span class="opt">(optional)</span></label><textarea id="f-msg" name="message"></textarea></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     </div>
