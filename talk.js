@@ -36,7 +36,7 @@
     </div>
     <div class="fstep" data-step="2">
       <h2 id="q-email">Where can we send you <em>more information?</em></h2>
-      <p class="hint">We’ll also send you a link to our free guide, <i>Market Like a Mystic: How to get anything you want using your intuition.</i></p>
+      <p class="hint">We’ll also send you our free marketing guide.</p>
       <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-labelledby="q-email" placeholder="you@example.com" required></div>
     </div>
     <div class="fstep" data-step="3">
