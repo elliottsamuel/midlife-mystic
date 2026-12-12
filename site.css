@@ -491,7 +491,9 @@
   .vdlg[data-v="1"] .v-col.c1 text,.vdlg[data-v="2"] .v-col.c2 text,.vdlg[data-v="3"] .v-col.c3 text{fill:var(--ink)}
 
   /* testimonials under the introduction */
-  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:clamp(2.6rem,6vw,4rem)}
+  .quotes-head{margin-top:clamp(3.4rem,8vw,5rem)}
+  .quotes-head h2{margin:0}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:clamp(1.8rem,4vw,2.6rem)}
   .quote{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:1.8rem 1.6rem 1.6rem;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1.2rem}
   .quote .q-face{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none}
   .quote blockquote{margin:0;flex:1}

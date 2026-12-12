@@ -31,7 +31,7 @@
     <div class="fstep on" data-step="1">
       <h2 id="dlg-title">What topics <em>are you interested in?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="dlg-title">
-        ${chips("checkbox", "topics", ["The evolution of consciousness", "The creative process", "Marketing"])}
+        ${chips("checkbox", "topics", ["Marketing", "The creative process", "The evolution of consciousness"])}
       </div>
     </div>
     <div class="fstep" data-step="2">
