@@ -192,10 +192,10 @@
   .talk-top{display:flex;justify-content:space-between;align-items:flex-start}
   .talk-face{width:clamp(84px,20vw,108px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid rgba(255,255,255,.75);box-shadow:0 12px 26px -12px rgba(0,0,0,.45)}
   .talk-face img{width:100%;height:100%;object-fit:cover}
-  .talk-go{width:62px;height:62px;border-radius:50%;background:#1A1220;color:#FFF6EA;display:grid;place-items:center;font-size:1.5rem;position:relative;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .talk-go{will-change:transform;width:62px;height:62px;border-radius:50%;background:#1A1220;color:#FFF6EA;display:grid;place-items:center;font-size:1.5rem;position:relative;transition:transform .45s cubic-bezier(.22,1,.36,1)}
   .talk:hover .talk-go{transform:scale(1.06)}
-  .talk:hover .talk-go .arrow{transform:translateX(3px)}
-  .talk-go .arrow{transition:transform .3s ease}
+  .talk:hover .talk-go .arrow{transform:translate3d(3px,0,0)}
+  .talk-go .arrow{display:block;line-height:1;transition:transform .3s ease;backface-visibility:hidden}
   .talk h3{font-size:clamp(3rem,11vw,4.6rem);line-height:.95;margin:1.4rem 0 .5rem;color:#1A1220}
   .talk-sub{font-size:1.12rem;font-weight:400;margin:0 0 1.4rem;color:rgba(26,18,32,.8)}
   .talk-call{position:relative;z-index:2;margin:0;padding-top:1rem;border-top:1px solid rgba(26,18,32,.18);font-size:1.05rem;color:rgba(26,18,32,.75);display:inline-block;padding-right:.5rem}
@@ -204,13 +204,16 @@
   #together .read{max-width:1040px}
   #together h2{max-width:22ch}
   @media(min-width:760px){
-    .talk{display:grid;grid-template-columns:auto 1fr auto;column-gap:2.2rem;align-items:center;padding:2.2rem 2.4rem}
+    /* text sits in the middle rows, so it stays centered on the avatar and arrow with or without the phone line */
+    .talk{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:2.2rem;align-items:center;padding:2.2rem 2.4rem}
     .talk-top{display:contents}
-    .talk-face{grid-column:1;grid-row:1/4;width:132px}
-    .talk-go{grid-column:3;grid-row:1/4;width:76px;height:76px;font-size:1.7rem}
+    .talk-face{grid-column:1;grid-row:1/-1;width:132px}
+    .talk-go{grid-column:3;grid-row:1/-1;width:76px;height:76px;font-size:1.7rem}
     .talk h3,.talk-sub,.talk-call{grid-column:2}
+    .talk h3{grid-row:2}.talk-sub{grid-row:3}.talk-call{grid-row:4}
     .talk h3{margin-top:0}
-    .talk-sub{margin-bottom:1rem}
+    .talk-sub{margin-bottom:0}
+    .talk-call:not([hidden]){margin-top:1rem}
     .talk-call{justify-self:start}
   }
   /* the free guide */
@@ -226,10 +229,14 @@
   .guide-row input{flex:1 1 180px;min-width:0;padding:.75rem .9rem;background:rgba(255,255,255,.9);border:1px solid transparent;color:#14241F}
   .guide-row input::placeholder{color:#5E7A75}
   .guide-row input:focus{border-color:#14241F;box-shadow:0 0 0 3px rgba(20,36,31,.18)}
-  .guide-row .btn{padding:.8rem 1.15rem;background:#FF4F9A;border-color:#FF4F9A;color:#1A1220;font-weight:500}
+  .guide-row .btn{padding:.8rem 1.15rem;background:#FF4F9A;border-color:#FF4F9A;color:#fff;font-weight:500;border-radius:14px}
   .guide-row .btn:hover{background:#FF6FAE;border-color:#FF6FAE}
-  .guide-msg{margin:.5rem 0 0;font-size:.98rem;min-height:1.3em;color:#14241F}
-  .guide-msg:empty{display:none}
+  /* the message slides open below the field instead of popping in */
+  .guide-msg-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
+  .guide-msg-wrap:has(.guide-msg:empty){grid-template-rows:0fr}
+  .guide-msg{overflow:hidden;min-height:0;margin:0;font-size:.98rem;color:#14241F;opacity:1;transform:none;transition:opacity .35s ease .08s,transform .4s cubic-bezier(.22,1,.36,1)}
+  .guide-msg::before{content:"";display:block;height:.55rem}
+  .guide-msg:empty{opacity:0;transform:translateY(-4px)}
   .guide-msg a{color:inherit}
 
   /* the group program */
