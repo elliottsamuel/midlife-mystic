@@ -203,6 +203,7 @@
 
   #together .read{max-width:1040px}
   #together h2{max-width:22ch}
+  #together h2 em{color:var(--clay)}
   @media(min-width:760px){
     /* text sits in the middle rows, so it stays centered on the avatar and arrow with or without the phone line */
     .talk{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:2.2rem;align-items:center;padding:2.2rem 2.4rem}
