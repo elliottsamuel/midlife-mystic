@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=33">
+<link rel="stylesheet" href="site.css?v=35">
 </head>
 <body>
 
@@ -106,6 +106,10 @@
               </div>
               <div class="guide-msg-wrap"><p class="guide-msg" id="guide-msg" role="status"></p></div>
             </form>
+            <div class="guide-done" id="guide-done" hidden>
+              <p>Look for an email from Midlife Mystic and tap the button inside. Your meditation is right there.</p>
+              <a class="guide-help" href="relax/check/">More instructions <span aria-hidden="true">›</span></a>
+            </div>
           </div>
         </article>
 
@@ -184,9 +188,22 @@
               </div>
               <button type="button" class="ask" hidden data-q="What’s the best way to improve my marketing?"><span class="ask-k">Keep talking</span><span class="ask-q">What’s the best way to improve my marketing?</span></button>
               <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">If you’d like to explore working with us one-on-one, start a conversation below.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">If a group feels right, our program, Market Like a Mystic, starts January 11, 2027.</div></div>
-                <div class="end"><button type="button" class="vpill" data-talk="Marketing|One-on-one coaching"><span class="dot" aria-hidden="true"></span>Explore one-on-one <span class="arrow" aria-hidden="true">→</span></button><a class="vpill" href="https://marketlikeamystic.com" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Market Like a Mystic <span class="arrow" aria-hidden="true">↗</span></a></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Great marketing starts with getting clear on who you are and how you want to show up in the world.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">That’s what determines the kind of customers your business attracts.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">And the people you attract make all the difference in how your own unique kind of success feels.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="Can you help me with my marketing?"><span class="ask-k">Keep talking</span><span class="ask-q">Can you help me with my marketing?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We’d love to.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Over 25 years, we’ve helped every size of company, from a local burrito shop to $1 trillion tech giants.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="What are the options for working together?"><span class="ask-k">Keep talking</span><span class="ask-q">What are the options for working together?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We have a group program starting January 11, 2027, called Market Like a Mystic.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Together, we’ll refine your marketing strategy, so you know exactly how to approach your marketing and exactly how to show up on social media.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">And if you’re already investing in marketing, it multiplies everything you’re doing.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Tap below to explore it, or get in touch if you’d like to talk.</div></div>
+                <div class="end stack"><a class="vpill" href="https://marketlikeamystic.com" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Market Like a Mystic <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="vpill" data-talk="Marketing"><span class="dot" aria-hidden="true"></span>Get in touch <span class="arrow" aria-hidden="true">→</span></button></div>
               </div>
             </div>
           </div>
@@ -200,34 +217,50 @@
           <div class="inside">
             <div class="chat">
               <div class="chunk">
-                <p class="msg you">Is creativity a skill?</p>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Absolutely. And it works like a muscle: the more we use it, the stronger it gets.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">If life hasn’t given you much room to flex it, it may take extra work at first. The good news: it’s easier to build than most people think.</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">What feels most true for you right now?</div></div>
               </div>
-              <button type="button" class="ask" data-q="So how do I get more creative?"><span class="ask-k">Keep talking</span><span class="ask-q">So how do I get more creative?</span></button>
+              <div class="picks" role="group" aria-label="Choose what feels true">
+                <button type="button" class="ask pick" data-go="1" data-q="I don’t know how to reach my goals."><span class="ask-k">Say</span><span class="ask-q">I don’t know how to reach my goals.</span></button>
+                <button type="button" class="ask pick" data-go="2" data-q="I’m not sure what I want."><span class="ask-k">Say</span><span class="ask-q">I’m not sure what I want.</span></button>
+                <button type="button" class="ask pick" data-go="3" data-q="I’m afraid I’ve missed my chance."><span class="ask-k">Say</span><span class="ask-q">I’m afraid I’ve missed my chance.</span></button>
+              </div>
+              <div class="chunk" hidden data-start="1" data-then="skill">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Most of us were taught that success is a straight line: set a goal, make a plan, execute.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">But nothing alive grows in a straight line. Not trees, not rivers, not careers.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">When the plan stops working, what you need isn’t more effort. It’s more creativity.</div></div>
+              </div>
+              <div class="chunk" hidden data-start="2" data-then="skill">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">That’s common, especially in midlife. What you wanted when you were younger may not fit anymore.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">It may be time to upgrade your ideas about what you want. You don’t do that by thinking harder. You do it by exploring, making things, and noticing what lights you up.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">That’s creativity.</div></div>
+              </div>
+              <div class="chunk" hidden data-start="3" data-then="skill">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">You haven’t. Everything you’ve lived through is material.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Many people do their most meaningful work in the second half of life, because they finally know what matters.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">What opens the next chapter isn’t youth. It’s creativity.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-id="skill" data-q="But I’m not a creative person."><span class="ask-k">Keep talking</span><span class="ask-q">But I’m not a creative person.</span></button>
               <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Use a process.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">Your best work, in any part of your life or business, should be your most creative work. A good process makes that repeatable instead of a lucky accident.</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">That’s the myth. Creativity is a skill, and it can be learned. It works like a muscle: the more you use it, the stronger it gets.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">So if you feel stuck, you don’t need to try harder. You need to build that skill.</div></div>
+              </div>
+              <button type="button" class="ask" hidden data-q="How do I build it?"><span class="ask-k">Keep talking</span><span class="ask-q">How do I build it?</span></button>
+              <div class="chunk" hidden>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">With a creative process. It’s one of the most dependable tools in the creative industries.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Designers, writers, and filmmakers rely on one to reach great ideas on a deadline, not only when inspiration strikes.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">And a good process isn’t a straight line. It’s a loop: explore, make, learn, and go again.</div></div>
               </div>
               <button type="button" class="ask" hidden data-q="Is there a process you recommend?"><span class="ask-k">Keep talking</span><span class="ask-q">Is there a process you recommend?</span></button>
               <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We use our own. It’s called the Mystic Method.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">It’s built on 25 years of marketing and product design.</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We use our own, called the Mystic Method. It’s built on 25 years of marketing and product design.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">It helped grow an early-stage startup into a $1 billion acquisition, and it’s been taught at Stanford University.</div></div>
               </div>
-              <button type="button" class="ask" hidden data-q="Where has it been used?"><span class="ask-k">Keep talking</span><span class="ask-q">Where has it been used?</span></button>
+              <button type="button" class="ask" hidden data-q="How can I learn it?"><span class="ask-k">Keep talking</span><span class="ask-q">How can I learn it?</span></button>
               <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">It helped grow an early-stage startup into a $1 billion acquisition.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">It’s been used to ship products at some of the biggest companies in the world, for millions of customers.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">And it’s been taught at Stanford University.</div></div>
-              </div>
-              <button type="button" class="ask" hidden data-q="How could it help me?"><span class="ask-k">Keep talking</span><span class="ask-q">How could it help me?</span></button>
-              <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">It can help you design better experiences in your business and improve your marketing.</div></div>
-              </div>
-              <button type="button" class="ask" hidden data-q="How do I learn it?"><span class="ask-k">Keep talking</span><span class="ask-q">How do I learn it?</span></button>
-              <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Join one of our live calls. Sign up, and we’ll tell you when the next one is.</div></div>
-                <div class="end"><a class="vpill" href="https://mysticmethod.com" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Learn the Mystic Method <span class="arrow" aria-hidden="true">↗</span></a></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Our group program, Market Like a Mystic, starts January 11, 2027. It teaches you the process step by step.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">You’ll bring more creativity to your business, your marketing, and your life.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Tap below to explore it, or get in touch if you’d like to talk.</div></div>
+                <div class="end stack"><a class="vpill" href="https://marketlikeamystic.com" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span>Market Like a Mystic <span class="arrow" aria-hidden="true">↗</span></a><button type="button" class="vpill" data-talk="The creative process"><span class="dot" aria-hidden="true"></span>Get in touch <span class="arrow" aria-hidden="true">→</span></button></div>
               </div>
             </div>
           </div>
@@ -537,7 +570,7 @@ addEventListener("pageshow", () => {
   requestAnimationFrame(() => scrollTo(0, scrollY + link.getBoundingClientRect().top - top));
 });
 
-/* free meditation sign-up: goes to Kit, then to “check your inbox” (the confirm email links to the meditation) */
+/* free meditation sign-up: goes to Kit, then the card itself says “check your inbox” (the confirm email links to the meditation) */
 const gForm = $("#guide-form"), gMsg = $("#guide-msg");
 $("#g-email").addEventListener("input", () => { if (gMsg.textContent && !gForm.classList.contains("sent")) gMsg.textContent = ""; });
 gForm.addEventListener("submit", async e => {
@@ -560,11 +593,16 @@ gForm.addEventListener("submit", async e => {
       const j = await res.json().catch(() => ({}));
       if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
-    gMsg.textContent = "Thank you. Check your inbox…";
     gForm.reset(); gForm.classList.add("sent");
+    const card = gForm.closest(".guide"), h = $("h3", card), sub = $(".guide-sub", card), done = $("#guide-done");
+    card.classList.add("is-sent");
+    setTimeout(() => {
+      h.textContent = "Check your inbox."; if (sub) sub.remove(); gForm.hidden = true; done.hidden = false;
+      card.classList.remove("is-sent"); card.classList.add("sent-in");
+      h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 280);
     if (window.mmTrack) mmTrack("relax_signup", { from: "home" });
     try { localStorage.setItem("mm-relax", "1"); sessionStorage.setItem("mm-relax-email", email); } catch (x) {}
-    setTimeout(() => { location.href = "relax/check/"; }, 900);
   } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
 });
@@ -639,7 +677,7 @@ $$(".ask").forEach(b => b.addEventListener("click", () => {
   q.className = "msg you"; q.textContent = b.dataset.q;
   if (pick) { b.closest(".picks").remove(); next.before(q); } else b.replaceWith(q);
   next.hidden = false;
-  const after = next.nextElementSibling;
+  const after = next.dataset.then ? $(`.ask[data-id="${next.dataset.then}"]`, inside) : next.nextElementSibling;
   if (after && after.classList.contains("ask")) after.hidden = false;
   if (reduceMotion) return;
   const h1 = inside.offsetHeight;
