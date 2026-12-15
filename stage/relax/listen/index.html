@@ -76,32 +76,50 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .ends{display:flex;justify-content:space-between;max-width:320px;margin:10px auto 0;font-size:.85rem;color:var(--soft)}
 .after textarea{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--rule);border-radius:16px;color:var(--ink);font:300 1.05rem/1.5 var(--body);padding:14px 16px;resize:vertical}
 .after textarea:focus{outline:none;border-color:var(--clay)}
-.after .send{display:block;width:100%;margin-top:12px;background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);border:0;border-radius:999px;padding:.85rem;font:600 1.05rem var(--body);cursor:pointer}
-.after .skip{background:none;border:0;color:var(--soft);font:400 .95rem var(--body);cursor:pointer;margin-top:14px;padding:.4rem .8rem}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.after .send{flex:2;background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);border:0;border-radius:999px;padding:.85rem;font:600 1.05rem var(--body);cursor:pointer}
+.after .skip{flex:1;background:none;border:1px solid var(--rule);border-radius:999px;color:var(--muted);font:500 1.05rem var(--body);cursor:pointer;padding:.85rem;transition:border-color .2s,color .2s}
+.after .skip:hover{border-color:var(--soft);color:var(--ink)}
 .after .again{display:inline-flex;margin:4vh auto 0;background:none;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);cursor:pointer;transition:background .2s,color .2s}
 .after .again:hover{background:var(--clay);color:var(--bg)}
 .after p{color:var(--muted);margin:0}
 .after .reply{text-wrap:balance;color:var(--muted);margin:-.4rem auto 1.4rem;max-width:22em}
 .top{transition:opacity .8s ease}
-.done-player .top{opacity:.45}
-#programs{margin-top:-.2rem;text-align:left}
+.done-player .top{display:none}
+.done-player .welcome{display:none}
+#programs{margin-top:2.6rem;text-align:left}
+.ask.leaving{opacity:0;transform:translateY(-8px);transition:opacity .3s ease,transform .3s ease}
+#thanks h2{margin-bottom:.6rem}
 #programs[hidden],.reply[hidden]{display:none}
 #programs>.reply{text-align:center}
-.prog-card{position:relative;display:block;margin:0 0 16px;padding:24px 22px 22px;border-radius:22px;text-decoration:none;color:var(--ink);overflow:hidden;isolation:isolate;
-  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--sun),var(--pink) 50%,var(--violet)) border-box;border:1.5px solid transparent;
-  box-shadow:0 18px 40px -18px rgba(255,79,154,.35);transition:transform .25s ease,box-shadow .25s ease;animation:in .7s ease both}
-.prog-card.pc2{animation-delay:.12s;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--teal),var(--violet) 55%,var(--pink)) border-box;box-shadow:0 18px 40px -18px rgba(107,75,255,.4)}
-.prog-card::before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,154,.32),transparent 70%)}
-.prog-card.pc2::before{background:radial-gradient(circle,rgba(46,196,182,.28),transparent 70%)}
-.prog-card:hover{transform:translateY(-3px)}
-.pc-meta{display:block;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.prog-card{position:relative;display:block;margin:0 0 20px;border-radius:24px;text-decoration:none;color:var(--ink);overflow:hidden;isolation:isolate;background:var(--card);
+  border:1px solid rgba(255,111,174,.35);box-shadow:0 24px 50px -22px rgba(255,79,154,.55),0 0 0 1px rgba(0,0,0,.2);transition:transform .3s ease,box-shadow .3s ease;animation:in .7s ease both}
+.prog-card.pc2{animation-delay:.12s;border-color:rgba(46,196,182,.35);box-shadow:0 24px 50px -22px rgba(46,196,182,.45),0 0 0 1px rgba(0,0,0,.2)}
+.prog-card:hover{transform:translateY(-4px)}
+.pc-art{position:relative;display:block;height:170px;overflow:hidden}
+.pc-art::before{content:"";position:absolute;inset:0;background:url(../../img/tex-6.jpg) center 70%/cover;filter:brightness(1.9) saturate(1.35);transition:transform 1.2s ease}
+.pc2 .pc-art::before{background-image:url(../../img/tex-3.jpg);background-position:center 40%}
+.prog-card:hover .pc-art::before{transform:scale(1.06)}
+.pc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--card))}
+.pc-tarot{position:absolute;z-index:1;width:104px;right:26px;top:20px;border-radius:9px;transform:rotate(7deg);box-shadow:0 18px 30px -8px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.15);transition:transform .5s ease}
+.prog-card:hover .pc-tarot{transform:rotate(3deg) translateY(-4px)}
+.pc-orb{position:absolute;z-index:1;right:22px;top:14px;width:136px;height:136px}
+.pc-orb i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(191,245,238,.6);animation:ripple 6s ease-in-out infinite}
+.pc-orb i:nth-child(2){inset:17%;border-color:rgba(191,245,238,.8);animation-delay:-2s}
+.pc-orb i:nth-child(3){inset:33%;border:0;background:radial-gradient(circle at 35% 35%,#bff5ee,var(--teal) 55%,#1a6f68);box-shadow:0 0 50px 14px rgba(46,196,182,.7);animation-delay:-4s}
+@keyframes ripple{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+.pc-badge{position:absolute;left:20px;top:18px;z-index:1;background:rgba(22,17,27,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(244,237,227,.2);border-radius:999px;padding:.3rem .75rem;font-size:.78rem;font-weight:500;letter-spacing:.04em}
+.pc-meta,.pc-title,.pc-body{position:relative;z-index:1;padding:0 22px}
+.pc-meta{display:block;margin-top:-26px;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
 .pc2 .pc-meta{color:var(--teal)}
-.pc-title{display:block;font:400 1.75rem/1.1 var(--display);margin:.55rem 0 .5rem;text-wrap:balance}
+.pc-title{display:block;font:400 1.9rem/1.08 var(--display);margin:.5rem 0 .55rem;text-wrap:balance}
 .pc-title em{font-style:italic;font-weight:300;color:var(--clay)}
 .pc2 .pc-title em{color:var(--teal)}
 .pc-body{display:block;color:var(--muted);font-size:1.02rem;line-height:1.5}
-.pc-cta{display:inline-block;margin-top:1rem;font-weight:500;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:2px}
-.pc2 .pc-cta{border-color:var(--teal)}
+.pc-cta{display:flex;justify-content:center;align-items:center;gap:8px;margin:18px 22px 22px;padding:.8rem 1rem;border-radius:999px;background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);font-weight:600;font-size:1rem;transition:filter .2s}
+.pc2 .pc-cta{background:linear-gradient(135deg,#8ff0e4,var(--teal))}
+.prog-card:hover .pc-cta{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){.pc-orb i{animation:none}}
 .done-player.show-programs .next{display:none}
 .done-player .player,.done-player .bar{display:none}
 .kumara-btn{display:inline-flex;align-items:center;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);text-decoration:none;transition:background .2s,color .2s}
@@ -190,28 +208,32 @@ footer a{color:var(--muted)}
       <h2 id="replyHead"></h2>
       <p class="reply" id="reply"></p>
       <textarea id="reflection" rows="4" maxlength="4000" placeholder="Write anything…" aria-label="Your reflection"></textarea>
-      <button class="send" type="submit">Send</button>
-      <button class="skip" type="button" id="skipShare">Not now</button>
+      <div class="btnrow">
+        <button class="skip" type="button" id="skipShare">Skip</button>
+        <button class="send" type="submit">Send</button>
+      </div>
     </form>
     <div class="ask" id="thanks" hidden>
-      <h2>Thank you for <em>sharing.</em></h2>
+      <h2 id="thanksHead">Thank you for <em>sharing.</em></h2>
       <p class="reply" id="thanksLow">Try it again tomorrow,<br>and see what shifts.</p>
-      <div id="programs">
+    </div>
+      <div id="programs" hidden>
         <p class="reply">Want to go deeper?<br>Our programs are built on the same framework as this meditation.</p>
         <a class="prog-card pc1" href="https://marketlikeamystic.com" target="_blank" rel="noopener" data-prog="mlam">
-          <span class="pc-meta">5-week group program · Jan 11</span>
+          <span class="pc-art" aria-hidden="true"><img class="pc-tarot" src="../../img/mystic-message-card.jpg" alt="" loading="lazy"><span class="pc-badge">Starts Jan 11</span></span>
+          <span class="pc-meta">5-week group program</span>
           <span class="pc-title">Market Like a <em>Mystic</em></span>
           <span class="pc-body">Find your message and magnetize an audience of loyal fans.</span>
           <span class="pc-cta">Explore the curriculum <span aria-hidden="true">→</span></span>
         </a>
         <a class="prog-card pc2" href="https://whatiskumara.com/offerings/five-weeks-back-to-yourself" target="_blank" rel="noopener" data-prog="work_stress">
+          <span class="pc-art" aria-hidden="true"><span class="pc-orb"><i></i><i></i><i></i></span><span class="pc-badge">1:1</span></span>
           <span class="pc-meta">5-week private coaching</span>
           <span class="pc-title">Heal Your Work Stress <em>in 5 Weeks</em></span>
           <span class="pc-body">Form a new relationship with your work.</span>
           <span class="pc-cta">Learn more <span aria-hidden="true">→</span></span>
         </a>
       </div>
-    </div>
     <button class="again" type="button" id="again">↺ Repeat the meditation</button>
   </section>
   <audio id="audio" src="meditation.mp3" preload="metadata"></audio>
@@ -313,13 +335,25 @@ footer a{color:var(--muted)}
   const save = row => fetch(SB, { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ visit, listens: load().length, ...row }) }).catch(() => {});
   const show = id => {
-    ['askFeel', 'askShare', 'thanks'].forEach(x => $(x).hidden = x !== id);
-    if (id !== 'thanks') return;
-    const high = feeling >= 3;
-    $('programs').hidden = !high; $('thanksLow').hidden = high;
-    document.body.classList.toggle('show-programs', high);
-    if (high) track('programs_shown', { rating: feeling });
+    ['askFeel', 'askShare', 'thanks'].forEach(x => { $(x).hidden = x !== id; $(x).classList.remove('leaving'); });
+    const high = feeling >= 3, progs = id !== 'askFeel' && high;
+    if ($('programs').hidden && progs) track('programs_shown', { rating: feeling });
+    $('programs').hidden = !progs; $('thanksLow').hidden = high;
+    document.body.classList.toggle('show-programs', progs);
   };
+  /* fade the form away, bring the thank-you in, and let the cards glide up into place */
+  function finish(skipped) {
+    const form = $('askShare'), moving = [$('programs'), $('again')].filter(e => !e.hidden);
+    const before = moving.map(e => e.getBoundingClientRect().top);
+    form.classList.add('leaving');
+    setTimeout(() => {
+      $('thanksHead').innerHTML = skipped ? 'Thank <em>you.</em>' : 'Thank you for <em>sharing.</em>';
+      show('thanks');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      moving.forEach((e, i) => { const dy = before[i] - e.getBoundingClientRect().top;
+        if (dy) e.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.22,1,.36,1)' }); });
+    }, 300);
+  }
   document.querySelectorAll('.prog-card').forEach(a => a.addEventListener('click', () => track('program_clicked', { program: a.dataset.prog, rating: feeling })));
   function showAfter() {
     document.body.classList.add('done-player'); $('after').hidden = false; show(feeling ? 'thanks' : 'askFeel');
@@ -332,10 +366,10 @@ footer a{color:var(--muted)}
   }));
   $('askShare').addEventListener('submit', e => {
     e.preventDefault(); const text = $('reflection').value.trim(); if (!text) return $('reflection').focus();
-    track('meditation_reflection_sent', { rating: feeling, length: text.length }); save({ rating: feeling || null, reflection: text }); show('thanks');
+    track('meditation_reflection_sent', { rating: feeling, length: text.length }); save({ rating: feeling || null, reflection: text }); finish(false);
   });
-  $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { rating: feeling }); show('thanks'); });
-  $('again').addEventListener('click', () => { document.body.classList.remove('done-player'); $('after').hidden = true; audio.currentTime = 0; sync(); track('meditation_listen_again'); });
+  $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { rating: feeling }); finish(true); });
+  $('again').addEventListener('click', () => { document.body.classList.remove('done-player', 'show-programs'); scrollTo({ top: 0, behavior: 'smooth' }); $('after').hidden = true; audio.currentTime = 0; sync(); track('meditation_listen_again'); });
 
   /* how far people get */
   const marks = new Set();
