@@ -136,8 +136,8 @@ footer a{color:var(--muted)}
 <script src="../track.js" defer></script>
 <script>
 (() => {
-  /* Kit form for this meditation (subscribers get tagged and can get the link by email) */
-  const KIT_FORM_ID = "";
+  /* Kit form for meditation sign-ups (the same one the homepage uses) */
+  const KIT_FORM_ID = "10309781";
   const stage = /^\/stage\//.test(location.pathname);
   const f = document.getElementById('f'), email = document.getElementById('email'), err = document.getElementById('err'), go = document.getElementById('go');
   const track = (e, p) => window.mmTrack && window.mmTrack(e, p);

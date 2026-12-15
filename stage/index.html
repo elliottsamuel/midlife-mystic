@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=32">
+<link rel="stylesheet" href="site.css?v=33">
 </head>
 <body>
 
@@ -93,16 +93,17 @@
           <p class="talk-call" hidden>Or give us a call: <a href="tel:+18885550123">(888) 555-0123</a></p>
         </article>
 
-        <!-- the free guide -->
+        <!-- the free meditation (the same Kit form the guide used) -->
         <article class="guide reveal">
-          <div class="guide-book"><img src="guide-book.jpg" alt="The book Market Like a Mystic: a guide for artists" width="720" height="900" loading="lazy"></div>
+          <div class="guide-book guide-calm" aria-hidden="true"><span class="calm-orb"></span></div>
           <div class="guide-body">
-            <h3>Get my free marketing guide.</h3>
+            <h3>Get my free 5&#8209;minute meditation.</h3>
+            <p class="guide-sub">Feel the way you want to feel, right now.</p>
             <form class="guide-form" id="guide-form" novalidate>
               <label for="g-email" class="sr-only">Your email</label>
               <div class="guide-row">
                 <input id="g-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
-                <button type="submit" class="btn">Teach me <span class="arrow" aria-hidden="true">→</span></button>
+                <button type="submit" class="btn">Send it <span class="arrow" aria-hidden="true">→</span></button>
               </div>
               <div class="guide-msg-wrap"><p class="guide-msg" id="guide-msg" role="status"></p></div>
             </form>
@@ -372,8 +373,9 @@
 /* ------------------------------------------------------------------
    SETTINGS (the “Let’s talk” form’s settings are in talk.js)
 ------------------------------------------------------------------- */
-/* KIT_FORM_ID: the Kit (ConvertKit) form that free-guide sign-ups join.
-   Kit sends the confirmation email and delivers the guide. */
+/* KIT_FORM_ID: the Kit (ConvertKit) form that meditation sign-ups join
+   (the same form the free guide used). New sign-ups go straight to the
+   meditation page; Kit's welcome email can carry the link too. */
 const KIT_FORM_ID = "10309781";
 const GUIDE_URL = "https://mysticmethod.com/guide";
 
@@ -536,13 +538,13 @@ addEventListener("pageshow", () => {
   requestAnimationFrame(() => scrollTo(0, scrollY + link.getBoundingClientRect().top - top));
 });
 
-/* free guide sign-up: goes straight to Kit, which emails the guide */
+/* free meditation sign-up: goes to Kit, then straight to the meditation */
 const gForm = $("#guide-form"), gMsg = $("#guide-msg");
 $("#g-email").addEventListener("input", () => { if (gMsg.textContent && !gForm.classList.contains("sent")) gMsg.textContent = ""; });
 gForm.addEventListener("submit", async e => {
   e.preventDefault();
   const email = $("#g-email").value.trim();
-  const problem = !email ? "Enter your email and we’ll send the guide."
+  const problem = !email ? "Enter your email and we’ll send the meditation."
     : !email.includes("@") ? "Your email needs an @ in it."
     : !/^[^\s@]+@[^\s@]+$/.test(email) ? "That email has a space or an extra @ in it."
     : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? "Your email needs a domain, like .com."
@@ -559,8 +561,11 @@ gForm.addEventListener("submit", async e => {
       const j = await res.json().catch(() => ({}));
       if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
-    gMsg.textContent = "Check your email for a link to the guide.";
+    gMsg.textContent = "You’re in. Taking you to your meditation…";
     gForm.reset(); gForm.classList.add("sent");
+    if (window.mmTrack) mmTrack("relax_signup", { from: "home" });
+    try { localStorage.setItem("mm-relax", "1"); } catch (x) {}
+    setTimeout(() => { location.href = "relax/listen/?welcome"; }, 900);
   } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
 });
