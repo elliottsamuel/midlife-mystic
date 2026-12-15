@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[STAGING] Relax · Midlife Mystic</title>
+<meta name="description" content="Stressed out about your business? A free 5-minute guided meditation to help you pause, breathe, and feel the way you want to feel, right now.">
+<meta name="theme-color" content="#16111B">
+<meta property="og:title" content="A free 5-minute meditation to relax">
+<meta property="og:description" content="Stressed out about your business? Start here.">
+<meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16111B;--card:#261F2E;--ink:#F4EDE3;--muted:#BCB1C0;--soft:#8A7F90;--rule:rgba(244,237,227,.13);
+  --pink:#FF4F9A;--clay:#FF6FAE;--sun:#FFD43B;--teal:#2EC4B6;--violet:#6B4BFF;
+  --display:"Fraunces",Georgia,serif;--body:"Jost","Futura","Century Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.15rem/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 clamp(1.3rem,6vw,2.4rem)}
+header{display:flex;justify-content:center;padding:26px 0 0}
+.mark{display:inline-flex;align-items:center;gap:10px;font:italic 400 1.15rem var(--display);color:var(--ink);text-decoration:none}
+.sun{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 55%,#FF4F9A);box-shadow:0 0 0 4px rgba(255,79,154,.14)}
+h1,h2{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:350;letter-spacing:-.02em;margin:0}
+h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
+.hero{text-align:center;padding:9vh 0 4vh}
+.label{display:inline-block;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bg);background:var(--sun);border-radius:999px;padding:.45em 1em;margin-bottom:1.6rem}
+h1{font-size:clamp(2.5rem,9vw,3.6rem);line-height:1.04}
+.lede{color:var(--muted);margin:1.2rem auto 0;max-width:30em;font-size:1.15rem}
+.cta{margin-top:2rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:500 1.05rem/1 var(--body);text-decoration:none;cursor:pointer;padding:1.05rem 1.5rem;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:background .25s,border-color .25s,transform .1s}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+
+section{padding:5vh 0}
+.kicker{display:block;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-bottom:1rem}
+h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.4rem}
+.reasons{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.reasons li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:20px 20px 20px 18px}
+.reasons b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font:400 1.5rem/1 var(--display);color:var(--bg);background:var(--c)}
+.reasons strong{display:block;font:400 1.3rem/1.2 var(--display);margin:.25rem 0 .3rem}
+.reasons span{color:var(--muted);font-size:1.02rem;line-height:1.5}
+
+.turn{text-align:center}
+.turn .was{color:var(--soft);font-size:1.05rem;margin:0 0 .6rem}
+.turn .was s{text-decoration-color:rgba(255,79,154,.7);text-decoration-thickness:2px}
+.turn blockquote{margin:0 auto;max-width:24em;font:italic 300 clamp(1.6rem,6vw,2.1rem)/1.3 var(--display)}
+.turn blockquote em{color:var(--sun)}
+.turn p.after{color:var(--muted);max-width:30em;margin:1.4rem auto 0}
+
+.get{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:28px;padding:30px 24px 26px;text-align:center;overflow:hidden;scroll-margin-top:20px}
+.get::before{content:"";position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(closest-side,rgba(255,79,154,.22),transparent);pointer-events:none}
+.orb{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 50%,#FF4F9A 80%);box-shadow:0 0 0 10px rgba(255,79,154,.10),0 0 60px rgba(255,79,154,.45);animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.86)}40%{transform:scale(1.06)}}
+.get h2{margin-bottom:.6rem}
+.get p{color:var(--muted);margin:0 0 1.4rem}
+form{display:grid;gap:10px;position:relative}
+input[type=email]{width:100%;font:400 1.1rem var(--body);color:var(--ink);background:#1d1724;border:1px solid rgba(244,237,227,.2);border-radius:999px;padding:1rem 1.3rem;outline:none;transition:border-color .2s,box-shadow .2s;text-align:center}
+input[type=email]:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(255,79,154,.15)}
+form .btn{width:100%}
+.btn:disabled{opacity:.7;cursor:wait}
+.err{min-height:1.4em;color:var(--sun);font-size:.95rem;margin:0}
+.fine{font-size:.88rem;color:var(--soft);margin:.6rem 0 0!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.back{display:none;margin-top:1rem}
+.back.on{display:block}
+.back a{color:var(--clay)}
+
+.me{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;color:var(--muted);font-size:1.02rem}
+.me img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,79,154,.4)}
+footer{text-align:center;color:var(--soft);font-size:.9rem;padding:6vh 0 8vh}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.orb{animation:none}}
+</style>
+</head>
+<body>
+<div class="glow" style="width:520px;height:520px;right:-200px;top:-160px;background:var(--pink)"></div>
+<div class="glow" style="width:480px;height:480px;left:-220px;top:640px;background:var(--violet)"></div>
+<div class="wrap">
+  <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
+
+  <div class="hero">
+    <span class="label">Free · 5-minute guided meditation</span>
+    <h1>Stressed out about your business? <em>Start here.</em></h1>
+    <p class="lede">A short guided meditation to help you pause, breathe, and feel the way you want to feel. Not someday. Right now.</p>
+    <div class="cta"><a class="btn" href="#get">Get the meditation</a></div>
+  </div>
+
+  <section>
+    <span class="kicker">Why you’re stressed</span>
+    <h2>Three reasons, and <em>one way through.</em></h2>
+    <ol class="reasons">
+      <li style="--c:var(--pink)"><b>1</b><div><strong>You’re not clear on where you’re going.</strong><span>Without a clear destination, every decision feels heavy and every option feels urgent.</span></div></li>
+      <li style="--c:var(--sun)"><b>2</b><div><strong>You know where you’re going, but not how to get there.</strong><span>The gap between here and there feels too wide to cross.</span></div></li>
+      <li style="--c:var(--teal)"><b>3</b><div><strong>You know the way, but your emotions get in it.</strong><span>You have the plan. Fear, doubt or overwhelm keep pulling you off it.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="turn">
+    <span class="kicker">The invitation</span>
+    <p class="was"><s>Get what you want, then you’ll feel the way you want.</s></p>
+    <blockquote>The feelings you want are available <em>right now.</em> And they’re what get you where you want to go.</blockquote>
+    <p class="after">This meditation is a five-minute practice of exactly that. Pause, come back to yourself, and feel it first.</p>
+  </section>
+
+  <section>
+    <div class="get" id="get">
+      <div class="orb" aria-hidden="true"></div>
+      <h2>Your <em>5-minute</em> meditation</h2>
+      <p>Tell me where to send it, and you can listen straight away.</p>
+      <form id="f" novalidate>
+        <input type="email" name="email" id="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" required>
+        <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="go">Send me the meditation</button>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+      <p class="fine">Free. You’ll also get occasional notes from me. Unsubscribe anytime.</p>
+      <p class="back" id="back">Already signed up? <a href="listen/">Go to your meditation</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance that starts on the inside. When you change how you feel, how you work changes with it. <a href="/" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
+  </section>
+
+  <footer>© Midlife Mystic · <a href="/">midlife-mystic.com</a></footer>
+</div>
+<script src="../track.js" defer></script>
+<script>
+(() => {
+  /* Kit form for this meditation (subscribers get tagged and can get the link by email) */
+  const KIT_FORM_ID = "";
+  const stage = /^\/stage\//.test(location.pathname);
+  const f = document.getElementById('f'), email = document.getElementById('email'), err = document.getElementById('err'), go = document.getElementById('go');
+  const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
+  try { if (localStorage.getItem('mm-relax')) document.getElementById('back').classList.add('on'); } catch (e) {}
+  document.querySelector('.cta a').addEventListener('click', () => track('relax_cta_click'));
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { err.textContent = 'That email doesn’t look quite right.'; email.focus(); return; }
+    err.textContent = ''; go.disabled = true; go.textContent = 'One moment…';
+    if (KIT_FORM_ID && !stage && !f.elements.website.value) {
+      const body = () => { const d = new FormData(); d.append('email_address', v); return d; };
+      const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+      await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() })
+        .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
+    }
+    track('relax_signup');
+    try { localStorage.setItem('mm-relax', '1'); } catch (e) {}
+    location.href = 'listen/?welcome';
+  });
+})();
+</script>
+</body>
+</html>
