@@ -84,6 +84,25 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .after .reply{text-wrap:balance;color:var(--muted);margin:-.4rem auto 1.4rem;max-width:22em}
 .top{transition:opacity .8s ease}
 .done-player .top{opacity:.45}
+#programs{margin-top:-.2rem;text-align:left}
+#programs[hidden],.reply[hidden]{display:none}
+#programs>.reply{text-align:center}
+.prog-card{position:relative;display:block;margin:0 0 16px;padding:24px 22px 22px;border-radius:22px;text-decoration:none;color:var(--ink);overflow:hidden;isolation:isolate;
+  background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--sun),var(--pink) 50%,var(--violet)) border-box;border:1.5px solid transparent;
+  box-shadow:0 18px 40px -18px rgba(255,79,154,.35);transition:transform .25s ease,box-shadow .25s ease;animation:in .7s ease both}
+.prog-card.pc2{animation-delay:.12s;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--teal),var(--violet) 55%,var(--pink)) border-box;box-shadow:0 18px 40px -18px rgba(107,75,255,.4)}
+.prog-card::before{content:"";position:absolute;z-index:-1;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,154,.32),transparent 70%)}
+.prog-card.pc2::before{background:radial-gradient(circle,rgba(46,196,182,.28),transparent 70%)}
+.prog-card:hover{transform:translateY(-3px)}
+.pc-meta{display:block;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--clay)}
+.pc2 .pc-meta{color:var(--teal)}
+.pc-title{display:block;font:400 1.75rem/1.1 var(--display);margin:.55rem 0 .5rem;text-wrap:balance}
+.pc-title em{font-style:italic;font-weight:300;color:var(--clay)}
+.pc2 .pc-title em{color:var(--teal)}
+.pc-body{display:block;color:var(--muted);font-size:1.02rem;line-height:1.5}
+.pc-cta{display:inline-block;margin-top:1rem;font-weight:500;color:var(--ink);border-bottom:1px solid var(--clay);padding-bottom:2px}
+.pc2 .pc-cta{border-color:var(--teal)}
+.done-player.show-programs .next{display:none}
 .done-player .player,.done-player .bar{display:none}
 .kumara-btn{display:inline-flex;align-items:center;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);text-decoration:none;transition:background .2s,color .2s}
 .kumara-btn:hover{background:var(--clay);color:var(--bg)}
@@ -176,6 +195,22 @@ footer a{color:var(--muted)}
     </form>
     <div class="ask" id="thanks" hidden>
       <h2>Thank you for <em>sharing.</em></h2>
+      <p class="reply" id="thanksLow">Try it again tomorrow,<br>and see what shifts.</p>
+      <div id="programs">
+        <p class="reply">Want to go deeper?<br>Our programs are built on the same framework as this meditation.</p>
+        <a class="prog-card pc1" href="https://marketlikeamystic.com" target="_blank" rel="noopener" data-prog="mlam">
+          <span class="pc-meta">5-week group program · Jan 11</span>
+          <span class="pc-title">Market Like a <em>Mystic</em></span>
+          <span class="pc-body">Find your message and magnetize an audience of loyal fans.</span>
+          <span class="pc-cta">Explore the curriculum <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="prog-card pc2" href="../../#talk=One-on-one%20coaching" data-prog="work_stress">
+          <span class="pc-meta">5-week private coaching</span>
+          <span class="pc-title">Heal Your Work Stress <em>in 5 Weeks</em></span>
+          <span class="pc-body">Form a new relationship with your work.</span>
+          <span class="pc-cta">Get in touch <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </div>
     <button class="again" type="button" id="again">↺ Repeat the meditation</button>
   </section>
@@ -270,14 +305,22 @@ footer a{color:var(--muted)}
   const visit = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 36);
   let feeling = 0;
   const REPLIES = {
-    1: ['Thank you for being <em>honest.</em>', 'Some days, slowing down stirs things up.<br>Would you like to share anything else?'],
-    2: ['Thank you for telling <em>me.</em>', 'Sometimes it takes a few tries to let go.<br>Would you like to share anything else?'],
-    3: ['A small shift still <em>counts.</em>', 'It often deepens with practice.<br>Would you like to share anything else?'],
-    4: ['That calm is yours to <em>keep.</em>', 'Would you like to share anything else?'],
-    5: ['<em>Beautiful.</em>', 'Would you like to share anything else?'] };
+    1: ['Thank you for being <em>honest.</em>', 'Some days, slowing down stirs things up.<br>Anything else to share?'],
+    2: ['Thank you for telling <em>me.</em>', 'Sometimes it takes a few tries to let go.<br>Anything else to share?'],
+    3: ['A small shift still <em>counts.</em>', 'It often deepens with practice.<br>Anything else to share?'],
+    4: ['That calm is yours to <em>keep.</em>', 'Anything else to share?'],
+    5: ['<em>Beautiful.</em>', 'Anything else to share?'] };
   const save = row => fetch(SB, { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ visit, listens: load().length, ...row }) }).catch(() => {});
-  const show = id => ['askFeel', 'askShare', 'thanks'].forEach(x => $(x).hidden = x !== id);
+  const show = id => {
+    ['askFeel', 'askShare', 'thanks'].forEach(x => $(x).hidden = x !== id);
+    if (id !== 'thanks') return;
+    const high = feeling >= 3;
+    $('programs').hidden = !high; $('thanksLow').hidden = high;
+    document.body.classList.toggle('show-programs', high);
+    if (high) track('programs_shown', { rating: feeling });
+  };
+  document.querySelectorAll('.prog-card').forEach(a => a.addEventListener('click', () => track('program_clicked', { program: a.dataset.prog, rating: feeling })));
   function showAfter() {
     document.body.classList.add('done-player'); $('after').hidden = false; show(feeling ? 'thanks' : 'askFeel');
     $('after').scrollIntoView({ behavior: 'smooth', block: 'center' });

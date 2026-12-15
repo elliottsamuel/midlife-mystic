@@ -169,7 +169,11 @@
     if (t.dataset.talk && !sent) t.dataset.talk.split("|").forEach(v => $$("input[type=checkbox]", form).forEach(i => { if (i.value === v) i.checked = true; }));
     open();
   });
-  if (location.hash === "#talk") { history.replaceState(null, "", location.pathname + location.search); open(); }
+  if (/^#talk(=|$)/.test(location.hash)) {
+    const pre = decodeURIComponent(location.hash.slice(6));
+    if (pre) pre.split("|").forEach(v => $$("input[type=checkbox]", form).forEach(i => { if (i.value === v) i.checked = true; }));
+    history.replaceState(null, "", location.pathname + location.search); open();
+  }
 
   $("[data-close]", dlg).addEventListener("click", () => softClose(dlg));
   dlg.addEventListener("click", e => { if (e.target === dlg) softClose(dlg); });
