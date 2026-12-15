@@ -155,8 +155,8 @@ footer a{color:var(--muted)}
         .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
     }
     track('relax_signup');
-    try { localStorage.setItem('mm-relax', '1'); } catch (e) {}
-    location.href = 'listen/?welcome';
+    try { localStorage.setItem('mm-relax', '1'); sessionStorage.setItem('mm-relax-email', v); } catch (e) {}
+    location.href = 'check/';
   });
 })();
 </script>

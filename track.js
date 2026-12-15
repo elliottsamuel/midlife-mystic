@@ -14,7 +14,7 @@
   const HOST = "https://us.i.posthog.com";
   const local = /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
   const debug = /[?&]debug_tracking\b/.test(location.search);
-  const page = /\/return\/?$/.test(location.pathname) ? "article" : /\/relax\/listen\/?$/.test(location.pathname) ? "relax_listen" : /\/relax\/?$/.test(location.pathname) ? "relax" : "home";
+  const page = /\/return\/?$/.test(location.pathname) ? "article" : /\/relax\/listen\/?$/.test(location.pathname) ? "relax_listen" : /\/relax\/check\/?$/.test(location.pathname) ? "relax_check" : /\/relax\/?$/.test(location.pathname) ? "relax" : "home";
   const env = /^\/stage\//.test(location.pathname) ? "staging" : local ? "local" : "live";
 
   /* PostHog loader (official snippet, condensed) */

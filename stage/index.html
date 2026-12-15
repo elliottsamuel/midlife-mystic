@@ -538,7 +538,7 @@ addEventListener("pageshow", () => {
   requestAnimationFrame(() => scrollTo(0, scrollY + link.getBoundingClientRect().top - top));
 });
 
-/* free meditation sign-up: goes to Kit, then straight to the meditation */
+/* free meditation sign-up: goes to Kit, then to “check your inbox” (the confirm email links to the meditation) */
 const gForm = $("#guide-form"), gMsg = $("#guide-msg");
 $("#g-email").addEventListener("input", () => { if (gMsg.textContent && !gForm.classList.contains("sent")) gMsg.textContent = ""; });
 gForm.addEventListener("submit", async e => {
@@ -561,11 +561,11 @@ gForm.addEventListener("submit", async e => {
       const j = await res.json().catch(() => ({}));
       if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
-    gMsg.textContent = "You’re in. Taking you to your meditation…";
+    gMsg.textContent = "Thank you. Check your inbox…";
     gForm.reset(); gForm.classList.add("sent");
     if (window.mmTrack) mmTrack("relax_signup", { from: "home" });
-    try { localStorage.setItem("mm-relax", "1"); } catch (x) {}
-    setTimeout(() => { location.href = "relax/listen/?welcome"; }, 900);
+    try { localStorage.setItem("mm-relax", "1"); sessionStorage.setItem("mm-relax-email", email); } catch (x) {}
+    setTimeout(() => { location.href = "relax/check/"; }, 900);
   } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
 });
