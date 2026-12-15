@@ -61,7 +61,7 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.4rem}
 .get::before{content:"";position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(closest-side,rgba(255,79,154,.22),transparent);pointer-events:none}
 .orb{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 50%,#FF4F9A 80%);box-shadow:0 0 0 10px rgba(255,79,154,.10),0 0 60px rgba(255,79,154,.45);animation:breathe 10s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(.86)}40%{transform:scale(1.06)}}
-.get h2{margin-bottom:.6rem}
+.get h2{margin-bottom:1.4rem}
 .get p{color:var(--muted);margin:0 0 1.4rem}
 form{display:grid;gap:10px;position:relative}
 input[type=email]{width:100%;font:400 1.1rem var(--body);color:var(--ink);background:#1d1724;border:1px solid rgba(244,237,227,.2);border-radius:999px;padding:1rem 1.3rem;outline:none;transition:border-color .2s,box-shadow .2s;text-align:center}
@@ -99,25 +99,23 @@ footer a{color:var(--muted)}
 
   <section>
     <span class="kicker">The way through</span>
-    <h2>What you want is <em>three steps away.</em></h2>
+    <h2>What you want is <em>3 steps away.</em></h2>
     <ol class="reasons">
-      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear on what you actually want.</strong><span>Not what you think you should want. The outcome that would make all the work feel worth it.</span></div></li>
-      <li style="--c:var(--sun)"><b>2</b><div><strong>Find the path that’s yours.</strong><span>You’re more resourceful than any playbook. There’s a more creative way there than pushing harder.</span></div></li>
-      <li style="--c:var(--teal)"><b>3</b><div><strong>Let your intuition lead.</strong><span>The quiet knowing behind your best decisions. Bring it to work on purpose, not by accident.</span></div></li>
+      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear on what you actually want.</strong><span>Set aside judgment and self-doubt. If you could have anything, what would it be?</span></div></li>
+      <li style="--c:var(--sun)"><b>2</b><div><strong>Find the path that’s yours.</strong><span>There’s a creative way forward you haven’t considered yet.</span></div></li>
+      <li style="--c:var(--teal)"><b>3</b><div><strong>Let your intuition lead.</strong><span>Your best work is led by your heart, not your head.</span></div></li>
     </ol>
   </section>
 
   <section class="turn">
     <span class="kicker">Start with five minutes</span>
-    <blockquote>Every clear decision starts with <em>a quiet mind.</em></blockquote>
-    <p class="after">This meditation is where the three steps begin. Five minutes to step out of the noise, get clear, and hear what you already know.</p>
+    <blockquote>Every clear decision<br>starts with <em>a quiet mind.</em></blockquote>
   </section>
 
   <section>
     <div class="get" id="get">
       <div class="orb" aria-hidden="true"></div>
       <h2>Your <em>5-minute</em> meditation</h2>
-      <p>Tell me where to send it, and you can listen straight away.</p>
       <form id="f" novalidate>
         <input type="email" name="email" id="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" required>
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
@@ -130,7 +128,7 @@ footer a{color:var(--muted)}
   </section>
 
   <section>
-    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance for leaders who sense there’s a deeper way to work. Strategy that starts on the inside. <a href="/" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
+    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance for leaders who sense there’s another way to work. Strategy that starts on the inside. <a href="/" target="_blank" rel="noopener" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
   </section>
 
   <footer>© Midlife Mystic · <a href="/">midlife-mystic.com</a></footer>
