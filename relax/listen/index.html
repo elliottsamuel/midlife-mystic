@@ -65,7 +65,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .ctrls svg{width:16px;height:16px;fill:currentColor}
 .missing{display:none;text-align:center;color:var(--sun);font-size:1rem;margin-top:12px}
 .missing.on{display:block}
-.after{text-align:center;margin:4vh auto 0;max-width:440px;animation:in .8s ease both}
+.after{text-align:center;margin:4vh auto 0;max-width:440px;animation:in .8s ease both;box-sizing:border-box;transition:padding-top .8s cubic-bezier(.22,1,.36,1),min-height .8s cubic-bezier(.22,1,.36,1)}
 .after[hidden],.ask[hidden]{display:none}
 .after h2{text-wrap:balance;font:400 clamp(1.9rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 1.2rem}
 .ask{animation:in .6s ease both}
@@ -355,12 +355,20 @@ footer a{color:var(--muted)}
     }, 300);
   }
   document.querySelectorAll('.prog-card').forEach(a => a.addEventListener('click', () => track('program_clicked', { program: a.dataset.prog, rating: feeling })));
+  /* the rating question sits in the middle of the screen; once answered, everything glides up */
+  function centerAsk() {
+    const a = $('after'), top = a.getBoundingClientRect().top + scrollY, h = innerHeight;
+    a.style.paddingTop = Math.max(0, h / 2 - $('askFeel').offsetHeight / 2 - top) + 'px';
+    a.style.minHeight = Math.max(0, h - top) + 'px';
+  }
+  function release() { const a = $('after'); a.style.paddingTop = '0px'; a.style.minHeight = '0px'; }
   function showAfter() {
     document.body.classList.add('done-player'); $('after').hidden = false; show(feeling ? 'thanks' : 'askFeel');
-    $('after').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    scrollTo({ top: 0, behavior: 'smooth' });
+    if (!feeling) { $('after').style.transition = 'none'; centerAsk(); void $('after').offsetHeight; $('after').style.transition = ''; }
   }
   document.querySelectorAll('.feels button').forEach(b => b.addEventListener('click', () => {
-    feeling = +b.textContent; b.classList.add('on'); track('meditation_rating', { rating: feeling }); save({ rating: feeling });
+    feeling = +b.textContent; b.classList.add('on'); setTimeout(release, 250); track('meditation_rating', { rating: feeling }); save({ rating: feeling });
     $('replyHead').innerHTML = REPLIES[feeling][0]; $('reply').innerHTML = REPLIES[feeling][1];
     setTimeout(() => { show('askShare'); $('reflection').focus({ preventScroll: true }); }, 350);
   }));
@@ -369,7 +377,7 @@ footer a{color:var(--muted)}
     track('meditation_reflection_sent', { rating: feeling, length: text.length }); save({ rating: feeling || null, reflection: text }); finish(false);
   });
   $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { rating: feeling }); finish(true); });
-  $('again').addEventListener('click', () => { document.body.classList.remove('done-player', 'show-programs'); scrollTo({ top: 0, behavior: 'smooth' }); $('after').hidden = true; audio.currentTime = 0; sync(); track('meditation_listen_again'); });
+  $('again').addEventListener('click', () => { release(); document.body.classList.remove('done-player', 'show-programs'); scrollTo({ top: 0, behavior: 'smooth' }); $('after').hidden = true; audio.currentTime = 0; sync(); track('meditation_listen_again'); });
 
   /* how far people get */
   const marks = new Set();
