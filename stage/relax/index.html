@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[STAGING] Relax · Midlife Mystic</title>
-<meta name="description" content="Stressed out about your business? A free 5-minute guided meditation to help you pause, breathe, and feel the way you want to feel, right now.">
+<title>[STAGING] A free 5-minute meditation for clarity, direction, and focus · Midlife Mystic</title>
+<meta name="description" content="Stressed out about your business? A free 5-minute guided meditation for clarity, direction, and focus.">
 <meta name="theme-color" content="#16111B">
-<meta property="og:title" content="A free 5-minute meditation to relax">
+<meta property="og:title" content="A free 5-minute meditation for clarity, direction, and focus">
 <meta property="og:description" content="Stressed out about your business? Start here.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta name="twitter:card" content="summary">
@@ -19,10 +19,11 @@
   --pink:#FF4F9A;--clay:#FF6FAE;--sun:#FFD43B;--teal:#2EC4B6;--violet:#6B4BFF;
   --display:"Fraunces",Georgia,serif;--body:"Jost","Futura","Century Gothic",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 1.15rem/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.15rem/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;mix-blend-mode:screen;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glows{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:0 clamp(1.3rem,6vw,2.4rem)}
 header{display:flex;justify-content:center;padding:26px 0 0}
@@ -82,33 +83,34 @@ footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+<div class="glows" aria-hidden="true">
 <div class="glow" style="width:520px;height:520px;right:-200px;top:-160px;background:var(--pink)"></div>
 <div class="glow" style="width:480px;height:480px;left:-220px;top:640px;background:var(--violet)"></div>
+</div>
 <div class="wrap">
   <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
 
   <div class="hero">
     <span class="label">Free · 5-minute guided meditation</span>
-    <h1>Stressed out about your business? <em>Start here.</em></h1>
-    <p class="lede">A short guided meditation to help you pause, breathe, and feel the way you want to feel. Not someday. Right now.</p>
+    <h1>Stressed out about your business?<br><em>Start here.</em></h1>
+    <p class="lede">A short guided meditation for clarity, direction, and focus.</p>
     <div class="cta"><a class="btn" href="#get">Get the meditation</a></div>
   </div>
 
   <section>
-    <span class="kicker">Why you’re stressed</span>
-    <h2>Three reasons, and <em>one way through.</em></h2>
+    <span class="kicker">The way through</span>
+    <h2>What you want is <em>three steps away.</em></h2>
     <ol class="reasons">
-      <li style="--c:var(--pink)"><b>1</b><div><strong>You’re not clear on where you’re going.</strong><span>Without a clear destination, every decision feels heavy and every option feels urgent.</span></div></li>
-      <li style="--c:var(--sun)"><b>2</b><div><strong>You know where you’re going, but not how to get there.</strong><span>The gap between here and there feels too wide to cross.</span></div></li>
-      <li style="--c:var(--teal)"><b>3</b><div><strong>You know the way, but your emotions get in it.</strong><span>You have the plan. Fear, doubt or overwhelm keep pulling you off it.</span></div></li>
+      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear on what you actually want.</strong><span>Not what you think you should want. The outcome that would make all the work feel worth it.</span></div></li>
+      <li style="--c:var(--sun)"><b>2</b><div><strong>Find the path that’s yours.</strong><span>You’re more resourceful than any playbook. There’s a more creative way there than pushing harder.</span></div></li>
+      <li style="--c:var(--teal)"><b>3</b><div><strong>Let your intuition lead.</strong><span>The quiet knowing behind your best decisions. Bring it to work on purpose, not by accident.</span></div></li>
     </ol>
   </section>
 
   <section class="turn">
-    <span class="kicker">The invitation</span>
-    <p class="was"><s>Get what you want, then you’ll feel the way you want.</s></p>
-    <blockquote>The feelings you want are available <em>right now.</em> And they’re what get you where you want to go.</blockquote>
-    <p class="after">This meditation is a five-minute practice of exactly that. Pause, come back to yourself, and feel it first.</p>
+    <span class="kicker">Start with five minutes</span>
+    <blockquote>Every clear decision starts with <em>a quiet mind.</em></blockquote>
+    <p class="after">This meditation is where the three steps begin. Five minutes to step out of the noise, get clear, and hear what you already know.</p>
   </section>
 
   <section>
@@ -128,7 +130,7 @@ footer a{color:var(--muted)}
   </section>
 
   <section>
-    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance that starts on the inside. When you change how you feel, how you work changes with it. <a href="/" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
+    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance for leaders who sense there’s a deeper way to work. Strategy that starts on the inside. <a href="/" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
   </section>
 
   <footer>© Midlife Mystic · <a href="/">midlife-mystic.com</a></footer>

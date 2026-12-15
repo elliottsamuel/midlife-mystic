@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Relax · a 5-minute meditation</title>
+<title>[STAGING] Relax · a 5-minute meditation</title>
 <meta name="theme-color" content="#16111B">
 <meta name="apple-mobile-web-app-title" content="Relax">
 <link rel="apple-touch-icon" href="../../avatar.jpg">
@@ -16,8 +16,9 @@
   --pink:#FF4F9A;--clay:#FF6FAE;--sun:#FFD43B;--teal:#2EC4B6;--violet:#6B4BFF;
   --display:"Fraunces",Georgia,serif;--body:"Jost","Futura","Century Gothic",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 1.12rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.12rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+.glows{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .glow{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;transition:opacity 2s}
 .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:0 clamp(1.3rem,6vw,2.2rem)}
 header{display:flex;justify-content:center;padding:24px 0 0}
@@ -105,8 +106,10 @@ footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+<div class="glows" aria-hidden="true">
 <div class="glow" id="g1" style="width:480px;height:480px;right:-200px;top:-160px;background:var(--pink);opacity:.28"></div>
 <div class="glow" id="g2" style="width:440px;height:440px;left:-200px;bottom:-200px;background:var(--violet);opacity:.28"></div>
+</div>
 <div class="wrap">
   <header><a class="mark" href="../../"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
   <p class="welcome" id="welcome">You’re in. Your meditation is ready below.</p>
