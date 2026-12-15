@@ -81,7 +81,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .after .again{display:inline-flex;margin:4vh auto 0;background:none;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);cursor:pointer;transition:background .2s,color .2s}
 .after .again:hover{background:var(--clay);color:var(--bg)}
 .after p{color:var(--muted);margin:0}
-.after .reply{font:italic 300 1.2rem/1.45 var(--display);color:var(--ink);margin:0 auto 1.6rem;max-width:22em}
+.after .reply{color:var(--muted);margin:-.4rem auto 1.4rem;max-width:22em}
+.top{transition:opacity .8s ease}
+.done-player .top{opacity:.45}
 .done-player .player,.done-player .bar{display:none}
 .kumara-btn{display:inline-flex;align-items:center;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);text-decoration:none;transition:background .2s,color .2s}
 .kumara-btn:hover{background:var(--clay);color:var(--bg)}
@@ -166,9 +168,9 @@ footer a{color:var(--muted)}
       <div class="ends" aria-hidden="true"><span>I feel worse</span><span>Helped a lot</span></div>
     </div>
     <form class="ask" id="askShare" hidden>
+      <h2 id="replyHead"></h2>
       <p class="reply" id="reply"></p>
-      <h2>Anything else you’d like to <em>share?</em></h2>
-      <textarea id="reflection" rows="4" maxlength="4000" placeholder="What came up for you…" aria-label="Your reflection"></textarea>
+      <textarea id="reflection" rows="4" maxlength="4000" placeholder="Write anything…" aria-label="Your reflection"></textarea>
       <button class="send" type="submit">Send</button>
       <button class="skip" type="button" id="skipShare">Not now</button>
     </form>
@@ -267,11 +269,12 @@ footer a{color:var(--muted)}
   const SB = 'https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/meditation_reflections', SBK = 'sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3';
   const visit = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 36);
   let feeling = 0;
-  const REPLIES = { 1: 'Thank you for being honest. Some days, slowing down stirs up more than it settles.',
-    2: 'Thank you for telling me. Sometimes it takes a few tries for the body to let go.',
-    3: 'A small shift still counts. It often deepens with practice.',
-    4: 'Lovely. That calm is yours to come back to.',
-    5: 'Beautiful. That feeling is always here for you to return to.' };
+  const REPLIES = {
+    1: ['Thank you for being <em>honest.</em>', 'Some days, slowing down stirs things up. What came up for you?'],
+    2: ['Thank you for telling <em>me.</em>', 'Sometimes it takes a few tries to let go. What got in the way?'],
+    3: ['A small shift still <em>counts.</em>', 'It often deepens with practice. What did you notice?'],
+    4: ['That calm is yours to <em>keep.</em>', 'What did you notice? Anything you’d like to share?'],
+    5: ['<em>Beautiful.</em>', 'What helped the most? Anything you’d like to share?'] };
   const save = row => fetch(SB, { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ visit, listens: load().length, ...row }) }).catch(() => {});
   const show = id => ['askFeel', 'askShare', 'thanks'].forEach(x => $(x).hidden = x !== id);
@@ -281,7 +284,7 @@ footer a{color:var(--muted)}
   }
   document.querySelectorAll('.feels button').forEach(b => b.addEventListener('click', () => {
     feeling = +b.textContent; b.classList.add('on'); track('meditation_rating', { rating: feeling }); save({ rating: feeling });
-    $('reply').textContent = REPLIES[feeling];
+    $('replyHead').innerHTML = REPLIES[feeling][0]; $('reply').textContent = REPLIES[feeling][1];
     setTimeout(() => { show('askShare'); $('reflection').focus({ preventScroll: true }); }, 350);
   }));
   $('askShare').addEventListener('submit', e => {
