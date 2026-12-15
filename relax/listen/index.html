@@ -65,6 +65,23 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .ctrls svg{width:16px;height:16px;fill:currentColor}
 .missing{display:none;text-align:center;color:var(--sun);font-size:1rem;margin-top:12px}
 .missing.on{display:block}
+.after{text-align:center;margin:4vh auto 0;max-width:440px;animation:in .8s ease both}
+.after[hidden],.ask[hidden]{display:none}
+.after h2{font:400 clamp(1.9rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 1.2rem}
+.ask{animation:in .6s ease both}
+.feels{display:flex;justify-content:center;gap:10px}
+.feels button{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font:400 1.4rem var(--display);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.feels button:hover{border-color:var(--clay)}
+.feels button:active,.feels button.on{background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);border-color:transparent;transform:scale(1.06)}
+.ends{display:flex;justify-content:space-between;max-width:320px;margin:10px auto 0;font-size:.85rem;color:var(--soft)}
+.after textarea{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--rule);border-radius:16px;color:var(--ink);font:300 1.05rem/1.5 var(--body);padding:14px 16px;resize:vertical}
+.after textarea:focus{outline:none;border-color:var(--clay)}
+.after .send{display:block;width:100%;margin-top:12px;background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);border:0;border-radius:999px;padding:.85rem;font:600 1.05rem var(--body);cursor:pointer}
+.after .skip{background:none;border:0;color:var(--soft);font:400 .95rem var(--body);cursor:pointer;margin-top:14px;padding:.4rem .8rem}
+.after .again{display:inline-flex;margin:4vh auto 0;background:none;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);cursor:pointer;transition:background .2s,color .2s}
+.after .again:hover{background:var(--clay);color:var(--bg)}
+.after p{color:var(--muted);margin:0}
+.done-player .player,.done-player .bar{display:none}
 .kumara-btn{display:inline-flex;align-items:center;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);text-decoration:none;transition:background .2s,color .2s}
 .kumara-btn:hover{background:var(--clay);color:var(--bg)}
 
@@ -139,6 +156,25 @@ footer a{color:var(--muted)}
     <div class="ctrls"><a class="kumara-btn" href="https://whatiskumara.com" target="_blank" rel="noopener" onclick="window.mmTrack&&mmTrack('kumara_clicked')">What is Kumara? ›</a></div>
     <p class="missing" id="missing">The meditation is on its way. Please check back shortly.</p>
   </div>
+  <section class="after" id="after" hidden>
+    <div class="ask" id="askFeel">
+      <h2>How much did this <em>help?</em></h2>
+      <div class="feels" role="group" aria-label="1 means I feel worse, 5 means it helped a lot">
+        <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+      </div>
+      <div class="ends" aria-hidden="true"><span>I feel worse</span><span>Helped a lot</span></div>
+    </div>
+    <form class="ask" id="askShare" hidden>
+      <h2>Anything else you’d like to <em>share?</em></h2>
+      <textarea id="reflection" rows="4" maxlength="4000" placeholder="What came up for you…" aria-label="Your reflection"></textarea>
+      <button class="send" type="submit">Send</button>
+      <button class="skip" type="button" id="skipShare">Not now</button>
+    </form>
+    <div class="ask" id="thanks" hidden>
+      <h2>Thank you for <em>sharing.</em></h2>
+    </div>
+    <button class="again" type="button" id="again">↺ Repeat the meditation</button>
+  </section>
   <audio id="audio" src="meditation.mp3" preload="metadata"></audio>
 
   <div class="week">
@@ -223,7 +259,34 @@ footer a{color:var(--muted)}
   });
   audio.addEventListener('play', () => setPlaying(true));
   audio.addEventListener('pause', () => setPlaying(false));
-  audio.addEventListener('ended', () => { setPlaying(false); markToday(); });
+  audio.addEventListener('ended', () => { setPlaying(false); markToday(); track('meditation_finished'); showAfter(); });
+
+  /* after the meditation: how do you feel, then an optional reflection */
+  const SB = 'https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/meditation_reflections', SBK = 'sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3';
+  const visit = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 36);
+  let feeling = 0;
+  const save = row => fetch(SB, { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ visit, listens: load().length, ...row }) }).catch(() => {});
+  const show = id => ['askFeel', 'askShare', 'thanks'].forEach(x => $(x).hidden = x !== id);
+  function showAfter() {
+    document.body.classList.add('done-player'); $('after').hidden = false; show(feeling ? 'thanks' : 'askFeel');
+    $('after').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.querySelectorAll('.feels button').forEach(b => b.addEventListener('click', () => {
+    feeling = +b.textContent; b.classList.add('on'); track('meditation_rating', { rating: feeling }); save({ rating: feeling });
+    setTimeout(() => { show('askShare'); $('reflection').focus({ preventScroll: true }); }, 350);
+  }));
+  $('askShare').addEventListener('submit', e => {
+    e.preventDefault(); const text = $('reflection').value.trim(); if (!text) return $('reflection').focus();
+    track('meditation_reflection_sent', { rating: feeling, length: text.length }); save({ rating: feeling || null, reflection: text }); show('thanks');
+  });
+  $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { rating: feeling }); show('thanks'); });
+  $('again').addEventListener('click', () => { document.body.classList.remove('done-player'); $('after').hidden = true; audio.currentTime = 0; sync(); track('meditation_listen_again'); });
+
+  /* how far people get */
+  const marks = new Set();
+  audio.addEventListener('timeupdate', () => { const p = audio.currentTime / (audio.duration || 358);
+    [25, 50, 75].forEach(m => { if (p * 100 >= m && !marks.has(m)) { marks.add(m); track('meditation_progress', { percent: m }); } }); });
   audio.addEventListener('timeupdate', sync);
   audio.addEventListener('loadedmetadata', sync);
   audio.addEventListener('error', () => $('missing').classList.add('on'));
