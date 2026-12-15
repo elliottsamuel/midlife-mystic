@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=33">
+<link rel="stylesheet" href="site.css?v=34">
 </head>
 <body>
 
@@ -107,6 +107,10 @@
               </div>
               <div class="guide-msg-wrap"><p class="guide-msg" id="guide-msg" role="status"></p></div>
             </form>
+            <div class="guide-done" id="guide-done" hidden>
+              <p>Look for an email from Midlife Mystic and tap the button inside. Your meditation is right there.</p>
+              <a class="guide-help" href="relax/check/">More instructions <span aria-hidden="true">›</span></a>
+            </div>
           </div>
         </article>
 
@@ -538,7 +542,7 @@ addEventListener("pageshow", () => {
   requestAnimationFrame(() => scrollTo(0, scrollY + link.getBoundingClientRect().top - top));
 });
 
-/* free meditation sign-up: goes to Kit, then to “check your inbox” (the confirm email links to the meditation) */
+/* free meditation sign-up: goes to Kit, then the card itself says “check your inbox” (the confirm email links to the meditation) */
 const gForm = $("#guide-form"), gMsg = $("#guide-msg");
 $("#g-email").addEventListener("input", () => { if (gMsg.textContent && !gForm.classList.contains("sent")) gMsg.textContent = ""; });
 gForm.addEventListener("submit", async e => {
@@ -561,11 +565,16 @@ gForm.addEventListener("submit", async e => {
       const j = await res.json().catch(() => ({}));
       if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
-    gMsg.textContent = "Thank you. Check your inbox…";
     gForm.reset(); gForm.classList.add("sent");
+    const card = gForm.closest(".guide"), h = $("h3", card), sub = $(".guide-sub", card), done = $("#guide-done");
+    card.classList.add("is-sent");
+    setTimeout(() => {
+      h.textContent = "Check your inbox."; if (sub) sub.remove(); gForm.hidden = true; done.hidden = false;
+      card.classList.remove("is-sent"); card.classList.add("sent-in");
+      h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 280);
     if (window.mmTrack) mmTrack("relax_signup", { from: "home" });
     try { localStorage.setItem("mm-relax", "1"); sessionStorage.setItem("mm-relax-email", email); } catch (x) {}
-    setTimeout(() => { location.href = "relax/check/"; }, 900);
   } catch (x) { gMsg.textContent = /^bad status|fetch|network/i.test(x.message) ? "Something went wrong. Please try again in a moment." : x.message; }
   finally { btn.disabled = false; }
 });
