@@ -546,3 +546,4 @@
 .guide-help{color:#14241F;font-size:.9rem;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(20,36,31,.4)}
 .guide-help:hover{text-decoration-color:#14241F}
 @media (prefers-reduced-motion:reduce){.guide .guide-body > *{transition:none;animation:none!important}}
+  .chat .end.stack{display:flex;flex-direction:column;align-items:flex-start;gap:.6rem}
