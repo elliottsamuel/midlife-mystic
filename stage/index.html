@@ -109,7 +109,7 @@
             </form>
             <div class="guide-done" id="guide-done" hidden>
               <p>Look for an email from Midlife Mystic and tap the button inside. Your meditation is right there.</p>
-              <a class="guide-help" href="relax/check/">More instructions <span aria-hidden="true">›</span></a>
+              <a class="guide-help" href="relax/check/" onclick="window.mmTrack&&mmTrack('relax_instructions_clicked',{from:'home'})">More instructions <span aria-hidden="true">›</span></a>
             </div>
           </div>
         </article>
@@ -171,27 +171,35 @@
           <div class="inside">
             <div class="chat">
               <div class="chunk">
-                <p class="msg you">I’ve been working so hard, but my work still isn’t taking off the way I thought it would by now.</p>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">What’s on your mind?</div></div>
+              </div>
+              <div class="picks" role="group" aria-label="Choose what’s on your mind">
+                <button type="button" class="ask pick" data-go="1" data-q="Is marketing really that important?"><span class="ask-k">Say</span><span class="ask-q">Is marketing really that important?</span></button>
+                <button type="button" class="ask pick" data-go="2" data-q="I’ve been working so hard, but it isn’t taking off."><span class="ask-k">Say</span><span class="ask-q">I’ve been working so hard, but it isn’t taking off.</span></button>
+                <button type="button" class="ask pick" data-go="3" data-q="I want to improve my marketing. Where do I start?"><span class="ask-k">Say</span><span class="ask-q">I want to improve my marketing. Where do I start?</span></button>
+              </div>
+              <div class="chunk" hidden data-start="2">
                 <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">You’re not alone. When we don’t get the results we want, most of us do the same thing: we work harder.</div></div>
                 <div class="msg mm cont"><span class="av"></span><div class="bubble">We push ourselves, and we keep doing what isn’t working, sure that one day it will click.</div></div>
               </div>
-              <button type="button" class="ask" data-q="So what’s the alternative?"><span class="ask-k">Keep talking</span><span class="ask-q">So what’s the alternative?</span></button>
+              <button type="button" class="ask" hidden data-q="So what’s the alternative?"><span class="ask-k">Keep talking</span><span class="ask-q">So what’s the alternative?</span></button>
               <div class="chunk" hidden>
                 <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">For many people, whether they’re business owners, artists, or individuals, the thing standing in the way is marketing.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">Marketing is about understanding how you’re perceived and how other people think. It’s learning to relate to people so well that you gain real influence.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">That influence lets you help more people. And the more you contribute, the richer your own life becomes.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Marketing is about understanding how you’re perceived and what the people you serve really need.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">It’s learning to connect with them in a way that feels true to you. When you do, you help more people, and the more you contribute, the richer your own life becomes.</div></div>
               </div>
-              <button type="button" class="ask" hidden data-q="Are there other benefits to improving my marketing?"><span class="ask-k">Keep talking</span><span class="ask-q">Are there other benefits to improving my marketing?</span></button>
-              <div class="chunk" hidden>
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">One of the biggest: a solid strategy draws the kind of people who become your most loyal customers. And they turn their friends on to what you’re doing.</div></div>
+              <button type="button" class="ask" hidden data-q="Is marketing really that important?"><span class="ask-k">Keep talking</span><span class="ask-q">Is marketing really that important?</span></button>
+              <div class="chunk" hidden data-start="1">
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">We think it’s one of the most important parts of your business.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Your marketing determines the kind of customers you attract.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">And the customers you attract shape everything about how it feels to run your business: your days, your energy, your income.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">The right ones become loyal, and they bring their friends.</div></div>
                 <div class="msg mm cont"><span class="av"></span><div class="bubble pic"><svg class="illo" viewBox="0 0 400 150" role="img" aria-label="Steps climbing from your customers, to their friends, to their friends’ friends"><path class="path" d="M20 132 H110 V100 H200 V68 H290 V36 H380"/><circle cx="30" cy="132" r="9" fill="#FFD43B"/><circle cx="245" cy="68" r="9" fill="#FF4F9A"/><circle cx="372" cy="36" r="9" fill="#2EC4B6"/><text x="8" y="118" style="font-size:28px">customers</text><text x="150" y="54" style="font-size:28px">their friends</text><text x="398" y="12" text-anchor="end" style="font-size:28px">and their friends</text></svg></div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">You stop stressing about money and start getting excited about all the new ways you’re growing.</div></div>
               </div>
-              <button type="button" class="ask" hidden data-q="What’s the best way to improve my marketing?"><span class="ask-k">Keep talking</span><span class="ask-q">What’s the best way to improve my marketing?</span></button>
-              <div class="chunk" hidden>
+              <button type="button" class="ask" hidden data-q="So where do I start?"><span class="ask-k">Keep talking</span><span class="ask-q">So where do I start?</span></button>
+              <div class="chunk" hidden data-start="3">
                 <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Great marketing starts with getting clear on who you are and how you want to show up in the world.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">That’s what determines the kind of customers your business attracts.</div></div>
-                <div class="msg mm cont"><span class="av"></span><div class="bubble">And the people you attract make all the difference in how your own unique kind of success feels.</div></div>
+                <div class="msg mm cont"><span class="av"></span><div class="bubble">Everything else, from your message to your social media, flows from that.</div></div>
               </div>
               <button type="button" class="ask" hidden data-q="Can you help me with my marketing?"><span class="ask-k">Keep talking</span><span class="ask-q">Can you help me with my marketing?</span></button>
               <div class="chunk" hidden>
