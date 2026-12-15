@@ -34,7 +34,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .top p{color:var(--muted);margin:.7rem 0 0}
 
 /* player */
-.player{position:relative;display:grid;place-items:center;margin:3vh auto 1vh;width:min(320px,78vw);aspect-ratio:1}
+.player{position:relative;display:grid;place-items:center;margin:3vh auto 1vh;width:min(250px,62vw);aspect-ratio:1}
 .halo{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,79,154,.35),rgba(107,75,255,.12) 60%,transparent 72%);transform:scale(.9);opacity:.5;transition:opacity 1.2s}
 .playing .halo{animation:breathe 10s ease-in-out infinite;opacity:1}
 @keyframes breathe{0%,100%{transform:scale(.82)}40%{transform:scale(1.12)}}
@@ -52,7 +52,7 @@ svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90de
 .playing .play .i-play{display:none}
 .playing .play .i-pause{display:block}
 .cue{position:absolute;bottom:-6%;left:0;right:0;text-align:center;font:italic 300 1.05rem var(--display);color:var(--muted);transition:opacity .6s}
-.bar{margin:7vh auto 0;max-width:420px}
+.bar{margin:5vh auto 0;max-width:420px}
 .times{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums;margin-top:6px}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--clay) var(--p,0%),rgba(244,237,227,.15) var(--p,0%))}
@@ -60,15 +60,14 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba
 input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--clay)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-6px;box-shadow:0 0 0 4px rgba(255,79,154,.25)}
 input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--ink)}
-.ctrls{display:flex;justify-content:center;gap:16px;margin-top:10px}
+.ctrls{display:flex;justify-content:center;gap:16px;margin-top:22px}
 .ctrls button{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--rule);color:var(--muted);border-radius:999px;padding:.45rem .9rem;font:400 .9rem var(--body);cursor:pointer;transition:border-color .2s,color .2s}
 .ctrls button:hover{border-color:var(--clay);color:var(--ink)}
 .ctrls svg{width:16px;height:16px;fill:currentColor}
 .missing{display:none;text-align:center;color:var(--sun);font-size:1rem;margin-top:12px}
 .missing.on{display:block}
-.kumara{text-align:center;color:var(--soft);font-size:.95rem;margin:18px 0 0}
-.kumara a{color:var(--clay);text-decoration:none;font-weight:600;white-space:nowrap}
-.kumara a:hover{text-decoration:underline}
+.kumara-btn{display:inline-flex;align-items:center;border:1px solid var(--clay);color:var(--clay);border-radius:999px;padding:.6rem 1.3rem;font:600 1rem var(--body);text-decoration:none;transition:background .2s,color .2s}
+.kumara-btn:hover{background:var(--clay);color:var(--bg)}
 
 /* week */
 .week{margin:6vh 0 0;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:20px 20px 18px;text-align:center}
@@ -139,12 +138,8 @@ footer a{color:var(--muted)}
   <div class="bar">
     <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Position in the meditation">
     <div class="times"><span id="cur">0:00</span><span id="left">–5:58</span></div>
-    <div class="ctrls">
-      <button id="back15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>15s</button>
-      <button id="fwd15" aria-label="Forward 15 seconds">15s<svg viewBox="0 0 24 24"><path d="M12 5V2l5 4-5 4V7a6 6 0 1 0 6 6h2a8 8 0 1 1-8-8z"/></svg></button>
-    </div>
+    <div class="ctrls"><a class="kumara-btn" href="https://whatiskumara.com" target="_blank" rel="noopener" onclick="window.mmTrack&&mmTrack('kumara_clicked')">What is Kumara? ›</a></div>
     <p class="missing" id="missing">The meditation is on its way. Please check back shortly.</p>
-    <p class="kumara">This is a taste of Kumara. <a href="https://whatiskumara.com" target="_blank" rel="noopener" onclick="window.mmTrack&&mmTrack('kumara_clicked')">What is Kumara? ›</a></p>
   </div>
   <audio id="audio" src="meditation.mp3" preload="metadata"></audio>
 
@@ -236,15 +231,14 @@ footer a{color:var(--muted)}
   audio.addEventListener('loadedmetadata', sync);
   audio.addEventListener('error', () => $('missing').classList.add('on'));
   seek.addEventListener('input', () => { const d = audio.duration || 358; audio.currentTime = seek.value / 1000 * d; sync(); });
-  $('back15').onclick = () => { audio.currentTime = Math.max(0, audio.currentTime - 15); sync(); };
-  $('fwd15').onclick = () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15); sync(); };
+  const skip = n => { audio.currentTime = Math.min(audio.duration || 0, Math.max(0, audio.currentTime + n)); sync(); };
   addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); play.click(); } });
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({ title: 'Taste of Kumara', artist: 'Midlife Mystic', artwork: [{ src: new URL('../../avatar.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg' }] });
     navigator.mediaSession.setActionHandler('play', () => audio.play());
     navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-    navigator.mediaSession.setActionHandler('seekbackward', () => $('back15').click());
-    navigator.mediaSession.setActionHandler('seekforward', () => $('fwd15').click());
+    navigator.mediaSession.setActionHandler('seekbackward', () => skip(-15));
+    navigator.mediaSession.setActionHandler('seekforward', () => skip(15));
   }
 
   /* bookmark help for this device */
