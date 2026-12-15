@@ -232,6 +232,12 @@
   .guide-row input:focus{border-color:#14241F;box-shadow:0 0 0 3px rgba(20,36,31,.18)}
   .guide-row .btn{padding:.8rem 1.15rem;background:#FF4F9A;border-color:#FF4F9A;color:#fff;font-weight:500;border-radius:14px}
   .guide-row .btn:hover{background:#FF6FAE;border-color:#FF6FAE}
+  .guide-calm{display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.35),transparent 70%)}
+  .calm-orb{width:min(62%,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 50%,#FF4F9A 82%);box-shadow:0 0 0 10px rgba(255,255,255,.18),0 12px 40px rgba(255,79,154,.45);animation:calm 10s ease-in-out infinite}
+  @keyframes calm{0%,100%{transform:scale(.84)}40%{transform:scale(1.06)}}
+  @media (prefers-reduced-motion:reduce){.calm-orb{animation:none}}
+  .guide h3:has(+ .guide-sub){margin-bottom:.35rem}
+  .guide-sub{margin:0 0 1rem;font-size:1.02rem;line-height:1.4;color:#14241F;opacity:.85}
   /* the message slides open below the field instead of popping in */
   .guide-msg-wrap{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
   .guide-msg-wrap:has(.guide-msg:empty){grid-template-rows:0fr}
