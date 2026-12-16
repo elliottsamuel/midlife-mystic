@@ -17,6 +17,7 @@
   const EASE = "cubic-bezier(.22,1,.36,1)";
   const ARROW = '<span class="arrow" aria-hidden="true">→</span>';
   const chips = (type, name, list) => list.map(v => `<label class="opt-chip"><input type="${type}" name="${name}" value="${v}"><span>${v}</span></label>`).join("");
+  const EXPLORING = "I don’t know yet";
   const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>';
 
   document.body.insertAdjacentHTML("beforeend", `
@@ -28,29 +29,29 @@
   </div>
   <form id="ap-form" novalidate>
     <div class="fstep on" data-step="1">
-      <h2 id="ap-q1">What brings you <em>by?</em></h2>
+      <h2 id="ap-q1">What’s on <em>your mind?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="ap-q1">
-        ${chips("checkbox", "brings", ["Work is wearing me out", "I’ve lost my spark", "My business feels stuck", "I’m in a big transition", "Something else"])}
+        ${chips("checkbox", "brings", ["I’m running on empty, and pushing harder isn’t working", "I’ve outgrown what I built, and I’m not sure what’s next", "I’m at a turning point, and I can’t see which way to go", "I’m on the verge of something big, and the noise is drowning it out", "Something else"])}
       </div>
     </div>
     <div class="fstep" data-step="2">
-      <h2 id="ap-q2">What do <em>you do?</em></h2>
+      <h2 id="ap-q2">Which best <em>describes you?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="ap-q2">
-        ${chips("checkbox", "work", ["I run my own business", "I lead a team", "I work for someone else", "I’m an artist or creative"])}
+        ${chips("checkbox", "work", ["I’m a founder or business owner", "I lead a team", "I work for someone else", "I’m an artist or creative"])}
       </div>
       <div class="field ap-more"><textarea id="ap-more" name="work_more" rows="2" maxlength="2000" placeholder="Tell me a bit more (optional)" aria-label="Tell me a bit more (optional)"></textarea></div>
     </div>
     <div class="fstep" data-step="3">
-      <h2 id="ap-q3">If we worked together, what would you like to be different <em>5 months from now?</em></h2>
+      <h2 id="ap-q3">If everything went your way, how would things look <em>5 months from now?</em></h2>
       <div class="ap-mic-box">
         <textarea id="ap-imagine" name="imagine" rows="6" maxlength="6000" placeholder="Write, or tap the mic to speak" aria-labelledby="ap-q3"></textarea>
         <button class="ap-mic" id="ap-mic" type="button" aria-label="Speak your answer" hidden>${MIC}</button>
       </div>
     </div>
     <div class="fstep" data-step="4">
-      <h2 id="ap-q4">When would you like <em>to start?</em></h2>
+      <h2 id="ap-q4">How motivated are you <em>to make a change?</em></h2>
       <div class="opts stack" role="radiogroup" aria-labelledby="ap-q4">
-        ${chips("radio", "timing", ["Right away", "In the next month or two", "Just exploring"])}
+        ${chips("radio", "timing", ["I don’t know yet", "I’ve been thinking about it for a while", "I’m ready to start", "I’ve never been more ready"])}
       </div>
     </div>
     <div class="fstep" data-step="5">
@@ -159,18 +160,18 @@
     const mail = fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: `New application: ${A.name} (${A.timing})`, _replyto: A.email, form: "Private work application",
         name: A.name, email: A.email, link: A.link, "What brings them by": A.brings, "What they do": A.work, "More about their work": A.work_more,
-        "What they’d like to be different in 5 months": A.imagine, "When they want to start": A.timing }) }).then(r => { if (!r.ok) throw new Error(r.status); });
+        "How things would look in 5 months": A.imagine, "How motivated they are": A.timing }) }).then(r => { if (!r.ok) throw new Error(r.status); });
     const save = fetch(SB, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + SBK, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(A) }).then(r => { if (!r.ok) throw new Error(r.status); });
     const [m, s] = await Promise.allSettled([mail, save]);
     btn.disabled = false;
     if (m.status === "rejected" && s.status === "rejected") { btn.innerHTML = "Send application " + ARROW; err.textContent = "Something went wrong. Please try again in a moment."; return; }
     sent = true;
-    if (A.timing === "Just exploring") addToList(A.email);
+    if (A.timing === EXPLORING) addToList(A.email);
     track("apply_submitted", { timing: A.timing, brings: A.brings, work: A.work, imagine_length: A.imagine.length, has_link: !!A.link });
     $$(".steps i", dlg).forEach(b => b.classList.add("on"));
     $("#ap-count").textContent = "Sent"; err.textContent = "";
-    goTo(A.timing === "Just exploring" ? "exploring" : "ready", 1, () => { $("#ap-foot").style.display = "none"; });
+    goTo(A.timing === EXPLORING ? "exploring" : "ready", 1, () => { $("#ap-foot").style.display = "none"; });
   });
   /* exploring applicants join the meditation list in Kit */
   function addToList(email) {
