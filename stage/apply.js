@@ -220,9 +220,11 @@
     });
   }
 
+  dlg.addEventListener("animationend", e => { if (e.target === dlg && e.animationName === "dlgIn") dlg.classList.add("settled"); });
+  dlg.addEventListener("close", () => dlg.classList.remove("settled"));
   function open() {
     if (!sent) header(cur);
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) { dlg.classList.remove("settled"); dlg.showModal(); if (reduce) dlg.classList.add("settled"); }
     if (!started) { started = true; track("apply_started"); }
   }
   window.MMApply = { open };

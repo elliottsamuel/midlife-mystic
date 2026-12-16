@@ -646,7 +646,7 @@ a.hcard:hover{transform:translateY(-4px)}
 
 /* application modal: use the whole screen height, keep Back/Continue pinned and visible */
 #apdlg{max-height:calc(100svh - 1rem);max-height:calc(100dvh - 1rem)}
-#apdlg .dlg-foot{position:sticky;bottom:0;z-index:2;background:var(--card);margin:1.2rem -1.5rem -1.5rem;padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom,0px))}
+#apdlg .dlg-foot{position:relative;bottom:0;z-index:2;background:var(--card);margin:1.2rem -1.5rem -1.5rem;padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom,0px))}
 @media (max-height:760px){
   #apdlg .dlg-head{padding:.9rem 1.25rem}
   #apdlg form{padding:1.1rem 1.25rem 1.25rem}
@@ -661,3 +661,13 @@ a.hcard:hover{transform:translateY(-4px)}
 /* while the box resizes: clip (not hidden, so the pinned bar stays tied to the dialog) and keep the bar on the bottom edge */
 #ap-form.sizing{overflow:clip;display:flex;flex-direction:column}
 #ap-form.sizing > .dlg-foot{margin-top:auto}
+/* pin the bar only once the modal has finished opening: pinned during the open/close animation, browsers draw it outside the box for a moment */
+#apdlg.settled:not(.is-closing) .dlg-foot{position:sticky}
+/* touch screens: no grey tap flash over the big cards, and no hover lift/zoom that sticks after a tap */
+.hcard,.hc-cta{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  a.hcard:hover{transform:none}
+  .hcard:hover .hc-art::before{transform:none}
+  .hcard:hover .hc-tarot{transform:rotate(7deg)}
+  .hcard:hover .hc-cta{filter:none}
+}
