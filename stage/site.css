@@ -604,3 +604,11 @@ a.hcard:hover{transform:translateY(-4px)}
   .hc-row .hc-cta{flex:0 0 auto;padding-left:1.8rem;padding-right:1.8rem}
   .hc-tarot{width:118px;top:18px}
 }
+
+/* shorter cards, no ring pattern */
+.hc-art{height:150px}
+.hc-private .hc-art{height:165px}
+.hc-body{line-height:1.35}
+.hc-sun{width:88px;height:88px;top:22px;right:36px;box-shadow:0 0 56px 16px rgba(255,138,61,.45)}
+.hc-tarot{width:92px;top:12px}
+@media (min-width:700px){.hc-tarot{width:104px;top:14px}}

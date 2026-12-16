@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A free 5-minute meditation for clarity, direction, and focus · Midlife Mystic</title>
-<meta name="description" content="Stressed out about your business? A free 5-minute guided meditation for clarity, direction, and focus.">
+<meta name="description" content="Stressed out? A free 5-minute guided meditation for clarity, direction, and focus.">
 <meta name="theme-color" content="#16111B">
 <meta property="og:title" content="A free 5-minute meditation for clarity, direction, and focus">
-<meta property="og:description" content="Stressed out about your business? Start here.">
+<meta property="og:description" content="Stressed out? Start here.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,7 +47,7 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.4rem}
 .reasons li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:20px 20px 20px 18px}
 .reasons b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font:400 1.5rem/1 var(--display);color:var(--bg);background:var(--c)}
 .reasons strong{display:block;font:400 1.3rem/1.2 var(--display);margin:.25rem 0 .3rem}
-.reasons span{color:var(--muted);font-size:1.02rem;line-height:1.5}
+.reasons span{color:var(--muted);font-size:1.02rem;line-height:1.35}
 
 .turn{text-align:center}
 .turn .was{color:var(--soft);font-size:1.05rem;margin:0 0 .6rem}
@@ -70,9 +70,6 @@ form .btn{width:100%}
 .err{min-height:1.4em;color:var(--sun);font-size:.95rem;margin:0}
 .fine{font-size:.88rem;color:var(--soft);margin:.6rem 0 0!important}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.back{display:none;margin-top:1rem}
-.back.on{display:block}
-.back a{color:var(--clay)}
 
 .me{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;color:var(--muted);font-size:1.02rem}
 .me img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,79,154,.4)}
@@ -91,23 +88,23 @@ footer a{color:var(--muted)}
 
   <div class="hero">
     <span class="label">Free · 5-minute guided meditation</span>
-    <h1>Stressed out about your business?<br><em>Start here.</em></h1>
+    <h1>Stressed out?<br><em>Start here.</em></h1>
     <p class="lede">A short guided meditation for clarity, direction, and focus.</p>
     <div class="cta"><a class="btn" href="#get">Get the meditation</a></div>
   </div>
 
   <section>
     <span class="kicker">The way through</span>
-    <h2>What you want is <em>3 steps away.</em></h2>
+    <h2>Peace is <em>3 steps away.</em></h2>
     <ol class="reasons">
-      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear on what you actually want.</strong><span>Set aside judgment and self-doubt. If you could have anything, what would it be?</span></div></li>
-      <li style="--c:var(--sun)"><b>2</b><div><strong>Find the path that’s yours.</strong><span>There’s a creative way forward you haven’t considered yet.</span></div></li>
+      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear.</strong><span>If you could have anything, what would it be?</span></div></li>
+      <li style="--c:var(--sun)"><b>2</b><div><strong>Find your path.</strong><span>There’s a creative way forward you haven’t found yet.</span></div></li>
       <li style="--c:var(--teal)"><b>3</b><div><strong>Let your intuition lead.</strong><span>Your best work is led by your heart, not your head.</span></div></li>
     </ol>
   </section>
 
   <section class="turn">
-    <span class="kicker">Start with five minutes</span>
+    <span class="kicker">Start with 5 minutes</span>
     <blockquote>Every clear decision<br>starts with <em>a quiet mind.</em></blockquote>
   </section>
 
@@ -122,7 +119,6 @@ footer a{color:var(--muted)}
         <p class="err" id="err" role="alert"></p>
       </form>
       <p class="fine">Free. You’ll also get occasional notes from me. Unsubscribe anytime.</p>
-      <p class="back" id="back">Already signed up? <a href="listen/">Go to your meditation</a></p>
     </div>
   </section>
 
@@ -140,7 +136,6 @@ footer a{color:var(--muted)}
   const stage = /^\/stage\//.test(location.pathname);
   const f = document.getElementById('f'), email = document.getElementById('email'), err = document.getElementById('err'), go = document.getElementById('go');
   const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
-  try { if (localStorage.getItem('mm-relax')) document.getElementById('back').classList.add('on'); } catch (e) {}
   document.querySelector('.cta a').addEventListener('click', () => track('relax_cta_click'));
   f.addEventListener('submit', async e => {
     e.preventDefault();
