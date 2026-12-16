@@ -643,3 +643,16 @@ a.hcard:hover{transform:translateY(-4px)}
 .ap-mlam{border-color:rgba(255,111,174,.4)} .ap-mlam em{color:var(--clay)}
 .ap-med{border-color:rgba(255,212,59,.35)} .ap-med em{color:var(--sun)}
 @media (prefers-reduced-motion:reduce){.ap-mic.on{animation:none}}
+
+/* application modal: use the whole screen height, keep Back/Continue pinned and visible */
+#apdlg{max-height:calc(100svh - 1rem);max-height:calc(100dvh - 1rem)}
+#apdlg .dlg-foot{position:sticky;bottom:0;z-index:2;background:var(--card);margin:1.2rem -1.5rem -1.5rem;padding:1rem 1.5rem calc(1rem + env(safe-area-inset-bottom,0px))}
+@media (max-height:760px){
+  #apdlg .dlg-head{padding:.9rem 1.25rem}
+  #apdlg form{padding:1.1rem 1.25rem 1.25rem}
+  #apdlg .dlg-foot{margin:1rem -1.25rem -1.25rem;padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom,0px))}
+  #apdlg .fstep h2{font-size:clamp(1.6rem,4.6vw,2rem);margin-bottom:1rem}
+  #apdlg .opt-chip span{padding-top:.75rem;padding-bottom:.75rem}
+  #apdlg .ap-more textarea{min-height:64px}
+  #apdlg .ap-mic-box textarea{min-height:140px}
+}
