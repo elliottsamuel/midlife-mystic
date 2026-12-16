@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=35">
+<link rel="stylesheet" href="site.css?v=36">
 </head>
 <body>
 
@@ -77,55 +77,43 @@
   <section class="block" id="together">
     <div class="read">
       <h2 class="balance reveal">When your message is clear, <em>the right people find you.</em></h2>
-      <div class="ways">
+      <div class="ways hcards">
 
-        <!-- let's talk -->
-        <article class="talk reveal">
-          <button type="button" class="talk-hit" data-talk aria-label="Let’s talk: start a conversation"></button>
-          <div class="talk-top">
-            <div class="talk-face"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></div>
-            <span class="talk-go" aria-hidden="true"><span class="arrow">→</span></span>
-          </div>
-          <h3>Let’s talk.</h3>
-          <p class="talk-sub">Tap to start a conversation <span aria-hidden="true">→</span></p>
-          <!-- phone hidden until the call line is set up: remove "hidden" to show it again -->
-          <p class="talk-call" hidden>Or give us a call: <a href="tel:+18885550123">(888) 555-0123</a></p>
-        </article>
-
-        <!-- the free meditation (the same Kit form the guide used) -->
-        <article class="guide reveal">
-          <div class="guide-book guide-calm" aria-hidden="true"><span class="calm-orb"></span></div>
-          <div class="guide-body">
-            <h3>Get a free 5&#8209;minute meditation.</h3>
-            <p class="guide-sub">For clarity, direction, and focus.</p>
-            <form class="guide-form" id="guide-form" novalidate>
-              <label for="g-email" class="sr-only">Your email</label>
-              <div class="guide-row">
-                <input id="g-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
-                <button type="submit" class="btn">Send it <span class="arrow" aria-hidden="true">→</span></button>
-              </div>
-              <div class="guide-msg-wrap"><p class="guide-msg" id="guide-msg" role="status"></p></div>
-            </form>
-            <div class="guide-done" id="guide-done" hidden>
-              <p>Look for an email from Midlife Mystic and tap the button inside. Your meditation is right there.</p>
-              <a class="guide-help" href="relax/check/" onclick="window.mmTrack&&mmTrack('relax_instructions_clicked',{from:'home'})">More instructions <span aria-hidden="true">›</span></a>
-            </div>
-          </div>
-        </article>
-
-        <!-- the group program: hidden for now. Remove the comment markers around it to show it again.
-        <a class="program reveal" href="https://marketlikeamystic.com" target="_blank" rel="noopener">
-          <div class="program-steps" aria-hidden="true">
-            <img src="img/step-1.jpg" alt="" loading="lazy"><img src="img/step-2.jpg" alt="" loading="lazy"><img src="img/step-3.jpg" alt="" loading="lazy"><img src="img/step-4.jpg" alt="" loading="lazy"><img src="img/step-5.jpg" alt="" loading="lazy">
-          </div>
-          <div class="program-card"><img src="img/mystic-message-card.jpg" alt="Find Your Mystic Message in 5 weeks, with the Midlife Mystic" width="600" height="840" loading="lazy"></div>
-          <div class="program-body">
-            <h3>Design a viral brand in 5 weeks.</h3>
-            <p class="program-date">Starts January 11, 2027</p>
-            <span class="program-cta">Learn more <span class="arrow" aria-hidden="true">↗</span></span>
-          </div>
+        <!-- private work: opens the "Let’s talk" form with one-on-one coaching ticked -->
+        <a class="hcard hc-private reveal" href="#talk" data-talk="One-on-one coaching" onclick="window.mmTrack&&mmTrack('home_card_clicked',{card:'private'})">
+          <span class="hc-art" aria-hidden="true"><span class="hc-orb"><i></i><i></i><i></i></span><span class="hc-badge">1:1</span></span>
+          <span class="hc-title">Work With Me <em>Privately</em></span>
+          <span class="hc-body">Private work, shaped around you.</span>
+          <span class="hc-cta">Apply <span aria-hidden="true">→</span></span>
         </a>
-        -->
+
+        <!-- the free meditation (the same Kit form as before) -->
+        <article class="hcard hc-med reveal">
+          <span class="hc-art" aria-hidden="true"><span class="hc-sun"></span><span class="hc-badge">Free</span></span>
+          <h3 class="hc-title">Five Minutes to <em>Relax</em></h3>
+          <p class="hc-body">A guided meditation to reconnect with your intuition.</p>
+          <form class="guide-form hc-form" id="guide-form" novalidate>
+            <label for="g-email" class="sr-only">Your email</label>
+            <div class="hc-row">
+              <input id="g-email" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+              <button type="submit" class="hc-cta">Get it free <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="guide-msg-wrap"><p class="guide-msg" id="guide-msg" role="status"></p></div>
+          </form>
+          <div class="hc-done" id="guide-done" hidden>
+            <p>Look for an email from Midlife Mystic and tap the button inside. Your meditation is right there.</p>
+            <a class="hc-help" href="relax/check/" onclick="window.mmTrack&&mmTrack('relax_instructions_clicked',{from:'home'})">More instructions <span aria-hidden="true">›</span></a>
+          </div>
+        </article>
+
+        <!-- the group program -->
+        <a class="hcard hc-mlam reveal" href="https://marketlikeamystic.com" target="_blank" rel="noopener" onclick="window.mmTrack&&mmTrack('home_card_clicked',{card:'mlam'})">
+          <span class="hc-art" aria-hidden="true"><img class="hc-tarot" src="img/mystic-message-card.jpg" alt="" width="600" height="840" loading="lazy"><span class="hc-badge">Starts Jan 11</span></span>
+          <span class="hc-meta">5-week group program</span>
+          <span class="hc-title">Market Like a <em>Mystic</em></span>
+          <span class="hc-body">Find your message and magnetize an audience of loyal fans.</span>
+          <span class="hc-cta">Explore the curriculum <span aria-hidden="true">→</span></span>
+        </a>
 
       </div>
     </div>
@@ -602,7 +590,7 @@ gForm.addEventListener("submit", async e => {
       if (!res.ok || (j.status && j.status !== "success")) throw new Error((j.errors && [].concat(j.errors).join(" ")) || "bad status " + res.status);
     }
     gForm.reset(); gForm.classList.add("sent");
-    const card = gForm.closest(".guide"), h = $("h3", card), sub = $(".guide-sub", card), done = $("#guide-done");
+    const card = gForm.closest(".hcard"), h = $(".hc-title", card), sub = $(".hc-body", card), done = $("#guide-done");
     card.classList.add("is-sent");
     setTimeout(() => {
       h.textContent = "Check your inbox."; if (sub) sub.remove(); gForm.hidden = true; done.hidden = false;
