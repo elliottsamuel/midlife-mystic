@@ -6,6 +6,7 @@
 ------------------------------------------------------------------- */
 (function () {
   const FORM = "https://formspree.io/f/xzegdrar";
+  const KIT_FORM_ID = "10309781"; /* the same Kit form as the free meditation */
   const SB = "https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/applications", SBK = "sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3";
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -165,11 +166,21 @@
     btn.disabled = false;
     if (m.status === "rejected" && s.status === "rejected") { btn.innerHTML = "Send application " + ARROW; err.textContent = "Something went wrong. Please try again in a moment."; return; }
     sent = true;
+    if (A.timing === "Just exploring") addToList(A.email);
     track("apply_submitted", { timing: A.timing, brings: A.brings, work: A.work, imagine_length: A.imagine.length, has_link: !!A.link });
     $$(".steps i", dlg).forEach(b => b.classList.add("on"));
     $("#ap-count").textContent = "Sent"; err.textContent = "";
     goTo(A.timing === "Just exploring" ? "exploring" : "ready", 1, () => { $("#ap-foot").style.display = "none"; });
   });
+  /* exploring applicants join the meditation list in Kit */
+  function addToList(email) {
+    const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+    const body = () => { const f = new FormData(); f.append("email_address", email); return f; };
+    fetch(url, { method: "POST", headers: { Accept: "application/json" }, body: body() })
+      .catch(() => fetch(url, { method: "POST", mode: "no-cors", body: body() })) /* Kit still records it; we just can’t read the reply */
+      .then(() => track("apply_listed")).catch(() => {});
+    try { localStorage.setItem("mm-relax", "1"); } catch (x) {}
+  }
   $("#ap-back").addEventListener("click", () => { if (!busy && cur > 0) show(cur - 1); });
   form.addEventListener("change", () => { err.textContent = ""; });
   $$("[data-offer]", dlg).forEach(a => a.addEventListener("click", () => track("apply_offer_clicked", { offer: a.dataset.offer })));
