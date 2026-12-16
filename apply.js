@@ -31,7 +31,7 @@
     <div class="fstep on" data-step="1">
       <h2 id="ap-q1">What’s on <em>your mind?</em></h2>
       <div class="opts stack" role="group" aria-labelledby="ap-q1">
-        ${chips("checkbox", "brings", ["I’m running on empty, and pushing harder isn’t working", "I’ve outgrown what I built, and I’m not sure what’s next", "I’m at a turning point, and I can’t see which way to go", "I’m on the verge of something big, and the noise is drowning it out", "Something else"])}
+        ${chips("checkbox", "brings", ["I’m running on empty", "I’ve outgrown what I built", "I’m at a turning point", "I’m on the verge of something big", "Something else"])}
       </div>
     </div>
     <div class="fstep" data-step="2">

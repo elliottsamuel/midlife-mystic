@@ -110,6 +110,7 @@
   .pull{margin:2.4rem 0;padding:0 0 0 1.4rem;border-left:3px solid;border-image:linear-gradient(var(--sun),var(--pink),var(--teal)) 1}
   .pull cite{display:block;margin-top:.8rem;font-style:normal;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
   .pull cite::before{content:"— "}
+  .pull p + p{margin-top:.6em}
   .pull p{font-family:var(--font-display);font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:300;font-size:clamp(1.6rem,4.2vw,2.2rem);line-height:1.25;margin:0}
 
   .signs-top{display:flex;justify-content:space-between;align-items:end;gap:1.2rem;flex-wrap:wrap}
