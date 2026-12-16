@@ -51,7 +51,7 @@
 
   /* Tolle */
   .teacher{margin:2.6rem 0 2.2rem;display:grid;grid-template-columns:auto 1fr;gap:1.3rem;align-items:center}
-  .teacher img{width:clamp(96px,24vw,132px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--rule);filter:grayscale(.25)}
+  .teacher img{width:clamp(96px,24vw,132px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--rule);filter:grayscale(.25)}
   .teacher figcaption{font-size:.95rem;color:var(--soft);line-height:1.5}
   .teacher figcaption b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.35rem;color:var(--ink)}
   .teacher figcaption small{display:block;font-size:.72rem;margin-top:.35rem;opacity:.75}
@@ -102,14 +102,15 @@
         <p>Countless traditions point to our era as a time of great transition and, above all, spiritual awakening. Humanity is waking up to its true nature, and to its place among the stars.</p>
       </div>
 
-      <!-- Tolle photo: add a photo you have the rights to as img/tolle.jpg, set its credit below, and remove "hidden" to show it. -->
-      <figure class="teacher" id="teacher" hidden>
-        <img src="../img/tolle.jpg" alt="Eckhart Tolle" width="264" height="264" loading="lazy" onerror="this.closest('figure').hidden=true">
-        <figcaption><b>Eckhart Tolle</b>Author of <i>The Power of Now</i><small>Photo: credit</small></figcaption>
-      </figure>
       <div>
         <p>Eckhart Tolle, author of <i>The Power of Now</i>, is one of the most revered spiritual teachers of our time. At 29, after years of anxiety and depression, he went through a spontaneous awakening that changed the course of his life.</p>
-        <p>But Eckhart is one of millions now going through an awakening of their own. They need voices to turn to. And they need what you’re building.</p>
+      </div>
+      <figure class="teacher" id="teacher">
+        <img src="../img/tolle.jpg" alt="Eckhart Tolle" width="264" height="264" loading="lazy">
+        <figcaption><b>Eckhart Tolle</b><small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Eckhart_Tolle_front.jpg" rel="noopener" target="_blank">Kyle Hoobin</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a>, cropped</small></figcaption>
+      </figure>
+      <div>
+        <p>But Eckhart is only one of millions now going through an awakening of their own. They need voices to turn to. And they need what you’re building.</p>
       </div>
       <p class="closer">This is your chance to have the deeper impact you came here to have, <em>one that reaches far beyond your own life and far into the future.</em></p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.8rem;margin-top:2.6rem">
