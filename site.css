@@ -656,3 +656,8 @@ a.hcard:hover{transform:translateY(-4px)}
   #apdlg .ap-more textarea{min-height:64px}
   #apdlg .ap-mic-box textarea{min-height:140px}
 }
+#apdlg .err{min-height:0;margin:.9rem 0 0}
+#apdlg .err:empty{display:none}
+/* while the box resizes: clip (not hidden, so the pinned bar stays tied to the dialog) and keep the bar on the bottom edge */
+#ap-form.sizing{overflow:clip;display:flex;flex-direction:column}
+#ap-form.sizing > .dlg-foot{margin-top:auto}

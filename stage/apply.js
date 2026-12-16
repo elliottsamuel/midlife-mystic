@@ -98,28 +98,41 @@
     $("#ap-count").textContent = `${i + 1} of ${STEPS.length}`;
     $("#ap-back").hidden = i === 0;
     $("#ap-next").innerHTML = (i === STEPS.length - 1 ? "Send application " : "Continue ") + ARROW;
-    err.textContent = "";
   }
 
   /* the old step drifts out, the box eases to its new height, the new one drifts in */
   function goTo(name, dir, done) {
     const from = $(".fstep.on", form), to = $(`.fstep[data-step="${name}"]`, form);
     if (from === to) { if (done) done(); return; }
-    if (reduce || !dlg.open) { from.classList.remove("on"); to.classList.add("on"); if (done) done(); return; }
+    if (reduce || !dlg.open) { from.classList.remove("on"); to.classList.add("on"); err.textContent = ""; if (done) done(); return; }
     busy = true;
     const h0 = form.offsetHeight;
     from.animate([{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: `translateX(${-28 * dir}px)`, filter: "blur(4px)" }],
       { duration: 240, easing: "cubic-bezier(.55,0,.45,1)" }).onfinish = () => {
-      from.classList.remove("on"); to.classList.add("on");
+      from.classList.remove("on"); to.classList.add("on"); err.textContent = "";
       if (done) done();
       const h1 = form.offsetHeight;
-      form.style.overflow = "hidden";
-      form.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 520, easing: EASE }).onfinish = () => { form.style.overflow = ""; };
+      resize(h0, h1, 520);
       [...to.children].forEach((c, k) => c.animate([{ opacity: 0, transform: `translateX(${28 * dir}px)`, filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }],
         { duration: 640, delay: 40 + k * 60, easing: EASE, fill: "backwards" }));
       dlg.scrollTo({ top: 0 });
       setTimeout(() => { busy = false; }, 300);
     };
+  }
+  /* ease the box between heights; the bottom bar rides its lower edge the whole way (see #ap-form.sizing) */
+  function resize(h0, h1, ms) {
+    form.classList.add("sizing");
+    form.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: ms, easing: EASE }).onfinish = () => form.classList.remove("sizing");
+  }
+  /* the message under a step: the box eases open for it, and closed again when it clears */
+  function setErr(msg) {
+    if (err.textContent === msg) return;
+    const h0 = form.offsetHeight;
+    err.textContent = msg;
+    const h1 = form.offsetHeight;
+    if (reduce || !dlg.open || h0 === h1) return;
+    resize(h0, h1, 360);
+    if (msg) err.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 80, easing: EASE, fill: "backwards" });
   }
   function show(i) {
     const dir = i >= cur ? 1 : -1;
@@ -148,7 +161,7 @@
     e.preventDefault();
     if (busy || sent) return;
     const problem = check(cur);
-    if (problem) { err.textContent = problem; return; }
+    if (problem) { setErr(problem); return; }
     if (cur < STEPS.length - 1) return show(cur + 1);
     if (form._gotcha.value) return;
     const A = {
@@ -165,7 +178,7 @@
       body: JSON.stringify(A) }).then(r => { if (!r.ok) throw new Error(r.status); });
     const [m, s] = await Promise.allSettled([mail, save]);
     btn.disabled = false;
-    if (m.status === "rejected" && s.status === "rejected") { btn.innerHTML = "Send application " + ARROW; err.textContent = "Something went wrong. Please try again in a moment."; return; }
+    if (m.status === "rejected" && s.status === "rejected") { btn.innerHTML = "Send application " + ARROW; setErr("Something went wrong. Please try again in a moment."); return; }
     sent = true;
     if (A.timing === EXPLORING) addToList(A.email);
     track("apply_submitted", { timing: A.timing, brings: A.brings, work: A.work, imagine_length: A.imagine.length, has_link: !!A.link });
@@ -183,7 +196,7 @@
     try { localStorage.setItem("mm-relax", "1"); } catch (x) {}
   }
   $("#ap-back").addEventListener("click", () => { if (!busy && cur > 0) show(cur - 1); });
-  form.addEventListener("change", () => { err.textContent = ""; });
+  form.addEventListener("change", () => setErr(""));
   $$("[data-offer]", dlg).forEach(a => a.addEventListener("click", () => track("apply_offer_clicked", { offer: a.dataset.offer })));
 
   /* speak instead of type */
@@ -199,7 +212,7 @@
         let text = "";
         for (let i = 0; i < ev.results.length; i++) text += ev.results[i][0].transcript;
         text = text.trim(); if (text) text = text[0].toUpperCase() + text.slice(1);
-        box.value = base + text; err.textContent = "";
+        box.value = base + text; setErr("");
       };
       rec.onend = () => { rec = null; mic.classList.remove("on"); mic.setAttribute("aria-label", "Speak your answer"); };
       rec.onerror = () => rec && rec.stop();
