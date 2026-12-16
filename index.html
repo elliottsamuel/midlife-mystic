@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=37">
+<link rel="stylesheet" href="site.css?v=38">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
       <div class="letter reveal">
         <h2 class="balance">Hi, I’m <em>Mystic.</em></h2>
         <p>I helped grow an early-stage startup into a $1B+ acquisition, I’m named on 100+ patents, and I’ve taught at Stanford.</p>
-        <p>Now I help <span class="who w-brands">brands</span>, <span class="who w-bands">bands</span>, and <span class="who w-artists">artists</span> find the story and message that magnetize their most loyal fans.</p>
+        <p>Now I work with founders, leaders, and business owners who built their success by pushing hard, and are ready to find an easier way.</p>
       </div>
     </div>
     <div class="wide quotes-head"><h2 class="balance reveal" id="travelers">Notes from <em>fellow travelers.</em></h2></div>
@@ -80,7 +80,7 @@
       <div class="ways hcards">
 
         <!-- private work: opens the "Let’s talk" form with one-on-one coaching ticked -->
-        <a class="hcard hc-private reveal" href="apply/" onclick="window.mmTrack&&mmTrack('home_card_clicked',{card:'private'})">
+        <a class="hcard hc-private reveal" href="#apply" data-apply onclick="window.mmTrack&&mmTrack('home_card_clicked',{card:'private'})">
           <span class="hc-art" aria-hidden="true"><span class="hc-badge">1:1</span></span>
           <span class="hc-title">Work With Me <em>Privately</em></span>
           <span class="hc-body">Private work, shaped around you.</span>
@@ -715,6 +715,7 @@ track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.prevent
 update();
 </script>
 <script src="talk.js?v=21" defer></script>
+<script src="apply.js?v=1" defer></script>
 <script src="track.js?v=6" defer></script>
 </body>
 </html>

@@ -612,3 +612,31 @@ a.hcard:hover{transform:translateY(-4px)}
 .hc-sun{width:88px;height:88px;top:22px;right:36px;box-shadow:0 0 56px 16px rgba(255,138,61,.45)}
 .hc-tarot{width:92px;top:12px}
 @media (min-width:700px){.hc-tarot{width:104px;top:14px}}
+
+/* ============ private work application (modal) ============ */
+#apdlg .btn{border-radius:14px}
+#apdlg .btn:hover{background:color-mix(in srgb,var(--ink) 86%,transparent);border-color:transparent}
+#apdlg .steps i.on{background:var(--teal)}
+#apdlg input:focus,#apdlg textarea:focus{border-color:rgba(244,237,227,.55);box-shadow:0 0 0 3px rgba(244,237,227,.08)}
+#apdlg .opt-chip input:focus-visible + span{outline-color:var(--soft)}
+#apdlg .opt-chip input:checked + span{background:color-mix(in srgb,var(--teal) 18%,var(--linen));border-color:var(--teal)}
+#apdlg .fstep h2 em{color:var(--teal)}
+#apdlg .fstep h2{text-wrap:balance}
+#apdlg .ap-more{margin:.9rem 0 0}
+#apdlg .ap-more textarea{min-height:76px}
+.ap-mic-box{position:relative}
+.ap-mic-box textarea{min-height:170px;padding-right:64px}
+.ap-mic{position:absolute;right:14px;bottom:20px;width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--teal);color:#16111B;cursor:pointer}
+.ap-mic svg{width:20px;height:20px;fill:currentColor}
+.ap-mic.on{background:var(--pink);color:#fff;animation:apPulse 1.4s ease-out infinite}
+@keyframes apPulse{0%{box-shadow:0 0 0 0 rgba(255,79,154,.6)}100%{box-shadow:0 0 0 16px rgba(255,79,154,0)}}
+.ap-sub{color:var(--muted);margin:0}
+.ap-offers{display:grid;gap:12px;margin-top:1.4rem}
+.ap-offer{display:block;text-decoration:none;color:var(--ink);background:var(--linen);border:1px solid var(--rule);border-radius:16px;padding:1rem 1.15rem;transition:transform .2s}
+.ap-offer:hover{transform:translateY(-2px)}
+.ap-offer b{display:block;font:400 1.3rem/1.15 var(--font-display)}
+.ap-offer b em{font-style:italic;font-weight:300}
+.ap-offer span{display:block;color:var(--muted);font-size:1rem;line-height:1.4;margin-top:.25rem}
+.ap-mlam{border-color:rgba(255,111,174,.4)} .ap-mlam em{color:var(--clay)}
+.ap-med{border-color:rgba(255,212,59,.35)} .ap-med em{color:var(--sun)}
+@media (prefers-reduced-motion:reduce){.ap-mic.on{animation:none}}
