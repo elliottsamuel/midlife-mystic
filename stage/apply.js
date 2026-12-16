@@ -68,7 +68,7 @@
       <p class="ap-sub">I read every application myself. While you’re here:</p>
       <div class="ap-offers">
         <a class="ap-offer ap-mlam" href="https://marketlikeamystic.com" target="_blank" rel="noopener" data-offer="mlam"><b>Market Like a <em>Mystic</em></b><span>A 5-week group program. Starts January 11.</span></a>
-        <a class="ap-offer ap-med" href="/relax/" data-offer="meditation"><b>5 Minutes to <em>Relax</em></b><span>A free guided meditation to reconnect with your intuition.</span></a>
+        <a class="ap-offer ap-med" href="/relax/listen/" data-offer="meditation"><b>5 Minutes to <em>Relax</em></b><span>A guided meditation to reconnect with your intuition. Listen now.</span></a>
       </div>
     </div>
     <p class="err" id="ap-err" role="alert"></p>
