@@ -672,3 +672,4 @@ a.hcard:hover{transform:translateY(-4px)}
   .hcard:hover .hc-cta{filter:none}
 }
 .chat .end + .msg{margin-top:1.3rem}
+.chat .msg[hidden]{display:none}

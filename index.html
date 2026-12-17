@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Jost:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="site.css?v=45">
+<link rel="stylesheet" href="site.css?v=46">
 </head>
 <body>
 
@@ -213,12 +213,12 @@
           <div class="inside">
             <div class="chat">
               <div class="chunk">
-                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">What feels most true for you right now?</div></div>
+                <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">What’s on your mind?</div></div>
               </div>
-              <div class="picks" role="group" aria-label="Choose what feels true">
-                <button type="button" class="ask pick" data-go="1" data-q="I don’t know how to reach my goals."><span class="ask-k">Say</span><span class="ask-q">I don’t know how to reach my goals.</span></button>
-                <button type="button" class="ask pick" data-go="2" data-q="I’m not sure what I want."><span class="ask-k">Say</span><span class="ask-q">I’m not sure what I want.</span></button>
-                <button type="button" class="ask pick" data-go="3" data-q="I’m afraid I’ve missed my chance."><span class="ask-k">Say</span><span class="ask-q">I’m afraid I’ve missed my chance.</span></button>
+              <div class="picks" role="group" aria-label="Choose what’s on your mind">
+                <button type="button" class="ask pick" data-go="1" data-q="Wanting to reach my goals"><span class="ask-k">Say</span><span class="ask-q">Wanting to reach my goals</span></button>
+                <button type="button" class="ask pick" data-go="2" data-q="Figuring out what I want"><span class="ask-k">Say</span><span class="ask-q">Figuring out what I want</span></button>
+                <button type="button" class="ask pick" data-go="3" data-q="FOMO"><span class="ask-k">Say</span><span class="ask-q">FOMO</span></button>
               </div>
               <div class="chunk" hidden data-start="1" data-then="skill">
                 <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Most of us were taught that success is a straight line: set a goal, make a plan, execute.</div></div>
@@ -239,6 +239,7 @@
               <div class="chunk" hidden>
                 <div class="msg mm"><span class="av"><img src="avatar.jpg" alt="" width="800" height="800" loading="lazy"></span><div class="bubble">Creativity is a skill, and it can be learned. It works like a muscle: the more you use it, the stronger it gets.</div></div>
                 <div class="msg mm cont"><span class="av"></span><div class="bubble">So whatever you’re reaching for next, the answer isn’t more effort. It’s building that skill.</div></div>
+                <div class="msg mm cont" data-path="3"><span class="av"></span><div class="bubble">And if you’re afraid of missing out, maybe it’s time to create something of your own.</div></div>
               </div>
               <button type="button" class="ask" hidden data-q="How do I build it?"><span class="ask-k">Keep talking</span><span class="ask-q">How do I build it?</span></button>
               <div class="chunk" hidden>
@@ -671,7 +672,7 @@ $$(".ask").forEach(b => b.addEventListener("click", () => {
   const h0 = inside.offsetHeight;
   const q = document.createElement("p");
   q.className = "msg you"; q.textContent = b.dataset.q;
-  if (pick) { b.closest(".picks").remove(); next.before(q); } else b.replaceWith(q);
+  if (pick) { b.closest(".picks").remove(); next.before(q); $$(`[data-path]:not([data-path="${b.dataset.go}"])`, inside).forEach(m => m.hidden = true); } else b.replaceWith(q);
   next.hidden = false;
   const after = next.dataset.then ? $(`.ask[data-id="${next.dataset.then}"]`, inside) : next.nextElementSibling;
   if (after && after.classList.contains("ask")) after.hidden = false;
