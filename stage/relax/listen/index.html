@@ -180,9 +180,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 @keyframes eq{from{height:25%}to{height:100%}}
 .p4 .songs{margin-top:1.3rem}
 .p4 .prompt{margin-top:.9rem}
-.fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.3);border:1px solid rgba(244,237,227,.14);color:var(--muted);font:400 1.05rem/1.2 var(--display)}
-.songs .fb-btn{margin-top:6px}
-.fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.35)}
+.songs .fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);font:400 1.15rem/1.2 var(--display);text-align:center;transition:border-color .4s,background .4s}   /* the same as the song buttons */
+.songs .fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
 .panel h1.song{font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.2;max-width:14em}
 .done-btn{margin-top:2.2rem;padding:.6em 1.3em;border-radius:999px;background:none;border:1px solid rgba(244,237,227,.22);color:var(--muted);font-size:.95rem;cursor:pointer;transition:color .3s,border-color .3s}
 .done-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.45)}
@@ -486,7 +485,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="panel p4 extra" data-panel="4">
       <p class="kick">K<span class="mu">u</span>m is complete</p>
-      <h1>Stay as long as <em>you’d like.</em></h1>
+      <h1>Stay as long<br>as <em>you’d like.</em></h1>
       <p class="prompt">How about a song?</p>
       <div class="songs">
         <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Broken Promises</span></button>
