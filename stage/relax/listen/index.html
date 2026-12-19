@@ -169,7 +169,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p4{--c:var(--clay)}
 .extra::before{content:"";position:absolute;left:50%;top:50%;width:min(420px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,111,174,.16),transparent 62%);opacity:.45;pointer-events:none;z-index:-1}
 .songs{display:grid;gap:10px;width:min(320px,86vw);margin-top:1.6rem}
-.song-btn{display:grid;gap:4px;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);cursor:pointer;text-align:center;transition:border-color .4s,background .4s,transform .3s}
+.song-btn{position:relative;display:grid;gap:4px;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);cursor:pointer;text-align:center;transition:border-color .4s,background .4s,transform .3s}
 .song-btn:hover{border-color:rgba(244,237,227,.4)}
 .sb-t{font:400 1.15rem/1.2 var(--display)}
 .sb-s{display:inline-flex;justify-content:center;align-items:center;gap:7px;font-size:.78rem;letter-spacing:.06em;color:var(--soft)}
@@ -177,6 +177,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .song-btn.on .sb-s{color:var(--clay)}
 .eq{display:none;align-items:flex-end;gap:2px;height:10px}
 .song-btn.on .eq{display:inline-flex}
+.song-btn .eq{position:absolute;right:1.3rem;top:50%;margin-top:-5px;color:var(--clay)}   /* playing: a small level meter at the right, nothing else moves */
 .eq b{width:2px;height:40%;border-radius:1px;background:currentColor}
 .music-on .song-btn.on .eq b{animation:eq 1s ease-in-out infinite alternate}
 .eq b:nth-child(2){animation-delay:-.35s!important}.eq b:nth-child(3){animation-delay:-.7s!important}
@@ -281,7 +282,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .kpop p{margin:0;color:rgba(244,237,227,.9);font-size:1.1rem;line-height:1.45}
 .kpop p b{font-weight:500;color:var(--ink)}
 .uses{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:7px}
-.uses li{display:flex;align-items:center;gap:10px;padding:.5rem .7rem;border-radius:10px;font-size:1rem;color:var(--ink);
+.uses li{display:flex;align-items:center;gap:9px;padding:.5rem .6rem;border-radius:10px;font-size:.93rem;white-space:nowrap;color:var(--ink);
   background:color-mix(in srgb,var(--u) 11%,transparent);border:1px solid color-mix(in srgb,var(--u) 32%,transparent)}
 .uses i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-style:normal;font-size:.85rem;color:var(--u);background:color-mix(in srgb,var(--u) 18%,transparent)}
 .kpop a.kcta{display:flex;justify-content:center;margin-top:1rem;padding:.8rem 1rem;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font-weight:500;font-size:1rem;letter-spacing:.02em;box-shadow:0 6px 18px -6px rgba(255,79,154,.6)}
@@ -502,8 +503,8 @@ footer a{color:var(--muted)}
       <h1 id="finHead">Stay as long<br>as <em>you’d like.</em></h1>
       <p class="prompt" id="finSub">How about a song?</p>
       <div class="songs">
-        <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Broken Promises</span></button>
-        <button class="song-btn" type="button" data-song="mellow"><span class="sb-t">Something mellow</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Hold Onto Me</span></button>
+        <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
+        <button class="song-btn" type="button" data-song="mellow"><span class="sb-t">Something mellow</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
         <button class="done-btn fb-btn" type="button">Give feedback</button>
       </div>
     </div>
@@ -529,16 +530,16 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.6</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.7</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
       <p class="kt" id="fTitle">Building <em>something?</em></p>
-      <p>Learn a simple 5-step process for creating</p>
+      <p>Learn a simple 5-step process for:</p>
       <ul class="uses">
-        <li style="--u:#FFD43B"><i aria-hidden="true">☀︎</i>A marketing campaign</li>
-        <li style="--u:#2EC4B6"><i aria-hidden="true">✦</i>A product</li>
-        <li style="--u:#A795FF"><i aria-hidden="true">☾</i>A personal challenge</li>
+        <li style="--u:#FFD43B"><i aria-hidden="true">☀︎</i>Producing engaging marketing</li>
+        <li style="--u:#2EC4B6"><i aria-hidden="true">✦</i>Designing a great product</li>
+        <li style="--u:#A795FF"><i aria-hidden="true">☾</i>Navigating a personal challenge</li>
       </ul>
       <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Learn more</a>
     </div>
