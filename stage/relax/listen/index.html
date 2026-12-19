@@ -119,7 +119,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .merk .bl span,.tri .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.8)}
 /* where you are in each breath: a fine line fills on the in-breath and drains on the out-breath, a point of light at its tip */
 .track{--p:0;position:absolute;left:50%;bottom:calc(var(--lb,-30px));width:calc(var(--vs) * 1.5);height:10px;margin-left:calc(var(--vs) * -.75);pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-.console.inhale .track,.console.exhale .track{opacity:1}
+.panel[data-beat="4"] .track{opacity:1}   /* the line is there, ball at its start, the moment the light appears */
 .track i{position:absolute;top:50%}
 .track .tl{left:0;right:0;height:1px;margin-top:-.5px;background:rgba(244,237,227,.16)}
 .track .tf{left:0;width:calc(var(--p) * 100%);height:1.5px;margin-top:-.75px;border-radius:1px;background:var(--pc,var(--c))}
@@ -824,7 +824,7 @@ footer a{color:var(--muted)}
     const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
     const n = core && s.count && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
     const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: (n && s.count[1] - s.count[0] || 3) * 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
-    const tk = pn && pn.querySelector('.track'); if (tk && guiding) tk.style.setProperty('--p', (inhale ? qi : 1 - qo).toFixed(4));
+    const tk = pn && pn.querySelector('.track'); if (tk) tk.style.setProperty('--p', guiding ? (inhale ? qi : 1 - qo).toFixed(4) : '0');
     const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--pulse', pulse.toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
