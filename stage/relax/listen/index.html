@@ -166,6 +166,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .ripples>i:nth-child(3){transform:scale(calc(var(--b,.7) * .33));border-color:rgba(255,230,200,.85)}
 .p3 .kick,.p3 h1,.p3 .prompt,.p3 .left{text-shadow:0 1px 14px rgba(6,10,24,.85),0 0 2px rgba(6,10,24,.6)}
 .p3 .kick{color:#7fe8dc}
+/* step 3 has a two-line question: a slightly smaller heading and lake, and less air, so Notes keeps clear of the controls */
+.p3 h1{font-size:clamp(1.95rem,7.8vw,2.7rem);line-height:1.02}
+.p3 .prompt{margin-top:clamp(.7rem,1.6svh,1.1rem)}
+.p3 .tri{--vs:min(130px,32vw,16svh);margin-top:calc(var(--vs) * .09 + clamp(1rem,3.2svh,2rem));margin-bottom:32px}
+.p3 .foot{margin-top:clamp(1rem,3svh,1.9rem)}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
 .notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.5rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
 .p4{--c:var(--clay)}
@@ -446,8 +451,10 @@ section.more h2{font-size:1.8rem;line-height:1.12;margin-bottom:1rem}
 .next a{color:var(--clay)}
 footer{text-align:center;color:var(--soft);font-size:.88rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
-@media (max-height:700px){.orb,.merk,.tri{--vs:104px}.panel .left{font-size:1.55rem}.prompt{font-size:1.02rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
-@media (max-height:640px){.orb,.merk,.tri{--vs:88px}.orb,.merk{margin-top:calc(var(--vs) * .1 + .7rem)}.panel .left{font-size:1.45rem}.foot{margin-top:.6rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}}
+@media (max-height:700px){.orb,.merk,.tri{--vs:104px}.panel .left{font-size:1.55rem}.prompt{font-size:1.02rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}.foot{margin-top:.9rem}
+  .p3 .tri{--vs:98px;margin-top:calc(var(--vs) * .09 + .9rem)}.p3 h1{font-size:clamp(1.7rem,7vw,2.2rem)}}
+@media (max-height:640px){.orb,.merk,.tri{--vs:88px}.orb,.merk{margin-top:calc(var(--vs) * .1 + .7rem)}.panel .left{font-size:1.45rem}.foot{margin-top:.6rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}
+  .p3 .tri{--vs:80px;margin-top:calc(var(--vs) * .09 + .6rem);margin-bottom:30px}.p3 h1{font-size:1.65rem}.p3 .prompt{margin-top:.5rem}.p3 .foot{margin-top:.5rem}}
 @media (prefers-reduced-motion:reduce){.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
 </style>
 </head>
@@ -494,7 +501,7 @@ footer a{color:var(--muted)}
     </div>
     <div class="panel p3" data-panel="3">
       <p class="kick">Step 3 · Feel The Lake</p>
-      <h1>What do you <em>want to feel?</em></h1>
+      <h1>What do you<br><em>want to feel?</em></h1>
       <p class="prompt">Embody the feeling of your<br>desire fulfilled…right now.</p>
       <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><span class="track"><i class="tl"></i><i class="tk" style="left:25%"></i><i class="tk" style="left:50%"></i><i class="tk" style="left:75%"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <div class="foot">
@@ -534,7 +541,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.15</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.16</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
