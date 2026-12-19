@@ -274,6 +274,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .kdots li.in{color:var(--deep);border-color:transparent;background:linear-gradient(160deg,#FFE36B,#FF8A3D 60%,#FF4F9A);box-shadow:0 2px 8px rgba(255,79,154,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 .kpop p{margin:0;color:rgba(244,237,227,.9);font-size:1.1rem;line-height:1.45}
 .kpop p b{font-weight:500;color:var(--ink)}
+.kpop .kver{position:absolute;right:18px;bottom:14px;margin:0;font-size:.68rem;letter-spacing:.08em;color:var(--soft);opacity:.7}
 .kpop a{display:inline-block;margin-top:.8rem;color:var(--clay);font-size:1rem;text-decoration:none}
 .kpop .kx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer}
 
@@ -516,6 +517,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
+      <p class="kver" id="kver">v1</p>   <!-- raise by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -754,7 +756,11 @@ footer a{color:var(--muted)}
   }
 
   /* ---------- the clock ---------- */
-  let t = 0, playing = false, lastTick = 0, step = -1, finished = false, raf = 0, wake = null;
+  let t = 0, playing = false, lastTick = 0, step = -1, finished = false, raf = 0, wake = null, heard = false, heldAt = 0;
+  if (full) { const sync = () => { t = full.currentTime; lastTick = performance.now(); };
+    full.addEventListener('playing', sync); full.addEventListener('seeked', sync);
+    ['pause', 'waiting', 'seeking', 'emptied'].forEach(ev => full.addEventListener(ev, () => { heard = false; heldAt = full.currentTime; })); }
+  window.__clock = () => [t, full ? full.currentTime : null, heard];   // for checking the picture against the sound
   const startOf = i => STEPS.slice(0, i).reduce((a, s) => a + s.secs, 0);
   const stepAt = x => { for (let i = 0; i < STEPS.length; i++) if (x < startOf(i + 1)) return i; return STEPS.length - 1; };
   /* 0 at the bottom of an exhale, 1 at the top of an inhale */
@@ -819,7 +825,12 @@ footer a{color:var(--muted)}
         l.setAttribute('stroke', j < 6 ? '#b9cdf2' : '#6f93d6'); l.setAttribute('stroke-width', (.018 + .01 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.2 + .14 * (z + 1)).toFixed(2)); }); };
   })();
   function frame(now) {
-    if (playing) { if (full) { const ct = full.currentTime, guess = t + (now - lastTick) / 1000 * (full.paused ? 0 : full.playbackRate); t = Math.abs(ct - guess) > .3 ? ct : guess + (ct - guess) * .08; }
+    /* the picture follows the recording: between the recording's own (coarse) clock updates it runs on, but only while sound is really
+       coming out. Starting, resuming, seeking and buffering all hold it on the recording's position, so a pause can't put the two apart */
+    if (playing) { if (full) { const ct = full.currentTime;
+        if (!heard && !full.paused && ct > heldAt + .01) { heard = true; lastTick = now; }   // the recording is really moving again
+        if (!heard || full.paused) { t = ct; heldAt = heard ? heldAt : ct; }
+        else { const guess = t + (now - lastTick) / 1000 * full.playbackRate; t = Math.abs(ct - guess) > .25 ? ct : guess + (ct - guess) * .08; } }
       else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
     if (t >= TOTAL) return mainDone();
     const i = stepAt(t); showStep(i);
@@ -862,6 +873,7 @@ footer a{color:var(--muted)}
     if (finished) return;
     if (atSongs && song) { if (on) song.play().catch(() => {}); else song.pause(); playing = on; uiPlaying(on); return; }
     if (atSongs && full && (full.ended || t >= TOTAL - .2)) return;
+    if (on && ctx) ctx.resume();   // wake the sound path in the same tap, before the recording starts
     if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); }   // start right on the tap, as phones require
     if (on) { await ensureAudio(); setLevels(); if (t === 0) track('meditation_play'); lastTick = performance.now(); }
     else if (full) full.pause();
