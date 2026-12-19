@@ -67,6 +67,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6vh;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
 .panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1){display:none}
+.panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .panel .left{margin:1.3rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
@@ -551,7 +552,7 @@ footer a{color:var(--muted)}
     const i = stepAt(t); showStep(i);
     const into = t - startOf(i), s = STEPS[i];
     document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : into / s.secs) * 100 + '%'));
-    const left = document.querySelector('.panel.on .left'); if (left) left.textContent = fmt(s.secs - into);
+    const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>left in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     const b = breathAt(t), inhale = (t % (IN + OUT)) < IN;
     const con = $('console'); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     document.querySelectorAll('.panel.on .breath').forEach(el => { el.textContent = level('breath') || !voiceReady() ? (inhale ? 'Breathe in' : 'Breathe out') : ''; });
