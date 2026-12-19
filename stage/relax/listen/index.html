@@ -73,27 +73,28 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel>*{flex-shrink:0}
 .panel{position:absolute;inset:0 0 calc(-1 * var(--ctlh,0px)) 0;padding-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity 2.6s ease,transform 2.6s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
-.panel[data-beat="3"],.panel[data-beat="4"]{padding-bottom:calc(var(--ctlt,120px) + 14px)}
+.panel[data-beat="3"],.panel[data-beat="4"]{padding-bottom:calc(var(--ctlt,120px) * .5 + 8px)}
+@media (max-height:700px){.panel[data-beat="3"],.panel[data-beat="4"]{padding-bottom:calc(var(--ctlt,120px) + 14px)}}
 .panel[data-beat="0"] .kick{margin-bottom:0}
 .panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt),.panel[data-beat="3"]>.left,.panel[data-beat="3"]>.notes-btn{display:none}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .stage .panel.p2>.left,.stage .panel.p3>.left{display:block!important}
 .panel .left small.of{margin-top:.35rem;font-size:.6rem;letter-spacing:.16em;opacity:.6}
-.panel .left{margin:2rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
-.kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
+.panel .left{margin:clamp(1.6rem,4.5svh,2.8rem) 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 clamp(.7rem,1.8svh,1.1rem)}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
 .panel h1 em{color:var(--c)}
 .setup{list-style:none;margin:1.3rem auto 0;padding:0;display:grid;gap:.3rem;justify-items:start;color:var(--muted);font-size:1.1rem}
 .setup li{display:flex;align-items:center;gap:.45rem}
 .setup svg{width:20px;height:20px;flex:none;color:var(--clay);opacity:.85}
-.prompt{margin:.9rem auto 0;max-width:20em;text-wrap:balance;color:var(--muted);font-size:1.1rem;line-height:1.45}
+.prompt{margin:clamp(.9rem,2svh,1.3rem) auto 0;max-width:20em;text-wrap:balance;color:var(--muted);font-size:1.1rem;line-height:1.45}
 .count{margin-top:1.1rem;font:300 1rem var(--body);color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 /* the breathing light */
-.orb{--vs:min(124px,30vw,16svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + 1rem) auto calc(var(--vs) * .24 + .2rem)}
+.orb{--vs:min(124px,30vw,16svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + clamp(1rem,4.5svh,2.6rem)) auto calc(var(--vs) * .24 + .2rem)}
 /* step 2: a star tetrahedron, turning slowly; face-on it reads as a hexagram */
-.merk{--vs:min(130px,32vw,17svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + 1rem) auto calc(var(--vs) * .24 + .2rem)}
-.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.34),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5)}
-.merk svg{position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(.55 + var(--b,.7) * .45));transition:transform .25s linear;filter:drop-shadow(0 0 5px rgba(141,182,255,.8))}
+.merk{--vs:min(130px,32vw,17svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + clamp(1rem,4.5svh,2.6rem)) auto calc(var(--vs) * .24 + .2rem)}
+.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.16),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5);transform:scale(var(--b,.7));transition:transform .25s linear}
+.merk svg:not(.prog){position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(var(--b,.7) * 1.05));transition:transform .25s linear;filter:drop-shadow(0 0 3px rgba(141,182,255,.35))}
 .merk line{stroke-linecap:round}
 /* step 3: a triangle over the water */
 .tri{--vs:min(140px,34vw,18svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .09 + 1.2rem) auto .5rem}
@@ -375,7 +376,7 @@ section.more h2{font-size:1.8rem;line-height:1.12;margin-bottom:1rem}
 footer{text-align:center;color:var(--soft);font-size:.88rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
 @media (max-height:700px){.orb,.merk,.tri{--vs:104px}.panel .left{margin-top:1.3rem;font-size:1.55rem}.notes-btn{margin-top:1rem}.prompt{font-size:1.02rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
-@media (max-height:640px){.orb,.merk,.tri{--vs:88px}.panel .left{margin-top:1.4rem;font-size:1.45rem}.notes-btn{margin-top:.9rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}}
+@media (max-height:640px){.orb,.merk,.tri{--vs:88px}.orb,.merk{margin-top:calc(var(--vs) * .24 + .7rem)}.panel .left{margin-top:1.4rem;font-size:1.45rem}.notes-btn{margin-top:.9rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}}
 @media (prefers-reduced-motion:reduce){.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
 </style>
 </head>
@@ -587,7 +588,7 @@ footer a{color:var(--muted)}
     { n: 1, name: 'Align with your desire', short: 'Desire', secs: 30 + 90, c: 'var(--sun)', files: { music: null, breath: null, voice: null } },
     { n: 2, name: 'Remember who you are', short: 'Remember', secs: 30 + 90, c: '#8DB6FF', files: { music: null, breath: null, voice: null } },
     { n: 3, name: 'Feel the lake', short: 'Lake', secs: 30 + 120, c: 'var(--teal)', files: { music: null, breath: null, voice: null } },
-    /* each step opens for 30 seconds, then its timer runs 1:30, 1:30, 2:00; the steps run on past the track's 5:00 mark.
+    /* step 1 opens for about 30 seconds, then its timer runs 1:30; steps 2 and 3 run their 1:30 and 2:00 from the moment they begin.
        After them: the invitation to stay, then the song screen through to the end of the track */
     { n: 4, name: 'Stay', extra: true, secs: 20, c: 'var(--clay)', files: {} },
     { n: 5, name: 'Song', extra: true, secs: 272, c: 'var(--clay)', files: {} } ];
@@ -596,6 +597,9 @@ footer a{color:var(--muted)}
      the first beat of each bar in the meditation (down), and every other bar, where the bass lands hardest (phrase).
      Re-measure if the track changes. */
   const MUSIC = {"beats":[12.67,13.34,14.1,14.82,15.67,16.42,17.25,17.97,18.65,19.47,20.31,21.09,21.89,22.73,23.6,24.64,25.46,26.26,27.07,27.95,28.75,29.45,30.12,30.8,31.53,32.27,33.08,33.9,34.73,35.53,36.37,37.22,38.07,38.85,39.67,40.47,41.3,42.13,43.21,43.96,44.8,45.66,46.48,47.28,48.1,48.9,49.74,50.59,51.35,52.16,53.02,53.79,54.5,55.21,56.3,57.15,57.95,58.74,59.58,60.43,61.27,62.06,62.88,63.68,64.51,65.3,66.13,66.82,67.58,68.31,69.11,69.8,70.48,71.28,71.99,72.69,73.5,74.32,75.11,75.91,76.74,77.56,78.38,79.19,79.91,80.84,81.65,82.45,83.33,84.13,84.97,85.76,86.47,87.15,87.95,88.77,89.57,90.39,91.22,92.02,92.86,93.64,94.62,95.58,96.36,97.17,97.9,98.86,99.67,100.45,101.27,102.09,102.95,103.72,104.53,105.39,106.2,107.04,107.84,108.67,109.49,110.34,111.13,111.72,112.46,113.3,114.11,114.95,115.75,116.55,117.41,118.21,119.03,119.82,135.95,136.76,137.45,138.11,138.78,139.5,140.32,141.1,141.8,142.49,143.19,143.92,144.67,145.45,146.16,146.85,147.65,148.44,149.28,150.08,150.94,151.78,152.57,153.4,154.19,155.03,155.83,156.68,157.43,158.17,158.87,159.65,160.48,161.32,162.13,162.92,163.72,164.56,165.41,166.32,167.12,167.94,168.74,169.49,170.33,171.13,171.98,172.76,173.56,174.36,175.14,175.94,176.75,177.52,178.33,179.09,179.92,180.73,181.53,182.31,183.12,183.92,184.74,185.53,186.33,187.14,187.93,188.72,189.52,190.32,191.11,191.91,192.71,193.51,194.32,195.12,195.91,196.72,197.51,198.32,199.11,199.92,200.71,201.51,202.31,203.16,203.94,204.72,205.51,206.32,207.11,207.92,208.71,209.51,210.31,211.12,211.92,212.72,213.51,214.32,215.11,215.92,216.71,217.52,218.31,219.11,219.92,220.72,221.52,222.32,223.12,223.92,224.71,225.52,226.31,227.11,227.91,228.72,229.52,230.32,231.11,231.92,232.71,233.52,234.31,235.12,235.91,236.72,237.52,238.32,239.12,239.92,240.71,241.51,242.31,243.12,243.91,244.71,245.52,246.32,247.11,247.92,248.71,249.52,250.31,251.12,251.91,252.71,253.51,254.32,255.11,255.92,256.73,257.53,258.33,259.12,259.92,260.72,261.56,262.34,263.14,263.94,264.73,265.53,266.34,267.12,267.92,268.69,269.52,270.33,271.13,271.92,272.72,273.53,274.32,275.13,275.92,276.75,277.52,278.33,279.11,279.92,280.71,281.53,282.31,283.12,283.91,284.72,285.51,286.32,287.11,287.92,288.72,289.52,290.32,291.12,291.91,292.72,293.52,294.32,295.11,295.91,296.72,297.52,298.31,299.12,299.91,300.72,301.51,302.31,303.11,303.91,304.71,305.52,306.32,307.12,307.91,308.72,309.51,310.32,311.11,311.91,312.71,313.5,314.32,315.12,315.92,316.72,317.51,318.32,319.11,319.94,320.72,321.53,322.22,322.91,323.53,324.32,325.14,325.95,326.73,327.54,328.33,329.14,329.94,330.72,331.53,332.32,333.12,333.93,334.74,335.53,336.33,337.13,337.94,338.74,339.52,340.33,341.14,341.94,342.74,351.68,352.21,352.75,353.28,353.79,354.31,354.83,355.37,355.85,356.36,356.89,357.41,357.91,358.42,358.95,359.48,359.99,360.5,361.02,361.55,362.05,362.56,363.1,363.64,364.12,364.63,365.14,365.66,366.16,366.66,367.17,367.68,368.18,368.64,369.24,369.76,370.3,370.8,371.34,371.84,372.37,372.88,373.42,373.93,374.45,374.96,375.5,376.0,376.52,377.04,377.56,378.1,378.57,379.01,379.64,380.18,380.68,381.19,381.71,382.22,382.73,383.24,383.76,384.26,384.79,385.31,385.84,386.36,386.86,387.39,387.92,388.43,388.94,389.45,389.95,390.49,390.98,391.5,392.03,392.54,393.07,393.6,394.12,394.64,395.15,395.66,396.17,396.69,397.21,397.72,398.23,398.75,399.25,399.77,400.3,400.82,401.33,401.85,402.37,402.9,403.42,403.95,404.46,404.99,405.5,406.01,406.52,407.04,407.54,408.05,408.54,409.08,409.61,410.13,410.64,411.16,411.67,412.22,412.71,413.23,413.75,414.26,414.76,415.3,415.81,416.31,416.84,417.37,417.89,418.41,418.92,419.45,419.99,420.51,421.02,421.53,422.05,422.56,423.07,423.61,424.1,424.61,425.11,425.64,426.15,426.67,427.18,427.71,428.22,428.74,429.25,429.76,430.3,430.81,431.32,431.82,432.32,432.79,433.29,433.8,434.38,434.94,435.51,436.03,436.54,437.08,437.59,438.12,438.62,439.12,439.64,440.18,440.68,441.19,441.71,442.23,442.74,443.25,443.78,444.31,444.81,445.33,445.85,446.39,446.89,447.4,447.92,448.45,448.95,449.45,449.96,450.46,450.96,451.48,452.01,452.55,453.06,453.52,454.0,454.51,455.08,455.65,456.17,456.72,457.22,457.74,458.26,458.76,459.29,459.8,460.32,460.85,461.35,461.88,462.41,462.94,463.43,463.94,464.46,464.98,465.49,466.01,466.53,467.06,467.58,468.09,468.61,469.12,469.61,470.14,470.68,471.19,471.71,472.22,472.71,473.23,473.74,474.26,474.8,475.34,475.84,476.36,476.89,477.41,477.92,478.42,478.93,479.45,479.95,480.47,480.99,481.5,482.02,482.53,483.04,483.57,484.09,484.61,485.13,485.65,486.15,486.7,487.23,487.75,488.26,488.76,489.26,489.8,490.3,490.81,491.32,491.84,492.36,492.87,493.4,493.93,494.44,494.96,495.46,495.99,496.5,497.0,497.52,498.05,498.56,499.09,499.6,500.14,500.64,501.15,501.67,502.22,502.74,503.25,503.78,504.29,504.81,505.33,505.84,506.36,506.86,507.37,507.87,508.38,508.91,509.43,509.94,510.46,510.99,511.5,512.02,512.51,513.04,513.56,514.07,514.57,515.07,515.56,516.11,516.57,517.12,517.7,518.22,518.75,519.29,519.79,520.33,520.83,521.35,521.85,522.42,522.92,523.44,523.97,524.45,524.94,525.49,526.01,526.53,527.03,527.56,528.08,528.6,529.11,529.63,530.13,530.68,531.2,531.72,532.24,532.74,533.21,533.69,534.28,534.79,535.32,535.83,536.34,536.86,537.39,537.9,538.43,538.95,539.44,539.99,540.52,541.02,541.52,542.04,542.53,543.05,543.61,544.13,544.64,545.15,545.66,546.19,546.7,547.21,547.74,548.27,548.76,549.29,549.81,550.33,550.81,551.33,551.85,552.4,552.92,553.43,553.93,554.43,554.95,555.5,556.02,556.54,557.07,557.56,558.09,558.57,559.09,559.61,560.13,560.63,561.16,561.66,562.21,562.71,563.22,563.74,564.32,564.76,565.31,565.83,566.35,566.84,567.31,567.78,568.29,568.81,569.34,569.91,570.5,571.03,571.53,572.07,572.59,573.1,573.61,574.12,574.63,575.14,575.66,576.18,576.7,577.21,577.72,578.22,578.76,579.26,579.79,580.32,580.84,581.38,581.9,582.4,582.91,583.43,583.97,584.47,584.98,585.49,586.0,586.51,587.04,587.55,588.06,588.57,589.11,589.64,590.17,590.66,591.14,591.66,592.2,592.73,593.27,593.76,594.29,594.79,595.3,595.81,596.32,596.84,597.36,597.9,598.41,598.91,599.44,599.92,600.46,601.01,601.53,602.03,602.51,603.03,603.54,604.1,604.6,605.13,605.65,606.16,606.67,607.15,607.63,608.15,608.72,609.25,609.74,610.29,610.83,611.34,611.84,612.32],"down":[14.82,17.97,21.09,24.64,27.95,30.8,33.9,37.22,40.47,43.96,47.28,50.59,53.79,57.15,60.43,63.68,66.82,69.8,72.69,75.91,79.19,82.45,85.76,88.77,92.02,95.58,98.86,102.09,105.39,108.67,111.72,114.95,118.21,136.76,139.5,142.49,145.45,148.44,151.78,155.03,158.17,161.32,164.56,167.94,171.13,174.36,177.52,180.73,183.92,187.14,190.32,193.51,196.72,199.92,203.16,206.32,209.51,212.72,215.92,219.11,222.32,225.52,228.72,231.92,235.12,238.32,241.51,244.71,247.92,251.12,254.32,257.53,260.72,263.94,267.12,270.33,273.53,276.75,279.92,283.12,286.32,289.52,292.72,295.91,299.12,302.31,305.52,308.72,311.91,315.12,318.32,321.53,324.32,327.54,330.72,333.93,337.13,340.33],"phrase":[17.97,24.64,30.8,37.22,43.96,50.59,57.15,63.68,69.8,75.91,82.45,88.77,95.58,102.09,108.67,114.95,136.76,142.49,148.44,155.03,161.32,167.94,174.36,180.73,187.14,193.51,199.92,206.32,212.72,219.11,225.52,231.92,238.32,244.71,251.12,257.53,263.94,270.33,276.75,283.12,289.52,295.91,302.31,308.72,315.12,321.53,327.54,333.93,340.33]};
+  /* the music has a quiet break (about 2:00 to 2:16) with no beat to measure; carry the pulse through it evenly so the breath keeps its pace */
+  (L => { for (let j = L.length - 1; j > 0; j--) { const gap = L[j] - L[j - 1]; if (L[j] < 345 && gap > 1.6) { const n = Math.round(gap / .81);
+    L.splice(j, 0, ...Array.from({ length: n - 1 }, (_, k) => +(L[j - 1] + gap * (k + 1) / n).toFixed(2))); } } })(MUSIC.beats);
   const TIMERS = [90, 90, 120], OPEN = 30;   // each step opens for about 30 seconds, then its timer runs its full time
   /* each step's timer starts on the first phrase of the music from 27 seconds in; the 3, 2, 1 comes three beats apart before it,
      and the light arrives just before the 3 */
@@ -603,6 +607,7 @@ footer a{color:var(--muted)}
     let st = 0;
     STEPS.slice(0, CORE).forEach((s, i) => {
       const k = MUSIC.phrase.findIndex(x => x - st >= 27), g = MUSIC.phrase[k], ok = k >= 0 && g - st < 36;
+      if (i > 0) { s.guide = 0; s.count = null; s.secs = TIMERS[i]; st += s.secs; return; }   // later steps: the timer just keeps moving
       s.guide = ok ? g - st : OPEN;
       const bi = ok ? MUSIC.beats.indexOf(g) : -1;
       s.count = bi >= 9 ? [MUSIC.beats[bi - 9], MUSIC.beats[bi - 6], MUSIC.beats[bi - 3]].map(x => x - st) : [s.guide - 7.5, s.guide - 5, s.guide - 2.5];
@@ -681,7 +686,7 @@ footer a{color:var(--muted)}
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
-  const beatsOf = s => [4.5, 11, Math.max(13, s.count[0] - 2.4), s.guide];
+  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - 2.4), s.guide] : [4.5, 11, 17, 20];
   /* --ctlh: the controls' whole row; --ctlt: from the top of the buttons to the bottom of the screen (what the full step keeps clear of) */
   const setCtlH = () => { const c = $('console'), tr = document.querySelector('.transport'); c.style.setProperty('--ctlh', $('controls').offsetHeight + 'px'); c.style.setProperty('--ctlt', Math.round(c.getBoundingClientRect().bottom - tr.getBoundingClientRect().top) + 'px'); };
   setCtlH(); addEventListener('resize', setCtlH);
@@ -731,7 +736,7 @@ footer a{color:var(--muted)}
     return th => { const cs = Math.cos(th), sn2 = Math.sin(th), P = v => { const r = rot0(v).map(x => x * .62); return [r[0] * cs + r[2] * sn2, r[1], -r[0] * sn2 + r[2] * cs]; };
       E.forEach(([a, b], j) => { const p = P(a), q = P(b), z = (p[2] + q[2]) / 2, l = L[j];
         l.setAttribute('x1', p[0].toFixed(3)); l.setAttribute('y1', p[1].toFixed(3)); l.setAttribute('x2', q[0].toFixed(3)); l.setAttribute('y2', q[1].toFixed(3));
-        l.setAttribute('stroke', j < 6 ? '#dbe7ff' : '#8DB6FF'); l.setAttribute('stroke-width', (.022 + .012 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.45 + .27 * (z + 1)).toFixed(2)); }); };
+        l.setAttribute('stroke', j < 6 ? '#b9cdf2' : '#6f93d6'); l.setAttribute('stroke-width', (.018 + .01 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.2 + .14 * (z + 1)).toFixed(2)); }); };
   })();
   function frame(now) {
     if (playing) { if (full) t = full.currentTime; else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
@@ -752,14 +757,14 @@ footer a{color:var(--muted)}
     const core = i >= 0 && !s.extra, gt = core ? into - s.guide : -1, guiding = core && gt >= 0, nowB = beatAt(tv);
     let q = 0, inhale = false;
     let qi = 0, qo = 0, cyc = 0, share = BIN / (BIN + BOUT);
-    if (guiding) { const g0 = beatAt(startOf(i) + s.guide);
-      const [x, A, Z] = nowB && g0 ? [nowB.pos - g0.pos, BIN, BOUT] : [gt, IN, OUT];
+    if (guiding) { const g0 = beatAt(startOf(0) + STEPS[0].guide);
+      const [x, A, Z] = nowB && g0 ? [nowB.pos - g0.pos, BIN, BOUT] : [t - startOf(0) - STEPS[0].guide, IN, OUT];
       cyc = Math.floor(x / (A + Z)); share = A / (A + Z); const ph = x - cyc * (A + Z); inhale = ph < A;
       qi = inhale ? ph / A : 1; qo = inhale ? 0 : (ph - A) / Z; q = inhale ? qi : 1 - qo; }
     const b = guiding ? .5 - .5 * Math.cos(Math.PI * q) : 0;
     /* a soft glow on every beat, a little brighter on the first beat of a bar */
     const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
-    const n = core && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
+    const n = core && s.count && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
     const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: (n && s.count[1] - s.count[0] || 3) * 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
     const pg = pn && pn.querySelector('.prog');
     if (pg && guiding) { const pi = pg.querySelector('.pi'), po = pg.querySelector('.po'), d = pg.querySelector('.pd'), g = pg.querySelector('.pg');
