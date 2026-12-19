@@ -179,6 +179,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .eq b:nth-child(2){animation-delay:-.35s!important}.eq b:nth-child(3){animation-delay:-.7s!important}
 @keyframes eq{from{height:25%}to{height:100%}}
 .p4 .songs{margin-top:1.3rem}
+#finHead{display:flex;flex-direction:column;align-items:center;justify-content:center}   /* keeps the two-line height it opened with, whatever it says */
 .p4 .prompt{margin-top:.9rem}
 .songs .fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);font:400 1.15rem/1.2 var(--display);text-align:center;transition:border-color .4s,background .4s}   /* the same as the song buttons */
 .songs .fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
@@ -486,9 +487,9 @@ footer a{color:var(--muted)}
       </div>
     </div>
     <div class="panel p4 extra" data-panel="4">
-      <p class="kick">K<span class="mu">u</span>m is complete</p>
-      <h1>Stay as long<br>as <em>you’d like.</em></h1>
-      <p class="prompt">How about a song?</p>
+      <p class="kick" id="finKick">K<span class="mu">u</span>m is complete</p>
+      <h1 id="finHead">Stay as long<br>as <em>you’d like.</em></h1>
+      <p class="prompt" id="finSub">How about a song?</p>
       <div class="songs">
         <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Broken Promises</span></button>
         <button class="song-btn" type="button" data-song="mellow"><span class="sb-t">Something mellow</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Hold Onto Me</span></button>
@@ -517,13 +518,13 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.3</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.4</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
-      <p class="kt" id="fTitle">The <em>Mystic Method</em></p>
+      <p class="kt" id="fTitle">Building <em>something?</em></p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li class="in">4</li><li class="in">5</li></ol>
-      <p>A 5-day mini course. One step a day for five days. Bring one thing you’re working through, and find the way forward that’s been waiting for you.</p>
+      <p>Learn <b>The Mystic Method</b>, a simple 5-step process for a marketing campaign, a product you’re developing, or a personal challenge.</p>
       <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Learn more ›</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap for controls</p>
@@ -1050,7 +1051,20 @@ footer a{color:var(--muted)}
     if (document.body.classList.contains('mini-on')) { $('mini').hidden = true; document.body.classList.remove('mini-on'); }
     clearTimeout(hideTimer); $('console').classList.add('show-ctl');
   }
+  /* once a song is chosen, the words above the buttons become its title and credit (the kick keeps its place, unseen, so nothing moves) */
+  const FIN = { kick: $('finKick').innerHTML, head: $('finHead').innerHTML, sub: $('finSub').innerHTML };
+  let headKey = null;
+  function setHead(kick, head, sub) {
+    const els = [$('finKick'), $('finHead'), $('finSub')];
+    els.forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-in', fill: 'forwards' }));
+    $('finHead').style.minHeight = $('finHead').offsetHeight + 'px';
+    setTimeout(() => { $('finKick').style.visibility = kick ? '' : 'hidden'; if (kick) $('finKick').innerHTML = kick;
+      $('finHead').innerHTML = head; $('finSub').innerHTML = sub;
+      els.forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' }); }); }, 460);
+  }
+  function songHead(key) { if (headKey === key) return; headKey = key; setHead(null, `<em>${SONGS[key].name}</em>`, 'Written and recorded by Mystic'); }
   function leaveSongs() {
+    if (headKey) { headKey = null; $('finKick').style.visibility = ''; $('finKick').innerHTML = FIN.kick; $('finHead').innerHTML = FIN.head; $('finSub').innerHTML = FIN.sub; $('finHead').style.minHeight = ''; }
     if (song) song.pause(); song = null; songKey = null; atSongs = false; cancelAnimationFrame(songRaf);
     $('console').classList.remove('final'); $('rail').classList.remove('one');
     $('prev').setAttribute('aria-label', 'Previous step'); $('next').setAttribute('aria-label', 'Next step');
@@ -1067,7 +1081,7 @@ footer a{color:var(--muted)}
       a.addEventListener('play', () => { if (song === a) songTick(); });
       if (ctx) try { ctx.createMediaElementSource(a).connect(bus.voice); } catch (e) {} }
     a.currentTime = 0; song = a; songKey = key; a.play().catch(() => {}); playing = true; songTo(0);
-    $('miniName').textContent = SONGS[key].name; uiPlaying(true); track('song_played', { song: key });
+    $('miniName').textContent = SONGS[key].name; songHead(key); uiPlaying(true); track('song_played', { song: key });
     clearTimeout(hideTimer); hideTimer = setTimeout(hideCtl, 4500);
   }
   document.querySelectorAll('.song-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); pickSong(b.dataset.song); }));
