@@ -189,7 +189,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .playing .play .i-pause{display:block}
 .icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:none;border:0;color:var(--muted);cursor:pointer}
 .icon svg{width:22px;height:22px;fill:currentColor}
-.tap-hint{position:absolute;bottom:14px;margin:0;font-size:.8rem;letter-spacing:.06em;color:var(--soft);opacity:0;transition:opacity .8s;pointer-events:none}
+.tap-hint{position:absolute;bottom:max(34px,calc(env(safe-area-inset-bottom) + 20px));margin:0;font-size:.82rem;letter-spacing:.08em;color:var(--soft);opacity:0;transition:opacity 1.8s ease;pointer-events:none}
 .tap-hint.on{opacity:1}
 /* what shows when: the first screen shows play and Kumara; a running step shows nothing until tapped */
 .ctl{transition:opacity 1.2s ease;opacity:0;pointer-events:none}
@@ -412,7 +412,7 @@ footer a{color:var(--muted)}
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
     </div>
-    <p class="tap-hint" id="tapHint">Tap anywhere for controls</p>
+    <p class="tap-hint" id="tapHint">Tap for controls</p>
   </div>
 </main>
 
@@ -674,8 +674,7 @@ footer a{color:var(--muted)}
     if (!on && wake) { wake.release().catch(() => {}); wake = null; }
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     clearTimeout(hideTimer);
-    if (on) { hideTimer = setTimeout(() => { if (!anyPop()) con.classList.remove('show-ctl'); }, 4500);
-      if (!hinted) { hinted = true; setTimeout(() => { $('tapHint').classList.add('on'); setTimeout(() => $('tapHint').classList.remove('on'), 3200); }, 2200); } }
+    if (on) hideTimer = setTimeout(hideCtl, 4500);
     else con.classList.add('show-ctl');
   }
   function jump(i) { t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; if (full) full.currentTime = t; Object.values(files).forEach(a => a.pause()); lastTick = performance.now(); if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } }
@@ -687,9 +686,15 @@ footer a{color:var(--muted)}
 
   /* controls appear on a tap and fade on their own; paused keeps them up */
   let hideTimer = 0, hinted = false;
+  /* the first time the controls fade away, a quiet hint takes their place */
+  function hideCtl() {
+    if (anyPop()) return; $('console').classList.remove('show-ctl');
+    if (!hinted) { hinted = true; setTimeout(() => { if (playing && !$('console').classList.contains('show-ctl')) { $('tapHint').classList.add('on'); setTimeout(() => $('tapHint').classList.remove('on'), 6000); } }, 1600); }
+  }
   function showCtl() {
     const con = $('console'); con.classList.add('show-ctl'); clearTimeout(hideTimer);
-    if (playing) hideTimer = setTimeout(() => { if (!anyPop()) con.classList.remove('show-ctl'); }, 3500);
+    $('tapHint').classList.remove('on');
+    if (playing) hideTimer = setTimeout(hideCtl, 3500);
   }
   $('console').addEventListener('click', e => { if (e.target.closest('.kpop')) return; if (e.target.closest('button, input, a, dialog')) { showCtl(); return; } if (t > 0 || playing) showCtl(); });
   $('mixer').addEventListener('click', e => { const b = e.target.closest('.tog'); if (!b) return;
