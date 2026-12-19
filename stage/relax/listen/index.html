@@ -552,7 +552,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.23</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.24</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -1158,8 +1158,8 @@ footer a{color:var(--muted)}
     } else nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
     setTimeout(() => ghosts.forEach(g => g.remove()), D + 50);
   }
-  function exitLyrics() { lyOn = false; lyLine = -1; setHead(null, `<span><em>${SONGS[songKey].name}</em></span>`, SONGS[songKey].about || 'by Mystic'); }
-  /* halfway between the song starting and the words coming in, 'by Mystic' gives way to what the song is about */
+  function exitLyrics() { lyOn = false; lyLine = -1; setHead(null, `<span><em>${SONGS[songKey].name}</em></span>`, 'by Mystic'); }
+  /* halfway between the song starting and the words coming in, 'by Mystic' gives way to what the song is about (only before the first words) */
   function aboutTick() {
     const S = songKey && SONGS[songKey], sb = $('finSub'); if (!S || !S.about || lyOn || headKey !== songKey || sb.textContent !== 'by Mystic' || aboutKey === songKey) return;
     const P = lyPeriods(songKey); if (!P.length || song.currentTime < P[0][0] / 2 || song.currentTime >= P[0][0]) return;
