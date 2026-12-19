@@ -697,7 +697,7 @@ footer a{color:var(--muted)}
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
-  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - .8), s.guide] : [4.5, 11, 17, 20];
+  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - .8), s.count[1]] : [4.5, 11, 17, 20];   // step 1: the timer and Notes fade in during the 3, 2, 1
   /* --ctlh: the controls' whole row; --ctlt: from the top of the buttons to the bottom of the screen (what the full step keeps clear of) */
   const setCtlH = () => { const c = $('console'), tr = document.querySelector('.transport'); c.style.setProperty('--ctlh', $('controls').offsetHeight + 'px'); c.style.setProperty('--ctlt', Math.round(c.getBoundingClientRect().bottom - tr.getBoundingClientRect().top) + 'px'); };
   setCtlH(); addEventListener('resize', setCtlH);
@@ -709,7 +709,7 @@ footer a{color:var(--muted)}
       : [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
     { duration: dur, delay, easing: SOFT, fill: 'backwards' })), held = a => { if (!playing || anyPop()) a.pause(); return a; };
   function beat(panel, n) {
-    const swift = n === 3 && panel.dataset.panel === '1';
+    const swift = n >= 3 && panel.dataset.panel === '1';
     const kids = [...panel.children].flatMap(k => k.classList.contains('foot') ? [...k.children] : [k]), before = new Map(kids.map(k => [k, k.offsetParent ? k.getBoundingClientRect() : null]));
     panel.dataset.beat = n;
     let order = 0;
