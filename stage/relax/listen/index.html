@@ -60,14 +60,13 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 
 /* center stage */
 .stage{position:relative;display:grid;place-items:center;text-align:center;min-height:0}
-.panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
+.panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6vh;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
-.kick .left{color:var(--soft);font-variant-numeric:tabular-nums}
-.kick .left:not(:empty)::before{content:" · "}
+.panel .left{margin:1.3rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
 .panel h1 em{color:var(--c)}
-.prompt{margin:1rem auto 0;max-width:19em;color:var(--muted);font-size:1.1rem;line-height:1.45}
+.prompt{margin:.9rem auto 0;max-width:20em;text-wrap:balance;color:var(--muted);font-size:1.1rem;line-height:1.45}
 .count{margin-top:1.1rem;font:300 1rem var(--body);color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 /* the breathing light */
 .orb{position:relative;width:min(150px,36vw);aspect-ratio:1;margin:0 auto 1.6rem}
@@ -87,6 +86,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .ripples i{position:absolute;left:50%;top:50%;width:100%;height:36%;margin:-18% 0 0 -50%;border-radius:50%;border:1.5px solid rgba(255,230,200,.55);transform:scale(var(--b,.7));opacity:calc(1.4 - var(--b,.7))}
 .ripples i:nth-child(2){transform:scale(calc(var(--b,.7) * .66))}
 .ripples i:nth-child(3){transform:scale(calc(var(--b,.7) * .33));border-color:rgba(255,230,200,.85)}
+.p3 .kick,.p3 h1,.p3 .prompt,.p3 .left,.p3 .wish{text-shadow:0 1px 14px rgba(6,10,24,.85),0 0 2px rgba(6,10,24,.6)}
+.p3 .kick{color:#7fe8dc}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
 .wish{margin:.9rem auto 0;max-width:20em;font:italic 300 1rem/1.4 var(--display);color:var(--c);opacity:.9}
 .wish[hidden]{display:none}
@@ -171,7 +172,8 @@ dialog a{color:var(--clay);font-size:.95rem}
 .welcome.on{display:block;animation:in .6s ease both,out .8s ease 5s forwards}
 @keyframes in{from{opacity:0;transform:translate(-50%,-6px)}}
 @keyframes out{to{opacity:0;visibility:hidden}}
-.after{text-align:center;margin:0 auto;max-width:440px;padding:12vh 0 0;min-height:100svh;box-sizing:border-box}
+.after{text-align:center;margin:0 auto;max-width:440px;padding:6vh 0;min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.after .again{align-self:center}
 .after[hidden],.ask[hidden]{display:none}
 .after h2{text-wrap:balance;font:400 clamp(1.9rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 1.2rem}
 .ask{animation:fade .6s ease both}
@@ -271,25 +273,28 @@ footer a{color:var(--muted)}
     </div>
     <div class="panel p1" data-panel="1">
       <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i></div>
-      <p class="kick">Step 1 · Align with your desire<span class="left"></span></p>
+      <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
       <p class="prompt">In this moment, what is your deepest desire?</p>
+      <p class="left" aria-label="Time left in this step"></p>
       <div class="write" id="write"><button type="button" id="writeBtn">Write it down (optional)</button></div>
       <p class="breath" aria-hidden="true"></p>
     </div>
     <div class="panel p2" data-panel="2">
       <div class="twin" aria-hidden="true"><i class="you"></i><i class="them"></i></div>
-      <p class="kick">Step 2 of 3<span class="left"></span></p>
-      <h1>Remember <em>who you are</em></h1>
-      <p class="prompt">Tune in to the version of you who already has it.</p>
+      <p class="kick">Step 2 · Remember who you are</p>
+      <h1>Who are <em>you?</em></h1>
+      <p class="prompt">You already know the version of you who gets what you want, because you’ve been them many times before. How do they think, feel, and see the world?</p>
+      <p class="left" aria-label="Time left in this step"></p>
       <p class="wish" hidden></p>
       <p class="breath" aria-hidden="true"></p>
     </div>
     <div class="panel p3" data-panel="3">
       <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p class="kick">Step 3 of 3<span class="left"></span></p>
-      <h1>Feel <em>the lake</em></h1>
-      <p class="prompt">Feel it as if it’s already yours.</p>
+      <p class="kick">Step 3 · Feel The Lake</p>
+      <h1>Feel <em>The Lake</em></h1>
+      <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
+      <p class="left" aria-label="Time left in this step"></p>
       <p class="wish" hidden></p>
       <p class="breath" aria-hidden="true"></p>
     </div>
@@ -407,7 +412,7 @@ footer a{color:var(--muted)}
   /* ---------- the three steps. Drop recorded files in here as they're ready (null = not yet). ---------- */
   const STEPS = [
     { n: 1, name: 'Align with your desire', short: 'Desire', secs: 90, c: 'var(--sun)', files: { music: null, breath: null, voice: null } },
-    { n: 2, name: 'Remember who you are', short: 'Remember', secs: 90, c: 'var(--lav)', files: { music: null, breath: null, voice: null } },
+    { n: 2, name: 'Remember who you are', short: 'Remember', secs: 90, c: '#8DB6FF', files: { music: null, breath: null, voice: null } },
     { n: 3, name: 'Feel the lake', short: 'Lake', secs: 120, c: 'var(--teal)', files: { music: null, breath: null, voice: null } } ];
   /* For now, the original recording plays through all three steps; the steps stretch to its length. */
   const FULL = 'meditation.mp3';
