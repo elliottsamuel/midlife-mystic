@@ -552,7 +552,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.22</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.23</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -1083,7 +1083,7 @@ footer a{color:var(--muted)}
     showAfter();
   }
   /* ---------- the songs ---------- */
-  const SONGS = { upbeat: { name: 'Broken Promises', src: 'broken-promises.mp3' }, mellow: { name: 'Hold Onto Me', src: 'hold-onto-me.mp3' } };
+  const SONGS = { upbeat: { name: 'Broken Promises', src: 'broken-promises.mp3', about: 'A song about being yourself' }, mellow: { name: 'Hold Onto Me', src: 'hold-onto-me.mp3' } };
   let atSongs = false, song = null, songKey = null; const songEls = {};
   function uiPlaying(on) {
     document.body.classList.toggle('music-on', on); $('miniPlay').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
@@ -1092,7 +1092,7 @@ footer a{color:var(--muted)}
   }
   const songTo = p => { const x = (p * 100).toFixed(2) + '%'; $('miniBar').style.width = x; const r = $('rail').querySelector('i'); if (r) r.style.setProperty('--p', x); };
   let songRaf = 0;
-  const songTick = () => { cancelAnimationFrame(songRaf); if (!song) return; songTo(song.currentTime / (song.duration || 1)); lyricTick(); if (!song.paused) songRaf = requestAnimationFrame(songTick); };
+  const songTick = () => { cancelAnimationFrame(songRaf); if (!song) return; songTo(song.currentTime / (song.duration || 1)); aboutTick(); lyricTick(); if (!song.paused) songRaf = requestAnimationFrame(songTick); };
   function enterFinal() {   // step 3 is done: the last frame, one bar at the top for the song, start over and the 5 steps below
     if (atSongs) return; atSongs = true;
     $('console').classList.add('final'); $('rail').classList.add('one'); songTo(0);
@@ -1119,7 +1119,8 @@ footer a{color:var(--muted)}
       const pn = $('finKick').closest('.panel'); pn.classList.toggle('songing', !kick); pn.classList.toggle('lyrics', !!lyOn); placeHead(false);
       els.forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' }); }); }, 460);
   }
-  function songHead(key) { if (headKey === key) return; headKey = key; clearTimeout(headReset); lyOn = false; lyLine = -1; setHead(null, `<span><em>${SONGS[key].name}</em></span>`, 'by Mystic'); }
+  let aboutKey = null;
+  function songHead(key) { if (headKey === key) return; headKey = key; aboutKey = null; clearTimeout(headReset); lyOn = false; lyLine = -1; setHead(null, `<span><em>${SONGS[key].name}</em></span>`, 'by Mystic'); }
   /* centre what's showing (title and credit, or name and sung line) between the progress line and the buttons, which stay where they are */
   function placeHead(anim) {
     const pn = $('finKick').closest('.panel'), h = $('finHead'), sb = $('finSub'), sg = pn.querySelector('.songs');
@@ -1157,7 +1158,15 @@ footer a{color:var(--muted)}
     } else nm.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' });
     setTimeout(() => ghosts.forEach(g => g.remove()), D + 50);
   }
-  function exitLyrics() { lyOn = false; lyLine = -1; setHead(null, `<span><em>${SONGS[songKey].name}</em></span>`, 'by Mystic'); }
+  function exitLyrics() { lyOn = false; lyLine = -1; setHead(null, `<span><em>${SONGS[songKey].name}</em></span>`, SONGS[songKey].about || 'by Mystic'); }
+  /* halfway between the song starting and the words coming in, 'by Mystic' gives way to what the song is about */
+  function aboutTick() {
+    const S = songKey && SONGS[songKey], sb = $('finSub'); if (!S || !S.about || lyOn || headKey !== songKey || sb.textContent !== 'by Mystic' || aboutKey === songKey) return;
+    const P = lyPeriods(songKey); if (!P.length || song.currentTime < P[0][0] / 2 || song.currentTime >= P[0][0]) return;
+    aboutKey = songKey; sb.getAnimations().forEach(a => a.cancel());
+    sb.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { if (lyOn || headKey !== songKey) return;
+      sb.textContent = S.about; sb.getAnimations().forEach(a => a.cancel()); sb.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' }); };
+  }
   function lyricTick() {
     const L = songKey && LYRICS[songKey]; if (!L || !song) return;
     const tt = song.currentTime + LEAD, inP = lyPeriods(songKey).some(([a, b]) => tt >= a && tt < b);
