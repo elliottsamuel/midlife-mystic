@@ -179,7 +179,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .eq b:nth-child(2){animation-delay:-.35s!important}.eq b:nth-child(3){animation-delay:-.7s!important}
 @keyframes eq{from{height:25%}to{height:100%}}
 .p4 .songs{margin-top:1.3rem}
-#finHead{display:flex;flex-direction:column;align-items:center;justify-content:center}   /* keeps the two-line height it opened with, whatever it says */
+#finHead{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}   /* keeps the two-line height it opened with, whatever it says */
 .p4 .prompt{margin-top:.9rem}
 .songs .fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);font:400 1.15rem/1.2 var(--display);text-align:center;transition:border-color .4s,background .4s}   /* the same as the song buttons */
 .songs .fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
@@ -242,6 +242,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .final .tbtn>svg:not(.alt){display:none}.final .tbtn .alt{display:block}
 .tbtn .five{font:italic 400 1.35rem/1 var(--display);margin-top:-2px}
 .final .tools #soundBtn{opacity:0;pointer-events:none}
+.tools #kumaraBtn{transition:opacity .8s ease,transform .8s cubic-bezier(.25,.1,.25,1),color .3s,border-color .3s}
+.final .tools #kumaraBtn{transform:translateX(38px)}   /* with the sound button gone, the i takes its place at the right */
 .tools .sbtn{transition:opacity .8s ease,color .3s,border-color .3s}
 .play{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 38% 34%,#FFE36B,#FF8A3D 48%,#FF4F9A 82%);box-shadow:0 12px 40px rgba(255,79,154,.4);transition:transform .2s cubic-bezier(.34,1.4,.5,1),opacity .6s}
 .play:active{transform:scale(.95)}
@@ -275,6 +277,12 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .kdots li.in{color:var(--deep);border-color:transparent;background:linear-gradient(160deg,#FFE36B,#FF8A3D 60%,#FF4F9A);box-shadow:0 2px 8px rgba(255,79,154,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 .kpop p{margin:0;color:rgba(244,237,227,.9);font-size:1.1rem;line-height:1.45}
 .kpop p b{font-weight:500;color:var(--ink)}
+.uses{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:7px}
+.uses li{display:flex;align-items:center;gap:10px;padding:.5rem .7rem;border-radius:10px;font-size:1rem;color:var(--ink);
+  background:color-mix(in srgb,var(--u) 11%,transparent);border:1px solid color-mix(in srgb,var(--u) 32%,transparent)}
+.uses i{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;font-style:normal;font-size:.85rem;color:var(--u);background:color-mix(in srgb,var(--u) 18%,transparent)}
+.kpop a.kcta{display:flex;justify-content:center;margin-top:1rem;padding:.8rem 1rem;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font-weight:500;font-size:1rem;letter-spacing:.02em;box-shadow:0 6px 18px -6px rgba(255,79,154,.6)}
+.kpop a.kcta:hover{filter:brightness(1.06)}
 .kpop .kver{position:absolute;right:18px;bottom:14px;margin:0;font-size:.68rem;letter-spacing:.08em;color:var(--soft);opacity:.7}
 .kpop a{display:inline-block;margin-top:.8rem;color:var(--clay);font-size:1rem;text-decoration:none}
 .kpop .kx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer}
@@ -518,14 +526,18 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.4</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.5</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
       <p class="kt" id="fTitle">Building <em>something?</em></p>
-      <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li class="in">4</li><li class="in">5</li></ol>
-      <p>Learn <b>The Mystic Method</b>, a simple 5-step process for a marketing campaign, a product you’re developing, or a personal challenge.</p>
-      <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Learn more ›</a>
+      <p>Learn a simple 5-step process for creating</p>
+      <ul class="uses">
+        <li style="--u:#FFD43B"><i aria-hidden="true">☀︎</i>A marketing campaign</li>
+        <li style="--u:#2EC4B6"><i aria-hidden="true">✦</i>A product</li>
+        <li style="--u:#A795FF"><i aria-hidden="true">☾</i>A personal challenge</li>
+      </ul>
+      <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Learn more</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap for controls</p>
   </div>
@@ -1062,7 +1074,7 @@ footer a{color:var(--muted)}
       $('finHead').innerHTML = head; $('finSub').innerHTML = sub;
       els.forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' }); }); }, 460);
   }
-  function songHead(key) { if (headKey === key) return; headKey = key; setHead(null, `<em>${SONGS[key].name}</em>`, 'Written and recorded by Mystic'); }
+  function songHead(key) { if (headKey === key) return; headKey = key; setHead(null, `<em>${SONGS[key].name}</em>`, 'by Mystic'); }
   function leaveSongs() {
     if (headKey) { headKey = null; $('finKick').style.visibility = ''; $('finKick').innerHTML = FIN.kick; $('finHead').innerHTML = FIN.head; $('finSub').innerHTML = FIN.sub; $('finHead').style.minHeight = ''; }
     if (song) song.pause(); song = null; songKey = null; atSongs = false; cancelAnimationFrame(songRaf);
