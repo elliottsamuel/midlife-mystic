@@ -77,6 +77,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel[data-beat="0"] .kick{margin-bottom:0}
 .panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt),.panel[data-beat="3"]>.left,.panel[data-beat="3"]>.notes-btn{display:none}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+.stage .panel.p2>.left,.stage .panel.p3>.left{display:block!important}
 .panel .left small.of{margin-top:.35rem;font-size:.6rem;letter-spacing:.16em;opacity:.6}
 .panel .left{margin:2rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
@@ -107,13 +108,16 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .console.inhale .prog,.console.exhale .prog{opacity:1}
 .prog path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .prog .pt{stroke:rgba(244,237,227,.14);stroke-width:.6}
-.prog .pp{stroke:var(--pc,var(--c));stroke-width:.95;stroke-dasharray:1 1;stroke-dashoffset:1}
+.prog .pi,.prog .po{stroke-width:.95;stroke-dasharray:0 2}
+.prog .pi{stroke:var(--pc,var(--c))}
+.prog .po{stroke:color-mix(in srgb,var(--pc,var(--c)) 45%,#fff4ea)}
 .prog .pd{fill:#fff8ea;filter:drop-shadow(0 0 3px var(--pc,var(--c))) drop-shadow(0 0 6px var(--pc,var(--c)))}
 .p3 .prog{--pc:#ffc2b4}
 .bl{transform:scale(calc(.8 + var(--b,.7) * .24));transition:transform .25s linear}
 .bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
 .bl span{grid-area:1/1;font:italic 400 .95rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity 1.6s ease;text-align:center}
-.bl small{display:block;margin-top:.3em;font:italic 400 .68rem/1 var(--display);opacity:.85}
+.bl .bi{display:block;width:42px;height:31px;margin:0 auto .25em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bl .bi .air{stroke-width:1.2;opacity:.9}
 .bl .cd{font:300 2rem/1 var(--display);font-style:normal;transition:none}
 .orb .bl span{color:rgba(40,22,10,.82)}
 .twin .bl span,.ripples .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.7)}
@@ -368,7 +372,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
       <p class="prompt">As you breathe deeply, bring to mind what you want.</p>
-      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><svg class="prog" viewBox="0 0 100 100"><path class="pt" d="M50 2 A48 48 0 1 1 49.99 2"/><path class="pp" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="pd" r="1.7"/></svg><b class="bl"><span class="cd"></span><span class="in">Breathe in<small>through your nose</small></span><span class="out">Breathe out<small>through your mouth</small></span></b></div>
+      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><svg class="prog" viewBox="0 0 100 100"><path class="pt" d="M50 2 A48 48 0 1 1 49.99 2"/><g class="pg"><path class="pi" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="po" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="pd" r="1.7"/></g></svg><b class="bl"><span class="cd"></span><span class="in"><svg class="bi" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 31c-2.4-3.6-3.2-8.4-2-13C5.6 9.4 11.4 3.6 18.4 3.6c4 0 7 1.8 8.2 5l.8 3.2 3.4 5.4c.4.7 0 1.3-.8 1.4l-2 .2.3 1.6-.9.7.9 1.1c.3 1.3-.6 2.3-2.2 2.3h-2l.6 4.6"/><path d="M21 12.2c.8-.5 1.7-.5 2.4 0"/><path class="air" d="M44 15.6H33.5m3.4-3-3.4 3 3.4 3M44 20.4h-6"/></svg>Breathe</span><span class="out"><svg class="bi" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 31c-2.4-3.6-3.2-8.4-2-13C5.6 9.4 11.4 3.6 18.4 3.6c4 0 7 1.8 8.2 5l.8 3.2 3.4 5.4c.4.7 0 1.3-.8 1.4l-2 .2.3 1.6-.9.7.9 1.1c.3 1.3-.6 2.3-2.2 2.3h-2l.6 4.6"/><path d="M21 12.2c.8-.5 1.7-.5 2.4 0"/><path class="air" d="M30 21.6h11.5m-3.4-3 3.4 3-3.4 3M30 26.2c2.4.2 4.4-.6 7-.4"/></svg>Breathe</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -376,7 +380,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 2 · Remember who you are</p>
       <h1>Who are <em>you?</em></h1>
       <p class="prompt">Bring to mind the version of you who gets what you want.</p>
-      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><svg class="prog" viewBox="0 0 100 100"><path class="pt" d="M50 2 A48 48 0 1 1 49.99 2"/><path class="pp" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="pd" r="1.7"/></svg><b class="bl"><span class="cd"></span><span class="in">Breathe in<small>through your nose</small></span><span class="out">Breathe out<small>through your mouth</small></span></b></div>
+      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><svg class="prog" viewBox="0 0 100 100"><path class="pt" d="M50 2 A48 48 0 1 1 49.99 2"/><g class="pg"><path class="pi" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="po" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="pd" r="1.7"/></g></svg><b class="bl"><span class="cd"></span><span class="in"><svg class="bi" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 31c-2.4-3.6-3.2-8.4-2-13C5.6 9.4 11.4 3.6 18.4 3.6c4 0 7 1.8 8.2 5l.8 3.2 3.4 5.4c.4.7 0 1.3-.8 1.4l-2 .2.3 1.6-.9.7.9 1.1c.3 1.3-.6 2.3-2.2 2.3h-2l.6 4.6"/><path d="M21 12.2c.8-.5 1.7-.5 2.4 0"/><path class="air" d="M44 15.6H33.5m3.4-3-3.4 3 3.4 3M44 20.4h-6"/></svg>Breathe</span><span class="out"><svg class="bi" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 31c-2.4-3.6-3.2-8.4-2-13C5.6 9.4 11.4 3.6 18.4 3.6c4 0 7 1.8 8.2 5l.8 3.2 3.4 5.4c.4.7 0 1.3-.8 1.4l-2 .2.3 1.6-.9.7.9 1.1c.3 1.3-.6 2.3-2.2 2.3h-2l.6 4.6"/><path d="M21 12.2c.8-.5 1.7-.5 2.4 0"/><path class="air" d="M30 21.6h11.5m-3.4-3 3.4 3-3.4 3M30 26.2c2.4.2 4.4-.6 7-.4"/></svg>Breathe</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -384,7 +388,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 3 · Feel The Lake</p>
       <h1>Feel <em>The Lake</em></h1>
       <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
-      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><svg class="prog" viewBox="0 0 100 100"><path class="pt" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z"/><path class="pp" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><circle class="pd" r="1.7"/></svg><b class="bl"><span class="cd"></span><span class="in">Breathe in<small>through your nose</small></span><span class="out">Breathe out<small>through your mouth</small></span></b></div>
+      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><svg class="prog" viewBox="0 0 100 100"><path class="pt" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z"/><g class="pg"><path class="pi" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><path class="po" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><circle class="pd" r="1.7"/></g></svg><b class="bl"><span class="cd"></span><span class="in"><svg class="bi" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 31c-2.4-3.6-3.2-8.4-2-13C5.6 9.4 11.4 3.6 18.4 3.6c4 0 7 1.8 8.2 5l.8 3.2 3.4 5.4c.4.7 0 1.3-.8 1.4l-2 .2.3 1.6-.9.7.9 1.1c.3 1.3-.6 2.3-2.2 2.3h-2l.6 4.6"/><path d="M21 12.2c.8-.5 1.7-.5 2.4 0"/><path class="air" d="M44 15.6H33.5m3.4-3-3.4 3 3.4 3M44 20.4h-6"/></svg>Breathe</span><span class="out"><svg class="bi" viewBox="0 0 46 34" aria-hidden="true"><path d="M6 31c-2.4-3.6-3.2-8.4-2-13C5.6 9.4 11.4 3.6 18.4 3.6c4 0 7 1.8 8.2 5l.8 3.2 3.4 5.4c.4.7 0 1.3-.8 1.4l-2 .2.3 1.6-.9.7.9 1.1c.3 1.3-.6 2.3-2.2 2.3h-2l.6 4.6"/><path d="M21 12.2c.8-.5 1.7-.5 2.4 0"/><path class="air" d="M30 21.6h11.5m-3.4-3 3.4 3-3.4 3M30 26.2c2.4.2 4.4-.6 7-.4"/></svg>Breathe</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="2" id="nb3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -644,6 +648,7 @@ footer a{color:var(--muted)}
     if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
     panel.dataset.beat = 0;
     arrive(panel.querySelector('.kick'), 800, 3200);
+    const lf = panel.querySelector('.left'); if (lf && lf.offsetParent) arrive(lf, 2000, 3200);
   }
 
   function showStep(i) {
@@ -683,22 +688,27 @@ footer a{color:var(--muted)}
       // breathing's CSS transitions), and never more than 8 seconds behind the recording
       if (want > have && !anyPop() && (into - BEATS[have] > 8 || !pn.getAnimations({ subtree: true }).some(a => a.playState === 'running' && a.constructor === Animation && !a.effect.target.closest('.bl')))) beat(pn, have + 1);
       else if (want < have) pn.dataset.beat = want; }
-    const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>remaining</small><small class="of">in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
+    const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(Math.min(TIMERS[i], s.secs - into))}</span><small>remaining</small><small class="of">in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     /* the breath rides the music: counted in beats from the bar where the timer starts (falls back to 4 in, 6 out without beats) */
     const core = i >= 0 && !s.extra, gt = core ? into - s.guide : -1, guiding = core && gt >= 0, nowB = beatAt(t);
     let q = 0, inhale = false;
+    let qi = 0, qo = 0, cyc = 0;
     if (guiding) { const g0 = beatAt(startOf(i) + s.guide);
-      if (nowB && g0) { const ph = ((nowB.pos - g0.pos) % (BIN + BOUT) + BIN + BOUT) % (BIN + BOUT); inhale = ph < BIN; q = inhale ? ph / BIN : 1 - (ph - BIN) / BOUT; }
-      else { const ph = gt % (IN + OUT); inhale = ph < IN; q = inhale ? ph / IN : 1 - (ph - IN) / OUT; } }
+      const [x, A, Z] = nowB && g0 ? [nowB.pos - g0.pos, BIN, BOUT] : [gt, IN, OUT];
+      cyc = Math.floor(x / (A + Z)); const ph = x - cyc * (A + Z); inhale = ph < A;
+      qi = inhale ? ph / A : 1; qo = inhale ? 0 : (ph - A) / Z; q = inhale ? qi : 1 - qo; }
     const b = guiding ? .5 - .5 * Math.cos(Math.PI * q) : 0;
     /* a soft glow on every beat, a little brighter on the first beat of a bar */
     const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
     const n = core && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
     const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: (n && s.count[1] - s.count[0] || 3) * 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
     const pg = pn && pn.querySelector('.prog');
-    if (pg && guiding) { const pp = pg.querySelector('.pp'), d = pg.querySelector('.pd');
-      pp.style.strokeDashoffset = (1 - q).toFixed(4); const len = pp.__len || (pp.__len = pp.getTotalLength()), pt = pp.getPointAtLength(q * len);
-      d.setAttribute('cx', pt.x.toFixed(2)); d.setAttribute('cy', pt.y.toFixed(2)); d.style.opacity = q < .003 ? 0 : 1; }
+    if (pg && guiding) { const pi = pg.querySelector('.pi'), po = pg.querySelector('.po'), d = pg.querySelector('.pd'), g = pg.querySelector('.pg');
+      const a = .5 * qi, o = .5 * qo, at = a + o;   // in-breath: the first half; out-breath: the second
+      pi.style.strokeDasharray = `${a.toFixed(4)} 2`; po.style.strokeDasharray = `${o.toFixed(4)} 2`; po.style.strokeDashoffset = '-0.5'; pi.style.opacity = a < .002 ? 0 : 1; po.style.opacity = o < .002 ? 0 : 1;
+      g.setAttribute('transform', cyc % 2 ? 'translate(100 0) scale(-1 1)' : '');   // every other breath travels back the other way
+      const len = pi.__len || (pi.__len = pi.getTotalLength()), pt = pi.getPointAtLength(at * len);
+      d.setAttribute('cx', pt.x.toFixed(2)); d.setAttribute('cy', pt.y.toFixed(2)); d.style.opacity = at < .003 ? 0 : 1; }
     const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--pulse', pulse.toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
