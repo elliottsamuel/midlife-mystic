@@ -607,14 +607,14 @@ footer a{color:var(--muted)}
   /* the music has a quiet break (about 2:00 to 2:16) with no beat to measure; carry the pulse through it evenly so the breath keeps its pace */
   (L => { for (let j = L.length - 1; j > 0; j--) { const gap = L[j] - L[j - 1]; if (L[j] < 345 && gap > 1.6) { const n = Math.round(gap / .81);
     L.splice(j, 0, ...Array.from({ length: n - 1 }, (_, k) => +(L[j - 1] + gap * (k + 1) / n).toFixed(2))); } } })(MUSIC.beats);
-  const TIMERS = [90, 90, 120], OPEN = 30, SONG_AT = 351;   // the song starts at 5:51   // each step opens for about 30 seconds, then its timer runs its full time
+  const TIMERS = [90, 90, 120], OPEN = 30, SONG_AT = 351, HANDOVER = 1.6;   // the seconds a step change takes to settle   // the song starts at 5:51   // each step opens for about 30 seconds, then its timer runs its full time
   /* each step's timer starts on the first phrase of the music from 27 seconds in; the 3, 2, 1 comes three beats apart before it,
      and the light arrives just before the 3 */
   (function plan() {
     let st = 0;
     STEPS.slice(0, CORE).forEach((s, i) => {
       const k = MUSIC.phrase.findIndex(x => x - st >= 20), g = MUSIC.phrase[k], ok = k >= 0 && g - st < 36;
-      if (i > 0) { s.guide = 0; s.count = null; s.secs = TIMERS[i]; st += s.secs; return; }   // later steps: the timer just keeps moving
+      if (i > 0) { s.guide = HANDOVER; s.count = null; s.secs = s.guide + TIMERS[i]; st += s.secs; return; }   // later steps: the timer waits through the handover, then runs
       s.guide = ok ? g - st : OPEN;
       const bi = ok ? MUSIC.beats.indexOf(g) : -1;
       s.count = bi >= 6 ? [MUSIC.beats[bi - 6], MUSIC.beats[bi - 4], MUSIC.beats[bi - 2]].map(x => x - st) : [s.guide - 4.8, s.guide - 3.2, s.guide - 1.6];
