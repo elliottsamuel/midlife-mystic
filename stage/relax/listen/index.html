@@ -294,6 +294,18 @@ dialog a{color:var(--clay);font-size:.95rem}
 .tname input[type=text]{width:100%;box-sizing:border-box;background:rgba(8,5,10,.4);border:1px solid var(--rule);border-radius:12px;color:var(--ink);font:300 1.02rem var(--body);padding:.7rem .9rem;outline:none}
 .tname input[type=text]:focus{border-color:var(--clay)}
 .tname input[type=text][hidden]{display:none}
+.tq2{margin-top:16px}
+.avs{display:flex;justify-content:space-between;gap:4px;padding:4px 2px}
+.av{position:relative;display:block;flex:0 1 40px;min-width:0;aspect-ratio:1;border-radius:50%;cursor:pointer}
+.av input{position:absolute;opacity:0;pointer-events:none}
+.av img,.av .avc{display:block;width:100%;height:100%;border-radius:50%;box-sizing:border-box;transition:box-shadow .25s,transform .25s,opacity .25s;opacity:.72}
+.av .avc{display:grid;place-items:center;border:1px dashed var(--rule);background:rgba(8,5,10,.4);overflow:hidden;background-size:cover;background-position:center}
+.av .avc svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round}
+.av .avc.has{border:0}.av .avc.has svg{display:none}
+.av:hover img,.av:hover .avc{opacity:1}
+.av input:checked+img,.av input:checked+.avc{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--clay);transform:scale(1.04)}
+.av input:focus-visible+img,.av input:focus-visible+.avc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .feels{display:flex;justify-content:center;gap:10px}
 .feels button{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font:400 1.4rem var(--display);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
 .feels button:hover{border-color:var(--clay)}
@@ -390,7 +402,7 @@ footer a{color:var(--muted)}
     <div class="panel p1" data-panel="1">
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
-      <p class="prompt">As you breathe deeply, bring to mind what you want.</p>
+      <p class="prompt">As you breathe, consider your deepest desire in this moment.</p>
       <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><svg class="prog" viewBox="0 0 100 100"><g class="pg"><path class="ti" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="to" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="pi" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="po" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="k k0" r="1.5"/><circle class="k k1" r="1.5"/><circle class="pd" r="1.8"/></g></svg><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
@@ -417,8 +429,8 @@ footer a{color:var(--muted)}
       <button class="done-btn" type="button">I’m done</button>
     </div>
     <div class="panel p5 extra" data-panel="5">
-      <p class="kick">An original song</p>
-      <h1 class="song">Here’s an original song about the importance of <em>remembering who you are.</em></h1>
+      <p class="kick">Broken Promises</p>
+      <h1 class="song">Here’s an original song about <em>remembering who you are.</em></h1>
       <button class="done-btn" type="button">I’m done</button>
     </div>
   </div>
@@ -491,6 +503,16 @@ footer a{color:var(--muted)}
             <label><input type="radio" name="tid" value="anon"> <span>Anonymous</span></label>
           </div>
           <input type="text" id="tWho" maxlength="80" placeholder="Your name" autocomplete="name" aria-label="Your name">
+          <p class="tq tq2">Add a photo, or pick an avatar</p>
+          <div class="avs" role="radiogroup" aria-label="Your picture">
+            <label class="av up" title="Upload a photo"><input type="radio" name="tav" value="upload"><span class="avc" id="upPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg></span><span class="sr">Upload a photo</span></label>
+            <label class="av"><input type="radio" name="tav" value="lake" checked><img src="avatars/lake.svg" alt="Avatar 1" width="44" height="44"></label>
+            <label class="av"><input type="radio" name="tav" value="river"><img src="avatars/river.svg" alt="Avatar 2" width="44" height="44"></label>
+            <label class="av"><input type="radio" name="tav" value="aspen"><img src="avatars/aspen.svg" alt="Avatar 3" width="44" height="44"></label>
+            <label class="av"><input type="radio" name="tav" value="willow"><img src="avatars/willow.svg" alt="Avatar 4" width="44" height="44"></label>
+            <label class="av"><input type="radio" name="tav" value="indigo"><img src="avatars/indigo.svg" alt="Avatar 5" width="44" height="44"></label>
+          </div>
+          <input type="file" id="tFile" accept="image/*" hidden>
         </div>
       </div>
       <div class="btnrow"><button class="skip" type="button" id="skipShare">Skip</button><button class="send" type="submit">Send</button></div>
@@ -936,6 +958,39 @@ footer a{color:var(--muted)}
   /* the testimonial: permission first, then how they'd like to be named */
   $('tOk').addEventListener('change', () => { $('tName').hidden = !$('tOk').checked; if ($('tOk').checked) track('testimonial_opted_in'); });
   document.querySelectorAll('input[name=tid]').forEach(r => r.addEventListener('change', () => { $('tWho').hidden = r.value === 'anon' && r.checked; }));
+  /* their picture: one of 5 avatars, or a photo they upload (made small here, sent only with the testimonial) */
+  let photo = null;
+  const upInput = document.querySelector('input[name=tav][value=upload]');
+  upInput.closest('label').addEventListener('click', e => { if (!photo || upInput.checked) { e.preventDefault(); $('tFile').click(); } });
+  $('tFile').addEventListener('change', () => {
+    const f = $('tFile').files[0]; if (!f) return;
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const n = 256, c = document.createElement('canvas'), side = Math.min(img.naturalWidth, img.naturalHeight);
+      c.width = c.height = n;
+      c.getContext('2d').drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, n, n);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => {
+        if (!b) return; photo = b;
+        const pv = $('upPrev'); pv.style.backgroundImage = 'url(' + c.toDataURL('image/jpeg', .8) + ')'; pv.classList.add('has');
+        upInput.checked = true; track('testimonial_photo_added');
+      }, 'image/jpeg', .85);
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url; $('tFile').value = '';
+  });
+  async function testimonialAvatar() {
+    const v = document.querySelector('input[name=tav]:checked').value;
+    if (v !== 'upload') return 'avatar:' + v;
+    if (!photo) return null;
+    const path = visit + '.jpg';
+    if (stage) return 'photo:' + path;
+    try {
+      const r = await fetch(SB.replace('/rest/v1/meditation_reflections', '/storage/v1/object/testimonial-avatars/') + path,
+        { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'image/jpeg', 'x-upsert': 'false' }, body: photo });
+      return r.ok ? 'photo:' + path : null;
+    } catch (e) { return null; }
+  }
   function testimonialName() {
     const how = document.querySelector('input[name=tid]:checked').value, who = $('tWho').value.trim().replace(/\s+/g, ' ');
     if (how === 'anon') return 'Anonymous';
@@ -943,12 +998,15 @@ footer a{color:var(--muted)}
     const parts = who.split(' ');
     return how === 'first' ? parts[0] : how === 'initial' ? parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0].toUpperCase() + '.' : '') : who;
   }
-  $('askShare').addEventListener('submit', e => {
+  $('askShare').addEventListener('submit', async e => {
     e.preventDefault(); const text = $('reflection').value.trim(); if (!text) return $('reflection').focus();
     const ok = feeling === 'loved' && $('tOk').checked, name = ok ? testimonialName() : null;
     if (ok && !name) return $('tWho').focus();
     track('meditation_reflection_sent', { answer: feeling, length: text.length, testimonial: ok });
-    save({ feeling, reflection: text, testimonial_ok: ok, testimonial_name: name }); finish(false);
+    const send = $('askShare').querySelector('.send'); send.disabled = true;
+    const avatar = ok ? await testimonialAvatar() : null;
+    save({ feeling, reflection: text, testimonial_ok: ok, testimonial_name: name, testimonial_avatar: avatar }); finish(false);
+    send.disabled = false;
   });
   $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { answer: feeling }); finish(true); });
   $('again').addEventListener('click', () => {
