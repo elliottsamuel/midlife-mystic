@@ -576,6 +576,9 @@ footer a{color:var(--muted)}
 
   /* the opening of a step: the name alone, then the question beneath it, then the rest; what's already
      there glides up to make room (measured before and after, then animated between) */
+  /* a menu (i or Sound) is open: the words hold still until it closes */
+  const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
+  const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   const BEATS = [4.5, 11, 18, 22.5];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
   const COUNT = [19.5, 20.5, 21.5], GUIDE = 22.5;   // the 3, 2, 1 on the light; breathing guidance starts with the timer
   const setCtlH = () => $('console').style.setProperty('--ctlh', $('controls').offsetHeight + 'px');
@@ -586,7 +589,7 @@ footer a{color:var(--muted)}
   const arrive = (el, delay = 0, dur = 2800) => held(el.animate(reduceMotion
       ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-    { duration: dur, delay, easing: SOFT, fill: 'backwards' })), held = a => { if (!playing) a.pause(); return a; };
+    { duration: dur, delay, easing: SOFT, fill: 'backwards' })), held = a => { if (!playing || anyPop()) a.pause(); return a; };
   function beat(panel, n) {
     const kids = [...panel.children], before = new Map(kids.map(k => [k, k.offsetParent ? k.getBoundingClientRect().top : null]));
     panel.dataset.beat = n;
@@ -636,7 +639,9 @@ footer a{color:var(--muted)}
     if (i === 1) MERK(into * Math.PI * 2 / 48);   // one slow turn every 48 seconds
     const pn = document.querySelector('.panel.on');
     if (pn && i >= 0 && !s.extra) { const want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
-      if (want > have) beat(pn, want); else if (want < have) pn.dataset.beat = want; }
+      // held while a menu is open; each beat waits for the last one's motion to settle, so a held reveal resumes in order
+      if (want > have && !anyPop() && !pn.getAnimations({ subtree: true }).some(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) && !a.effect.target.closest('.bl'))) beat(pn, have + 1);
+      else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>left in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     const gt = into - GUIDE, guiding = i >= 0 && !s.extra && gt >= 0, b = guiding ? breathAt(gt) : 0, inhale = guiding && (gt % (IN + OUT)) < IN;
     const n = !s.extra && i >= 0 && into >= COUNT[0] && gt < 0 ? 3 - COUNT.filter(x => into >= x).length + 1 : 0;
@@ -656,7 +661,7 @@ footer a{color:var(--muted)}
     else if (full) full.pause();
     playing = on;
     const con = $('console'); con.classList.toggle('playing', on); con.classList.toggle('is-paused', !on && t > 0);
-    document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => on ? a.play() : a.pause()));
+    syncAnims();
     $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
     if (on && ctx) setLevels();
     if (on && 'wakeLock' in navigator) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {});
@@ -692,7 +697,7 @@ footer a{color:var(--muted)}
   const POPS = { kumara: $('kumaraBtn'), soundPop: $('soundBtn') };
   function pop(id, open) {
     const el = $(id), btn = POPS[id];
-    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-expanded', String(open)); syncAnims();
     if (open) {
       Object.keys(POPS).forEach(o => o !== id && $(o).classList.contains('open') && pop(o, false));
       if (id === 'soundPop') drawMixer();
@@ -707,7 +712,6 @@ footer a{color:var(--muted)}
       if (playing) showCtl();
     }
   }
-  const anyPop = () => Object.keys(POPS).some(o => $(o).classList.contains('open'));
   Object.entries(POPS).forEach(([id, btn]) => btn.addEventListener('click', e => { e.stopPropagation(); pop(id, !$(id).classList.contains('open')); }));
   $('kumaraClose').addEventListener('click', e => { e.stopPropagation(); pop('kumara', false); });
   $('soundClose').addEventListener('click', e => { e.stopPropagation(); pop('soundPop', false); });
