@@ -49,7 +49,15 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 @keyframes glint{to{opacity:.5;transform:scaleX(1.5)}}
 .s3 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
-.top{display:flex;align-items:center;justify-content:center}
+.top{position:relative;display:flex;align-items:center;justify-content:center}
+.tools{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:8px;z-index:6}
+.tools .sbtn{width:30px;height:30px;opacity:.62;transition:opacity .3s,color .3s,border-color .3s}
+.tools .sbtn:hover,.tools .sbtn[aria-expanded="true"]{opacity:1}
+.tools .sbtn svg{width:14px;height:14px}.tools .sbtn .ii{font-size:1rem}
+/* the popovers open from the top right, under their buttons */
+.console .kpop{position:fixed;left:auto;right:max(12px,calc(50vw - 260px));top:calc(max(16px,env(safe-area-inset-top)) + 46px);bottom:auto;transform:translateY(-6px)}
+.console .kpop.open{transform:none}
+.console .kpop::after{bottom:auto;top:-9px;left:auto;right:var(--pr,14px);margin-left:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .brand{display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
@@ -81,7 +89,6 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel[data-beat="0"] .kick{margin-bottom:0}
 .panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt),.panel[data-beat="3"]>.foot,.panel:not([data-beat="4"]) .foot>.notes-btn{display:none}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.stage .panel.p2>.foot,.stage .panel.p3>.foot{display:flex!important}
 .panel .left small.of{margin-top:.35rem;font-size:.6rem;letter-spacing:.16em;opacity:.6}
 .foot{display:flex;flex-direction:column;align-items:center;gap:clamp(.7rem,2svh,1.1rem);margin-top:clamp(1.2rem,3.5svh,2.2rem)}
 .foot .notes-btn{margin:0;padding:.2em .1em;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--soft);font-size:.8rem;letter-spacing:.04em;text-decoration:underline;text-decoration-color:rgba(244,237,227,.25);text-underline-offset:4px;gap:5px}
@@ -421,6 +428,7 @@ footer a{color:var(--muted)}
 
   <div class="top">
     <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><span class="kw">K<span class="mu">u</span>m</span><span class="by">by The Midlife Mystic</span></a>
+    <div class="tools"><button class="sbtn" id="kumaraBtn" type="button" aria-label="What is Kūm?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button><button class="sbtn" id="soundBtn" type="button" aria-label="Sound" aria-expanded="false" aria-controls="soundPop"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
 
@@ -476,14 +484,12 @@ footer a{color:var(--muted)}
 
   <div class="controls" id="controls">
     <div class="transport">
-      <button class="sbtn ctl" id="kumaraBtn" type="button" aria-label="What is Kūm?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button>
       <button class="tbtn ctl" id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 6.2v11.6a.8.8 0 0 1-1.25.66L10 12.66a.8.8 0 0 1 0-1.32l8.75-5.8A.8.8 0 0 1 20 6.2z"/></svg></button>
       <button class="play" id="play" type="button" aria-label="Play">
         <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
         <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>
       </button>
       <button class="tbtn ctl" id="next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 6.2v11.6a.8.8 0 0 0 1.25.66L14 12.66a.8.8 0 0 0 0-1.32L5.25 5.54A.8.8 0 0 0 4 6.2z"/></svg></button>
-      <button class="sbtn ctl" id="soundBtn" type="button" aria-label="Sound" aria-expanded="false" aria-controls="soundPop"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
     <div class="kpop" id="soundPop" role="dialog" aria-modal="false" aria-labelledby="sTitle" hidden>
       <button class="kx" type="button" id="soundClose" aria-label="Close">×</button>
@@ -643,21 +649,28 @@ footer a{color:var(--muted)}
   (() => { const beats = [], down = [], starts = [];
     SECTIONS.forEach(S => { starts.push(down.length); for (let k = 0; S.from + k * S.bar / 4 < S.to - .05; k++) { const x = +(S.from + k * S.bar / 4).toFixed(3); beats.push(x); if (k % 4 === 0) down.push(x); } });
     MUSIC.beats = beats.concat(MUSIC.beats.filter(x => x >= 351)); MUSIC.down = down; MUSIC.phrase = down; MUSIC.starts = starts; })();
-  const TIMERS = [90, 90, 120], OPEN = 30, SONG_AT = 351, HANDOVER = 1.6;   // HANDOVER: the seconds a step change takes to settle; the song starts at 5:51s timer runs its full time
+  const TIMERS = [90, 90, 90], OPEN = 30, SONG_AT = 351, INTRO = 9.6;   // INTRO: the least time a step's question, line and 3, 2, 1 need; the song starts at 5:51
   /* each step's timer starts on the first phrase of the music from 27 seconds in; the 3, 2, 1 comes three beats apart before it,
      and the light arrives just before the 3 */
+  /* the breath, turn by turn: the music moves in 4-bar groups of in, out, in, out, and each group begins on an odd bar of its section
+     (counted from the first bar), so the in-breaths fall there. Where the tempo changes, an unfinished out-breath simply runs on. */
+  const TURNS = (() => { const T = [];
+    SECTIONS.forEach(S => { for (let j = 0; S.from + j * S.bar < S.to - .05; j++) { const inh = j % 2 === 1; if (!T.length || T[T.length - 1].inh !== inh) T.push({ t: +(S.from + j * S.bar).toFixed(3), inh }); } });
+    return T; })();
+  const INS = TURNS.filter(x => x.inh).map(x => x.t);
+  /* each step: its question, its line, then 3, 2, 1 on the last three beats before an in-breath, and the timer starts with that breath */
   (function plan() {
     let st = 0;
     STEPS.slice(0, CORE).forEach((s, i) => {
-      const k = MUSIC.phrase.findIndex(x => x - st >= 20), g = MUSIC.phrase[k], ok = k >= 0 && g - st < 36;
-      if (i > 0) { s.guide = HANDOVER; s.count = null; s.secs = s.guide + TIMERS[i]; st += s.secs; return; }   // later steps: the timer waits through the handover, then runs
-      s.guide = ok ? g - st : OPEN;
-      const bi = ok ? MUSIC.beats.indexOf(g) : -1;
+      const g = INS.find(x => x - st >= INTRO && x >= 16);
+      s.guide = g != null ? g - st : OPEN;
+      const bi = g != null ? MUSIC.beats.findIndex(x => Math.abs(x - g) < .02) : -1;
       s.count = bi >= 3 ? [MUSIC.beats[bi - 3], MUSIC.beats[bi - 2], MUSIC.beats[bi - 1]].map(x => x - st) : [s.guide - 3.3, s.guide - 2.2, s.guide - 1.1];
       s.secs = s.guide + TIMERS[i]; st += s.secs;
     });
-    STEPS[CORE].secs = Math.max(20, SONG_AT - st);   // stay with the music until the song begins
+    STEPS[CORE].secs = Math.max(20, SONG_AT - st);   // stay with the music until the songs
   })();
+  if (/debugplan/.test(location.search)) { let st = 0; console.log(STEPS.map(s => { const r = `${s.name}: starts ${st.toFixed(2)}${s.count ? `, 3-2-1 at ${s.count.map(x => (x + st).toFixed(2)).join('/')}, timer ${(st + s.guide).toFixed(2)}` : ''}, length ${s.secs.toFixed(2)}`; st += s.secs; return r; }).join('\n') + '\nturns: ' + TURNS.slice(0, 40).map(x => (x.inh ? 'IN ' : 'out ') + x.t).join(', ')); }
   const CORE_SECS = STEPS.slice(0, CORE).reduce((a, s) => a + s.secs, 0);
   /* position in beats at time x (fractional), and how far we are past the last beat */
   function beatAt(x) { const L = MUSIC.beats; if (x < L[0]) return null; let lo = 0, hi = L.length - 1;
@@ -730,7 +743,7 @@ footer a{color:var(--muted)}
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
-  const beatsOf = s => s.count ? [4.5, 7, Math.max(13, s.count[0] - .8), Math.max(13, s.count[0] - .8)] : [3, 7.5, 11, 13];   // step 1: the light, the timer and Notes arrive together with the 3, 2, 1
+  const beatsOf = s => { const c = s.count[0], h = Math.max(1.2, Math.min(4.5, c - 7.5)), pr = Math.max(h + 2.4, c - 5); return [h, pr, c - .8, c - .8]; };
   /* --ctlh: the controls' whole row; --ctlt: from the top of the buttons to the bottom of the screen (what the full step keeps clear of) */
   const setCtlH = () => { const c = $('console'), tr = document.querySelector('.transport'); c.style.setProperty('--ctlh', $('controls').offsetHeight + 'px'); c.style.setProperty('--ctlt', Math.round(c.getBoundingClientRect().bottom - tr.getBoundingClientRect().top) + 'px'); };
   setCtlH(); addEventListener('resize', setCtlH);
@@ -742,12 +755,12 @@ footer a{color:var(--muted)}
       : [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
     { duration: dur, delay, easing: SOFT, fill: 'backwards' })), held = a => { if (!playing || anyPop()) a.pause(); return a; };
   function beat(panel, n) {
-    const p1 = panel.dataset.panel === '1', swift = n >= 3 && p1, quick = n === 2 && p1;
+    const swift = n >= 3, quick = n <= 2;
     const kids = [...panel.children].flatMap(k => k.classList.contains('foot') ? [...k.children] : [k]), before = new Map(kids.map(k => [k, k.offsetParent ? k.getBoundingClientRect() : null]));
     panel.dataset.beat = n;
     let order = 0;
     kids.forEach(k => { if (!k.offsetParent) return; const was = before.get(k);
-      if (was == null) { swift ? arrive(k, 250 + order++ * 160, 1800) : quick ? arrive(k, 200, 2400) : arrive(k, 1100 + order++ * 900); return; }
+      if (was == null) { swift ? arrive(k, 250 + order++ * 160, 1800) : quick ? arrive(k, 200, 2000) : arrive(k, 1100 + order++ * 900); return; }
       const now = k.getBoundingClientRect(), dx = was.left - now.left, dy = was.top - now.top;
       if ((dx || dy) && !reduceMotion) held(k.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: swift ? 1800 : 3000, easing: GLIDE })); });
   }
@@ -756,7 +769,6 @@ footer a{color:var(--muted)}
     if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
     panel.dataset.beat = 0;
     arrive(panel.querySelector('.kick'), 300, 2000);
-    const lf = panel.querySelector('.left'); if (lf && lf.offsetParent) arrive(lf, 600, 900);
   }
 
   function showStep(i) {
@@ -803,12 +815,10 @@ footer a{color:var(--muted)}
     const core = i >= 0 && !s.extra, gt = core ? into - s.guide : -1, guiding = core && gt >= 0, nowB = beatAt(tv);
     let q = 0, inhale = false;
     let qi = 0, qo = 0, cyc = 0, share = BIN / (BIN + BOUT);
-    if (guiding) { const D = MUSIC.down, g = startOf(0) + STEPS[0].guide;
-      let k = D.length - 1; while (k > 0 && D[k] > tv) k--;
-      const len = (D[k + 1] ?? D[k] + 3.2) - D[k], f = Math.max(0, Math.min(1, (tv - D[k]) / len));
-      const k0 = Math.max(D.findIndex(x => x >= g - .05), ...MUSIC.starts.filter(j => j <= k)), n = Math.max(0, k - k0);
-      cyc = n >> 1; share = .5; inhale = tv < g || n % 2 === 0;
-      qi = inhale ? (tv < g ? 0 : f) : 1; qo = inhale ? 0 : f; q = inhale ? qi : 1 - qo; }
+    if (guiding) { let k = TURNS.length - 1; while (k > 0 && TURNS[k].t > tv) k--;
+      const a = TURNS[k].t, z = TURNS[k + 1] ? TURNS[k + 1].t : a + 3.2, f = Math.max(0, Math.min(1, (tv - a) / (z - a)));
+      inhale = TURNS[k].inh; share = .5; cyc = k >> 1;
+      qi = inhale ? f : 1; qo = inhale ? 0 : f; q = inhale ? qi : 1 - qo; }
     const b = guiding ? .5 - .5 * Math.cos(Math.PI * q) : 0;
     /* a soft glow on every beat, a little brighter on the first beat of a bar */
     const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
@@ -880,7 +890,7 @@ footer a{color:var(--muted)}
       if (id === 'soundPop') drawMixer();
       el.hidden = false;
       const b = btn.getBoundingClientRect(), r = el.getBoundingClientRect();
-      el.style.setProperty('--px', Math.max(18, Math.min(r.width - 18, b.left + b.width / 2 - r.left)) + 'px');
+      el.style.setProperty('--pr', Math.max(8, r.right - (b.left + b.width / 2) - 9) + 'px');
       requestAnimationFrame(() => el.classList.add('open'));
       clearTimeout(hideTimer); $('console').classList.add('show-ctl');
       track(id === 'kumara' ? 'kumara_clicked' : 'meditation_sound_opened');
