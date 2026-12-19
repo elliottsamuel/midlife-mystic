@@ -71,7 +71,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* center stage */
 .stage{position:relative;display:grid;place-items:center;text-align:center;min-height:0}
 .panel>*{flex-shrink:0}
-.panel{position:absolute;inset:0 0 calc(-1 * var(--ctlh,0px)) 0;padding-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity 2.6s ease,transform 2.6s ease;pointer-events:none}
+.panel{position:absolute;inset:0 0 calc(-1 * var(--ctlh,0px)) 0;padding-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.1s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
 .panel[data-beat="3"],.panel[data-beat="4"]{padding-bottom:calc(var(--ctlt,120px) * .5 + 8px)}
 @media (max-height:640px){.panel[data-beat="3"],.panel[data-beat="4"]{padding-bottom:calc(var(--ctlt,120px) + 14px)}}
@@ -94,34 +94,29 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .prompt{margin:clamp(.9rem,2svh,1.3rem) auto 0;max-width:20em;text-wrap:balance;color:var(--muted);font-size:1.1rem;line-height:1.45}
 .count{margin-top:1.1rem;font:300 1rem var(--body);color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 /* the breathing light */
-.orb{--vs:min(124px,30vw,16svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + clamp(1.5rem,6svh,3.2rem)) auto calc(var(--vs) * .24 + .2rem)}
+.orb{--vs:min(124px,30vw,16svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .1 + clamp(1.4rem,5svh,2.8rem)) auto 40px}
 /* step 2: a star tetrahedron, turning slowly; face-on it reads as a hexagram */
-.merk{--vs:min(130px,32vw,17svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + clamp(1.5rem,6svh,3.2rem)) auto calc(var(--vs) * .24 + .2rem)}
+.merk{--vs:min(130px,32vw,17svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .1 + clamp(1.4rem,5svh,2.8rem)) auto 40px}
 .merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.16),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5);transform:scale(var(--b,.7))}
-.merk svg:not(.prog){position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(var(--b,.7) * 1.05));filter:drop-shadow(0 0 3px rgba(141,182,255,.35))}
+.merk svg{position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(var(--b,.7) * 1.05));filter:drop-shadow(0 0 3px rgba(141,182,255,.35))}
 .merk line{stroke-linecap:round}
 /* step 3: a triangle over the water */
-.tri{--vs:min(140px,34vw,18svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .09 + 1.2rem) auto .5rem}
+.tri{--vs:min(140px,34vw,18svh);--lb:-26px;position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .09 + clamp(1.2rem,4svh,2.4rem)) auto 36px}
 .tri::before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,170,160,.32),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5)}
 .tri svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,160,170,.75))}
 .tri .t-out{transform-origin:50% 58%;transform:scale(calc(.6 + var(--b,.7) * .4))}
 .tri .bl{inset:16% 0 0 0}
 .merk .bl span,.tri .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.8)}
 /* where you are in each breath: a fine line fills on the in-breath and drains on the out-breath, a point of light at its tip */
-.orb>.prog,.merk>.prog{position:absolute;inset:-24%;width:148%;height:148%;overflow:visible;pointer-events:none;opacity:0;transition:opacity 1.8s ease;filter:none;transform:none}
-.tri>.prog{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;opacity:0;transition:opacity 1.8s ease;filter:none}
-.console.inhale .prog,.console.exhale .prog{opacity:1}
-.prog path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.prog .ti,.prog .to{stroke-width:.7}
-.prog .ti{stroke:color-mix(in srgb,var(--pc,var(--c)) 30%,transparent)}
-.prog .to{stroke:rgba(244,237,227,.16);stroke-dasharray:.006 .012}
-.prog .k{fill:var(--deep);stroke:rgba(244,237,227,.55);stroke-width:.6}
-.prog .k0{stroke:var(--pc,var(--c))}
-.prog .pi,.prog .po{stroke-width:1.2;stroke-dasharray:0 2}
-.prog .pi{stroke:var(--pc,var(--c))}
-.prog .po{stroke:color-mix(in srgb,var(--pc,var(--c)) 35%,#fff4ea);stroke-width:.9}
-.prog .pd{fill:#fff8ea;filter:drop-shadow(0 0 3px var(--pc,var(--c))) drop-shadow(0 0 6px var(--pc,var(--c)))}
-.p3 .prog{--pc:#ffc2b4}
+.track{--p:0;position:absolute;left:50%;bottom:calc(var(--lb,-30px));width:calc(var(--vs) * 1.5);height:10px;margin-left:calc(var(--vs) * -.75);pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.console.inhale .track,.console.exhale .track{opacity:1}
+.track i{position:absolute;top:50%}
+.track .tl{left:0;right:0;height:1px;margin-top:-.5px;background:rgba(244,237,227,.16)}
+.track .tf{left:0;width:calc(var(--p) * 100%);height:1.5px;margin-top:-.75px;border-radius:1px;background:var(--pc,var(--c))}
+.track .te{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--deep);box-shadow:inset 0 0 0 1px rgba(244,237,227,.5)}
+.track .e0{left:0}.track .e1{left:100%}
+.track .td{left:calc(var(--p) * 100%);width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff8ea;box-shadow:0 0 4px var(--pc,var(--c)),0 0 10px var(--pc,var(--c))}
+.p3 .track{--pc:#ffc2b4}
 .bl{transform:scale(calc(.8 + var(--b,.7) * .24))}
 .bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
 .bl span{grid-area:1/1;font:italic 400 1.05rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity .4s ease;text-align:center}
@@ -380,7 +375,7 @@ section.more h2{font-size:1.8rem;line-height:1.12;margin-bottom:1rem}
 footer{text-align:center;color:var(--soft);font-size:.88rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
 @media (max-height:700px){.orb,.merk,.tri{--vs:104px}.panel .left{font-size:1.55rem}.prompt{font-size:1.02rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
-@media (max-height:640px){.orb,.merk,.tri{--vs:88px}.orb,.merk{margin-top:calc(var(--vs) * .24 + .7rem)}.panel .left{font-size:1.45rem}.foot{margin-top:.6rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}}
+@media (max-height:640px){.orb,.merk,.tri{--vs:88px}.orb,.merk{margin-top:calc(var(--vs) * .1 + .7rem)}.panel .left{font-size:1.45rem}.foot{margin-top:.6rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}}
 @media (prefers-reduced-motion:reduce){.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
 </style>
 </head>
@@ -408,7 +403,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
       <p class="prompt">As you breathe, consider your deepest desire in this moment.</p>
-      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><svg class="prog" viewBox="0 0 100 100"><g class="pg"><path class="ti" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="to" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="pi" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="po" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="k k0" r="1.5"/><circle class="k k1" r="1.5"/><circle class="pd" r="1.8"/></g></svg><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
+      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><span class="track"><i class="tl"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <div class="foot">
         <p class="left" aria-label="Time left in this step"></p>
         <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
@@ -418,7 +413,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 2 · Remember who you are</p>
       <h1>Who are <em>you?</em></h1>
       <p class="prompt">Bring to mind the version of you who gets what you want.</p>
-      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><svg class="prog" viewBox="0 0 100 100"><g class="pg"><path class="ti" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="to" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="pi" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><path class="po" d="M50 2 A48 48 0 1 1 49.99 2" pathLength="1"/><circle class="k k0" r="1.5"/><circle class="k k1" r="1.5"/><circle class="pd" r="1.8"/></g></svg><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
+      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><span class="track"><i class="tl"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <div class="foot">
         <p class="left" aria-label="Time left in this step"></p>
         <button class="notes-btn" type="button" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
@@ -428,7 +423,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 3 · Feel The Lake</p>
       <h1>Feel <em>The Lake</em></h1>
       <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
-      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><svg class="prog" viewBox="0 0 100 100"><g class="pg"><path class="ti" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><path class="to" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><path class="pi" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><path class="po" d="M50 -8.6 L107.6 91.3 L-7.6 91.3 Z" pathLength="1"/><circle class="k k0" r="1.5"/><circle class="k k1" r="1.5"/><circle class="pd" r="1.8"/></g></svg><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
+      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><span class="track"><i class="tl"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <div class="foot">
         <p class="left" aria-label="Time left in this step"></p>
         <button class="notes-btn" type="button" data-step="2" id="nb3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
@@ -697,7 +692,7 @@ footer a{color:var(--muted)}
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
-  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - .8), s.count[1]] : [4.5, 11, 17, 20];   // step 1: the timer and Notes fade in during the 3, 2, 1
+  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - .8), s.count[1]] : [3, 7.5, 11, 13];   // step 1: the timer and Notes fade in during the 3, 2, 1
   /* --ctlh: the controls' whole row; --ctlt: from the top of the buttons to the bottom of the screen (what the full step keeps clear of) */
   const setCtlH = () => { const c = $('console'), tr = document.querySelector('.transport'); c.style.setProperty('--ctlh', $('controls').offsetHeight + 'px'); c.style.setProperty('--ctlt', Math.round(c.getBoundingClientRect().bottom - tr.getBoundingClientRect().top) + 'px'); };
   setCtlH(); addEventListener('resize', setCtlH);
@@ -722,8 +717,8 @@ footer a{color:var(--muted)}
     if (panel.dataset.panel === '0') { panel.dataset.beat = 4; return; }
     if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
     panel.dataset.beat = 0;
-    arrive(panel.querySelector('.kick'), 800, 3200);
-    const lf = panel.querySelector('.left'); if (lf && lf.offsetParent) arrive(lf, 2000, 3200);
+    arrive(panel.querySelector('.kick'), 300, 2000);
+    const lf = panel.querySelector('.left'); if (lf && lf.offsetParent) arrive(lf, 0, 900);
   }
 
   function showStep(i) {
@@ -750,9 +745,9 @@ footer a{color:var(--muted)}
         l.setAttribute('x1', p[0].toFixed(3)); l.setAttribute('y1', p[1].toFixed(3)); l.setAttribute('x2', q[0].toFixed(3)); l.setAttribute('y2', q[1].toFixed(3));
         l.setAttribute('stroke', j < 6 ? '#b9cdf2' : '#6f93d6'); l.setAttribute('stroke-width', (.018 + .01 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.2 + .14 * (z + 1)).toFixed(2)); }); };
   })();
-  const surge = x => { const f = x - Math.floor(x); return Math.floor(x) + .35 * f + .65 * (1 - Math.pow(1 - f, 3)); };   // eases within each beat
   function frame(now) {
-    if (playing) { if (full) t = full.currentTime; else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
+    if (playing) { if (full) { const ct = full.currentTime, guess = t + (now - lastTick) / 1000 * (full.paused ? 0 : full.playbackRate); t = Math.abs(ct - guess) > .3 ? ct : guess + (ct - guess) * .08; }
+      else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
     if (t >= TOTAL) return end();
     const i = stepAt(t); showStep(i);
     const into = t - startOf(i), s = STEPS[i];
@@ -771,7 +766,7 @@ footer a{color:var(--muted)}
     let q = 0, inhale = false;
     let qi = 0, qo = 0, cyc = 0, share = BIN / (BIN + BOUT);
     if (guiding) { const g0 = beatAt(startOf(0) + STEPS[0].guide);
-      const [x, A, Z] = nowB && g0 ? [surge(nowB.pos - g0.pos), BIN, BOUT] : [t - startOf(0) - STEPS[0].guide, IN, OUT];
+      const [x, A, Z] = nowB && g0 ? [nowB.pos - g0.pos, BIN, BOUT] : [t - startOf(0) - STEPS[0].guide, IN, OUT];
       cyc = Math.floor(x / (A + Z)); share = A / (A + Z); const ph = x - cyc * (A + Z); inhale = ph < A;
       qi = inhale ? ph / A : 1; qo = inhale ? 0 : (ph - A) / Z; q = inhale ? qi : 1 - qo; }
     const b = guiding ? .5 - .5 * Math.cos(Math.PI * q) : 0;
@@ -779,22 +774,7 @@ footer a{color:var(--muted)}
     const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
     const n = core && s.count && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
     const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: (n && s.count[1] - s.count[0] || 3) * 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
-    const pg = pn && pn.querySelector('.prog');
-    if (pg && guiding) { const pi = pg.querySelector('.pi'), po = pg.querySelector('.po'), d = pg.querySelector('.pd'), g = pg.querySelector('.pg');
-      /* the way round is split by time: the in-breath's stretch (6 beats) is shorter than the out-breath's (10), a small gap and a
-         marker at each turn; the in-breath draws solid in the step's colour, the out-breath finer and paler */
-      const G = .025, A0 = G / 2, A1 = share - G / 2, O0 = share + G / 2, O1 = 1 - G / 2;
-      const ti = pg.querySelector('.ti'), to = pg.querySelector('.to');
-      ti.style.strokeDasharray = `${(A1 - A0).toFixed(4)} 2`; ti.style.strokeDashoffset = (-A0).toFixed(4);
-      to.style.strokeDashoffset = (-O0).toFixed(4); to.style.strokeDasharray = to.__d || (to.__d = (() => { const L = O1 - O0, n = Math.floor(L / .018); return Array(n).fill('.006 .012').join(' ') + ' 0 2'; })());
-      const a = (A1 - A0) * qi, o = (O1 - O0) * qo, at = inhale ? A0 + a : O0 + o;
-      pi.style.strokeDasharray = `${a.toFixed(4)} 2`; pi.style.strokeDashoffset = (-A0).toFixed(4);
-      po.style.strokeDasharray = `${o.toFixed(4)} 2`; po.style.strokeDashoffset = (-O0).toFixed(4);
-      pi.style.opacity = a < .002 ? 0 : 1; po.style.opacity = o < .002 ? 0 : 1;
-      g.setAttribute('transform', cyc % 2 ? 'translate(100 0) scale(-1 1)' : '');   // every other breath travels back the other way
-      const len = pi.__len || (pi.__len = pi.getTotalLength()), pt = pi.getPointAtLength(at * len);
-      [['.k0', 0], ['.k1', share]].forEach(([k, f]) => { const c = pg.querySelector(k), q2 = pi.getPointAtLength(f * len); c.setAttribute('cx', q2.x.toFixed(2)); c.setAttribute('cy', q2.y.toFixed(2)); });
-      d.setAttribute('cx', pt.x.toFixed(2)); d.setAttribute('cy', pt.y.toFixed(2)); d.style.opacity = 1; }
+    const tk = pn && pn.querySelector('.track'); if (tk && guiding) tk.style.setProperty('--p', (inhale ? qi : 1 - qo).toFixed(4));
     const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--pulse', pulse.toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
