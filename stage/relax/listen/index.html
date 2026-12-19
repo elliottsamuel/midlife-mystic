@@ -534,7 +534,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.14</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.15</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -761,6 +761,7 @@ footer a{color:var(--muted)}
   let ctx = null, bus = {}, files = {};
   const level = k => { const c = CH.find(x => x.k === k); return c && c.on ? c.v : 0; };
   function setLevels(ramp = .4) {
+    if (full) { full.volume = Math.min(1, level('voice')); full.muted = !level('voice'); }   // phones that ignore volume still honour mute
     if (!ctx) return;
     CH.forEach(c => bus[c.k] && bus[c.k].gain.setTargetAtTime(level(c.k) * (c.k === 'music' ? .5 : c.k === 'breath' ? .55 : 1), ctx.currentTime, ramp / 3));
   }
@@ -773,7 +774,8 @@ footer a{color:var(--muted)}
     setLevels(.01);
     STEPS.forEach((s, i) => Object.entries(s.files).forEach(([k, url]) => { if (!url) return;
       const a = new Audio(url); a.preload = 'auto'; a.crossOrigin = 'anonymous'; ctx.createMediaElementSource(a).connect(bus[k]); files[i + ':' + k] = a; }));
-    if (full) { ctx.createMediaElementSource(full).connect(bus.voice); full.addEventListener('ended', () => mainDone()); }
+    /* the meditation plays straight from its element, not through Web Audio: routed, phones add an unreported delay that shifts
+       with every pause, and the picture drifts from what you hear. Played directly, the element's clock is what you hear. */
     return ctx.resume();
   }
 
@@ -782,7 +784,11 @@ footer a{color:var(--muted)}
   if (full) { const sync = () => { t = full.currentTime; lastTick = performance.now(); };
     full.addEventListener('playing', sync); full.addEventListener('seeked', sync);
     ['pause', 'waiting', 'seeking', 'emptied'].forEach(ev => full.addEventListener(ev, () => { heard = false; heldAt = full.currentTime; })); }
-  window.__clock = () => [t, full ? full.currentTime : null, heard];   // for checking the picture against the sound
+  if (full) full.addEventListener('ended', () => mainDone());
+  window.__clock = () => [t, full ? full.currentTime : null, heard];
+  /* ?sync on the address: a small readout of the sound's clock against the picture's, for checking on a phone */
+  if (/[?&]sync\b/.test(location.search)) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));z-index:99;font:11px/1.35 ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+    document.body.appendChild(d); setInterval(() => { const lat = ctx && ctx.outputLatency ? ctx.outputLatency : 0; d.textContent = `sound ${full ? full.currentTime.toFixed(2) : '-'}  picture ${t.toFixed(2)}\ngap ${full ? ((t - full.currentTime) * 1000).toFixed(0) : '-'}ms  latency ${(lat * 1000).toFixed(0)}ms  ${heard ? 'moving' : 'holding'}`; }, 200); }   // for checking the picture against the sound
   const startOf = i => STEPS.slice(0, i).reduce((a, s) => a + s.secs, 0);
   const stepAt = x => { for (let i = 0; i < STEPS.length; i++) if (x < startOf(i + 1)) return i; return STEPS.length - 1; };
   /* 0 at the bottom of an exhale, 1 at the top of an inhale */
@@ -874,7 +880,7 @@ footer a{color:var(--muted)}
       else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(TIMERS[i] * Math.min(1, (s.secs - into) / s.run))}</span><small>remaining</small><small class="of">in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     /* the breath rides the music: counted in beats from the bar where the timer starts (falls back to 4 in, 6 out without beats) */
-    const lat = ctx ? (ctx.outputLatency || ctx.baseLatency || 0) : 0, tv = t - lat;   // what you hear lags the clock by the output's delay
+    const lat = ctx && ctx.outputLatency ? ctx.outputLatency : 0, tv = t - lat;   // what you hear lags the clock by the output's delay, where the browser reports one (Safari's own clock already includes it)
     const core = i >= 0 && !s.extra, gt = core ? into - s.guide : -1, guiding = core && gt - lat >= 0, nowB = beatAt(tv);   // the breath starts when you hear its first in-breath, on the same delayed clock it follows
     let q = 0, inhale = false;
     let qi = 0, qo = 0, cyc = 0, share = BIN / (BIN + BOUT);
