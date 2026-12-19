@@ -57,6 +57,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* the popovers open from the top right, under their buttons */
 .console .kpop{position:fixed;left:auto;right:max(12px,calc(50vw - 260px));top:calc(max(16px,env(safe-area-inset-top)) + 46px);bottom:auto;transform:translateY(-6px)}
 .console .kpop.open{transform:none}
+.console .kpop.kcenter{top:auto;right:auto;left:50%;bottom:calc(var(--ctlt,120px) + 14px);transform:translate(-50%,8px)}
+.console .kpop.kcenter.open{transform:translate(-50%,0)}
+.console .kpop.kcenter::after{display:none}
+.kpop .kt em{font-style:italic;color:var(--clay)}
 .console .kpop::after{bottom:auto;top:-9px;left:auto;right:var(--pr,14px);margin-left:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .brand{display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -78,6 +82,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .rail span{display:block;height:2px;border-radius:2px;background:rgba(244,237,227,.14);overflow:hidden}
 .rail i{display:block;height:100%;width:var(--p,0%);background:rgba(244,237,227,.7)}
 .intro .rail{opacity:0}
+.rail.one{grid-template-columns:1fr!important}
+.rail.one span:not(:first-child){display:none}
 
 /* center stage */
 .stage{position:relative;display:grid;place-items:center;text-align:center;min-height:0}
@@ -156,7 +162,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p3 .kick{color:#7fe8dc}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
 .notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.5rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
-.p4,.p5{--c:var(--clay)}
+.p4{--c:var(--clay)}
 .extra::before{content:"";position:absolute;left:50%;top:50%;width:min(420px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,111,174,.16),transparent 62%);opacity:.45;pointer-events:none;z-index:-1}
 .songs{display:grid;gap:10px;width:min(320px,86vw);margin-top:1.6rem}
 .song-btn{display:grid;gap:4px;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);cursor:pointer;text-align:center;transition:border-color .4s,background .4s,transform .3s}
@@ -171,7 +177,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .music-on .song-btn.on .eq b{animation:eq 1s ease-in-out infinite alternate}
 .eq b:nth-child(2){animation-delay:-.35s!important}.eq b:nth-child(3){animation-delay:-.7s!important}
 @keyframes eq{from{height:25%}to{height:100%}}
-.p5 .done-btn{margin-top:1.4rem}
+.p4 .songs{margin-top:1.3rem}
+.p4 .prompt{margin-top:.9rem}
+.fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.3);border:1px solid rgba(244,237,227,.14);color:var(--muted);font:400 1.05rem/1.2 var(--display)}
+.songs .fb-btn{margin-top:6px}
+.fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.35)}
 .panel h1.song{font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.2;max-width:14em}
 .done-btn{margin-top:2.2rem;padding:.6em 1.3em;border-radius:999px;background:none;border:1px solid rgba(244,237,227,.22);color:var(--muted);font-size:.95rem;cursor:pointer;transition:color .3s,border-color .3s}
 .done-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.45)}
@@ -225,6 +235,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .sbtn .ii{font:italic 400 1.15rem/1 var(--display);margin-top:-1px}
 .tbtn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.18);cursor:pointer;color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .tbtn svg{width:17px;height:17px;fill:currentColor}
+.tbtn .alt{display:none}.tbtn svg.alt{fill:none;width:20px;height:20px}
+.final .tbtn>svg:not(.alt){display:none}.final .tbtn .alt{display:block}
+.tbtn .five{font:italic 400 1.35rem/1 var(--display);margin-top:-2px}
+.final .tools #soundBtn{opacity:0;pointer-events:none}
+.tools .sbtn{transition:opacity .8s ease,color .3s,border-color .3s}
 .play{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 38% 34%,#FFE36B,#FF8A3D 48%,#FF4F9A 82%);box-shadow:0 12px 40px rgba(255,79,154,.4);transition:transform .2s cubic-bezier(.34,1.4,.5,1),opacity .6s}
 .play:active{transform:scale(.95)}
 .play svg{width:28px;height:28px;fill:var(--deep)}
@@ -470,26 +485,23 @@ footer a{color:var(--muted)}
     <div class="panel p4 extra" data-panel="4">
       <p class="kick">K<span class="mu">u</span>m is complete</p>
       <h1>Stay as long as <em>you’d like.</em></h1>
-      <button class="done-btn" type="button">Give feedback</button>
-    </div>
-    <div class="panel p5 extra" data-panel="5">
-      <h1>How about a <em>song?</em></h1>
+      <p class="prompt">How about a song?</p>
       <div class="songs">
         <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Broken Promises</span></button>
         <button class="song-btn" type="button" data-song="mellow"><span class="sb-t">Something mellow</span><span class="sb-s"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i>Hold Onto Me</span></button>
+        <button class="done-btn fb-btn" type="button">Give feedback</button>
       </div>
-      <button class="done-btn" type="button">Give feedback</button>
     </div>
   </div>
 
   <div class="controls" id="controls">
     <div class="transport">
-      <button class="tbtn ctl" id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 6.2v11.6a.8.8 0 0 1-1.25.66L10 12.66a.8.8 0 0 1 0-1.32l8.75-5.8A.8.8 0 0 1 20 6.2z"/></svg></button>
+      <button class="tbtn ctl" id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 6.2v11.6a.8.8 0 0 1-1.25.66L10 12.66a.8.8 0 0 1 0-1.32l8.75-5.8A.8.8 0 0 1 20 6.2z"/></svg><svg class="alt" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6.6 3.6v4h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="play" id="play" type="button" aria-label="Play">
         <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
         <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.4"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.4"/></svg>
       </button>
-      <button class="tbtn ctl" id="next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 6.2v11.6a.8.8 0 0 0 1.25.66L14 12.66a.8.8 0 0 0 0-1.32L5.25 5.54A.8.8 0 0 0 4 6.2z"/></svg></button>
+      <button class="tbtn ctl" id="next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 6.2v11.6a.8.8 0 0 0 1.25.66L14 12.66a.8.8 0 0 0 0-1.32L5.25 5.54A.8.8 0 0 0 4 6.2z"/></svg><span class="alt five" aria-hidden="true">5</span></button>
     </div>
     <div class="kpop" id="soundPop" role="dialog" aria-modal="false" aria-labelledby="sTitle" hidden>
       <button class="kx" type="button" id="soundClose" aria-label="Close">×</button>
@@ -502,6 +514,13 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
+    </div>
+    <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
+      <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
+      <p class="kt" id="fTitle">You’ve done 3 of <em>5 steps</em></p>
+      <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
+      <p>K<span class="mu">u</span>m is the first 3 steps of <b>Kumara</b>, a simple 5-step process for attracting more of what you want into your life. Ready for the other two?</p>
+      <a class="kcta" href="https://whatiskumara.com" target="_blank" rel="noopener" id="fiveMore">Learn more ›</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap for controls</p>
   </div>
@@ -635,8 +654,7 @@ footer a{color:var(--muted)}
     { n: 3, name: 'Feel the lake', short: 'Lake', secs: 30 + 120, c: 'var(--teal)', files: { music: null, breath: null, voice: null } },
     /* step 1 opens for about 30 seconds, then its timer runs 1:30; steps 2 and 3 run their 1:30 and 2:00 from the moment they begin.
        After them: the invitation to stay, then the song screen through to the end of the track */
-    { n: 4, name: 'Stay', extra: true, secs: 20, c: 'var(--clay)', files: {} },
-    { n: 5, name: 'Songs', extra: true, secs: 2, c: 'var(--clay)', files: {} } ];
+    { n: 4, name: 'Stay', extra: true, secs: 20, c: 'var(--clay)', files: {} } ];   // the last frame: complete, stay, a song
   const CORE = STEPS.filter(s => !s.extra).length;
   /* the music's pulse, measured from taste-of-kumara.mp3: every beat (about 74 a minute through the meditation, 115 in the song)
      the first beat of each bar in the meditation (down), and every other bar, where the bass lands hardest (phrase).
@@ -727,7 +745,7 @@ footer a{color:var(--muted)}
     setLevels(.01);
     STEPS.forEach((s, i) => Object.entries(s.files).forEach(([k, url]) => { if (!url) return;
       const a = new Audio(url); a.preload = 'auto'; a.crossOrigin = 'anonymous'; ctx.createMediaElementSource(a).connect(bus[k]); files[i + ':' + k] = a; }));
-    if (full) { ctx.createMediaElementSource(full).connect(bus.voice); full.addEventListener('ended', () => toSongs()); }
+    if (full) { ctx.createMediaElementSource(full).connect(bus.voice); full.addEventListener('ended', () => mainDone()); }
     return ctx.resume();
   }
 
@@ -741,7 +759,7 @@ footer a{color:var(--muted)}
   /* the opening of a step: the name alone, then the question beneath it, then the rest; what's already
      there glides up to make room (measured before and after, then animated between) */
   /* a menu (i or Sound) is open: the words hold still until it closes */
-  const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
+  const anyPop = () => ['kumaraBtn', 'soundBtn', 'next'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
   const beatsOf = s => { const c = s.count[0], h = Math.max(1.2, Math.min(4.5, c - 7.5)), pr = Math.max(h + 2.4, c - 5); return [h, pr, c - .8, c - .8]; };
@@ -767,7 +785,7 @@ footer a{color:var(--muted)}
   }
   function openStep(panel) {
     if (panel.dataset.panel === '0') { panel.dataset.beat = 4; return; }
-    if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
+    if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 600 + j * 600, 2400)); return; }
     panel.dataset.beat = 0;
     arrive(panel.querySelector('.kick'), 300, 2000);
   }
@@ -799,10 +817,11 @@ footer a{color:var(--muted)}
   function frame(now) {
     if (playing) { if (full) { const ct = full.currentTime, guess = t + (now - lastTick) / 1000 * (full.paused ? 0 : full.playbackRate); t = Math.abs(ct - guess) > .3 ? ct : guess + (ct - guess) * .08; }
       else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
-    if (t >= TOTAL) return toSongs();
+    if (t >= TOTAL) return mainDone();
     const i = stepAt(t); showStep(i);
     const into = t - startOf(i), s = STEPS[i];
-    document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : Math.max(0, Math.min(1, (into - s.guide) / TIMERS[i]))) * 100 + '%'));   // each bar fills with its timer
+    if (i >= CORE) enterFinal();
+    if (!atSongs) document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : Math.max(0, Math.min(1, (into - s.guide) / TIMERS[i]))) * 100 + '%'));   // each bar fills with its timer
     if (i === 1) MERK(into * Math.PI * 2 / 48);   // one slow turn every 48 seconds
     const pn = document.querySelector('.panel.on');
     if (pn && i >= 0 && !s.extra) { const BEATS = beatsOf(s), want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
@@ -837,7 +856,8 @@ footer a{color:var(--muted)}
 
   async function setPlaying(on) {
     if (finished) return;
-    if (atSongs) { if (!song) return; if (on) song.play().catch(() => {}); else song.pause(); playing = on; uiPlaying(on); return; }
+    if (atSongs && song) { if (on) song.play().catch(() => {}); else song.pause(); playing = on; uiPlaying(on); return; }
+    if (atSongs && full && (full.ended || t >= TOTAL - .2)) return;
     if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); }   // start right on the tap, as phones require
     if (on) { await ensureAudio(); setLevels(); if (t === 0) track('meditation_play'); lastTick = performance.now(); }
     else if (full) full.pause();
@@ -858,8 +878,9 @@ footer a{color:var(--muted)}
 
   $('play').addEventListener('click', () => setPlaying(!playing));
   document.querySelectorAll('.done-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); track('meditation_done', { at: Math.round(t) }); openFeedback(); }));
-  $('next').addEventListener('click', () => { if (atSongs || step >= STEPS.length - 1) return openFeedback(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
-  $('prev').addEventListener('click', () => { if (atSongs) { leaveSongs(); jump(CORE); setPlaying(true); return; } jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)); if (!playing) setPlaying(true); });
+  $('next').addEventListener('click', e => { if (atSongs) { e.stopPropagation(); return pop('fivePop', !$('fivePop').classList.contains('open')); }
+    if (step >= STEPS.length - 1) return openFeedback(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
+  $('prev').addEventListener('click', e => { if (atSongs) { e.stopPropagation(); restart(); setPlaying(true); track('meditation_start_over'); return; } jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)); if (!playing) setPlaying(true); });
 
   /* controls appear on a tap and fade on their own; paused keeps them up */
   let hideTimer = 0, hinted = false;
@@ -882,7 +903,7 @@ footer a{color:var(--muted)}
 
 
   /* two small glass popovers above the controls: Kumara (eye, left) and Sound (right); one at a time */
-  const POPS = { kumara: $('kumaraBtn'), soundPop: $('soundBtn') };
+  const POPS = { kumara: $('kumaraBtn'), soundPop: $('soundBtn'), fivePop: $('next') };
   function pop(id, open) {
     const el = $(id), btn = POPS[id];
     btn.setAttribute('aria-expanded', String(open)); syncAnims();
@@ -894,15 +915,17 @@ footer a{color:var(--muted)}
       el.style.setProperty('--pr', Math.max(8, r.right - (b.left + b.width / 2) - 9) + 'px');
       requestAnimationFrame(() => el.classList.add('open'));
       clearTimeout(hideTimer); $('console').classList.add('show-ctl');
-      track(id === 'kumara' ? 'kumara_clicked' : 'meditation_sound_opened');
+      track(id === 'kumara' ? 'kumara_clicked' : id === 'fivePop' ? 'five_steps_opened' : 'meditation_sound_opened');
     } else {
       el.classList.remove('open'); setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 400);
       if (playing) showCtl();
     }
   }
-  Object.entries(POPS).forEach(([id, btn]) => btn.addEventListener('click', e => { e.stopPropagation(); pop(id, !$(id).classList.contains('open')); }));
+  Object.entries(POPS).forEach(([id, btn]) => id !== 'fivePop' && btn.addEventListener('click', e => { e.stopPropagation(); pop(id, !$(id).classList.contains('open')); }));
   $('kumaraClose').addEventListener('click', e => { e.stopPropagation(); pop('kumara', false); });
   $('soundClose').addEventListener('click', e => { e.stopPropagation(); pop('soundPop', false); });
+  $('fiveClose').addEventListener('click', e => { e.stopPropagation(); pop('fivePop', false); });
+  $('fiveMore').addEventListener('click', () => track('five_steps_learn_more'));
   document.addEventListener('click', e => { if (!e.target.closest('.kpop')) Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   addEventListener('keydown', e => { if (e.key === 'Escape') Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   $('kumaraMore').addEventListener('click', () => track('kumara_learn_more'));
@@ -973,7 +996,7 @@ footer a{color:var(--muted)}
   function openFeedback() {
     if (document.body.classList.contains('done-player')) return;
     markToday(); track('meditation_finished', { music_on: !atSongs || !!song });
-    if (!atSongs || song) { document.body.classList.add('mini-on'); $('mini').hidden = false; }
+    if (playing || song) { document.body.classList.add('mini-on'); $('mini').hidden = false; }
     showAfter();
   }
   /* ---------- the songs ---------- */
@@ -984,23 +1007,40 @@ footer a{color:var(--muted)}
     const con = $('console'); con.classList.toggle('playing', on); con.classList.toggle('is-paused', !on && !atSongs);
     document.querySelectorAll('.song-btn').forEach(b => b.classList.toggle('on', b.dataset.song === songKey));
   }
-  function toSongs() {   // the meditation's track has ended: offer a song, and stay here
-    if (atSongs) return; atSongs = true; playing = false; if (full) full.pause(); cancelAnimationFrame(raf);
-    if (wake) { wake.release().catch(() => {}); wake = null; }
-    if (document.body.classList.contains('mini-on')) { $('mini').hidden = true; document.body.classList.remove('mini-on'); uiPlaying(false); return; }
-    showStep(STEPS.length - 1); document.querySelectorAll('.rail i').forEach(i => i.style.setProperty('--p', '100%'));
-    markToday(); track('songs_offered'); uiPlaying(false); clearTimeout(hideTimer); $('console').classList.add('show-ctl');
+  const songTo = p => { const x = (p * 100).toFixed(2) + '%'; $('miniBar').style.width = x; const r = $('rail').querySelector('i'); if (r) r.style.setProperty('--p', x); };
+  let songRaf = 0;
+  const songTick = () => { cancelAnimationFrame(songRaf); if (!song) return; songTo(song.currentTime / (song.duration || 1)); if (!song.paused) songRaf = requestAnimationFrame(songTick); };
+  function enterFinal() {   // step 3 is done: the last frame, one bar at the top for the song, start over and the 5 steps below
+    if (atSongs) return; atSongs = true;
+    $('console').classList.add('final'); $('rail').classList.add('one'); songTo(0);
+    $('prev').setAttribute('aria-label', 'Start over'); $('next').setAttribute('aria-label', 'The 5 steps');
+    if (POPS && $('soundPop').classList.contains('open')) pop('soundPop', false);
+    markToday(); track('songs_offered');
   }
-  function leaveSongs() { if (!atSongs && !song) return; if (song) song.pause(); song = null; songKey = null; atSongs = false; uiPlaying(false); }
+  function mainDone() {   // the meditation's track has run out
+    cancelAnimationFrame(raf); if (!atSongs) { showStep(CORE); enterFinal(); }
+    if (song) return;
+    playing = false; uiPlaying(false); if (wake) { wake.release().catch(() => {}); wake = null; }
+    if (document.body.classList.contains('mini-on')) { $('mini').hidden = true; document.body.classList.remove('mini-on'); }
+    clearTimeout(hideTimer); $('console').classList.add('show-ctl');
+  }
+  function leaveSongs() {
+    if (song) song.pause(); song = null; songKey = null; atSongs = false; cancelAnimationFrame(songRaf);
+    $('console').classList.remove('final'); $('rail').classList.remove('one');
+    $('prev').setAttribute('aria-label', 'Previous step'); $('next').setAttribute('aria-label', 'Next step');
+    if ($('fivePop').classList.contains('open')) pop('fivePop', false);
+    uiPlaying(false);
+  }
   function pickSong(key) {
     if (songKey === key && song) return setPlaying(song.paused);   // the same song again: pause or carry on
     if (song) song.pause();
+    if (full && !full.paused) full.pause();   // the meditation's music gives way to the song
     let a = songEls[key];
     if (!a) { a = songEls[key] = new Audio(SONGS[key].src); a.preload = 'auto';
-      a.addEventListener('ended', () => { if (song === a) { playing = false; uiPlaying(false); } });
-      a.addEventListener('timeupdate', () => { if (song === a) $('miniBar').style.width = (a.currentTime / (a.duration || 1) * 100).toFixed(2) + '%'; });
+      a.addEventListener('ended', () => { if (song === a) { playing = false; uiPlaying(false); songTo(1); } });
+      a.addEventListener('play', () => { if (song === a) songTick(); });
       if (ctx) try { ctx.createMediaElementSource(a).connect(bus.voice); } catch (e) {} }
-    a.currentTime = 0; song = a; songKey = key; a.play().catch(() => {}); playing = true;
+    a.currentTime = 0; song = a; songKey = key; a.play().catch(() => {}); playing = true; songTo(0);
     $('miniName').textContent = SONGS[key].name; uiPlaying(true); track('song_played', { song: key });
     clearTimeout(hideTimer); hideTimer = setTimeout(hideCtl, 4500);
   }
@@ -1096,12 +1136,13 @@ footer a{color:var(--muted)}
     send.disabled = false;
   });
   $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { answer: feeling }); finish(true); });
-  $('again').addEventListener('click', () => {
+  function restart() {
     leaveSongs();
     document.body.classList.remove('done-player', 'mini-on'); $('mini').hidden = true; $('after').hidden = true; finished = false; t = 0; if (full) full.currentTime = 0; step = -2; marks.clear();
     showStep(-1); document.querySelectorAll('.rail i').forEach(i => i.style.setProperty('--p', '0%')); $('console').classList.remove('is-paused');
-    scrollTo(0, 0); track('meditation_listen_again');
-  });
+    scrollTo(0, 0);
+  }
+  $('again').addEventListener('click', () => { restart(); track('meditation_listen_again'); });
   step = -2; showStep(-1);
 
   if ('mediaSession' in navigator) {
