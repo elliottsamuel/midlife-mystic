@@ -197,8 +197,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* a song playing: its title and credit sit closer, centred in the space between the progress line and the buttons.
    Once the words start, the credit becomes the song's name above, small, and the line being sung takes the title's place */
 .p4.songing #finSub{margin-top:.35rem;margin-bottom:.55rem}   /* the same total space as before, so the buttons never move */
-.p4.lyrics #finSub{order:-1;margin:0 0 .9rem;font-family:var(--body)}
-.ly{display:flex;align-items:center;justify-content:center;min-height:2.1em;max-width:13em;margin:0 auto;font-style:italic;color:var(--ink);text-wrap:balance}
+.p4.lyrics #finKick{order:-2}   /* its (hidden) space stays at the very top */
+.p4.lyrics #finSub{order:-1;margin:0 0 .45rem;font-family:var(--body)}
+.p4.lyrics #finHead{justify-content:flex-start;margin-bottom:.45rem}   /* the line sits right under the name; the rest of the space stays below it */
+.ly{display:flex;align-items:flex-start;justify-content:center;min-height:1.05em;max-width:13em;margin:0 auto;font-style:italic;color:var(--ink);text-wrap:balance}
 .ly b{font-weight:inherit;transition:color .25s ease}
 .ly b.on{color:var(--clay)}
 .p4 .prompt{margin-top:.9rem}
@@ -549,7 +551,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.19</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.20</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
