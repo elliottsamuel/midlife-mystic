@@ -74,7 +74,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
 .panel[data-beat="3"]{padding-bottom:calc(var(--ctlh,0px) - 56px)}
 .panel[data-beat="0"] .kick{margin-bottom:0}
-.panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt){display:none}
+.panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt),.panel[data-beat="3"]>.left,.panel[data-beat="3"]>.notes-btn{display:none}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .panel .left{margin:2rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
@@ -97,7 +97,9 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .tri .bl{inset:16% 0 0 0}
 .merk .bl span,.tri .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.8)}
 .bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
-.bl span{grid-area:1/1;font:italic 400 .95rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity 1.6s ease}
+.bl span{grid-area:1/1;font:italic 400 .95rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity 1.6s ease;text-align:center}
+.bl small{display:block;margin-top:.3em;font:italic 400 .68rem/1 var(--display);opacity:.85}
+.bl .cd{font:300 2rem/1 var(--display);font-style:normal;transition:none}
 .orb .bl span{color:rgba(40,22,10,.82)}
 .twin .bl span,.ripples .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.7)}
 .console.inhale .bl .in,.console.exhale .bl .out{opacity:1}
@@ -343,13 +345,13 @@ footer a{color:var(--muted)}
   <div class="stage" id="stage">
     <div class="panel p0 on" data-panel="0">
       <h1>5 minutes to<br><em style="color:var(--clay)">reconnect.</em></h1>
-      <p class="prompt">Find a comfortable seat.<br>Put on some headphones.</p>
+      <p class="prompt">Get comfortable.<br>Use headphones.</p>
     </div>
     <div class="panel p1" data-panel="1">
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
       <p class="prompt">As you breathe deeply, bring to mind what you want.</p>
-      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
+      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><b class="bl"><span class="cd"></span><span class="in">Breathe in<small>through your nose</small></span><span class="out">Breathe out<small>through your mouth</small></span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -357,7 +359,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 2 · Remember who you are</p>
       <h1>Who are <em>you?</em></h1>
       <p class="prompt">Bring to mind the version of you who gets what you want.</p>
-      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
+      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><b class="bl"><span class="cd"></span><span class="in">Breathe in<small>through your nose</small></span><span class="out">Breathe out<small>through your mouth</small></span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -365,7 +367,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 3 · Feel The Lake</p>
       <h1>Feel <em>The Lake</em></h1>
       <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
-      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
+      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><b class="bl"><span class="cd"></span><span class="in">Breathe in<small>through your nose</small></span><span class="out">Breathe out<small>through your mouth</small></span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="2" id="nb3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -574,7 +576,8 @@ footer a{color:var(--muted)}
 
   /* the opening of a step: the name alone, then the question beneath it, then the rest; what's already
      there glides up to make room (measured before and after, then animated between) */
-  const BEATS = [4.5, 11, 18];   // seconds into a step: the question, the line beneath, then the light
+  const BEATS = [4.5, 11, 18, 22.5];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
+  const COUNT = [19.5, 20.5, 21.5], GUIDE = 22.5;   // the 3, 2, 1 on the light; breathing guidance starts with the timer
   const setCtlH = () => $('console').style.setProperty('--ctlh', $('controls').offsetHeight + 'px');
   setCtlH(); addEventListener('resize', setCtlH);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -594,8 +597,8 @@ footer a{color:var(--muted)}
       if (dy && !reduceMotion) held(k.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 3000, easing: GLIDE })); });
   }
   function openStep(panel) {
-    if (panel.dataset.panel === '0') { panel.dataset.beat = 3; return; }
-    if (panel.classList.contains('extra')) { panel.dataset.beat = 3; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
+    if (panel.dataset.panel === '0') { panel.dataset.beat = 4; return; }
+    if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
     panel.dataset.beat = 0;
     arrive(panel.querySelector('.kick'), 800, 3200);
   }
@@ -635,8 +638,10 @@ footer a{color:var(--muted)}
     if (pn && i >= 0 && !s.extra) { const want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
       if (want > have) beat(pn, want); else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>left in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
-    const b = breathAt(t), inhale = (t % (IN + OUT)) < IN;
-    const con = $('console'); con.classList.toggle('inhale', i >= 0 && inhale); con.classList.toggle('exhale', i >= 0 && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
+    const gt = into - GUIDE, guiding = i >= 0 && !s.extra && gt >= 0, b = guiding ? breathAt(gt) : 0, inhale = guiding && (gt % (IN + OUT)) < IN;
+    const n = !s.extra && i >= 0 && into >= COUNT[0] && gt < 0 ? 3 - COUNT.filter(x => into >= x).length + 1 : 0;
+    const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .3 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
+    const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
       if (!playing && !a.paused) a.pause(); });
