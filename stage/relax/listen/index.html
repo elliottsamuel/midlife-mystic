@@ -39,7 +39,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .aurora{position:absolute;inset:-20%;background:conic-gradient(from 200deg at 50% 50%,transparent,rgba(167,149,255,.16),transparent 30%,rgba(46,196,182,.12),transparent 60%,rgba(255,111,174,.12),transparent);filter:blur(50px);animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 /* step 3 · feel the lake */
-.s3{background:linear-gradient(180deg,#1b1230 0%,#3a2347 9%,#a0577a 16%,#f3a07a 20%,#2b3a5c 20.4%,#1a2846 55%,#0b111f 100%)}
+.s3{background:radial-gradient(120% 60% at 50% 0%,rgba(160,87,122,.22),transparent 70%),linear-gradient(180deg,#191630 0%,#162440 50%,#0b111f 100%)}
+.s3 .sunset,.s3 .water,.s3 .glint{display:none}   /* a calm, quiet lake: just its colour */
 .s3 .sunset{position:absolute;left:50%;top:20%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#ffe0a8,#ff9f7a 45%,rgba(255,111,174,0) 70%);clip-path:inset(0 0 50% 0);opacity:.85}
 .s3 .water{position:absolute;left:0;right:0;top:20%;bottom:0;overflow:hidden;
   background:repeating-linear-gradient(180deg,rgba(255,200,170,.0) 0 7px,rgba(255,200,170,.07) 7px 8px);animation:drift 9s linear infinite}
@@ -425,7 +426,7 @@ footer a{color:var(--muted)}
     <div class="panel p3" data-panel="3">
       <p class="kick">Step 3 · Feel The Lake</p>
       <h1>Feel <em>The Lake</em></h1>
-      <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
+      <p class="prompt">Embody the feeling of your desire fulfilled…<br>right now.</p>
       <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><span class="track"><i class="tl"></i><i class="tk" style="left:25%"></i><i class="tk" style="left:50%"></i><i class="tk" style="left:75%"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <div class="foot">
         <p class="left" aria-label="Time left in this step"></p>
