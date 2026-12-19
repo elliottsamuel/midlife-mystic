@@ -80,8 +80,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .stage .panel.p2>.foot,.stage .panel.p3>.foot{display:flex!important}
 .panel .left small.of{margin-top:.35rem;font-size:.6rem;letter-spacing:.16em;opacity:.6}
-.foot{display:flex;align-items:center;justify-content:center;gap:1.6rem;margin-top:clamp(1.4rem,4svh,2.4rem)}
-.foot .notes-btn{margin:0}
+.foot{display:flex;flex-direction:column;align-items:center;gap:clamp(.7rem,2svh,1.1rem);margin-top:clamp(1.2rem,3.5svh,2.2rem)}
+.foot .notes-btn{margin:0;padding:.2em .1em;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--soft);font-size:.8rem;letter-spacing:.04em;text-decoration:underline;text-decoration-color:rgba(244,237,227,.25);text-underline-offset:4px;gap:5px}
+.foot .notes-btn svg{display:none}.foot .notes-btn:hover{color:var(--ink);text-decoration-color:currentColor}
+.foot .notes-btn i{top:2px;right:-8px;width:5px;height:5px}
 .panel .left{margin:0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 clamp(.7rem,1.8svh,1.1rem)}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
@@ -95,14 +97,14 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .orb{--vs:min(124px,30vw,16svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + clamp(1.5rem,6svh,3.2rem)) auto calc(var(--vs) * .24 + .2rem)}
 /* step 2: a star tetrahedron, turning slowly; face-on it reads as a hexagram */
 .merk{--vs:min(130px,32vw,17svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .24 + clamp(1.5rem,6svh,3.2rem)) auto calc(var(--vs) * .24 + .2rem)}
-.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.16),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5);transform:scale(var(--b,.7));transition:transform .25s linear}
-.merk svg:not(.prog){position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(var(--b,.7) * 1.05));transition:transform .25s linear;filter:drop-shadow(0 0 3px rgba(141,182,255,.35))}
+.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.16),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5);transform:scale(var(--b,.7))}
+.merk svg:not(.prog){position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(var(--b,.7) * 1.05));filter:drop-shadow(0 0 3px rgba(141,182,255,.35))}
 .merk line{stroke-linecap:round}
 /* step 3: a triangle over the water */
 .tri{--vs:min(140px,34vw,18svh);position:relative;width:var(--vs);height:var(--vs);margin:calc(var(--vs) * .09 + 1.2rem) auto .5rem}
 .tri::before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,170,160,.32),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5)}
 .tri svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,160,170,.75))}
-.tri .t-out{transform-origin:50% 58%;transform:scale(calc(.6 + var(--b,.7) * .4));transition:transform .25s linear}
+.tri .t-out{transform-origin:50% 58%;transform:scale(calc(.6 + var(--b,.7) * .4))}
 .tri .bl{inset:16% 0 0 0}
 .merk .bl span,.tri .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.8)}
 /* where you are in each breath: a fine line fills on the in-breath and drains on the out-breath, a point of light at its tip */
@@ -120,15 +122,15 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .prog .po{stroke:color-mix(in srgb,var(--pc,var(--c)) 35%,#fff4ea);stroke-width:.9}
 .prog .pd{fill:#fff8ea;filter:drop-shadow(0 0 3px var(--pc,var(--c))) drop-shadow(0 0 6px var(--pc,var(--c)))}
 .p3 .prog{--pc:#ffc2b4}
-.bl{transform:scale(calc(.8 + var(--b,.7) * .24));transition:transform .25s linear}
+.bl{transform:scale(calc(.8 + var(--b,.7) * .24))}
 .bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
-.bl span{grid-area:1/1;font:italic 400 1.05rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity 1.6s ease;text-align:center}
+.bl span{grid-area:1/1;font:italic 400 1.05rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity .4s ease;text-align:center}
 .bl small{display:block;margin:.22em 0 .18em;font:italic 400 .62rem/1 var(--display);letter-spacing:.03em;opacity:.8}
 .bl .cd{font:300 2rem/1 var(--display);font-style:normal;transition:none}
 .orb .bl span{color:rgba(40,22,10,.82)}
 .twin .bl span,.ripples .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.7)}
 .console.inhale .bl .in,.console.exhale .bl .out{opacity:1}
-.orb>i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--b,.7));transition:transform .25s linear}
+.orb>i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--b,.7))}
 .orb .core{background:radial-gradient(circle at 40% 36%,#fff6d6,var(--c) 45%,transparent 72%);filter:blur(2px)}
 .orb .halo{inset:-30%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 65%);opacity:calc(.55 + var(--pulse,0) * .45)}
 .orb .ring{inset:-8%;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transform:scale(calc(var(--b,.7) * 1.15))}
@@ -136,7 +138,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p1 .orb .star{inset:18%;background:conic-gradient(from 45deg,transparent 0 10%,#fff4 12% 13%,transparent 15% 35%,#fff4 37% 38%,transparent 40% 60%,#fff4 62% 63%,transparent 65% 85%,#fff4 87% 88%,transparent 90%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite}
 /* step 2: two lights, now and then, drawing together */
 .twin{position:relative;width:min(220px,56vw);height:min(150px,36vw);margin:1.8rem auto .2rem}
-.twin>i{position:absolute;top:50%;width:min(110px,27vw);aspect-ratio:1;margin-top:calc(min(110px,27vw) / -2);border-radius:50%;mix-blend-mode:screen;transform:scale(var(--b,.7));transition:transform .25s linear,left .8s linear}
+.twin>i{position:absolute;top:50%;width:min(110px,27vw);aspect-ratio:1;margin-top:calc(min(110px,27vw) / -2);border-radius:50%;mix-blend-mode:screen;transform:scale(var(--b,.7));transition:left .8s linear}
 .twin .you{left:calc(var(--m,0) * 25%);background:radial-gradient(circle at 40% 36%,#e8e2ff,var(--lav) 45%,transparent 72%)}
 .twin .them{left:calc(50% - var(--m,0) * 25% + 0%);background:radial-gradient(circle at 40% 36%,#d9fff9,var(--teal) 45%,transparent 72%)}
 /* step 3: ripples on the water */
@@ -608,26 +610,27 @@ footer a{color:var(--muted)}
   /* the music has a quiet break (about 2:00 to 2:16) with no beat to measure; carry the pulse through it evenly so the breath keeps its pace */
   (L => { for (let j = L.length - 1; j > 0; j--) { const gap = L[j] - L[j - 1]; if (L[j] < 345 && gap > 1.6) { const n = Math.round(gap / .81);
     L.splice(j, 0, ...Array.from({ length: n - 1 }, (_, k) => +(L[j - 1] + gap * (k + 1) / n).toFixed(2))); } } })(MUSIC.beats);
-  const TIMERS = [90, 90, 120], OPEN = 30;   // each step opens for about 30 seconds, then its timer runs its full time
+  const TIMERS = [90, 90, 120], OPEN = 30, SONG_AT = 351;   // the song starts at 5:51   // each step opens for about 30 seconds, then its timer runs its full time
   /* each step's timer starts on the first phrase of the music from 27 seconds in; the 3, 2, 1 comes three beats apart before it,
      and the light arrives just before the 3 */
   (function plan() {
     let st = 0;
     STEPS.slice(0, CORE).forEach((s, i) => {
-      const k = MUSIC.phrase.findIndex(x => x - st >= 27), g = MUSIC.phrase[k], ok = k >= 0 && g - st < 36;
+      const k = MUSIC.phrase.findIndex(x => x - st >= 20), g = MUSIC.phrase[k], ok = k >= 0 && g - st < 36;
       if (i > 0) { s.guide = 0; s.count = null; s.secs = TIMERS[i]; st += s.secs; return; }   // later steps: the timer just keeps moving
       s.guide = ok ? g - st : OPEN;
       const bi = ok ? MUSIC.beats.indexOf(g) : -1;
-      s.count = bi >= 9 ? [MUSIC.beats[bi - 9], MUSIC.beats[bi - 6], MUSIC.beats[bi - 3]].map(x => x - st) : [s.guide - 7.5, s.guide - 5, s.guide - 2.5];
+      s.count = bi >= 6 ? [MUSIC.beats[bi - 6], MUSIC.beats[bi - 4], MUSIC.beats[bi - 2]].map(x => x - st) : [s.guide - 4.8, s.guide - 3.2, s.guide - 1.6];
       s.secs = s.guide + TIMERS[i]; st += s.secs;
     });
+    STEPS[CORE].secs = Math.max(20, SONG_AT - st);   // stay with the music until the song begins
   })();
   const CORE_SECS = STEPS.slice(0, CORE).reduce((a, s) => a + s.secs, 0);
   /* position in beats at time x (fractional), and how far we are past the last beat */
   function beatAt(x) { const L = MUSIC.beats; if (x < L[0]) return null; let lo = 0, hi = L.length - 1;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (L[m] <= x) lo = m; else hi = m - 1; }
     const nx = L[lo + 1] ?? L[lo] + (L[lo] - L[lo - 1]); return { pos: lo + (x - L[lo]) / (nx - L[lo]), since: x - L[lo], bar: MUSIC.down.includes(L[lo]) }; }
-  const BIN = 4, BOUT = 4;   // a breath is two bars: beats 1–2 of the phrase in (half way round), 3–4 out (the rest), then back the other way
+  const BIN = 2, BOUT = 2;   // a breath is two bars: beats 1–2 of the phrase in (half way round), 3–4 out (the rest), then back the other way
   /* one recording plays through everything */
   const FULL = 'taste-of-kumara.mp3';
   const full = FULL ? new Audio(FULL) : null;
@@ -694,7 +697,7 @@ footer a{color:var(--muted)}
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
   /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
-  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - 2.4), s.guide] : [4.5, 11, 17, 20];
+  const beatsOf = s => s.count ? [4.5, 11, Math.max(13, s.count[0] - .8), s.guide] : [4.5, 11, 17, 20];
   /* --ctlh: the controls' whole row; --ctlt: from the top of the buttons to the bottom of the screen (what the full step keeps clear of) */
   const setCtlH = () => { const c = $('console'), tr = document.querySelector('.transport'); c.style.setProperty('--ctlh', $('controls').offsetHeight + 'px'); c.style.setProperty('--ctlt', Math.round(c.getBoundingClientRect().bottom - tr.getBoundingClientRect().top) + 'px'); };
   setCtlH(); addEventListener('resize', setCtlH);
@@ -706,13 +709,14 @@ footer a{color:var(--muted)}
       : [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
     { duration: dur, delay, easing: SOFT, fill: 'backwards' })), held = a => { if (!playing || anyPop()) a.pause(); return a; };
   function beat(panel, n) {
+    const swift = n === 3 && panel.dataset.panel === '1';
     const kids = [...panel.children].flatMap(k => k.classList.contains('foot') ? [...k.children] : [k]), before = new Map(kids.map(k => [k, k.offsetParent ? k.getBoundingClientRect() : null]));
     panel.dataset.beat = n;
     let order = 0;
     kids.forEach(k => { if (!k.offsetParent) return; const was = before.get(k);
-      if (was == null) { arrive(k, 1100 + order++ * 900); return; }
+      if (was == null) { swift ? arrive(k, 100 + order++ * 250, 1300) : arrive(k, 1100 + order++ * 900); return; }
       const now = k.getBoundingClientRect(), dx = was.left - now.left, dy = was.top - now.top;
-      if ((dx || dy) && !reduceMotion) held(k.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 3000, easing: GLIDE })); });
+      if ((dx || dy) && !reduceMotion) held(k.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: swift ? 1300 : 3000, easing: GLIDE })); });
   }
   function openStep(panel) {
     if (panel.dataset.panel === '0') { panel.dataset.beat = 4; return; }
@@ -746,6 +750,7 @@ footer a{color:var(--muted)}
         l.setAttribute('x1', p[0].toFixed(3)); l.setAttribute('y1', p[1].toFixed(3)); l.setAttribute('x2', q[0].toFixed(3)); l.setAttribute('y2', q[1].toFixed(3));
         l.setAttribute('stroke', j < 6 ? '#b9cdf2' : '#6f93d6'); l.setAttribute('stroke-width', (.018 + .01 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.2 + .14 * (z + 1)).toFixed(2)); }); };
   })();
+  const surge = x => { const f = x - Math.floor(x); return Math.floor(x) + .35 * f + .65 * (1 - Math.pow(1 - f, 3)); };   // eases within each beat
   function frame(now) {
     if (playing) { if (full) t = full.currentTime; else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
     if (t >= TOTAL) return end();
@@ -766,7 +771,7 @@ footer a{color:var(--muted)}
     let q = 0, inhale = false;
     let qi = 0, qo = 0, cyc = 0, share = BIN / (BIN + BOUT);
     if (guiding) { const g0 = beatAt(startOf(0) + STEPS[0].guide);
-      const [x, A, Z] = nowB && g0 ? [nowB.pos - g0.pos, BIN, BOUT] : [t - startOf(0) - STEPS[0].guide, IN, OUT];
+      const [x, A, Z] = nowB && g0 ? [surge(nowB.pos - g0.pos), BIN, BOUT] : [t - startOf(0) - STEPS[0].guide, IN, OUT];
       cyc = Math.floor(x / (A + Z)); share = A / (A + Z); const ph = x - cyc * (A + Z); inhale = ph < A;
       qi = inhale ? ph / A : 1; qo = inhale ? 0 : (ph - A) / Z; q = inhale ? qi : 1 - qo; }
     const b = guiding ? .5 - .5 * Math.cos(Math.PI * q) : 0;
