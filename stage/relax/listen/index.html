@@ -23,7 +23,7 @@ h1,h2{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:
 h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 
 /* ================= the console: a full-screen, self-contained player ================= */
-.console{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:var(--deep);display:grid;grid-template-rows:auto auto 1fr auto;padding:max(16px,env(safe-area-inset-top)) clamp(16px,5vw,28px) max(14px,env(safe-area-inset-bottom))}
+.console{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;isolation:isolate;background:var(--deep);display:grid;grid-template-rows:auto auto 1fr auto;padding:max(16px,env(safe-area-inset-top)) clamp(16px,5vw,28px) max(14px,env(safe-area-inset-bottom))}
 .scene{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity 4s ease}
 .scene.on{opacity:1}
 /* intro */
@@ -50,9 +50,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .brand{display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
-.mu{position:relative;display:inline-block}
+.mu{position:relative;display:inline}
 .mu::after{content:"";position:absolute;left:14%;right:14%;top:.08em;height:max(1px,.065em);border-radius:1px;background:currentColor}
-.brand .kw .mu::after{background:#FF9a48;top:.02em}
+.brand .kw .mu{color:#FF8A3D;-webkit-text-fill-color:#FF8A3D;background:none}
+.brand .kw .mu::after{background:#FF8A3D;top:-.02em}
 .kick .mu::after{top:-.18em}
 .brand .by{display:flex;align-items:center;gap:8px;font:italic 400 .82rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
@@ -96,6 +97,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .tri .t-out{transform-origin:50% 58%;transform:scale(calc(.6 + var(--b,.7) * .4));transition:transform .25s linear}
 .tri .bl{inset:16% 0 0 0}
 .merk .bl span,.tri .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.8)}
+.bl{transform:scale(calc(.8 + var(--b,.7) * .24));transition:transform .25s linear}
 .bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
 .bl span{grid-area:1/1;font:italic 400 .95rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity 1.6s ease;text-align:center}
 .bl small{display:block;margin-top:.3em;font:italic 400 .68rem/1 var(--display);opacity:.85}
@@ -292,6 +294,7 @@ dialog a{color:var(--clay);font-size:.95rem}
 .pc-cta{display:flex;justify-content:center;gap:8px;margin:18px 22px 22px;padding:.8rem 1rem;border-radius:999px;background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);font-weight:600;font-size:1rem}
 .pc2 .pc-cta{background:linear-gradient(135deg,#8ff0e4,var(--teal))}
 .done-player .console{display:none}
+body:not(.done-player) .glows,body:not(.done-player) .wrap{display:none}
 .week{margin:6vh 0 0;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:20px 20px 18px;text-align:center}
 .week h2{font-size:1.45rem;margin-bottom:.3rem}
 .week p{color:var(--muted);margin:0 0 14px;font-size:1rem}
