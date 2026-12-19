@@ -92,8 +92,9 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel.on{opacity:1;transform:none;pointer-events:auto;transition:opacity 1s ease .8s,transform 1s ease .8s}   /* the last step settles out after its final breath, then the next arrives */
 /* each step is laid out whole from its first moment: the parts not yet arrived keep their place, unseen, so nothing pushes anything else.
    Until the light arrives, the words sit centred on the screen (lowered by --drop); then they rise once, slowly, into their place */
-.panel>.kick,.panel>h1,.panel>.prompt{translate:0 var(--drop,0px)}
-.panel[data-beat="3"]>.kick,.panel[data-beat="3"]>h1,.panel[data-beat="3"]>.prompt,.panel[data-beat="4"]>.kick,.panel[data-beat="4"]>h1,.panel[data-beat="4"]>.prompt{translate:0 0;transition:translate 2.2s cubic-bezier(.45,0,.2,1)}
+.panel>.kick,.panel>h1,.panel>.prompt{translate:0 var(--drop,0px);transition:translate 2.2s cubic-bezier(.45,0,.2,1)}   /* one glide, retargeted smoothly if a new line comes mid-way */
+.panel[data-beat="3"]>.kick,.panel[data-beat="3"]>h1,.panel[data-beat="3"]>.prompt,.panel[data-beat="4"]>.kick,.panel[data-beat="4"]>h1,.panel[data-beat="4"]>.prompt{translate:0 0}
+.panel.snap>.kick,.panel.snap>h1,.panel.snap>.prompt{transition:none}
 .panel[data-beat]{padding-bottom:calc(var(--ctlt,120px) * .5 + 8px)}
 @media (max-height:640px){.panel[data-beat]{padding-bottom:calc(var(--ctlt,120px) + 14px)}}
 .panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt),.panel[data-beat="3"]>.foot,.panel:not([data-beat="4"]) .foot>.notes-btn{visibility:hidden}
@@ -530,7 +531,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.8</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.9</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -809,15 +810,16 @@ footer a{color:var(--muted)}
     kids.forEach(k => { if (before.get(k) || !seen(k)) return;
       swift ? arrive(k, 250 + order++ * 160, 1800) : quick ? arrive(k, 200, 2000) : arrive(k, 1100 + order++ * 900); });
   }
-  /* how far to lower the words so they sit centred until the light arrives (layout positions, so motion never skews it) */
-  function dropWords(panel) { const k = panel.querySelector('.kick'), pr = panel.querySelector('.prompt'); if (!k || !pr) return;
-    const d = Math.max(0, Math.round(panel.clientHeight / 2 - (k.offsetTop + pr.offsetTop + pr.offsetHeight) / 2)) + 'px';
+  /* how far to lower the words so the lines shown so far sit centred: the step name alone in the middle, and each new line
+     eases the block up, until the light arrives (layout positions, so motion never skews it) */
+  function dropWords(panel) { const k = panel.querySelector('.kick'), last = panel.querySelector(['.kick', 'h1', '.prompt'][Math.min(2, +panel.dataset.beat || 0)]); if (!k || !last) return;
+    const d = Math.max(0, Math.round(panel.clientHeight / 2 - (k.offsetTop + last.offsetTop + last.offsetHeight) / 2)) + 'px';
     if (panel.style.getPropertyValue('--drop') !== d) panel.style.setProperty('--drop', d); }
   function openStep(panel) {
     if (panel.dataset.panel === '0') { panel.dataset.beat = 4; return; }
     if (panel.classList.contains('extra')) { panel.dataset.beat = 4; [...panel.children].forEach((k, j) => arrive(k, 600 + j * 600, 2400)); return; }
     panel.dataset.beat = 0;
-    dropWords(panel);
+    panel.classList.add('snap'); dropWords(panel); panel.offsetHeight; requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.remove('snap')));   // placed at once, glides from then on
     arrive(panel.querySelector('.kick'), 300, 2000);
   }
 
