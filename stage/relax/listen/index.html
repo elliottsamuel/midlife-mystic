@@ -279,6 +279,21 @@ dialog a{color:var(--clay);font-size:.95rem}
 .after h2{text-wrap:balance;font:400 clamp(1.9rem,7vw,2.4rem)/1.1 var(--display);margin:0 0 1.2rem}
 .ask{animation:fade .6s ease both}
 @keyframes fade{from{opacity:0;transform:translateY(-6px)}}
+.enjoy{display:grid;gap:10px;max-width:320px;width:100%;margin:0 auto}
+.enjoy button{padding:.95rem 1.2rem;border-radius:999px;background:var(--card);border:1px solid var(--rule);color:var(--ink);font:400 1.2rem var(--display);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.enjoy button:hover{border-color:var(--clay)}
+.enjoy button.on{background:linear-gradient(135deg,var(--sun),var(--pink));color:var(--bg);border-color:transparent;transform:scale(1.03)}
+.testi{margin-top:14px;text-align:left}
+.testi[hidden],.tname[hidden]{display:none}
+.tcheck,.topts label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;color:var(--ink);font-size:1rem;line-height:1.35}
+.tcheck input,.topts input{flex:none;width:18px;height:18px;margin:.1rem 0 0;accent-color:var(--clay)}
+.tname{margin:14px 0 0 28px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--rule)}
+.tq{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.topts{display:grid;gap:9px;margin-bottom:12px}
+.topts label{color:var(--muted);font-size:.98rem}
+.tname input[type=text]{width:100%;box-sizing:border-box;background:rgba(8,5,10,.4);border:1px solid var(--rule);border-radius:12px;color:var(--ink);font:300 1.02rem var(--body);padding:.7rem .9rem;outline:none}
+.tname input[type=text]:focus{border-color:var(--clay)}
+.tname input[type=text][hidden]{display:none}
 .feels{display:flex;justify-content:center;gap:10px}
 .feels button{width:56px;height:56px;border-radius:50%;background:var(--card);border:1px solid var(--rule);color:var(--ink);font:400 1.4rem var(--display);cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
 .feels button:hover{border-color:var(--clay)}
@@ -454,16 +469,30 @@ footer a{color:var(--muted)}
 <div class="wrap">
   <section class="after" id="after" hidden>
     <div class="ask" id="askFeel">
-      <h2>How much did this <em>help?</em></h2>
-      <div class="feels" role="group" aria-label="1 means I feel worse, 5 means it helped a lot">
-        <button>1</button><button>2</button><button>3</button><button>4</button><button>5</button>
+      <h2>Did you enjoy your <em>experience?</em></h2>
+      <div class="enjoy" role="group" aria-label="Did you enjoy your experience?">
+        <button type="button" data-v="loved">I loved it</button>
+        <button type="button" data-v="ok">It was OK</button>
+        <button type="button" data-v="not">I didn’t enjoy it</button>
       </div>
-      <div class="ends" aria-hidden="true"><span>I feel worse</span><span>Helped a lot</span></div>
     </div>
     <form class="ask" id="askShare" hidden>
       <h2 id="replyHead"></h2>
       <p class="reply" id="reply"></p>
       <textarea id="reflection" rows="4" maxlength="4000" placeholder="Write anything…" aria-label="Your reflection"></textarea>
+      <div class="testi" id="testi" hidden>
+        <label class="tcheck"><input type="checkbox" id="tOk"> <span>You can share what I wrote as a testimonial</span></label>
+        <div class="tname" id="tName" hidden>
+          <p class="tq">How would you like to be named?</p>
+          <div class="topts" role="radiogroup" aria-label="How would you like to be named?">
+            <label><input type="radio" name="tid" value="full" checked> <span>Full name</span></label>
+            <label><input type="radio" name="tid" value="initial"> <span>First name and last initial</span></label>
+            <label><input type="radio" name="tid" value="first"> <span>First name only</span></label>
+            <label><input type="radio" name="tid" value="anon"> <span>Anonymous</span></label>
+          </div>
+          <input type="text" id="tWho" maxlength="80" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        </div>
+      </div>
       <div class="btnrow"><button class="skip" type="button" id="skipShare">Skip</button><button class="send" type="submit">Send</button></div>
     </form>
     <div class="ask" id="thanks" hidden>
@@ -876,35 +905,49 @@ footer a{color:var(--muted)}
   const visit = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 36);
   let feeling = 0;
   const REPLIES = {
-    1: ['Thank you for being <em>honest.</em>', 'Some days, slowing down stirs things up.<br>Anything else to share?'],
-    2: ['Thank you for telling <em>me.</em>', 'Sometimes it takes a few tries to let go.<br>Anything else to share?'],
-    3: ['A small shift still <em>counts.</em>', 'It often deepens with practice.<br>Anything else to share?'],
-    4: ['That calm is yours to <em>keep.</em>', 'Anything else to share?'],
-    5: ['<em>Beautiful.</em>', 'Anything else to share?'] };
+    loved: ['That makes me so <em>happy.</em>', 'What did you love about it?', 'What stood out for you…'],
+    ok: ['Thank you for <em>trying it.</em>', 'What would have made it better?', 'It would have been better if…'],
+    not: ['Thank you for being <em>honest.</em>', 'What didn’t work for you?<br>It helps me make it better.', 'What didn’t work was…'] };
   const save = row => stage ? null : fetch(SB, { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
     body: JSON.stringify({ visit, listens: load().length, ...row }) }).catch(() => {});
   const show = id => {
     ['askFeel', 'askShare', 'thanks'].forEach(x => { $(x).hidden = x !== id; $(x).classList.remove('leaving'); });
-    const high = feeling >= 3, progs = id !== 'askFeel' && high;
-    if ($('programs').hidden && progs) track('programs_shown', { rating: feeling });
+    const high = feeling !== 'not', progs = id !== 'askFeel' && high;
+    if ($('programs').hidden && progs) track('programs_shown', { answer: feeling });
     $('programs').hidden = !progs; $('thanksLow').hidden = high;
   };
   function finish(skipped) {
     $('askShare').classList.add('leaving');
     setTimeout(() => { $('thanksHead').innerHTML = skipped ? 'Thank <em>you.</em>' : 'Thank you for <em>sharing.</em>'; show('thanks'); }, 300);
   }
-  document.querySelectorAll('.prog-card').forEach(a => a.addEventListener('click', () => track('program_clicked', { program: a.dataset.prog, rating: feeling })));
+  document.querySelectorAll('.prog-card').forEach(a => a.addEventListener('click', () => track('program_clicked', { program: a.dataset.prog, answer: feeling })));
   function showAfter() { document.body.classList.add('done-player'); $('after').hidden = false; show(feeling ? 'thanks' : 'askFeel'); scrollTo(0, 0); }
-  document.querySelectorAll('.feels button').forEach(b => b.addEventListener('click', () => {
-    feeling = +b.textContent; b.classList.add('on'); track('meditation_rating', { rating: feeling }); save({ rating: feeling });
-    $('replyHead').innerHTML = REPLIES[feeling][0]; $('reply').innerHTML = REPLIES[feeling][1];
+  document.querySelectorAll('.enjoy button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.enjoy button').forEach(x => x.classList.toggle('on', x === b));
+    feeling = b.dataset.v; track('meditation_enjoyed', { answer: feeling }); save({ feeling });
+    const [head, ask, ph] = REPLIES[feeling];
+    $('replyHead').innerHTML = head; $('reply').innerHTML = ask; $('reflection').placeholder = ph;
+    $('testi').hidden = feeling !== 'loved';   // only those who loved it are asked about a testimonial
     setTimeout(() => { show('askShare'); $('reflection').focus({ preventScroll: true }); }, 350);
   }));
+  /* the testimonial: permission first, then how they'd like to be named */
+  $('tOk').addEventListener('change', () => { $('tName').hidden = !$('tOk').checked; if ($('tOk').checked) track('testimonial_opted_in'); });
+  document.querySelectorAll('input[name=tid]').forEach(r => r.addEventListener('change', () => { $('tWho').hidden = r.value === 'anon' && r.checked; }));
+  function testimonialName() {
+    const how = document.querySelector('input[name=tid]:checked').value, who = $('tWho').value.trim().replace(/\s+/g, ' ');
+    if (how === 'anon') return 'Anonymous';
+    if (!who) return null;
+    const parts = who.split(' ');
+    return how === 'first' ? parts[0] : how === 'initial' ? parts[0] + (parts.length > 1 ? ' ' + parts[parts.length - 1][0].toUpperCase() + '.' : '') : who;
+  }
   $('askShare').addEventListener('submit', e => {
     e.preventDefault(); const text = $('reflection').value.trim(); if (!text) return $('reflection').focus();
-    track('meditation_reflection_sent', { rating: feeling, length: text.length }); save({ rating: feeling || null, reflection: text }); finish(false);
+    const ok = feeling === 'loved' && $('tOk').checked, name = ok ? testimonialName() : null;
+    if (ok && !name) return $('tWho').focus();
+    track('meditation_reflection_sent', { answer: feeling, length: text.length, testimonial: ok });
+    save({ feeling, reflection: text, testimonial_ok: ok, testimonial_name: name }); finish(false);
   });
-  $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { rating: feeling }); finish(true); });
+  $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { answer: feeling }); finish(true); });
   $('again').addEventListener('click', () => {
     document.body.classList.remove('done-player'); $('after').hidden = true; finished = false; t = 0; if (full) full.currentTime = 0; step = -2; marks.clear();
     showStep(-1); document.querySelectorAll('.rail i').forEach(i => i.style.setProperty('--p', '0%')); $('console').classList.remove('is-paused');
