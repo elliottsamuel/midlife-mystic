@@ -62,6 +62,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .stage{position:relative;display:grid;place-items:center;text-align:center;min-height:0}
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6vh;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1){display:none}
 .panel .left{margin:1.3rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
@@ -161,7 +162,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .vol::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);margin-top:-5.5px}
 .vol::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--ink)}
 .ch:not(.on) .vol{opacity:.35}
-.paused-note{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);opacity:0;transition:opacity .4s}
+.paused-note{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .4s;margin-bottom:-4px}
 .is-paused .paused-note{opacity:1}
 
 /* the Kumara modal */
@@ -274,7 +275,6 @@ footer a{color:var(--muted)}
   <div class="rail" id="rail" aria-hidden="true"></div>
 
   <div class="stage" id="stage">
-    <span class="paused-note" aria-hidden="true">Paused</span>
     <div class="panel p0 on" data-panel="0">
       <h1>5 minutes to<br><em style="color:var(--clay)">reconnect.</em></h1>
       <p class="prompt">Find a comfortable seat.<br>Put on some headphones.</p>
@@ -309,6 +309,7 @@ footer a{color:var(--muted)}
   </div>
 
   <div class="controls" id="controls">
+    <span class="paused-note" aria-hidden="true">Paused</span>
     <div class="transport">
       <button class="tbtn ctl" id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 6.2v11.6a.8.8 0 0 1-1.25.66L10 12.66a.8.8 0 0 1 0-1.32l8.75-5.8A.8.8 0 0 1 20 6.2z"/></svg></button>
       <button class="play" id="play" type="button" aria-label="Play">
@@ -506,12 +507,33 @@ footer a{color:var(--muted)}
   /* 0 at the bottom of an exhale, 1 at the top of an inhale */
   const breathAt = x => { const p = x % (IN + OUT); return p < IN ? .5 - .5 * Math.cos(Math.PI * p / IN) : .5 + .5 * Math.cos(Math.PI * (p - IN) / OUT); };
 
+  /* the opening of a step: the name alone, then the question beneath it, then the rest; what's already
+     there glides up to make room (measured before and after, then animated between) */
+  let beatTimers = [];
+  function beat(panel, n) {
+    const kids = [...panel.children], before = new Map(kids.map(k => [k, k.offsetParent ? k.getBoundingClientRect().top : null]));
+    panel.dataset.beat = n;
+    if (reduceMotion) return;
+    kids.forEach(k => { if (!k.offsetParent) return; const was = before.get(k), dy = was == null ? null : was - k.getBoundingClientRect().top;
+      if (dy == null) k.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: 350, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+      else if (dy) k.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 1200, easing: 'cubic-bezier(.22,1,.36,1)' }); });
+  }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function openStep(panel) {
+    beatTimers.forEach(clearTimeout); beatTimers = [];
+    if (panel.dataset.panel === '0') { panel.dataset.beat = 2; return; }
+    panel.dataset.beat = 0;
+    if (!reduceMotion) panel.querySelector('.kick').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 1200, easing: 'ease-out' });
+    beatTimers.push(setTimeout(() => beat(panel, 1), 2200 / SPEED));
+    beatTimers.push(setTimeout(() => beat(panel, 2), 7200 / SPEED));
+  }
+
   function showStep(i) {
     if (i === step) return; const prev = step; step = i;
     const s = STEPS[i], con = $('console');
     con.style.setProperty('--c', s ? s.c : 'var(--clay)');
     document.querySelectorAll('.scene').forEach(el => el.classList.toggle('on', +el.dataset.scene === (i < 0 ? 0 : i + 1)));
-    document.querySelectorAll('.panel').forEach(el => el.classList.toggle('on', +el.dataset.panel === (i < 0 ? 0 : i + 1)));
+    document.querySelectorAll('.panel').forEach(el => { const on = +el.dataset.panel === (i < 0 ? 0 : i + 1); el.classList.toggle('on', on); if (on) openStep(el); });
     con.classList.toggle('intro', i < 0);
     if (synth) synth.pads.forEach((g, j) => g.gain.setTargetAtTime(j === i ? 1 : 0, ctx.currentTime, 1.6));
     Object.entries(files).forEach(([key, a]) => { if (+key.split(':')[0] !== i) a.pause(); });
