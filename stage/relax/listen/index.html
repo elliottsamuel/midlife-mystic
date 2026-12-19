@@ -50,10 +50,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .brand{display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
-.mu{position:relative;display:inline}
+.mu{position:relative;display:inline-block;line-height:1}
 .mu::after{content:"";position:absolute;left:14%;right:14%;top:.08em;height:max(1px,.065em);border-radius:1px;background:currentColor}
 .brand .kw .mu{color:#FF8A3D;-webkit-text-fill-color:#FF8A3D;background:none}
-.brand .kw .mu::after{background:#FF8A3D;top:-.02em}
+.brand .kw .mu::after{background:#FF8A3D;top:.2em}
 .kick .mu::after{top:-.18em}
 .brand .by{display:flex;align-items:center;gap:8px;font:italic 400 .82rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
