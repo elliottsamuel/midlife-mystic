@@ -66,7 +66,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .stage{position:relative;display:grid;place-items:center;text-align:center;min-height:0}
 .panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:6vh;opacity:0;transform:translateY(10px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
-.panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1){display:none}
+.panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt){display:none}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
 .panel .left{margin:1.3rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
@@ -75,7 +75,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .prompt{margin:.9rem auto 0;max-width:20em;text-wrap:balance;color:var(--muted);font-size:1.1rem;line-height:1.45}
 .count{margin-top:1.1rem;font:300 1rem var(--body);color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 /* the breathing light */
-.orb{position:relative;width:min(150px,36vw);aspect-ratio:1;margin:0 auto 1.6rem}
+.orb{position:relative;width:min(130px,32vw);aspect-ratio:1;margin:1.8rem auto .2rem}
 .orb i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--b,.7));transition:transform .25s linear}
 .orb .core{background:radial-gradient(circle at 40% 36%,#fff6d6,var(--c) 45%,transparent 72%);filter:blur(2px)}
 .orb .halo{inset:-30%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 65%);opacity:.8}
@@ -83,24 +83,53 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* step 1: a four-point star inside the light */
 .p1 .orb .star{inset:18%;background:conic-gradient(from 45deg,transparent 0 10%,#fff4 12% 13%,transparent 15% 35%,#fff4 37% 38%,transparent 40% 60%,#fff4 62% 63%,transparent 65% 85%,#fff4 87% 88%,transparent 90%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite}
 /* step 2: two lights, now and then, drawing together */
-.twin{position:relative;width:min(220px,56vw);height:min(150px,36vw);margin:0 auto 1.6rem}
+.twin{position:relative;width:min(220px,56vw);height:min(150px,36vw);margin:1.8rem auto .2rem}
 .twin i{position:absolute;top:50%;width:min(110px,27vw);aspect-ratio:1;margin-top:calc(min(110px,27vw) / -2);border-radius:50%;mix-blend-mode:screen;transform:scale(var(--b,.7));transition:transform .25s linear,left .8s linear}
 .twin .you{left:calc(var(--m,0) * 25%);background:radial-gradient(circle at 40% 36%,#e8e2ff,var(--lav) 45%,transparent 72%)}
 .twin .them{left:calc(50% - var(--m,0) * 25% + 0%);background:radial-gradient(circle at 40% 36%,#d9fff9,var(--teal) 45%,transparent 72%)}
 /* step 3: ripples on the water */
-.ripples{position:relative;width:min(220px,56vw);height:min(120px,30vw);margin:0 auto 1.4rem}
+.ripples{position:relative;width:min(220px,56vw);height:min(120px,30vw);margin:1.8rem auto .2rem}
 .ripples i{position:absolute;left:50%;top:50%;width:100%;height:36%;margin:-18% 0 0 -50%;border-radius:50%;border:1.5px solid rgba(255,230,200,.55);transform:scale(var(--b,.7));opacity:calc(1.4 - var(--b,.7))}
 .ripples i:nth-child(2){transform:scale(calc(var(--b,.7) * .66))}
 .ripples i:nth-child(3){transform:scale(calc(var(--b,.7) * .33));border-color:rgba(255,230,200,.85)}
-.p3 .kick,.p3 h1,.p3 .prompt,.p3 .left,.p3 .wish{text-shadow:0 1px 14px rgba(6,10,24,.85),0 0 2px rgba(6,10,24,.6)}
+.p3 .kick,.p3 h1,.p3 .prompt,.p3 .left{text-shadow:0 1px 14px rgba(6,10,24,.85),0 0 2px rgba(6,10,24,.6)}
 .p3 .kick{color:#7fe8dc}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
-.wish{margin:.9rem auto 0;max-width:20em;font:italic 300 1rem/1.4 var(--display);color:var(--c);opacity:.9}
-.wish[hidden]{display:none}
-.write{margin-top:1.1rem}
-.write button{background:none;border:0;border-bottom:1px solid rgba(244,237,227,.25);padding:2px 0;color:var(--muted);font-size:.95rem;cursor:pointer}
-.write input{width:min(320px,80vw);font:300 1.05rem var(--body);color:var(--ink);background:rgba(14,10,18,.5);border:1px solid rgba(244,237,227,.22);border-radius:999px;padding:.7rem 1.1rem;text-align:center;outline:none;backdrop-filter:blur(8px)}
-.write input:focus{border-color:var(--c)}
+.notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.1rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
+.notes-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
+.notes-btn svg{width:15px;height:15px}
+.notes-btn i{display:none;position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.notes-btn.has i{display:block}
+
+/* Notes: a glass sheet from the bottom, one page per step, with the week on top and earlier days below */
+.sheet{position:fixed;left:50%;bottom:0;z-index:20;width:min(460px,100vw);max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:left;border-radius:14px 14px 0 0;
+  background:linear-gradient(165deg,rgba(40,28,44,.78),rgba(18,12,22,.9));border:1px solid rgba(255,255,255,.18);border-bottom:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -24px 60px -10px rgba(0,0,0,.7);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+  transform:translate(-50%,105%);transition:transform .55s cubic-bezier(.22,1,.36,1);visibility:hidden}
+.sheet.open{transform:translate(-50%,0);visibility:visible}
+.sheet .sx{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.15rem;cursor:pointer}
+.sheet h2{margin:0 0 .15rem;font:400 1.6rem/1.1 var(--display)}
+.sheet .sub{margin:0 0 1rem;color:var(--soft);font-size:.9rem}
+.sheet .days{justify-content:flex-start;gap:9px;margin-bottom:1.3rem}
+.sheet .days i{width:24px;height:24px}
+.stabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1.1rem}
+.stabs button{padding:.55em .4em;border-radius:8px;border:1px solid rgba(244,237,227,.14);background:rgba(244,237,227,.04);color:var(--soft);font-size:.82rem;letter-spacing:.04em;cursor:pointer}
+.stabs button[aria-selected="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--tc) 60%,transparent);background:color-mix(in srgb,var(--tc) 14%,transparent)}
+.npage h3{margin:0 0 .9rem;font:400 1.5rem/1.15 var(--display)}
+.npage h3 em{color:var(--tc)}
+.npage .lab{margin:0 0 .5rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1rem}
+.chips button{padding:.42em .85em;border-radius:999px;border:1px solid rgba(244,237,227,.18);background:none;color:var(--muted);font-size:.9rem;cursor:pointer;transition:all .2s}
+.chips button[aria-pressed="true"]{color:var(--deep);background:var(--tc);border-color:transparent}
+.npage textarea{display:block;width:100%;min-height:96px;resize:vertical;padding:.8rem .9rem;border-radius:10px;border:1px solid rgba(244,237,227,.18);background:rgba(8,5,10,.45);color:var(--ink);font:300 1.05rem/1.45 var(--body);outline:none}
+.npage textarea:focus{border-color:color-mix(in srgb,var(--tc) 70%,transparent)}
+.saved{margin:.5rem 0 0;font-size:.8rem;color:var(--soft)}
+.earlier{margin-top:1.6rem;border-top:1px solid rgba(244,237,227,.1);padding-top:1.1rem}
+.earlier h4{margin:0 0 .7rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.eday{margin-bottom:1rem}
+.eday b{display:block;font:italic 400 1.05rem var(--display);color:var(--ink);margin-bottom:.3rem}
+.eday p{margin:0 0 .25rem;color:var(--muted);font-size:.92rem;line-height:1.4}
+.eday p span{color:var(--tc);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
 /* intro */
 .p0 h1{font-size:clamp(2.5rem,10vw,3.4rem)}
 .done-msg h1 em{color:var(--clay)}
@@ -258,7 +287,7 @@ section.more h2{font-size:1.8rem;line-height:1.12;margin-bottom:1rem}
 .next a{color:var(--clay)}
 footer{text-align:center;color:var(--soft);font-size:.88rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
-@media (max-height:700px){.orb{width:min(110px,30vw);margin-bottom:1rem}.twin{height:110px;margin-bottom:1rem}.ripples{height:90px;margin-bottom:1rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+@media (max-height:700px){.orb{width:min(100px,28vw);margin-top:1.2rem}.twin{height:100px;margin-top:1.2rem}.ripples{height:80px;margin-top:1.2rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
 @media (prefers-reduced-motion:reduce){.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
 </style>
 </head>
@@ -283,30 +312,30 @@ footer a{color:var(--muted)}
       <p class="prompt">Find a comfortable seat.<br>Put on some headphones.</p>
     </div>
     <div class="panel p1" data-panel="1">
-      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i></div>
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
       <p class="prompt">As you breathe deeply, bring to mind your deepest desires.</p>
+      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i></div>
       <p class="left" aria-label="Time left in this step"></p>
-      <div class="write" id="write"><button type="button" id="writeBtn">Write it down (optional)</button></div>
+      <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
       <p class="breath" aria-hidden="true"></p>
     </div>
     <div class="panel p2" data-panel="2">
-      <div class="twin" aria-hidden="true"><i class="you"></i><i class="them"></i></div>
       <p class="kick">Step 2 · Remember who you are</p>
       <h1>Who are <em>you?</em></h1>
       <p class="prompt">You already know the version of you who gets what you want, because you’ve been them many times before. How do they think, feel, and see the world?</p>
+      <div class="twin" aria-hidden="true"><i class="you"></i><i class="them"></i></div>
       <p class="left" aria-label="Time left in this step"></p>
-      <p class="wish" hidden></p>
+      <button class="notes-btn" type="button" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
       <p class="breath" aria-hidden="true"></p>
     </div>
     <div class="panel p3" data-panel="3">
-      <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="kick">Step 3 · Feel The Lake</p>
       <h1>Feel <em>The Lake</em></h1>
       <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
+      <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
       <p class="left" aria-label="Time left in this step"></p>
-      <p class="wish" hidden></p>
+      <button class="notes-btn" type="button" data-step="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
       <p class="breath" aria-hidden="true"></p>
     </div>
   </div>
@@ -339,6 +368,17 @@ footer a{color:var(--muted)}
 </main>
 
 
+
+<div class="sheet" id="notes" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+  <button class="sx" type="button" id="notesClose" aria-label="Close">×</button>
+  <h2 id="nTitle">Notes</h2>
+  <p class="sub" id="nSub"></p>
+  <div class="days" id="nDays" aria-label="This week"></div>
+  <div class="stabs" role="tablist" id="nTabs"></div>
+  <div class="npage" id="nPage"></div>
+  <p class="saved">Saved on this device.</p>
+  <div class="earlier" id="nEarlier" hidden><h4>Earlier</h4><div id="nList"></div></div>
+</div>
 
 <!-- ================= below the console ================= -->
 <div class="glows" aria-hidden="true"></div>
@@ -524,11 +564,12 @@ footer a{color:var(--muted)}
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function openStep(panel) {
     beatTimers.forEach(clearTimeout); beatTimers = [];
-    if (panel.dataset.panel === '0') { panel.dataset.beat = 2; return; }
+    if (panel.dataset.panel === '0') { panel.dataset.beat = 3; return; }
     panel.dataset.beat = 0;
     if (!reduceMotion) panel.querySelector('.kick').animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 1200, easing: 'ease-out' });
     beatTimers.push(setTimeout(() => beat(panel, 1), 2200 / SPEED));
-    beatTimers.push(setTimeout(() => beat(panel, 2), 7200 / SPEED));
+    beatTimers.push(setTimeout(() => beat(panel, 2), 6600 / SPEED));
+    beatTimers.push(setTimeout(() => beat(panel, 3), 11400 / SPEED));
   }
 
   function showStep(i) {
@@ -541,8 +582,6 @@ footer a{color:var(--muted)}
     if (synth) synth.pads.forEach((g, j) => g.gain.setTargetAtTime(j === i ? 1 : 0, ctx.currentTime, 1.6));
     Object.entries(files).forEach(([key, a]) => { if (+key.split(':')[0] !== i) a.pause(); });
     if (prev >= 0 && i > prev) chime();
-    const wish = sessionStorage.getItem('mm-relax-wish') || '';
-    document.querySelectorAll('.wish').forEach(w => { w.textContent = wish; w.hidden = !wish; });
     if (i >= 0) track('meditation_step', { step: i + 1 });
   }
 
@@ -602,14 +641,6 @@ footer a{color:var(--muted)}
     const c = CH.find(x => x.k === r.dataset.k); c.v = r.value / 100; r.style.setProperty('--v', r.value + '%'); if (!c.on) { c.on = true; r.closest('.ch').classList.add('on'); } saveMix(); if (playing) setLevels(.15); });
   addEventListener('keydown', e => { if (e.code === 'Space' && e.target === document.body) { e.preventDefault(); $('play').click(); } });
 
-  /* the optional line for what you want: kept on this device only, never sent anywhere */
-  $('writeBtn').addEventListener('click', () => {
-    $('write').innerHTML = `<input id="wishIn" type="text" maxlength="120" placeholder="I want…" aria-label="Something you want" value="">`;
-    const inp = $('wishIn'); inp.value = sessionStorage.getItem('mm-relax-wish') || ''; inp.focus();
-    inp.addEventListener('input', () => sessionStorage.setItem('mm-relax-wish', inp.value.trim()));
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
-    track('meditation_wish_opened');
-  });
 
   /* two small glass popovers above the controls: Kumara (eye, left) and Sound (right); one at a time */
   const POPS = { kumara: $('kumaraBtn'), soundPop: $('soundBtn') };
@@ -638,14 +669,55 @@ footer a{color:var(--muted)}
   addEventListener('keydown', e => { if (e.key === 'Escape') Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   $('kumaraMore').addEventListener('click', () => track('kumara_learn_more'));
 
+  /* ---------- notes: kept on this device only for now, never sent anywhere ---------- */
+  const NKEY = 'mm-relax-notes';
+  const NQ = [
+    { q: 'What do <em>you want?</em>', lab: 'Where is it showing up?', chips: ['Love', 'Money', 'Health', 'Work', 'Home', 'Purpose', 'Fun'], ph: 'I want…' },
+    { q: 'Who are <em>you?</em>', lab: 'How do they feel?', chips: ['Calm', 'Confident', 'Free', 'Playful', 'Certain', 'Loving', 'Bold'], ph: 'The version of me who has it…' },
+    { q: 'Feel <em>The Lake</em>', lab: 'What does it feel like?', chips: ['Peace', 'Joy', 'Love', 'Freedom', 'Safety', 'Aliveness', 'Gratitude'], ph: 'Right now I feel…' } ];
+  const nLoad = () => { try { return JSON.parse(localStorage.getItem(NKEY) || '{}'); } catch (e) { return {}; } };
+  const nSave = all => { try { localStorage.setItem(NKEY, JSON.stringify(all)); } catch (e) {} };
+  const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const stepColor = i => i === 2 ? '#7fe8dc' : STEPS[i].c;
+  let nStep = 0;
+  function today() { const all = nLoad(), k = ymd(new Date()); return [all, k, all[k] || {}]; }
+  function noteDots() { const [, , d] = today(); document.querySelectorAll('.notes-btn').forEach(b => { const e = d[b.dataset.step]; b.classList.toggle('has', !!(e && (e.text || (e.tags || []).length))); }); }
+  function drawNotes() {
+    const [all, k, d] = today(), e = d[nStep] || { tags: [], text: '' }, Q = NQ[nStep];
+    $('notes').style.setProperty('--tc', stepColor(nStep));
+    $('nTabs').innerHTML = STEPS.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === nStep}" style="--tc:${stepColor(i)}">Step ${i + 1}</button>`).join('');
+    $('nPage').innerHTML = `<h3>${Q.q}</h3><p class="lab">${Q.lab}</p><div class="chips">${Q.chips.map(c => `<button type="button" aria-pressed="${(e.tags || []).includes(c)}">${c}</button>`).join('')}</div>
+      <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(e.text || '')}</textarea>`;
+    const n = load().length; $('nSub').textContent = n ? `${n} ${n === 1 ? 'day' : 'days'} so far. Here’s this week.` : 'Your first day. Here’s this week.';
+    drawDays($('nDays'));
+    const past = Object.keys(all).filter(x => x !== k).sort().reverse().slice(0, 14);
+    $('nEarlier').hidden = !past.length;
+    $('nList').innerHTML = past.map(day => { const dd = all[day], dt = new Date(day + 'T12:00');
+      const rows = [0, 1, 2].map(i => { const x = dd[i]; if (!x || !(x.text || (x.tags || []).length)) return '';
+        return `<p style="--tc:${stepColor(i)}"><span>Step ${i + 1}</span>${esc([(x.tags || []).join(', '), x.text].filter(Boolean).join(' · '))}</p>`; }).join('');
+      return rows ? `<div class="eday"><b>${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</b>${rows}</div>` : ''; }).join('');
+  }
+  function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
+  function openNotes(i) { nStep = i; drawNotes(); $('notes').classList.add('open'); track('meditation_notes_opened', { step: i + 1 }); }
+  function closeNotes() { $('notes').classList.remove('open'); }
+  document.querySelectorAll('.notes-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openNotes(+b.dataset.step); }));
+  $('notesClose').addEventListener('click', closeNotes);
+  $('nTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { nStep = +b.dataset.i; drawNotes(); } });
+  $('nPage').addEventListener('click', e => { const b = e.target.closest('.chips button'); if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+    nPut(x => { x.tags = (x.tags || []).filter(t => t !== b.textContent); if (on) x.tags.push(b.textContent); }); });
+  $('nPage').addEventListener('input', e => { if (e.target.id === 'nText') nPut(x => { x.text = e.target.value; }); });
+  document.addEventListener('click', e => { if ($('notes').classList.contains('open') && !e.target.closest('#notes, .notes-btn')) closeNotes(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeNotes(); });
+
   /* ---------- the week ---------- */
   const KEY = 'mm-relax-days', ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; } };
-  function drawWeek() {
+  function drawWeek() { drawDays($('days')); $('doneNote').classList.toggle('on', load().includes(ymd(new Date()))); }
+  function drawDays(el) {
     const done = new Set(load()), now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
-    $('days').innerHTML = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const k = ymd(d);
+    el.innerHTML = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const k = ymd(d);
       return `<span class="${done.has(k) ? 'done' : ''} ${k === ymd(now) ? 'today' : ''}"><i></i>${'MTWTFSS'[i]}</span>`; }).join('');
-    $('doneNote').classList.toggle('on', done.has(ymd(now)));
   }
   let counted = false;
   function markToday() {
@@ -656,7 +728,7 @@ footer a{color:var(--muted)}
   }
   const marks = new Set();
   function markProgress(p) { [25, 50, 75].forEach(m => { if (p * 100 >= m && !marks.has(m)) { marks.add(m); track('meditation_progress', { percent: m }); } }); if (p >= .9) markToday(); }
-  drawWeek();
+  drawWeek(); noteDots();
 
   /* ---------- the end: the rating, as before ---------- */
   function end() {
