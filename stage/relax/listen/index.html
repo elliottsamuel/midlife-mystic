@@ -517,10 +517,10 @@ footer a{color:var(--muted)}
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
-      <p class="kt" id="fTitle">You’ve done 3 of <em>5 steps</em></p>
-      <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
-      <p>K<span class="mu">u</span>m is the first 3 steps of <b>Kumara</b>, a simple 5-step process for attracting more of what you want into your life. Ready for the other two?</p>
-      <a class="kcta" href="https://whatiskumara.com" target="_blank" rel="noopener" id="fiveMore">Learn more ›</a>
+      <p class="kt" id="fTitle">The <em>Mystic Method</em></p>
+      <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li class="in">4</li><li class="in">5</li></ol>
+      <p>A 5-day mini course. One step a day for five days. Bring one thing you’re working through, and find the way forward that’s been waiting for you.</p>
+      <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Learn more ›</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap for controls</p>
   </div>
@@ -915,7 +915,7 @@ footer a{color:var(--muted)}
       el.style.setProperty('--pr', Math.max(8, r.right - (b.left + b.width / 2) - 9) + 'px');
       requestAnimationFrame(() => el.classList.add('open'));
       clearTimeout(hideTimer); $('console').classList.add('show-ctl');
-      track(id === 'kumara' ? 'kumara_clicked' : id === 'fivePop' ? 'five_steps_opened' : 'meditation_sound_opened');
+      track(id === 'kumara' ? 'kumara_clicked' : id === 'fivePop' ? 'mystic_method_opened' : 'meditation_sound_opened');
     } else {
       el.classList.remove('open'); setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 400);
       if (playing) showCtl();
@@ -925,7 +925,7 @@ footer a{color:var(--muted)}
   $('kumaraClose').addEventListener('click', e => { e.stopPropagation(); pop('kumara', false); });
   $('soundClose').addEventListener('click', e => { e.stopPropagation(); pop('soundPop', false); });
   $('fiveClose').addEventListener('click', e => { e.stopPropagation(); pop('fivePop', false); });
-  $('fiveMore').addEventListener('click', () => track('five_steps_learn_more'));
+  $('fiveMore').addEventListener('click', () => track('mystic_method_learn_more'));
   document.addEventListener('click', e => { if (!e.target.closest('.kpop')) Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   addEventListener('keydown', e => { if (e.key === 'Escape') Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   $('kumaraMore').addEventListener('click', () => track('kumara_learn_more'));
@@ -1013,7 +1013,7 @@ footer a{color:var(--muted)}
   function enterFinal() {   // step 3 is done: the last frame, one bar at the top for the song, start over and the 5 steps below
     if (atSongs) return; atSongs = true;
     $('console').classList.add('final'); $('rail').classList.add('one'); songTo(0);
-    $('prev').setAttribute('aria-label', 'Start over'); $('next').setAttribute('aria-label', 'The 5 steps');
+    $('prev').setAttribute('aria-label', 'Start over'); $('next').setAttribute('aria-label', 'The Mystic Method');
     if (POPS && $('soundPop').classList.contains('open')) pop('soundPop', false);
     markToday(); track('songs_offered');
   }
