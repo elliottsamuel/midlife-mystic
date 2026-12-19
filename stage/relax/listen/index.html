@@ -586,8 +586,8 @@ footer a{color:var(--muted)}
   /* a menu (i or Sound) is open: the words hold still until it closes */
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
-  const BEATS = [4.5, 11, 18, 28.5];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
-  const COUNT = [19.5, 22.5, 25.5], GUIDE = 28.5;   // the 3, 2, 1 on the light; breathing guidance starts with the timer
+  const BEATS = [4.5, 11, 18, 30];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
+  const COUNT = [21, 24, 27], GUIDE = 30;   // the timer appears on a round number: 1:00, 1:00, 1:30   // the 3, 2, 1 on the light; breathing guidance starts with the timer
   const setCtlH = () => $('console').style.setProperty('--ctlh', $('controls').offsetHeight + 'px');
   setCtlH(); addEventListener('resize', setCtlH);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
