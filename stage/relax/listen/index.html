@@ -184,6 +184,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .eq b:nth-child(2){animation-delay:-.35s!important}.eq b:nth-child(3){animation-delay:-.7s!important}
 @keyframes eq{from{height:25%}to{height:100%}}
 .p4 .songs{margin-top:1.3rem}
+/* with a song playing, the block (title, credit, buttons) eases up to stay centred, the hidden kick's space left above it */
+.panel.p4[data-beat]>*{translate:0 calc(-1 * var(--lift,0px));transition:translate 1.4s cubic-bezier(.45,0,.2,1)}
 #finHead{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}   /* keeps the two-line height it opened with, whatever it says */
 .p4 .prompt{margin-top:.9rem}
 .songs .fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);font:400 1.15rem/1.2 var(--display);text-align:center;transition:border-color .4s,background .4s}   /* the same as the song buttons */
@@ -531,7 +533,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.12</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.13</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -1085,11 +1087,13 @@ footer a{color:var(--muted)}
     $('finHead').style.minHeight = $('finHead').offsetHeight + 'px';
     setTimeout(() => { $('finKick').style.visibility = kick ? '' : 'hidden'; if (kick) $('finKick').innerHTML = kick;
       $('finHead').innerHTML = head; $('finSub').innerHTML = sub;
+      const top = kick ? $('finKick') : $('finHead').firstElementChild || $('finHead');   // the first line you can see
+      $('finKick').closest('.panel').style.setProperty('--lift', Math.max(0, Math.round((top.getBoundingClientRect().top - $('finKick').getBoundingClientRect().top) / 2)) + 'px');
       els.forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.7,.3,1)' }); }); }, 460);
   }
   function songHead(key) { if (headKey === key) return; headKey = key; setHead(null, `<span><em>${SONGS[key].name}</em></span>`, 'by Mystic'); }
   function leaveSongs() {
-    if (headKey) { headKey = null; $('finKick').style.visibility = ''; $('finKick').innerHTML = FIN.kick; $('finHead').innerHTML = FIN.head; $('finSub').innerHTML = FIN.sub; $('finHead').style.minHeight = ''; }
+    if (headKey) { headKey = null; $('finKick').style.visibility = ''; $('finKick').innerHTML = FIN.kick; $('finHead').innerHTML = FIN.head; $('finSub').innerHTML = FIN.sub; $('finHead').style.minHeight = ''; $('finKick').closest('.panel').style.setProperty('--lift', '0px'); }
     if (song) song.pause(); song = null; songKey = null; atSongs = false; cancelAnimationFrame(songRaf);
     $('console').classList.remove('final'); $('rail').classList.remove('one');
     $('prev').setAttribute('aria-label', 'Previous step'); $('next').setAttribute('aria-label', 'Next step');
