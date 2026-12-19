@@ -64,7 +64,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
 .kick .left{color:var(--soft);font-variant-numeric:tabular-nums}
 .kick .left:not(:empty)::before{content:" · "}
-.kick{font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
+.kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
 .panel h1 em{color:var(--c)}
 .prompt{margin:1rem auto 0;max-width:19em;color:var(--muted);font-size:1.1rem;line-height:1.45}
@@ -122,6 +122,19 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .console.show-ctl:not(.intro) .ctl{opacity:1;pointer-events:auto}
 .console.playing:not(.show-ctl) .play{opacity:0;pointer-events:none}
 .console.playing:not(.show-ctl){cursor:none}
+/* Kumara: frosted glass, rising from the link that opens it */
+.kpop{position:absolute;left:50%;bottom:46px;z-index:5;width:min(330px,88vw);padding:18px 44px 18px 20px;text-align:left;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 20px 50px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  transform:translateX(-50%) translateY(8px) scale(.94);transform-origin:50% 100%;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.22,1.2,.36,1)}
+.kpop.open{opacity:1;transform:translateX(-50%)}
+.kpop[hidden]{display:block;visibility:hidden}
+.kpop::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);background:rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.kpop .kt{margin:0 0 .35rem;font:400 1.2rem/1.2 var(--display);color:var(--ink)}
+.kpop p{margin:0;color:rgba(244,237,227,.85);font-size:.98rem;line-height:1.45}
+.kpop a{display:inline-block;margin-top:.7rem;color:var(--clay);font-size:.92rem;text-decoration:none}
+.kpop .kx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer}
+
 /* the sound panel */
 .mixer{display:grid;gap:10px;margin:6px 0 16px;text-align:left}
 .ch{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:10px 14px;border-radius:16px;background:rgba(244,237,227,.04);border:1px solid rgba(244,237,227,.08)}
@@ -253,14 +266,14 @@ footer a{color:var(--muted)}
   <div class="stage" id="stage">
     <span class="paused-note" aria-hidden="true">Paused</span>
     <div class="panel p0 on" data-panel="0">
-      <h1>5 minutes to <em style="color:var(--clay)">relax.</em></h1>
+      <h1>5 minutes to<br><em style="color:var(--clay)">reconnect with yourself.</em></h1>
       <p class="prompt">Find a comfortable seat. Headphones help.</p>
     </div>
     <div class="panel p1" data-panel="1">
       <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i></div>
-      <p class="kick">Step 1 of 3<span class="left"></span></p>
-      <h1>Align with <em>your desire</em></h1>
-      <p class="prompt">Bring to mind something you want.</p>
+      <p class="kick">Step 1 · Align with your desire<span class="left"></span></p>
+      <h1>What do <em>you want?</em></h1>
+      <p class="prompt">In this moment, what is your deepest desire?</p>
       <div class="write" id="write"><button type="button" id="writeBtn">Write it down (optional)</button></div>
       <p class="breath" aria-hidden="true"></p>
     </div>
@@ -291,7 +304,13 @@ footer a{color:var(--muted)}
       </button>
       <button class="tbtn ctl" id="next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 6.2v11.6a.8.8 0 0 0 1.25.66L14 12.66a.8.8 0 0 0 0-1.32L5.25 5.54A.8.8 0 0 0 4 6.2z"/></svg></button>
     </div>
-    <button class="kumara-link" id="kumaraBtn" type="button">What is Kumara?</button>
+    <div class="kpop" id="kumara" role="dialog" aria-modal="false" aria-labelledby="kTitle" hidden>
+      <button class="kx" type="button" id="kumaraClose" aria-label="Close">×</button>
+      <p class="kt" id="kTitle">What is Kumara?</p>
+      <p>Kumara is a simple 5-step process for creating the life you want. This meditation is steps 1 through 3.</p>
+      <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
+    </div>
+    <button class="kumara-link" id="kumaraBtn" type="button" aria-expanded="false" aria-controls="kumara">What is Kumara?</button>
     <p class="tap-hint" id="tapHint">Tap anywhere for controls</p>
   </div>
 </main>
@@ -302,12 +321,6 @@ footer a{color:var(--muted)}
   <div class="row"><button class="close" type="button" id="soundClose">Done</button></div>
 </dialog>
 
-<dialog id="kumara">
-  <h2>What is <em>Kumara?</em></h2>
-  <p>Kumara is a simple 5-step process for creating the life you want. This meditation is steps 1 through 3.</p>
-  <div class="row"><button class="close" type="button" id="kumaraClose">Back to the meditation</button>
-  <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more about Kumara</a></div>
-</dialog>
 
 <!-- ================= below the console ================= -->
 <div class="glows" aria-hidden="true"></div>
@@ -396,8 +409,14 @@ footer a{color:var(--muted)}
     { n: 1, name: 'Align with your desire', short: 'Desire', secs: 90, c: 'var(--sun)', files: { music: null, breath: null, voice: null } },
     { n: 2, name: 'Remember who you are', short: 'Remember', secs: 90, c: 'var(--lav)', files: { music: null, breath: null, voice: null } },
     { n: 3, name: 'Feel the lake', short: 'Lake', secs: 120, c: 'var(--teal)', files: { music: null, breath: null, voice: null } } ];
+  /* For now, the original recording plays through all three steps; the steps stretch to its length. */
+  const FULL = 'meditation.mp3';
+  const full = FULL ? new Audio(FULL) : null;
+  if (full) { full.preload = 'metadata'; full.addEventListener('loadedmetadata', () => fitSteps(full.duration)); }
+  const BASE = STEPS.map(s => s.secs);
+  function fitSteps(d) { if (!d || !isFinite(d)) return; const k = d / BASE.reduce((a, b) => a + b, 0); STEPS.forEach((s, i) => { s.secs = BASE[i] * k; }); TOTAL = d; }
   const LAKE_VIDEO = null;   // e.g. 'lake.mp4': a looping video for step 3
-  const TOTAL = STEPS.reduce((a, s) => a + s.secs, 0);
+  let TOTAL = STEPS.reduce((a, s) => a + s.secs, 0);
   const IN = 4, OUT = 6;     // the breathing pace, in seconds
   const SPEED = Math.max(1, +(new URLSearchParams(location.search).get('speed')) || 1);   // ?speed=10 to preview quickly
 
@@ -407,12 +426,12 @@ footer a{color:var(--muted)}
 
   /* ---------- sound: music, breath and voice, each with its own switch and level ---------- */
   const CH = [
-    { k: 'music', name: 'Music', cc: 'var(--clay)', on: true, v: .6 },
-    { k: 'breath', name: 'Breath', cc: 'var(--teal)', on: true, v: .5 },
-    { k: 'voice', name: 'Voice', cc: 'var(--sun)', on: true, v: .9 } ];
-  const voiceReady = () => STEPS.some(s => s.files.voice);
-  try { const saved = JSON.parse(localStorage.getItem('mm-relax-mix') || 'null'); if (saved) CH.forEach(c => { if (saved[c.k]) Object.assign(c, saved[c.k]); }); } catch (e) {}
-  const saveMix = () => { try { localStorage.setItem('mm-relax-mix', JSON.stringify(Object.fromEntries(CH.map(c => [c.k, { on: c.on, v: c.v }])))); } catch (e) {} };
+    { k: 'voice', name: FULL ? 'Meditation' : 'Voice', cc: 'var(--sun)', on: true, v: .9 },
+    { k: 'music', name: 'Music', cc: 'var(--clay)', on: !FULL, v: .6 },
+    { k: 'breath', name: 'Breath', cc: 'var(--teal)', on: !FULL, v: .5 } ];
+  const voiceReady = () => !!FULL || STEPS.some(s => s.files.voice);
+  try { const saved = JSON.parse(localStorage.getItem('mm-relax-mix2') || 'null'); if (saved) CH.forEach(c => { if (saved[c.k]) Object.assign(c, saved[c.k]); }); } catch (e) {}
+  const saveMix = () => { try { localStorage.setItem('mm-relax-mix2', JSON.stringify(Object.fromEntries(CH.map(c => [c.k, { on: c.on, v: c.v }])))); } catch (e) {} };
   function drawMixer() {
     $('mixer').innerHTML = CH.map(c => { const na = c.k === 'voice' && !voiceReady();
       return `<div class="ch ${c.on && !na ? 'on' : ''} ${na ? 'na' : ''}" style="--cc:${c.cc}">
@@ -462,6 +481,7 @@ footer a{color:var(--muted)}
     synth = buildSynth(); setLevels(.01);
     STEPS.forEach((s, i) => Object.entries(s.files).forEach(([k, url]) => { if (!url) return;
       const a = new Audio(url); a.preload = 'auto'; a.crossOrigin = 'anonymous'; ctx.createMediaElementSource(a).connect(bus[k]); files[i + ':' + k] = a; }));
+    if (full) { ctx.createMediaElementSource(full).connect(bus.voice); full.addEventListener('ended', () => end()); }
     return ctx.resume();
   }
 
@@ -488,7 +508,7 @@ footer a{color:var(--muted)}
   }
 
   function frame(now) {
-    if (playing) { t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
+    if (playing) { if (full) t = full.currentTime; else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
     if (t >= TOTAL) return end();
     const i = stepAt(t); showStep(i);
     const into = t - startOf(i), s = STEPS[i];
@@ -507,8 +527,10 @@ footer a{color:var(--muted)}
 
   async function setPlaying(on) {
     if (finished) return;
+    if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); }   // start right on the tap, as phones require
     if (on) { await ensureAudio(); setLevels(); if (t === 0) track('meditation_play'); lastTick = performance.now(); }
-    else if (synth) synth.breathGain.gain.setTargetAtTime(0, ctx.currentTime, .2);
+    else if (full) full.pause();
+    if (!on && synth) synth.breathGain.gain.setTargetAtTime(0, ctx.currentTime, .2);
     playing = on;
     const con = $('console'); con.classList.toggle('playing', on); con.classList.toggle('is-paused', !on && t > 0);
     $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
@@ -518,11 +540,11 @@ footer a{color:var(--muted)}
     if (!on && wake) { wake.release().catch(() => {}); wake = null; }
     cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
     clearTimeout(hideTimer);
-    if (on) { hideTimer = setTimeout(() => con.classList.remove('show-ctl'), 1800);
+    if (on) { hideTimer = setTimeout(() => con.classList.remove('show-ctl'), 4500);
       if (!hinted) { hinted = true; setTimeout(() => { $('tapHint').classList.add('on'); setTimeout(() => $('tapHint').classList.remove('on'), 3200); }, 2200); } }
     else con.classList.add('show-ctl');
   }
-  function jump(i) { t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; Object.values(files).forEach(a => a.pause()); lastTick = performance.now(); if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } }
+  function jump(i) { t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; if (full) full.currentTime = t; Object.values(files).forEach(a => a.pause()); lastTick = performance.now(); if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } }
 
   $('play').addEventListener('click', () => setPlaying(!playing));
   $('next').addEventListener('click', () => { if (step >= STEPS.length - 1) return end(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
@@ -534,7 +556,7 @@ footer a{color:var(--muted)}
     const con = $('console'); con.classList.add('show-ctl'); clearTimeout(hideTimer);
     if (playing) hideTimer = setTimeout(() => con.classList.remove('show-ctl'), 3500);
   }
-  $('console').addEventListener('click', e => { if (e.target.closest('button, input, a, dialog')) { showCtl(); return; } if (t > 0 || playing) showCtl(); });
+  $('console').addEventListener('click', e => { if (e.target.closest('#kumara')) return; if (e.target.closest('button, input, a, dialog')) { showCtl(); return; } if (t > 0 || playing) showCtl(); });
   $('soundBtn').addEventListener('click', () => { drawMixer(); $('sound').showModal(); track('meditation_sound_opened'); });
   $('soundClose').addEventListener('click', () => $('sound').close());
   $('sound').addEventListener('click', e => { if (e.target === $('sound')) $('sound').close(); });
@@ -554,9 +576,16 @@ footer a{color:var(--muted)}
   });
 
   /* Kumara, in a modal */
-  $('kumaraBtn').addEventListener('click', () => { $('kumara').showModal(); track('kumara_clicked'); });
-  $('kumaraClose').addEventListener('click', () => $('kumara').close());
-  $('kumara').addEventListener('click', e => { if (e.target === $('kumara')) $('kumara').close(); });
+  const kp = $('kumara');
+  function kumara(open) {
+    $('kumaraBtn').setAttribute('aria-expanded', String(open));
+    if (open) { kp.hidden = false; requestAnimationFrame(() => kp.classList.add('open')); track('kumara_clicked'); }
+    else { kp.classList.remove('open'); setTimeout(() => { if (!kp.classList.contains('open')) kp.hidden = true; }, 400); }
+  }
+  $('kumaraBtn').addEventListener('click', e => { e.stopPropagation(); kumara(!kp.classList.contains('open')); });
+  $('kumaraClose').addEventListener('click', e => { e.stopPropagation(); kumara(false); });
+  document.addEventListener('click', e => { if (kp.classList.contains('open') && !e.target.closest('#kumara')) kumara(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && kp.classList.contains('open')) kumara(false); });
   $('kumaraMore').addEventListener('click', () => track('kumara_learn_more'));
 
   /* ---------- the week ---------- */
@@ -583,7 +612,7 @@ footer a{color:var(--muted)}
   function end() {
     if (finished) return; finished = true; playing = false; cancelAnimationFrame(raf);
     if (ctx) CH.forEach(c => bus[c.k].gain.setTargetAtTime(0, ctx.currentTime, .8));
-    Object.values(files).forEach(a => a.pause());
+    Object.values(files).forEach(a => a.pause()); if (full) full.pause();
     if (wake) { wake.release().catch(() => {}); wake = null; }
     markToday(); track('meditation_finished');
     setTimeout(showAfter, 600);
@@ -623,11 +652,17 @@ footer a{color:var(--muted)}
   });
   $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { rating: feeling }); finish(true); });
   $('again').addEventListener('click', () => {
-    document.body.classList.remove('done-player'); $('after').hidden = true; finished = false; t = 0; step = -2; marks.clear();
+    document.body.classList.remove('done-player'); $('after').hidden = true; finished = false; t = 0; if (full) full.currentTime = 0; step = -2; marks.clear();
     showStep(-1); document.querySelectorAll('.rail i').forEach(i => i.style.setProperty('--p', '0%')); $('console').classList.remove('is-paused');
     scrollTo(0, 0); track('meditation_listen_again');
   });
   step = -2; showStep(-1);
+
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Reconnect with yourself', artist: 'Midlife Mystic', artwork: [{ src: new URL('../../avatar.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg' }] });
+    navigator.mediaSession.setActionHandler('play', () => setPlaying(true));
+    navigator.mediaSession.setActionHandler('pause', () => setPlaying(false));
+  }
 
   /* bookmark help for this device */
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua), mac = /Mac/.test(navigator.platform);
