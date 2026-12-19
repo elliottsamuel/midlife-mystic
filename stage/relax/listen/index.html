@@ -64,21 +64,39 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 
 /* center stage */
 .stage{position:relative;display:grid;place-items:center;text-align:center;min-height:0}
+.panel>*{flex-shrink:0}
 .panel{position:absolute;inset:0 0 calc(-1 * var(--ctlh,0px)) 0;padding-bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity 2.6s ease,transform 2.6s ease;pointer-events:none}
 .panel.on{opacity:1;transform:none;pointer-events:auto}
-.panel[data-beat="3"]{padding-bottom:var(--ctlh,0px)}
+.panel[data-beat="3"]{padding-bottom:calc(var(--ctlh,0px) - 56px)}
 .panel[data-beat="0"] .kick{margin-bottom:0}
 .panel[data-beat="0"]>:not(.kick),.panel[data-beat="1"]>:not(.kick):not(h1),.panel[data-beat="2"]>:not(.kick):not(h1):not(.prompt){display:none}
 .panel .left small{display:block;margin-top:.45rem;font:400 .7rem/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
-.panel .left{margin:1.3rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+.panel .left{margin:2rem 0 0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 .7rem}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
 .panel h1 em{color:var(--c)}
 .prompt{margin:.9rem auto 0;max-width:20em;text-wrap:balance;color:var(--muted);font-size:1.1rem;line-height:1.45}
 .count{margin-top:1.1rem;font:300 1rem var(--body);color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:.06em}
 /* the breathing light */
-.orb{position:relative;width:min(130px,32vw);aspect-ratio:1;margin:1.8rem auto .2rem}
-.orb i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--b,.7));transition:transform .25s linear}
+.orb{position:relative;width:min(130px,32vw,17svh);height:min(130px,32vw,17svh);margin:2.2rem auto .4rem}
+/* step 2: a star tetrahedron, turning slowly; face-on it reads as a hexagram */
+.merk{position:relative;width:min(150px,36vw,19svh);height:min(150px,36vw,19svh);margin:2.2rem auto .4rem}
+.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.28),transparent 62%)}
+.merk svg{position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(.55 + var(--b,.7) * .45));transition:transform .25s linear;filter:drop-shadow(0 0 5px rgba(141,182,255,.8))}
+.merk line{stroke-linecap:round}
+/* step 3: a triangle over the water */
+.tri{position:relative;width:min(150px,36vw,19svh);height:min(150px,36vw,19svh);margin:2.2rem auto .4rem}
+.tri::before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,170,160,.25),transparent 62%)}
+.tri svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,160,170,.75))}
+.tri .t-out{transform-origin:50% 58%;transform:scale(calc(.6 + var(--b,.7) * .4));transition:transform .25s linear}
+.tri .bl{inset:16% 0 0 0}
+.merk .bl span,.tri .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.8)}
+.bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
+.bl span{grid-area:1/1;font:italic 400 .95rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity 1.6s ease}
+.orb .bl span{color:rgba(40,22,10,.82)}
+.twin .bl span,.ripples .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.7)}
+.console.inhale .bl .in,.console.exhale .bl .out{opacity:1}
+.orb>i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--b,.7));transition:transform .25s linear}
 .orb .core{background:radial-gradient(circle at 40% 36%,#fff6d6,var(--c) 45%,transparent 72%);filter:blur(2px)}
 .orb .halo{inset:-30%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 65%);opacity:.8}
 .orb .ring{inset:-8%;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transform:scale(calc(var(--b,.7) * 1.15))}
@@ -86,29 +104,31 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p1 .orb .star{inset:18%;background:conic-gradient(from 45deg,transparent 0 10%,#fff4 12% 13%,transparent 15% 35%,#fff4 37% 38%,transparent 40% 60%,#fff4 62% 63%,transparent 65% 85%,#fff4 87% 88%,transparent 90%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite}
 /* step 2: two lights, now and then, drawing together */
 .twin{position:relative;width:min(220px,56vw);height:min(150px,36vw);margin:1.8rem auto .2rem}
-.twin i{position:absolute;top:50%;width:min(110px,27vw);aspect-ratio:1;margin-top:calc(min(110px,27vw) / -2);border-radius:50%;mix-blend-mode:screen;transform:scale(var(--b,.7));transition:transform .25s linear,left .8s linear}
+.twin>i{position:absolute;top:50%;width:min(110px,27vw);aspect-ratio:1;margin-top:calc(min(110px,27vw) / -2);border-radius:50%;mix-blend-mode:screen;transform:scale(var(--b,.7));transition:transform .25s linear,left .8s linear}
 .twin .you{left:calc(var(--m,0) * 25%);background:radial-gradient(circle at 40% 36%,#e8e2ff,var(--lav) 45%,transparent 72%)}
 .twin .them{left:calc(50% - var(--m,0) * 25% + 0%);background:radial-gradient(circle at 40% 36%,#d9fff9,var(--teal) 45%,transparent 72%)}
 /* step 3: ripples on the water */
 .ripples{position:relative;width:min(220px,56vw);height:min(120px,30vw);margin:1.8rem auto .2rem}
-.ripples i{position:absolute;left:50%;top:50%;width:100%;height:36%;margin:-18% 0 0 -50%;border-radius:50%;border:1.5px solid rgba(255,230,200,.55);transform:scale(var(--b,.7));opacity:calc(1.4 - var(--b,.7))}
-.ripples i:nth-child(2){transform:scale(calc(var(--b,.7) * .66))}
-.ripples i:nth-child(3){transform:scale(calc(var(--b,.7) * .33));border-color:rgba(255,230,200,.85)}
+.ripples>i{position:absolute;left:50%;top:50%;width:100%;height:36%;margin:-18% 0 0 -50%;border-radius:50%;border:1.5px solid rgba(255,230,200,.55);transform:scale(var(--b,.7));opacity:calc(1.4 - var(--b,.7))}
+.ripples>i:nth-child(2){transform:scale(calc(var(--b,.7) * .66))}
+.ripples>i:nth-child(3){transform:scale(calc(var(--b,.7) * .33));border-color:rgba(255,230,200,.85)}
 .p3 .kick,.p3 h1,.p3 .prompt,.p3 .left{text-shadow:0 1px 14px rgba(6,10,24,.85),0 0 2px rgba(6,10,24,.6)}
 .p3 .kick{color:#7fe8dc}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
-.notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.1rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
+.notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.5rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
 .notes-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
 .notes-btn svg{width:15px;height:15px}
 .notes-btn i{display:none;position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .notes-btn.has i{display:block}
 
 /* Notes: a glass sheet from the bottom, one page per step, with the week on top and earlier days below */
-.sheet{position:fixed;left:50%;bottom:0;z-index:20;width:min(460px,100vw);max-height:86svh;overflow:auto;overscroll-behavior:contain;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:left;border-radius:14px 14px 0 0;
-  background:linear-gradient(165deg,rgba(40,28,44,.78),rgba(18,12,22,.9));border:1px solid rgba(255,255,255,.18);border-bottom:0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 -24px 60px -10px rgba(0,0,0,.7);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
-  transform:translate(-50%,105%);transition:transform .55s cubic-bezier(.22,1,.36,1);visibility:hidden}
-.sheet.open{transform:translate(-50%,0);visibility:visible}
+.scrim{position:fixed;inset:0;z-index:19;background:rgba(8,5,10,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 0s 1s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity 1s ease}
+.sheet{position:fixed;left:50%;top:50%;z-index:20;width:min(440px,calc(100vw - 28px));max-height:84svh;overflow:auto;overscroll-behavior:contain;padding:22px 20px 22px;text-align:left;border-radius:14px;
+  background:linear-gradient(165deg,rgba(40,28,44,.82),rgba(18,12,22,.92));border:1px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 80px -20px rgba(0,0,0,.8);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+  transform:translate(-50%,-48%) scale(.985);opacity:0;visibility:hidden;transition:opacity 1s ease,transform 1.2s cubic-bezier(.25,.1,.25,1),visibility 0s 1.2s}
+.sheet.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:opacity 1s ease,transform 1.2s cubic-bezier(.25,.1,.25,1)}
 .sheet .sx{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:6px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.15rem;cursor:pointer}
 .sheet h2{margin:0 0 .15rem;font:400 1.6rem/1.1 var(--display)}
 .sheet .sub{margin:0 0 1rem;color:var(--soft);font-size:.9rem}
@@ -292,7 +312,7 @@ section.more h2{font-size:1.8rem;line-height:1.12;margin-bottom:1rem}
 .next a{color:var(--clay)}
 footer{text-align:center;color:var(--soft);font-size:.88rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
-@media (max-height:700px){.orb{width:min(100px,28vw);margin-top:1.2rem}.twin{height:100px;margin-top:1.2rem}.ripples{height:80px;margin-top:1.2rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
+@media (max-height:700px){.orb,.merk,.tri{margin-top:1.6rem}.panel h1{font-size:clamp(1.8rem,7.5vw,2.4rem)}}
 @media (prefers-reduced-motion:reduce){.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
 </style>
 </head>
@@ -307,7 +327,7 @@ footer a{color:var(--muted)}
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
   <div class="top">
-    <a class="brand" href="../../" aria-label="Kumara, by the Midlife Mystic"><span class="kw">Kumara</span><span class="by">by the Midlife Mystic</span></a>
+    <a class="brand" href="../../" aria-label="Kūm, by the Midlife Mystic"><span class="kw">Kūm</span><span class="by">by the Midlife Mystic</span></a>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
 
@@ -319,16 +339,16 @@ footer a{color:var(--muted)}
     <div class="panel p1" data-panel="1">
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
-      <p class="prompt">As you breathe deeply, bring to mind your deepest desires.</p>
-      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i></div>
+      <p class="prompt">As you breathe deeply, bring to mind what you want.</p>
+      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="ring"></i><i class="core"></i><i class="star"></i><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
     <div class="panel p2" data-panel="2">
       <p class="kick">Step 2 · Remember who you are</p>
       <h1>Who are <em>you?</em></h1>
-      <p class="prompt">You already know the version of you who gets what you want, because you’ve been them many times before. How do they think, feel, and see the world?</p>
-      <div class="twin" aria-hidden="true"><i class="you"></i><i class="them"></i></div>
+      <p class="prompt">Bring to mind the version of you who gets what you want.</p>
+      <div class="merk" aria-hidden="true"><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="merkG"></g></svg><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -336,7 +356,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 3 · Feel The Lake</p>
       <h1>Feel <em>The Lake</em></h1>
       <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
-      <div class="ripples" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
       <button class="notes-btn" type="button" data-step="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
     </div>
@@ -344,7 +364,7 @@ footer a{color:var(--muted)}
 
   <div class="controls" id="controls">
     <div class="transport">
-      <button class="sbtn ctl" id="kumaraBtn" type="button" aria-label="What is Kumara?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button>
+      <button class="sbtn ctl" id="kumaraBtn" type="button" aria-label="What is Kūm?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button>
       <button class="tbtn ctl" id="prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 6.2v11.6a.8.8 0 0 1-1.25.66L10 12.66a.8.8 0 0 1 0-1.32l8.75-5.8A.8.8 0 0 1 20 6.2z"/></svg></button>
       <button class="play" id="play" type="button" aria-label="Play">
         <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
@@ -360,9 +380,9 @@ footer a{color:var(--muted)}
     </div>
     <div class="kpop" id="kumara" role="dialog" aria-modal="false" aria-labelledby="kTitle" hidden>
       <button class="kx" type="button" id="kumaraClose" aria-label="Close">×</button>
-      <p class="kt" id="kTitle">What is Kumara?</p>
+      <p class="kt" id="kTitle">What is Kūm?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
-      <p>Kumara is a simple 5-step process for getting what you want. <b>This meditation is steps 1 through 3.</b></p>
+      <p><b>Kūm is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap anywhere for controls</p>
@@ -371,6 +391,7 @@ footer a{color:var(--muted)}
 
 
 
+<div class="scrim" id="scrim"></div>
 <div class="sheet" id="notes" role="dialog" aria-modal="true" aria-labelledby="nTitle">
   <button class="sx" type="button" id="notesClose" aria-label="Close">×</button>
   <h2 id="nTitle">Notes</h2>
@@ -530,16 +551,16 @@ footer a{color:var(--muted)}
 
   /* the opening of a step: the name alone, then the question beneath it, then the rest; what's already
      there glides up to make room (measured before and after, then animated between) */
-  let beatTimers = [];
+  const BEATS = [4.5, 11, 18];   // seconds into a step: the question, the line beneath, then the light
   const setCtlH = () => $('console').style.setProperty('--ctlh', $('controls').offsetHeight + 'px');
   setCtlH(); addEventListener('resize', setCtlH);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const GLIDE = 'cubic-bezier(.45,0,.2,1)', SOFT = 'cubic-bezier(.25,.1,.25,1)';
   /* new lines arrive softly: from a little below, out of a light blur; with reduced motion, a plain fade */
-  const arrive = (el, delay = 0, dur = 2800) => el.animate(reduceMotion
+  const arrive = (el, delay = 0, dur = 2800) => held(el.animate(reduceMotion
       ? [{ opacity: 0 }, { opacity: 1 }]
       : [{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }],
-    { duration: dur, delay, easing: SOFT, fill: 'backwards' });
+    { duration: dur, delay, easing: SOFT, fill: 'backwards' })), held = a => { if (!playing) a.pause(); return a; };
   function beat(panel, n) {
     const kids = [...panel.children], before = new Map(kids.map(k => [k, k.offsetParent ? k.getBoundingClientRect().top : null]));
     panel.dataset.beat = n;
@@ -547,16 +568,12 @@ footer a{color:var(--muted)}
     kids.forEach(k => { if (!k.offsetParent) return; const was = before.get(k);
       if (was == null) { arrive(k, 1100 + order++ * 900); return; }
       const dy = was - k.getBoundingClientRect().top;
-      if (dy && !reduceMotion) k.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 3000, easing: GLIDE }); });
+      if (dy && !reduceMotion) held(k.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 3000, easing: GLIDE })); });
   }
   function openStep(panel) {
-    beatTimers.forEach(clearTimeout); beatTimers = [];
     if (panel.dataset.panel === '0') { panel.dataset.beat = 3; return; }
     panel.dataset.beat = 0;
     arrive(panel.querySelector('.kick'), 800, 3200);
-    beatTimers.push(setTimeout(() => beat(panel, 1), 4500 / SPEED));
-    beatTimers.push(setTimeout(() => beat(panel, 2), 11000 / SPEED));
-    beatTimers.push(setTimeout(() => beat(panel, 3), 18000 / SPEED));
   }
 
   function showStep(i) {
@@ -570,15 +587,32 @@ footer a{color:var(--muted)}
     if (i >= 0) track('meditation_step', { step: i + 1 });
   }
 
+  const MERK = (() => {
+    const A = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]], B = A.map(v => v.map(x => -x)), E = [];
+    [A, B].forEach(T => { for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++) E.push([T[a], T[b]]); });
+    // turn the cube's diagonal toward the viewer, so the star reads as a hexagram when it faces you
+    const n = 1 / Math.sqrt(3), k = [n / Math.hypot(n, n), -n / Math.hypot(n, n), 0], c = n, sn = Math.sqrt(1 - c * c);
+    const rot0 = v => { const d = k[0] * v[0] + k[1] * v[1] + k[2] * v[2], x = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]];
+      return [0, 1, 2].map(j => v[j] * c + x[j] * sn + k[j] * d * (1 - c)); };
+    const g = document.getElementById('merkG'), L = E.map(() => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); g.appendChild(l); return l; });
+    return th => { const cs = Math.cos(th), sn2 = Math.sin(th), P = v => { const r = rot0(v).map(x => x * .62); return [r[0] * cs + r[2] * sn2, r[1], -r[0] * sn2 + r[2] * cs]; };
+      E.forEach(([a, b], j) => { const p = P(a), q = P(b), z = (p[2] + q[2]) / 2, l = L[j];
+        l.setAttribute('x1', p[0].toFixed(3)); l.setAttribute('y1', p[1].toFixed(3)); l.setAttribute('x2', q[0].toFixed(3)); l.setAttribute('y2', q[1].toFixed(3));
+        l.setAttribute('stroke', j < 6 ? '#dbe7ff' : '#8DB6FF'); l.setAttribute('stroke-width', (.022 + .012 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.45 + .27 * (z + 1)).toFixed(2)); }); };
+  })();
   function frame(now) {
     if (playing) { if (full) t = full.currentTime; else t += (now - lastTick) / 1000 * SPEED; lastTick = now; }
     if (t >= TOTAL) return end();
     const i = stepAt(t); showStep(i);
     const into = t - startOf(i), s = STEPS[i];
     document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : into / s.secs) * 100 + '%'));
+    if (i === 1) MERK(into * Math.PI * 2 / 48);   // one slow turn every 48 seconds
+    const pn = document.querySelector('.panel.on');
+    if (pn && i >= 0) { const want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
+      if (want > have) beat(pn, want); else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>left in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     const b = breathAt(t), inhale = (t % (IN + OUT)) < IN;
-    const con = $('console'); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
+    const con = $('console'); con.classList.toggle('inhale', i >= 0 && inhale); con.classList.toggle('exhale', i >= 0 && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
       if (!playing && !a.paused) a.pause(); });
@@ -593,6 +627,7 @@ footer a{color:var(--muted)}
     else if (full) full.pause();
     playing = on;
     const con = $('console'); con.classList.toggle('playing', on); con.classList.toggle('is-paused', !on && t > 0);
+    document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => on ? a.play() : a.pause()));
     $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
     if (on && ctx) setLevels();
     if (on && 'wakeLock' in navigator) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {});
@@ -607,7 +642,7 @@ footer a{color:var(--muted)}
 
   $('play').addEventListener('click', () => setPlaying(!playing));
   $('next').addEventListener('click', () => { if (step >= STEPS.length - 1) return end(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
-  $('prev').addEventListener('click', () => jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)));
+  $('prev').addEventListener('click', () => { jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)); if (!playing) setPlaying(true); });
 
   /* controls appear on a tap and fade on their own; paused keeps them up */
   let hideTimer = 0, hinted = false;
@@ -679,8 +714,8 @@ footer a{color:var(--muted)}
       return rows ? `<div class="eday"><b>${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</b>${rows}</div>` : ''; }).join('');
   }
   function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
-  function openNotes(i) { nStep = i; drawNotes(); $('notes').classList.add('open'); track('meditation_notes_opened', { step: i + 1 }); }
-  function closeNotes() { $('notes').classList.remove('open'); }
+  function openNotes(i) { nStep = i; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 }); }
+  function closeNotes() { $('notes').classList.remove('open'); $('scrim').classList.remove('open'); }
   document.querySelectorAll('.notes-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openNotes(+b.dataset.step); }));
   $('notesClose').addEventListener('click', closeNotes);
   $('nTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { nStep = +b.dataset.i; drawNotes(); } });
