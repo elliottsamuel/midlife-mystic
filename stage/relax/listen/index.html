@@ -62,7 +62,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .console .kpop.kcenter::after{display:none}
 .kpop .kt em{font-style:italic;color:var(--clay)}
 .console .kpop::after{bottom:auto;top:-9px;left:auto;right:var(--pr,14px);margin-left:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.brand{display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}
+.brand{position:relative;top:5px;display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}   /* a touch lower, level with the icons beside it */
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
 .mu{position:relative;display:inline-block;line-height:1}
@@ -531,7 +531,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.9</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.10</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
