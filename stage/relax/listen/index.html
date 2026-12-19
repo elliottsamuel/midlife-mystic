@@ -201,7 +201,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p4.lyrics #finSub{order:-1;margin:0 0 .45rem;font-family:var(--body)}
 .p4.lyrics #finHead{justify-content:flex-start;margin-bottom:.45rem}   /* the line sits right under the name; the rest of the space stays below it */
 .ly{display:flex;align-items:flex-start;justify-content:center;min-height:1.05em;max-width:13em;margin:0 auto;font-style:italic;color:var(--ink);text-wrap:balance}
-.ly b{font-weight:inherit;transition:color .25s ease}
+.ly b{font-weight:inherit;display:inline-block;padding:.12em .2em;margin:-.12em -.2em;transition:color .2s ease}   /* the box covers the italic letters’ overhang, so the whole letter repaints pink */
 .ly b.on{color:var(--clay)}
 .p4 .prompt{margin-top:.9rem}
 .songs .fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);font:400 1.15rem/1.2 var(--display);text-align:center;transition:border-color .4s,background .4s}   /* the same as the song buttons */
@@ -551,7 +551,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.20</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.21</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -1159,12 +1159,11 @@ footer a{color:var(--muted)}
     if (inP && !lyOn) return enterLyrics();
     if (!inP && lyOn) return exitLyrics();
     const ly = lyOn && $('finHead').querySelector('.ly'); if (!ly) return;
-    let i = -1; for (let k = 0; k < L.length; k++) if (L[k][0][1] - .35 <= tt) i = k; else break;
+    let i = -1; for (let k = 0; k < L.length; k++) if (L[k][0][1] - .1 <= tt) i = k; else break;   // a line arrives as its first word is sung
     const l = L[i], nx = L[i + 1];
-    if (l && tt >= (nx ? Math.min(nx[0][1] - .35, l[l.length - 1] + 6) : l[l.length - 1] + 2.5)) i = -1;
-    if (i !== lyLine) { lyLine = i; ly.innerHTML = i < 0 ? '' : lyHTML(i); ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); }
-    if (i >= 0) { const words = L[i].slice(0, -1), end = L[i][L[i].length - 1]; let w = -1; words.forEach((x, k) => { if (x[1] <= tt) w = k; });
-      if (tt > end + .15) w = -1;
+    if (l && tt >= (nx ? Math.min(nx[0][1] - .1, l[l.length - 1] + 6) : l[l.length - 1] + 2.5)) i = -1;
+    if (i !== lyLine) { lyLine = i; ly.innerHTML = i < 0 ? '' : lyHTML(i); ly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' }); }
+    if (i >= 0) { const words = L[i].slice(0, -1); let w = -1; words.forEach((x, k) => { if (x[1] <= tt) w = k; });   // each word stays pink until the next is sung; the last holds until the line goes
       ly.querySelectorAll('b').forEach((b, k) => b.classList.toggle('on', k === w)); }
   }
   function leaveSongs() {
