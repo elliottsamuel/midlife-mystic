@@ -341,7 +341,7 @@ footer a{color:var(--muted)}
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
   <div class="top">
-    <a class="brand" href="../../" aria-label="Kūm, by the Midlife Mystic"><span class="kw">K<span class="mu">u</span>m</span><span class="by">by the Midlife Mystic</span></a>
+    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><span class="kw">K<span class="mu">u</span>m</span><span class="by">by The Midlife Mystic</span></a>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
 
@@ -582,8 +582,8 @@ footer a{color:var(--muted)}
   /* a menu (i or Sound) is open: the words hold still until it closes */
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
-  const BEATS = [4.5, 11, 18, 22.5];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
-  const COUNT = [19.5, 20.5, 21.5], GUIDE = 22.5;   // the 3, 2, 1 on the light; breathing guidance starts with the timer
+  const BEATS = [4.5, 11, 18, 25.5];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
+  const COUNT = [19.5, 21.5, 23.5], GUIDE = 25.5;   // the 3, 2, 1 on the light; breathing guidance starts with the timer
   const setCtlH = () => $('console').style.setProperty('--ctlh', $('controls').offsetHeight + 'px');
   setCtlH(); addEventListener('resize', setCtlH);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -648,7 +648,7 @@ footer a{color:var(--muted)}
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>left in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     const gt = into - GUIDE, guiding = i >= 0 && !s.extra && gt >= 0, b = guiding ? breathAt(gt) : 0, inhale = guiding && (gt % (IN + OUT)) < IN;
     const n = !s.extra && i >= 0 && into >= COUNT[0] && gt < 0 ? 3 - COUNT.filter(x => into >= x).length + 1 : 0;
-    const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .3 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
+    const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 2000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
     const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
