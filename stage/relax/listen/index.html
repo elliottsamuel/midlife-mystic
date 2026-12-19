@@ -29,26 +29,31 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* intro */
 .s0{background:radial-gradient(80% 60% at 50% 35%,rgba(255,79,154,.22),transparent 70%),radial-gradient(70% 50% at 20% 90%,rgba(107,75,255,.25),transparent 70%),var(--deep)}
 /* step 1 · align with your desire: a star you steer by */
-.s1{background:radial-gradient(60% 45% at 50% 42%,rgba(255,212,59,.22),transparent 70%),radial-gradient(90% 70% at 50% 110%,rgba(255,138,61,.18),transparent 70%),#120c10}
+.s1{background:radial-gradient(circle min(340px,80vw) at 50% 50%,rgba(255,212,59,.2),transparent 100%),radial-gradient(90% 70% at 50% 110%,rgba(255,138,61,.18),transparent 70%),#120c10}
 .stars{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent),radial-gradient(1px 1px at 78% 12%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 64% 30%,#fff7 50%,transparent),radial-gradient(1px 1px at 30% 62%,#fff6 50%,transparent),radial-gradient(1px 1px at 88% 58%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 22% 84%,#fff6 50%,transparent),radial-gradient(1px 1px at 52% 8%,#fff9 50%,transparent),radial-gradient(1px 1px at 92% 86%,#fff5 50%,transparent),radial-gradient(1px 1px at 6% 46%,#fff7 50%,transparent);animation:twinkle 7s ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.45}}
 /* step 2 · remember who you are: two lights drawing together */
-.s2{background:radial-gradient(70% 55% at 50% 45%,rgba(167,149,255,.22),transparent 70%),radial-gradient(80% 60% at 80% 100%,rgba(46,196,182,.16),transparent 70%),#0f0b18}
+.s2{background:radial-gradient(circle min(360px,85vw) at 50% 50%,rgba(167,149,255,.2),transparent 100%),radial-gradient(80% 60% at 80% 100%,rgba(46,196,182,.16),transparent 70%),#0f0b18}
 .aurora{position:absolute;inset:-20%;background:conic-gradient(from 200deg at 50% 50%,transparent,rgba(167,149,255,.16),transparent 30%,rgba(46,196,182,.12),transparent 60%,rgba(255,111,174,.12),transparent);filter:blur(50px);animation:spin 60s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 /* step 3 · feel the lake */
-.s3{background:linear-gradient(180deg,#1b1230 0%,#3a2347 14%,#a0577a 25%,#f3a07a 30%,#2b3a5c 30.4%,#1a2846 55%,#0b111f 100%)}
-.s3 .sunset{position:absolute;left:50%;top:30%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#ffe0a8,#ff9f7a 45%,rgba(255,111,174,0) 70%);clip-path:inset(0 0 50% 0);opacity:.85}
-.s3 .water{position:absolute;left:0;right:0;top:30%;bottom:0;overflow:hidden;
+.s3{background:linear-gradient(180deg,#1b1230 0%,#3a2347 9%,#a0577a 16%,#f3a07a 20%,#2b3a5c 20.4%,#1a2846 55%,#0b111f 100%)}
+.s3 .sunset{position:absolute;left:50%;top:20%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:radial-gradient(circle,#ffe0a8,#ff9f7a 45%,rgba(255,111,174,0) 70%);clip-path:inset(0 0 50% 0);opacity:.85}
+.s3 .water{position:absolute;left:0;right:0;top:20%;bottom:0;overflow:hidden;
   background:repeating-linear-gradient(180deg,rgba(255,200,170,.0) 0 7px,rgba(255,200,170,.07) 7px 8px);animation:drift 9s linear infinite}
 @keyframes drift{to{background-position:0 64px}}
-.s3 .glint{position:absolute;left:50%;top:30.5%;width:46px;height:60%;margin-left:-23px;background:linear-gradient(180deg,rgba(255,214,170,.55),rgba(255,214,170,0));filter:blur(6px);animation:glint 5s ease-in-out infinite alternate}
+.s3 .glint{position:absolute;left:50%;top:20.5%;width:46px;height:60%;margin-left:-23px;background:linear-gradient(180deg,rgba(255,214,170,.55),rgba(255,214,170,0));filter:blur(6px);animation:glint 5s ease-in-out infinite alternate}
 @keyframes glint{to{opacity:.5;transform:scaleX(1.5)}}
 .s3 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 .top{display:flex;align-items:center;justify-content:center}
 .brand{display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the long u of Kūm, drawn so it sits squarely over the u in any font */
+.mu{position:relative;display:inline-block}
+.mu::after{content:"";position:absolute;left:14%;right:14%;top:.08em;height:max(1px,.065em);border-radius:1px;background:currentColor}
+.brand .kw .mu::after{background:#FF9a48;top:.02em}
+.kick .mu::after{top:-.18em}
 .brand .by{display:flex;align-items:center;gap:8px;font:italic 400 .82rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
 .mark{display:inline-flex;align-items:center;gap:9px;font:italic 400 1.02rem var(--display);color:var(--ink);text-decoration:none}
@@ -116,6 +121,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p3 .kick{color:#7fe8dc}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
 .notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.5rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
+.p4,.p5{--c:var(--clay)}
+.panel h1.song{font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.2;max-width:14em}
+.done-btn{margin-top:2.2rem;padding:.6em 1.3em;border-radius:999px;background:none;border:1px solid rgba(244,237,227,.22);color:var(--muted);font-size:.95rem;cursor:pointer;transition:color .3s,border-color .3s}
+.done-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.45)}
 .notes-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
 .notes-btn svg{width:15px;height:15px}
 .notes-btn i{display:none;position:absolute;top:3px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--c)}
@@ -327,7 +336,7 @@ footer a{color:var(--muted)}
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
   <div class="top">
-    <a class="brand" href="../../" aria-label="Kūm, by the Midlife Mystic"><span class="kw">Kūm</span><span class="by">by the Midlife Mystic</span></a>
+    <a class="brand" href="../../" aria-label="Kūm, by the Midlife Mystic"><span class="kw">K<span class="mu">u</span>m</span><span class="by">by the Midlife Mystic</span></a>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
 
@@ -358,7 +367,17 @@ footer a{color:var(--muted)}
       <p class="prompt">What you really want is a feeling, and it’s available inside of you right now. Spend 2 minutes reconnecting with it.</p>
       <div class="tri" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="triG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6b8"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><polygon class="t-out" points="50,6 95,84 5,84" fill="url(#triG)" fill-opacity=".1" stroke="url(#triG)" stroke-width="1.5" stroke-linejoin="round"/><polygon class="t-in" points="50,32 72.5,71 27.5,71" fill="none" stroke="#ffe6b8" stroke-opacity=".4" stroke-width=".8" stroke-linejoin="round"/></svg><b class="bl"><span class="in">Breathe in</span><span class="out">Breathe out</span></b></div>
       <p class="left" aria-label="Time left in this step"></p>
-      <button class="notes-btn" type="button" data-step="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
+      <button class="notes-btn" type="button" data-step="2" id="nb3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
+    </div>
+    <div class="panel p4 extra" data-panel="4">
+      <p class="kick">K<span class="mu">u</span>m is complete</p>
+      <h1>Stay as long as <em>you’d like.</em></h1>
+      <button class="done-btn" type="button">I’m done</button>
+    </div>
+    <div class="panel p5 extra" data-panel="5">
+      <p class="kick">An original song</p>
+      <h1 class="song">Here’s an original song about the importance of <em>remembering who you are.</em></h1>
+      <button class="done-btn" type="button">I’m done</button>
     </div>
   </div>
 
@@ -380,9 +399,9 @@ footer a{color:var(--muted)}
     </div>
     <div class="kpop" id="kumara" role="dialog" aria-modal="false" aria-labelledby="kTitle" hidden>
       <button class="kx" type="button" id="kumaraClose" aria-label="Close">×</button>
-      <p class="kt" id="kTitle">What is Kūm?</p>
+      <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
-      <p><b>Kūm is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
+      <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap anywhere for controls</p>
@@ -489,20 +508,24 @@ footer a{color:var(--muted)}
   const STEPS = [
     { n: 1, name: 'Align with your desire', short: 'Desire', secs: 90, c: 'var(--sun)', files: { music: null, breath: null, voice: null } },
     { n: 2, name: 'Remember who you are', short: 'Remember', secs: 90, c: '#8DB6FF', files: { music: null, breath: null, voice: null } },
-    { n: 3, name: 'Feel the lake', short: 'Lake', secs: 120, c: 'var(--teal)', files: { music: null, breath: null, voice: null } } ];
-  /* For now, the original recording plays through all three steps; the steps stretch to its length. */
-  const FULL = 'meditation.mp3';
+    { n: 3, name: 'Feel the lake', short: 'Lake', secs: 120, c: 'var(--teal)', files: { music: null, breath: null, voice: null } },
+    /* past the three steps the recording keeps going: an invitation to stay, then at 5:51 the song */
+    { n: 4, name: 'Stay', extra: true, secs: 51, c: 'var(--clay)', files: {} },
+    { n: 5, name: 'Song', extra: true, secs: 272, c: 'var(--clay)', files: {} } ];
+  const CORE = STEPS.filter(s => !s.extra).length, CORE_SECS = STEPS.slice(0, CORE).reduce((a, s) => a + s.secs, 0);
+  /* one recording plays through everything: the steps end at 5:00, the song runs to the end of the track */
+  const FULL = 'taste-of-kumara.mp3';
   const full = FULL ? new Audio(FULL) : null;
   if (full) { full.preload = 'metadata'; full.addEventListener('loadedmetadata', () => fitSteps(full.duration)); }
   const BASE = STEPS.map(s => s.secs);
-  function fitSteps(d) { if (!d || !isFinite(d)) return; const k = d / BASE.reduce((a, b) => a + b, 0); STEPS.forEach((s, i) => { s.secs = BASE[i] * k; }); TOTAL = d; }
+  function fitSteps(d) { if (!d || !isFinite(d)) return; const last = STEPS[STEPS.length - 1]; last.secs = Math.max(1, d - STEPS.slice(0, -1).reduce((a, s) => a + s.secs, 0)); TOTAL = d; }
   const LAKE_VIDEO = null;   // e.g. 'lake.mp4': a looping video for step 3
   let TOTAL = STEPS.reduce((a, s) => a + s.secs, 0);
   const IN = 4, OUT = 6;     // the breathing pace, in seconds
   const SPEED = Math.max(1, +(new URLSearchParams(location.search).get('speed')) || 1);   // ?speed=10 to preview quickly
 
   /* ---------- the rail and the intro list ---------- */
-  $('rail').innerHTML = STEPS.map(() => '<span><i></i></span>').join('');
+  $('rail').innerHTML = STEPS.slice(0, CORE).map(() => '<span><i></i></span>').join('');
   if (LAKE_VIDEO) $('console').querySelector('.s3').insertAdjacentHTML('afterbegin', `<video src="${LAKE_VIDEO}" autoplay muted loop playsinline></video>`);
 
   /* ---------- sound: music, breath and voice, each with its own switch and level ---------- */
@@ -572,6 +595,7 @@ footer a{color:var(--muted)}
   }
   function openStep(panel) {
     if (panel.dataset.panel === '0') { panel.dataset.beat = 3; return; }
+    if (panel.classList.contains('extra')) { panel.dataset.beat = 3; [...panel.children].forEach((k, j) => arrive(k, 900 + j * 1400, 3200)); return; }
     panel.dataset.beat = 0;
     arrive(panel.querySelector('.kick'), 800, 3200);
   }
@@ -580,7 +604,7 @@ footer a{color:var(--muted)}
     if (i === step) return; const prev = step; step = i;
     const s = STEPS[i], con = $('console');
     con.style.setProperty('--c', s ? s.c : 'var(--clay)');
-    document.querySelectorAll('.scene').forEach(el => el.classList.toggle('on', +el.dataset.scene === (i < 0 ? 0 : i + 1)));
+    document.querySelectorAll('.scene').forEach(el => el.classList.toggle('on', +el.dataset.scene === (i < 0 ? 0 : Math.min(i + 1, CORE))));
     document.querySelectorAll('.panel').forEach(el => { const on = +el.dataset.panel === (i < 0 ? 0 : i + 1); el.classList.toggle('on', on); if (on) openStep(el); });
     con.classList.toggle('intro', i < 0);
     Object.entries(files).forEach(([key, a]) => { if (+key.split(':')[0] !== i) a.pause(); });
@@ -608,7 +632,7 @@ footer a{color:var(--muted)}
     document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : into / s.secs) * 100 + '%'));
     if (i === 1) MERK(into * Math.PI * 2 / 48);   // one slow turn every 48 seconds
     const pn = document.querySelector('.panel.on');
-    if (pn && i >= 0) { const want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
+    if (pn && i >= 0 && !s.extra) { const want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
       if (want > have) beat(pn, want); else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>left in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     const b = breathAt(t), inhale = (t % (IN + OUT)) < IN;
@@ -616,7 +640,7 @@ footer a{color:var(--muted)}
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
       if (!playing && !a.paused) a.pause(); });
-    if (playing) markProgress(t / TOTAL);
+    if (playing) markProgress(t / CORE_SECS);
     raf = requestAnimationFrame(frame);
   }
 
@@ -641,6 +665,7 @@ footer a{color:var(--muted)}
   function jump(i) { t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; if (full) full.currentTime = t; Object.values(files).forEach(a => a.pause()); lastTick = performance.now(); if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } }
 
   $('play').addEventListener('click', () => setPlaying(!playing));
+  document.querySelectorAll('.done-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); track('meditation_done', { at: Math.round(t) }); end(); }));
   $('next').addEventListener('click', () => { if (step >= STEPS.length - 1) return end(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
   $('prev').addEventListener('click', () => { jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)); if (!playing) setPlaying(true); });
 
@@ -701,7 +726,7 @@ footer a{color:var(--muted)}
   function drawNotes() {
     const [all, k, d] = today(), e = d[nStep] || { tags: [], text: '' }, Q = NQ[nStep];
     $('notes').style.setProperty('--tc', stepColor(nStep));
-    $('nTabs').innerHTML = STEPS.map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === nStep}" style="--tc:${stepColor(i)}">Step ${i + 1}</button>`).join('');
+    $('nTabs').innerHTML = STEPS.slice(0, CORE).map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === nStep}" style="--tc:${stepColor(i)}">Step ${i + 1}</button>`).join('');
     $('nPage').innerHTML = `<h3>${Q.q}</h3><p class="lab">${Q.lab}</p><div class="chips">${Q.chips.map(c => `<button type="button" aria-pressed="${(e.tags || []).includes(c)}">${c}</button>`).join('')}</div>
       <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(e.text || '')}</textarea>`;
     const n = load().length; $('nSub').textContent = n ? `${n} ${n === 1 ? 'day' : 'days'} so far. Here’s this week.` : 'Your first day. Here’s this week.';
@@ -743,7 +768,7 @@ footer a{color:var(--muted)}
     drawWeek(); track('meditation_complete', { days_this_device: days.length });
   }
   const marks = new Set();
-  function markProgress(p) { [25, 50, 75].forEach(m => { if (p * 100 >= m && !marks.has(m)) { marks.add(m); track('meditation_progress', { percent: m }); } }); if (p >= .9) markToday(); }
+  function markProgress(p) { [25, 50, 75].forEach(m => { if (p * 100 >= m && !marks.has(m)) { marks.add(m); track('meditation_progress', { percent: m }); } }); if (p >= 1) markToday(); }
   drawWeek(); noteDots();
 
   /* ---------- the end: the rating, as before ---------- */
