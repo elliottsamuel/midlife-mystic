@@ -79,8 +79,9 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 
 /* a thin line for the three steps, sized to their lengths */
 .rail{display:grid;grid-template-columns:var(--rail,120fr 120fr 150fr);gap:5px;margin-top:22px;transition:opacity 2s ease}
-.rail span{display:block;height:2px;border-radius:2px;background:rgba(244,237,227,.14);overflow:hidden}
-.rail i{display:block;height:100%;width:var(--p,0%);background:rgba(244,237,227,.7)}
+.rail span{display:block;height:2px;border-radius:2px;background:color-mix(in srgb,var(--rc,#F4EDE3) 18%,rgba(244,237,227,.06));overflow:hidden}   /* each step's segment in its own colour */
+.rail i{display:block;height:100%;width:var(--p,0%);background:var(--rc,rgba(244,237,227,.7))}
+.rail.one span{--rc:var(--clay)!important}   /* the song's single bar */
 .intro .rail{opacity:0}
 .rail.one{grid-template-columns:1fr!important}
 .rail.one span:not(:first-child){display:none}
@@ -541,7 +542,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.16</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.17</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -743,7 +744,7 @@ footer a{color:var(--muted)}
   const SPEED = Math.max(1, +(new URLSearchParams(location.search).get('speed')) || 1);   // ?speed=10 to preview quickly
 
   /* ---------- the rail and the intro list ---------- */
-  $('rail').innerHTML = STEPS.slice(0, CORE).map(() => '<span><i></i></span>').join('');
+  $('rail').innerHTML = STEPS.slice(0, CORE).map((s, i) => `<span style="--rc:${i === 2 ? '#7fe8dc' : s.c}"><i></i></span>`).join('');
   $('rail').style.setProperty('--rail', TIMERS.map(() => '1fr').join(' '));   // drawn equal, whatever each step's length
   if (LAKE_VIDEO) $('console').querySelector('.s3').insertAdjacentHTML('afterbegin', `<video src="${LAKE_VIDEO}" autoplay muted loop playsinline></video>`);
 
@@ -944,7 +945,7 @@ footer a{color:var(--muted)}
   let hideTimer = 0, hinted = false;
   /* the first time the controls fade away, a quiet hint takes their place */
   function hideCtl() {
-    if (anyPop()) return; $('console').classList.remove('show-ctl');
+    if (anyPop() || (atSongs && song)) return; $('console').classList.remove('show-ctl');   // with a song playing, the controls stay
     if (!hinted) { hinted = true; setTimeout(() => { if (playing && !$('console').classList.contains('show-ctl')) { $('tapHint').classList.add('on'); setTimeout(() => $('tapHint').classList.remove('on'), 6000); } }, 1600); }
   }
   function showCtl() {
@@ -1127,7 +1128,7 @@ footer a{color:var(--muted)}
       if (ctx) try { ctx.createMediaElementSource(a).connect(bus.voice); } catch (e) {} }
     a.currentTime = 0; song = a; songKey = key; a.play().catch(() => {}); playing = true; songTo(0);
     $('miniName').textContent = SONGS[key].name; songHead(key); uiPlaying(true); track('song_played', { song: key });
-    clearTimeout(hideTimer); hideTimer = setTimeout(hideCtl, 4500);
+    clearTimeout(hideTimer); $('console').classList.add('show-ctl'); $('tapHint').classList.remove('on');
   }
   document.querySelectorAll('.song-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); pickSong(b.dataset.song); }));
   $('miniPlay').addEventListener('click', () => setPlaying(!playing));
