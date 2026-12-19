@@ -517,7 +517,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1</p>   <!-- raise by one with every update pushed -->
+      <p class="kver" id="kver">v2</p>   <!-- raise by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -841,8 +841,8 @@ footer a{color:var(--muted)}
     const pn = document.querySelector('.panel.on');
     if (pn && i >= 0 && !s.extra) { const BEATS = beatsOf(s), want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
       // held while a menu is open; each beat waits for the last one's reveal to settle (only our own reveal animations count, not the
-      // breathing's CSS transitions), and never more than 8 seconds behind the recording
-      if (want > have && !anyPop() && (into - BEATS[have] > 8 || !pn.getAnimations({ subtree: true }).some(a => a.playState === 'running' && a.constructor === Animation && !a.effect.target.closest('.bl')))) beat(pn, BEATS[have + 1] === BEATS[have] ? have + 2 : have + 1);   // beats that share a moment arrive together
+      // breathing's CSS transitions), and never more than half a second behind the recording (so the 3, 2, 1 is always seen)
+      if (want > have && !anyPop() && (into - BEATS[have] > .5 || !pn.getAnimations({ subtree: true }).some(a => a.playState === 'running' && a.constructor === Animation && !a.effect.target.closest('.bl')))) beat(pn, BEATS[have + 1] === BEATS[have] ? have + 2 : have + 1);   // beats that share a moment arrive together
       else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(TIMERS[i] * Math.min(1, (s.secs - into) / s.run))}</span><small>remaining</small><small class="of">in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     /* the breath rides the music: counted in beats from the bar where the timer starts (falls back to 4 in, 6 out without beats) */
