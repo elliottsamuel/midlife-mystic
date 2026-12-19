@@ -63,7 +63,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .pill:hover{border-color:var(--muted);color:var(--ink)}
 
 /* a thin line for the three steps, sized to their lengths */
-.rail{display:grid;grid-template-columns:120fr 120fr 150fr;gap:5px;margin-top:22px;transition:opacity 2s ease}
+.rail{display:grid;grid-template-columns:var(--rail,120fr 120fr 150fr);gap:5px;margin-top:22px;transition:opacity 2s ease}
 .rail span{display:block;height:2px;border-radius:2px;background:rgba(244,237,227,.14);overflow:hidden}
 .rail i{display:block;height:100%;width:var(--p,0%);background:rgba(244,237,227,.7)}
 .intro .rail{opacity:0}
@@ -91,12 +91,12 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .orb{position:relative;width:min(124px,30vw,16svh);height:min(124px,30vw,16svh);margin:2.8rem auto .9rem}
 /* step 2: a star tetrahedron, turning slowly; face-on it reads as a hexagram */
 .merk{position:relative;width:min(140px,34vw,18svh);height:min(140px,34vw,18svh);margin:2.6rem auto .8rem}
-.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.28),transparent 62%)}
+.merk::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(circle,rgba(141,182,255,.34),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5)}
 .merk svg{position:relative;width:100%;height:100%;overflow:visible;transform:scale(calc(.55 + var(--b,.7) * .45));transition:transform .25s linear;filter:drop-shadow(0 0 5px rgba(141,182,255,.8))}
 .merk line{stroke-linecap:round}
 /* step 3: a triangle over the water */
 .tri{position:relative;width:min(150px,36vw,19svh);height:min(150px,36vw,19svh);margin:2.4rem auto .6rem}
-.tri::before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,170,160,.25),transparent 62%)}
+.tri::before{content:"";position:absolute;inset:-20%;border-radius:50%;background:radial-gradient(circle at 50% 60%,rgba(255,170,160,.32),transparent 62%);opacity:calc(.5 + var(--pulse,0) * .5)}
 .tri svg{position:relative;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 6px rgba(255,160,170,.75))}
 .tri .t-out{transform-origin:50% 58%;transform:scale(calc(.6 + var(--b,.7) * .4));transition:transform .25s linear}
 .tri .bl{inset:16% 0 0 0}
@@ -120,7 +120,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .console.inhale .bl .in,.console.exhale .bl .out{opacity:1}
 .orb>i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--b,.7));transition:transform .25s linear}
 .orb .core{background:radial-gradient(circle at 40% 36%,#fff6d6,var(--c) 45%,transparent 72%);filter:blur(2px)}
-.orb .halo{inset:-30%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 65%);opacity:.8}
+.orb .halo{inset:-30%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 65%);opacity:calc(.55 + var(--pulse,0) * .45)}
 .orb .ring{inset:-8%;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transform:scale(calc(var(--b,.7) * 1.15))}
 /* step 1: a four-point star inside the light */
 .p1 .orb .star{inset:18%;background:conic-gradient(from 45deg,transparent 0 10%,#fff4 12% 13%,transparent 15% 35%,#fff4 37% 38%,transparent 40% 60%,#fff4 62% 63%,transparent 65% 85%,#fff4 87% 88%,transparent 90%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite}
@@ -139,6 +139,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .breath{min-height:1.4em;margin:0;font:italic 300 1.05rem var(--display);color:color-mix(in srgb,var(--ink) 75%,transparent);transition:opacity .6s}
 .notes-btn{position:relative;display:inline-flex;align-items:center;gap:7px;margin-top:1.5rem;padding:.5em 1em;border-radius:999px;background:rgba(14,10,18,.35);border:1px solid rgba(244,237,227,.2);color:var(--muted);font-size:.92rem;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:color .2s,border-color .2s}
 .p4,.p5{--c:var(--clay)}
+.extra::before{content:"";position:absolute;left:50%;top:50%;width:min(420px,110vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,111,174,.16),transparent 62%);opacity:calc(.35 + var(--pulse,0) * .65);pointer-events:none;z-index:-1}
 .panel h1.song{font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.2;max-width:14em}
 .done-btn{margin-top:2.2rem;padding:.6em 1.3em;border-radius:999px;background:none;border:1px solid rgba(244,237,227,.22);color:var(--muted);font-size:.95rem;cursor:pointer;transition:color .3s,border-color .3s}
 .done-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.45)}
@@ -531,7 +532,28 @@ footer a{color:var(--muted)}
        After them: the invitation to stay, then the song screen through to the end of the track */
     { n: 4, name: 'Stay', extra: true, secs: 20, c: 'var(--clay)', files: {} },
     { n: 5, name: 'Song', extra: true, secs: 272, c: 'var(--clay)', files: {} } ];
-  const CORE = STEPS.filter(s => !s.extra).length, CORE_SECS = STEPS.slice(0, CORE).reduce((a, s) => a + s.secs, 0);
+  const CORE = STEPS.filter(s => !s.extra).length;
+  /* the music's pulse, measured from taste-of-kumara.mp3: every beat (about 74 a minute through the meditation, 115 in the song)
+     and the first beat of each bar in the meditation. Re-measure if the track changes. */
+  const MUSIC = {"beats":[12.67,13.34,14.1,14.82,15.67,16.42,17.25,17.97,18.65,19.47,20.31,21.09,21.89,22.73,23.6,24.64,25.46,26.26,27.07,27.95,28.75,29.45,30.12,30.8,31.53,32.27,33.08,33.9,34.73,35.53,36.37,37.22,38.07,38.85,39.67,40.47,41.3,42.13,43.21,43.96,44.8,45.66,46.48,47.28,48.1,48.9,49.74,50.59,51.35,52.16,53.02,53.79,54.5,55.21,56.3,57.15,57.95,58.74,59.58,60.43,61.27,62.06,62.88,63.68,64.51,65.3,66.13,66.82,67.58,68.31,69.11,69.8,70.48,71.28,71.99,72.69,73.5,74.32,75.11,75.91,76.74,77.56,78.38,79.19,79.91,80.84,81.65,82.45,83.33,84.13,84.97,85.76,86.47,87.15,87.95,88.77,89.57,90.39,91.22,92.02,92.86,93.64,94.62,95.58,96.36,97.17,97.9,98.86,99.67,100.45,101.27,102.09,102.95,103.72,104.53,105.39,106.2,107.04,107.84,108.67,109.49,110.34,111.13,111.72,112.46,113.3,114.11,114.95,115.75,116.55,117.41,118.21,119.03,119.82,135.95,136.76,137.45,138.11,138.78,139.5,140.32,141.1,141.8,142.49,143.19,143.92,144.67,145.45,146.16,146.85,147.65,148.44,149.28,150.08,150.94,151.78,152.57,153.4,154.19,155.03,155.83,156.68,157.43,158.17,158.87,159.65,160.48,161.32,162.13,162.92,163.72,164.56,165.41,166.32,167.12,167.94,168.74,169.49,170.33,171.13,171.98,172.76,173.56,174.36,175.14,175.94,176.75,177.52,178.33,179.09,179.92,180.73,181.53,182.31,183.12,183.92,184.74,185.53,186.33,187.14,187.93,188.72,189.52,190.32,191.11,191.91,192.71,193.51,194.32,195.12,195.91,196.72,197.51,198.32,199.11,199.92,200.71,201.51,202.31,203.16,203.94,204.72,205.51,206.32,207.11,207.92,208.71,209.51,210.31,211.12,211.92,212.72,213.51,214.32,215.11,215.92,216.71,217.52,218.31,219.11,219.92,220.72,221.52,222.32,223.12,223.92,224.71,225.52,226.31,227.11,227.91,228.72,229.52,230.32,231.11,231.92,232.71,233.52,234.31,235.12,235.91,236.72,237.52,238.32,239.12,239.92,240.71,241.51,242.31,243.12,243.91,244.71,245.52,246.32,247.11,247.92,248.71,249.52,250.31,251.12,251.91,252.71,253.51,254.32,255.11,255.92,256.73,257.53,258.33,259.12,259.92,260.72,261.56,262.34,263.14,263.94,264.73,265.53,266.34,267.12,267.92,268.69,269.52,270.33,271.13,271.92,272.72,273.53,274.32,275.13,275.92,276.75,277.52,278.33,279.11,279.92,280.71,281.53,282.31,283.12,283.91,284.72,285.51,286.32,287.11,287.92,288.72,289.52,290.32,291.12,291.91,292.72,293.52,294.32,295.11,295.91,296.72,297.52,298.31,299.12,299.91,300.72,301.51,302.31,303.11,303.91,304.71,305.52,306.32,307.12,307.91,308.72,309.51,310.32,311.11,311.91,312.71,313.5,314.32,315.12,315.92,316.72,317.51,318.32,319.11,319.94,320.72,321.53,322.22,322.91,323.53,324.32,325.14,325.95,326.73,327.54,328.33,329.14,329.94,330.72,331.53,332.32,333.12,333.93,334.74,335.53,336.33,337.13,337.94,338.74,339.52,340.33,341.14,341.94,342.74,351.68,352.21,352.75,353.28,353.79,354.31,354.83,355.37,355.85,356.36,356.89,357.41,357.91,358.42,358.95,359.48,359.99,360.5,361.02,361.55,362.05,362.56,363.1,363.64,364.12,364.63,365.14,365.66,366.16,366.66,367.17,367.68,368.18,368.64,369.24,369.76,370.3,370.8,371.34,371.84,372.37,372.88,373.42,373.93,374.45,374.96,375.5,376.0,376.52,377.04,377.56,378.1,378.57,379.01,379.64,380.18,380.68,381.19,381.71,382.22,382.73,383.24,383.76,384.26,384.79,385.31,385.84,386.36,386.86,387.39,387.92,388.43,388.94,389.45,389.95,390.49,390.98,391.5,392.03,392.54,393.07,393.6,394.12,394.64,395.15,395.66,396.17,396.69,397.21,397.72,398.23,398.75,399.25,399.77,400.3,400.82,401.33,401.85,402.37,402.9,403.42,403.95,404.46,404.99,405.5,406.01,406.52,407.04,407.54,408.05,408.54,409.08,409.61,410.13,410.64,411.16,411.67,412.22,412.71,413.23,413.75,414.26,414.76,415.3,415.81,416.31,416.84,417.37,417.89,418.41,418.92,419.45,419.99,420.51,421.02,421.53,422.05,422.56,423.07,423.61,424.1,424.61,425.11,425.64,426.15,426.67,427.18,427.71,428.22,428.74,429.25,429.76,430.3,430.81,431.32,431.82,432.32,432.79,433.29,433.8,434.38,434.94,435.51,436.03,436.54,437.08,437.59,438.12,438.62,439.12,439.64,440.18,440.68,441.19,441.71,442.23,442.74,443.25,443.78,444.31,444.81,445.33,445.85,446.39,446.89,447.4,447.92,448.45,448.95,449.45,449.96,450.46,450.96,451.48,452.01,452.55,453.06,453.52,454.0,454.51,455.08,455.65,456.17,456.72,457.22,457.74,458.26,458.76,459.29,459.8,460.32,460.85,461.35,461.88,462.41,462.94,463.43,463.94,464.46,464.98,465.49,466.01,466.53,467.06,467.58,468.09,468.61,469.12,469.61,470.14,470.68,471.19,471.71,472.22,472.71,473.23,473.74,474.26,474.8,475.34,475.84,476.36,476.89,477.41,477.92,478.42,478.93,479.45,479.95,480.47,480.99,481.5,482.02,482.53,483.04,483.57,484.09,484.61,485.13,485.65,486.15,486.7,487.23,487.75,488.26,488.76,489.26,489.8,490.3,490.81,491.32,491.84,492.36,492.87,493.4,493.93,494.44,494.96,495.46,495.99,496.5,497.0,497.52,498.05,498.56,499.09,499.6,500.14,500.64,501.15,501.67,502.22,502.74,503.25,503.78,504.29,504.81,505.33,505.84,506.36,506.86,507.37,507.87,508.38,508.91,509.43,509.94,510.46,510.99,511.5,512.02,512.51,513.04,513.56,514.07,514.57,515.07,515.56,516.11,516.57,517.12,517.7,518.22,518.75,519.29,519.79,520.33,520.83,521.35,521.85,522.42,522.92,523.44,523.97,524.45,524.94,525.49,526.01,526.53,527.03,527.56,528.08,528.6,529.11,529.63,530.13,530.68,531.2,531.72,532.24,532.74,533.21,533.69,534.28,534.79,535.32,535.83,536.34,536.86,537.39,537.9,538.43,538.95,539.44,539.99,540.52,541.02,541.52,542.04,542.53,543.05,543.61,544.13,544.64,545.15,545.66,546.19,546.7,547.21,547.74,548.27,548.76,549.29,549.81,550.33,550.81,551.33,551.85,552.4,552.92,553.43,553.93,554.43,554.95,555.5,556.02,556.54,557.07,557.56,558.09,558.57,559.09,559.61,560.13,560.63,561.16,561.66,562.21,562.71,563.22,563.74,564.32,564.76,565.31,565.83,566.35,566.84,567.31,567.78,568.29,568.81,569.34,569.91,570.5,571.03,571.53,572.07,572.59,573.1,573.61,574.12,574.63,575.14,575.66,576.18,576.7,577.21,577.72,578.22,578.76,579.26,579.79,580.32,580.84,581.38,581.9,582.4,582.91,583.43,583.97,584.47,584.98,585.49,586.0,586.51,587.04,587.55,588.06,588.57,589.11,589.64,590.17,590.66,591.14,591.66,592.2,592.73,593.27,593.76,594.29,594.79,595.3,595.81,596.32,596.84,597.36,597.9,598.41,598.91,599.44,599.92,600.46,601.01,601.53,602.03,602.51,603.03,603.54,604.1,604.6,605.13,605.65,606.16,606.67,607.15,607.63,608.15,608.72,609.25,609.74,610.29,610.83,611.34,611.84,612.32],"down":[14.82,17.97,21.09,24.64,27.95,30.8,33.9,37.22,40.47,43.96,47.28,50.59,53.79,57.15,60.43,63.68,66.82,69.8,72.69,75.91,79.19,82.45,85.76,88.77,92.02,95.58,98.86,102.09,105.39,108.67,111.72,114.95,118.21,136.76,139.5,142.49,145.45,148.44,151.78,155.03,158.17,161.32,164.56,167.94,171.13,174.36,177.52,180.73,183.92,187.14,190.32,193.51,196.72,199.92,203.16,206.32,209.51,212.72,215.92,219.11,222.32,225.52,228.72,231.92,235.12,238.32,241.51,244.71,247.92,251.12,254.32,257.53,260.72,263.94,267.12,270.33,273.53,276.75,279.92,283.12,286.32,289.52,292.72,295.91,299.12,302.31,305.52,308.72,311.91,315.12,318.32,321.53,324.32,327.54,330.72,333.93,337.13,340.33]};
+  const TIMERS = [90, 90, 120], OPEN = 30;   // each step opens for about 30 seconds, then its timer runs its full time
+  /* each step's timer starts on a bar of the music, about 30 seconds in; the 3, 2, 1 falls on the three bars before it,
+     starting once the light has appeared */
+  (function plan() {
+    let st = 0;
+    STEPS.slice(0, CORE).forEach((s, i) => {
+      const k = MUSIC.down.findIndex((x, j) => j >= 3 && MUSIC.down[j - 3] - st >= 20.3), g = MUSIC.down[k], ok = k >= 3 && Math.abs(g - st - OPEN) < 5;
+      s.guide = ok ? g - st : OPEN;
+      s.count = ok ? [MUSIC.down[k - 3], MUSIC.down[k - 2], MUSIC.down[k - 1]].map(x => x - st) : [OPEN - 9, OPEN - 6, OPEN - 3];
+      s.secs = s.guide + TIMERS[i]; st += s.secs;
+    });
+  })();
+  const CORE_SECS = STEPS.slice(0, CORE).reduce((a, s) => a + s.secs, 0);
+  /* position in beats at time x (fractional), and how far we are past the last beat */
+  function beatAt(x) { const L = MUSIC.beats; if (x < L[0]) return null; let lo = 0, hi = L.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (L[m] <= x) lo = m; else hi = m - 1; }
+    const nx = L[lo + 1] ?? L[lo] + (L[lo] - L[lo - 1]); return { pos: lo + (x - L[lo]) / (nx - L[lo]), since: x - L[lo], bar: MUSIC.down.includes(L[lo]) }; }
+  const BIN = 6, BOUT = 10;   // a breath is four bars: in for 6 beats, out for 10
   /* one recording plays through everything */
   const FULL = 'taste-of-kumara.mp3';
   const full = FULL ? new Audio(FULL) : null;
@@ -545,6 +567,7 @@ footer a{color:var(--muted)}
 
   /* ---------- the rail and the intro list ---------- */
   $('rail').innerHTML = STEPS.slice(0, CORE).map(() => '<span><i></i></span>').join('');
+  $('rail').style.setProperty('--rail', STEPS.slice(0, CORE).map(s => Math.round(s.secs) + 'fr').join(' '));
   if (LAKE_VIDEO) $('console').querySelector('.s3').insertAdjacentHTML('afterbegin', `<video src="${LAKE_VIDEO}" autoplay muted loop playsinline></video>`);
 
   /* ---------- sound: music, breath and voice, each with its own switch and level ---------- */
@@ -596,8 +619,8 @@ footer a{color:var(--muted)}
   /* a menu (i or Sound) is open: the words hold still until it closes */
   const anyPop = () => ['kumaraBtn', 'soundBtn'].some(b => $(b).getAttribute('aria-expanded') === 'true');
   const syncAnims = () => { const go = playing && !anyPop(); document.querySelectorAll('.panel').forEach(p => p.getAnimations({ subtree: true }).forEach(a => go ? (a.playState === 'paused' && a.play()) : a.pause())); };
-  const BEATS = [4.5, 11, 18, 30];   // seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1) the timer
-  const COUNT = [21, 24, 27], GUIDE = 30;   // the timer appears with the step's full time: 1:30, 1:30, 2:00   // the 3, 2, 1 on the light; breathing guidance starts with the timer
+  /* seconds into a step: the question, the line beneath, the light, then (after 3, 2, 1, one per bar) the timer and the breathing */
+  const beatsOf = s => [4.5, 11, 18, s.guide];
   const setCtlH = () => $('console').style.setProperty('--ctlh', $('controls').offsetHeight + 'px');
   setCtlH(); addEventListener('resize', setCtlH);
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -655,19 +678,28 @@ footer a{color:var(--muted)}
     document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : into / s.secs) * 100 + '%'));
     if (i === 1) MERK(into * Math.PI * 2 / 48);   // one slow turn every 48 seconds
     const pn = document.querySelector('.panel.on');
-    if (pn && i >= 0 && !s.extra) { const want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
-      // held while a menu is open; each beat waits for the last one's motion to settle, so a held reveal resumes in order
-      if (want > have && !anyPop() && !pn.getAnimations({ subtree: true }).some(a => a.playState === 'running' && !(window.CSSAnimation && a instanceof CSSAnimation) && !a.effect.target.closest('.bl'))) beat(pn, have + 1);
+    if (pn && i >= 0 && !s.extra) { const BEATS = beatsOf(s), want = BEATS.filter(x => into >= x).length, have = +pn.dataset.beat;
+      // held while a menu is open; each beat waits for the last one's reveal to settle (only our own reveal animations count, not the
+      // breathing's CSS transitions), and never more than 8 seconds behind the recording
+      if (want > have && !anyPop() && (into - BEATS[have] > 8 || !pn.getAnimations({ subtree: true }).some(a => a.playState === 'running' && a.constructor === Animation && !a.effect.target.closest('.bl')))) beat(pn, have + 1);
       else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(s.secs - into)}</span><small>remaining</small><small class="of">in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
-    const gt = into - GUIDE, guiding = i >= 0 && !s.extra && gt >= 0, b = guiding ? breathAt(gt) : 0, inhale = guiding && (gt % (IN + OUT)) < IN;
-    const n = !s.extra && i >= 0 && into >= COUNT[0] && gt < 0 ? 3 - COUNT.filter(x => into >= x).length + 1 : 0;
-    const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 3000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
+    /* the breath rides the music: counted in beats from the bar where the timer starts (falls back to 4 in, 6 out without beats) */
+    const core = i >= 0 && !s.extra, gt = core ? into - s.guide : -1, guiding = core && gt >= 0, nowB = beatAt(t);
+    let q = 0, inhale = false;
+    if (guiding) { const g0 = beatAt(startOf(i) + s.guide);
+      if (nowB && g0) { const ph = ((nowB.pos - g0.pos) % (BIN + BOUT) + BIN + BOUT) % (BIN + BOUT); inhale = ph < BIN; q = inhale ? ph / BIN : 1 - (ph - BIN) / BOUT; }
+      else { const ph = gt % (IN + OUT); inhale = ph < IN; q = inhale ? ph / IN : 1 - (ph - IN) / OUT; } }
+    const b = guiding ? .5 - .5 * Math.cos(Math.PI * q) : 0;
+    /* a soft glow on every beat, a little brighter on the first beat of a bar */
+    const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
+    const n = core && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
+    const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: (n && s.count[1] - s.count[0] || 3) * 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
     const pg = pn && pn.querySelector('.prog');
-    if (pg && guiding) { const ph = gt % (IN + OUT), q = inhale ? ph / IN : 1 - (ph - IN) / OUT, pp = pg.querySelector('.pp'), d = pg.querySelector('.pd');
+    if (pg && guiding) { const pp = pg.querySelector('.pp'), d = pg.querySelector('.pd');
       pp.style.strokeDashoffset = (1 - q).toFixed(4); const len = pp.__len || (pp.__len = pp.getTotalLength()), pt = pp.getPointAtLength(q * len);
       d.setAttribute('cx', pt.x.toFixed(2)); d.setAttribute('cy', pt.y.toFixed(2)); d.style.opacity = q < .003 ? 0 : 1; }
-    const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
+    const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--pulse', pulse.toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
       if (!playing && !a.paused) a.pause(); });
