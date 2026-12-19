@@ -50,8 +50,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .s3 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 .top{position:relative;display:flex;align-items:center;justify-content:center}
-.tools{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;gap:8px;z-index:6}
-.tools .sbtn{width:30px;height:30px;opacity:.62;transition:opacity .3s,color .3s,border-color .3s}
+.tools{position:absolute;right:0;top:50%;transform:translateY(calc(-50% + 5px));display:flex;gap:8px;z-index:6}
+.tools .sbtn{width:30px;height:30px;opacity:.9;color:var(--ink);border-color:rgba(244,237,227,.3);transition:opacity .3s,color .3s,border-color .3s}
 .tools .sbtn:hover,.tools .sbtn[aria-expanded="true"]{opacity:1}
 .tools .sbtn svg{width:14px;height:14px}.tools .sbtn .ii{font-size:1rem}
 /* the popovers open from the top right, under their buttons */
@@ -100,6 +100,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .foot .notes-btn{margin:0;padding:.2em .1em;border:0;border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--soft);font-size:.8rem;letter-spacing:.04em;text-decoration:underline;text-decoration-color:rgba(244,237,227,.25);text-underline-offset:4px;gap:5px}
 .foot .notes-btn svg{display:none}.foot .notes-btn:hover{color:var(--ink);text-decoration-color:currentColor}
 .foot .notes-btn i{top:2px;right:-8px;width:5px;height:5px}
+.foot .notes-btn::before{content:"";position:absolute;inset:-12px -22px}
 .panel .left{margin:0;font:300 1.7rem/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
 .kick{font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--c);margin:0 0 clamp(.7rem,1.8svh,1.1rem)}
 .panel h1{font-size:clamp(2.1rem,8.5vw,3rem);line-height:1.05;max-width:12em}
@@ -226,6 +227,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .done-msg h1 em{color:var(--clay)}
 
 /* controls: only what matters right now */
+.controls,.transport{pointer-events:none}.controls .play,.controls .kpop.open{pointer-events:auto}
 .controls{position:relative;z-index:2;display:grid;justify-items:center;gap:14px;padding-bottom:8px;min-height:120px;align-content:end}
 .transport{display:flex;align-items:center;justify-content:center;gap:20px}
 .sbtn.ctl{transition:opacity 1.2s ease,color .2s,border-color .2s}
@@ -536,7 +538,6 @@ footer a{color:var(--muted)}
   <div class="days" id="nDays" aria-label="This week"></div>
   <div class="stabs" role="tablist" id="nTabs"></div>
   <div class="npage" id="nPage"></div>
-  <p class="saved">Saved on this device.</p>
   <div class="earlier" id="nEarlier" hidden><h4>Earlier</h4><div id="nList"></div></div>
 </div>
 
@@ -933,7 +934,7 @@ footer a{color:var(--muted)}
   /* ---------- notes: kept on this device only for now, never sent anywhere ---------- */
   const NKEY = 'mm-relax-notes';
   const NQ = [
-    { q: 'What do <em>you want?</em>', lab: 'Where is it showing up?', chips: ['Love', 'Money', 'Health', 'Work', 'Home', 'Purpose', 'Fun'], ph: 'I want…' },
+    { q: 'What do <em>you want?</em>', lab: '', chips: ['Love', 'Money', 'Health', 'Work', 'Home', 'Purpose', 'Fun'], ph: 'I want…' },
     { q: 'Who are <em>you?</em>', lab: 'How do they feel?', chips: ['Calm', 'Confident', 'Free', 'Playful', 'Certain', 'Loving', 'Bold'], ph: 'The version of me who has it…' },
     { q: 'Feel <em>The Lake</em>', lab: 'What does it feel like?', chips: ['Peace', 'Joy', 'Love', 'Freedom', 'Safety', 'Aliveness', 'Gratitude'], ph: 'Right now I feel…' } ];
   const nLoad = () => { try { return JSON.parse(localStorage.getItem(NKEY) || '{}'); } catch (e) { return {}; } };
@@ -947,9 +948,10 @@ footer a{color:var(--muted)}
     const [all, k, d] = today(), e = d[nStep] || { tags: [], text: '' }, Q = NQ[nStep];
     $('notes').style.setProperty('--tc', stepColor(nStep));
     $('nTabs').innerHTML = STEPS.slice(0, CORE).map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === nStep}" style="--tc:${stepColor(i)}">Step ${i + 1}</button>`).join('');
-    $('nPage').innerHTML = `<h3>${Q.q}</h3><p class="lab">${Q.lab}</p><div class="chips">${Q.chips.map(c => `<button type="button" aria-pressed="${(e.tags || []).includes(c)}">${c}</button>`).join('')}</div>
+    $('nPage').innerHTML = `<h3>${Q.q}</h3>${Q.lab ? `<p class="lab">${Q.lab}</p>` : ''}<div class="chips">${Q.chips.map(c => `<button type="button" aria-pressed="${(e.tags || []).includes(c)}">${c}</button>`).join('')}</div>
       <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(e.text || '')}</textarea>`;
-    const n = load().length; $('nSub').textContent = n ? `${n} ${n === 1 ? 'day' : 'days'} so far. Here’s this week.` : 'Your first day. Here’s this week.';
+    const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+    $('nSub').textContent = `Week of Monday, ${mon.toLocaleDateString('en-US', { month: 'short' })} ${mon.getDate()}`;
     drawDays($('nDays'));
     const past = Object.keys(all).filter(x => x !== k).sort().reverse().slice(0, 14);
     $('nEarlier').hidden = !past.length;
@@ -968,7 +970,7 @@ footer a{color:var(--muted)}
     const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
     nPut(x => { x.tags = (x.tags || []).filter(t => t !== b.textContent); if (on) x.tags.push(b.textContent); }); });
   $('nPage').addEventListener('input', e => { if (e.target.id === 'nText') nPut(x => { x.text = e.target.value; }); });
-  document.addEventListener('click', e => { if ($('notes').classList.contains('open') && !e.target.closest('#notes, .notes-btn')) closeNotes(); });
+  document.addEventListener('click', e => { if ($('notes').classList.contains('open') && !e.composedPath().some(x => x.id === 'notes' || (x.classList && x.classList.contains('notes-btn')))) closeNotes(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeNotes(); });
 
   /* ---------- the week ---------- */
