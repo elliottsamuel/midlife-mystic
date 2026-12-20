@@ -31,7 +31,14 @@ header{display:flex;justify-content:center;padding:26px 0 0}
 .sun{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 55%,#FF4F9A);box-shadow:0 0 0 4px rgba(255,79,154,.14)}
 h1,h2,h3{font-family:var(--display);font-variation-settings:"SOFT" 100;font-weight:350;letter-spacing:-.02em;margin:0}
 h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
-.hero{text-align:center;padding:8vh 0 3vh}
+.hero{text-align:center;padding:calc(min(64vh,600px) - 150px) 0 3vh}
+.hero-art{position:absolute;z-index:0;left:0;right:0;top:0;height:min(64vh,600px);overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.55) 70%,transparent);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.55) 70%,transparent)}
+.hero-art::before{content:"";position:absolute;inset:-3%;background:url(../img/mm-path-wide.jpg) center 58%/cover;animation:pathdrift 60s ease-in-out infinite alternate;opacity:0;animation-name:pathin,pathdrift;animation-duration:2.4s,60s;animation-timing-function:ease,ease-in-out;animation-iteration-count:1,infinite;animation-direction:normal,alternate;animation-fill-mode:forwards,none}
+@keyframes pathin{to{opacity:1}}
+@keyframes pathdrift{from{transform:scale(1.04)}to{transform:scale(1.1) translateY(-1.5%)}}
+@media (prefers-reduced-motion:reduce){.hero-art::before{animation:pathin 1s forwards}}
+header .mark{text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .label{display:inline-block;font-size:.76rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bg);background:var(--sun);border-radius:999px;padding:.45em 1em;margin-bottom:1.6rem}
 h1{font-size:clamp(2.6rem,10vw,3.9rem);line-height:1.02}
 .lede{color:var(--muted);margin:1.2rem auto 0;max-width:29em;font-size:1.15rem}
@@ -106,6 +113,7 @@ footer a{color:var(--muted)}
 <div class="glow" style="width:480px;height:480px;left:-220px;top:900px;background:var(--violet)"></div>
 <div class="glow" style="width:420px;height:420px;right:-200px;top:2200px;background:var(--teal);opacity:.22"></div>
 </div>
+<div class="hero-art" aria-hidden="true"></div>
 <div class="wrap">
   <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
   <main>
