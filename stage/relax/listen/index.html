@@ -417,24 +417,24 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .endcard.open .edays li{opacity:1;transform:none}
 .endcard.open .edays li:nth-child(1){transition-delay:.25s}.endcard.open .edays li:nth-child(2){transition-delay:.33s}.endcard.open .edays li:nth-child(3){transition-delay:.41s}.endcard.open .edays li:nth-child(4){transition-delay:.49s}.endcard.open .edays li:nth-child(5){transition-delay:.57s}
 .endcard .kmk{margin-bottom:.55rem!important}
-/* the looking glass: a rendered gilt frame, the five stones reflected at the top of the glass, the words below */
-.endcard.looking{width:min(360px,92vw);aspect-ratio:640/864;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;text-align:center}
+/* the looking glass: a walnut vesica frame, the five stones of Kumara at the top of the glass, the words below */
+.endcard.looking{width:min(360px,92vw,58svh);aspect-ratio:640/960;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;text-align:center}
 .endcard.looking::before{display:none}
-.looking>.glass{position:absolute;left:9.6%;right:9.6%;top:8.4%;bottom:8%;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 62%,#1d1526,#08060c 80%);box-shadow:inset 0 0 50px 10px rgba(0,0,0,.85)}
-.looking>.glass::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:url(../../img/mm-path.jpg) center 64%/cover;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent);opacity:.95}
-.looking>.glass::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));pointer-events:none}   /* a little sheen on the glass */
+.looking>.glass{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 60%,#0d2622,#040b0a 82%);-webkit-mask:url(../../img/looking-glass-mask.png) center/100% 100% no-repeat;mask:url(../../img/looking-glass-mask.png) center/100% 100% no-repeat}
+.looking>.glass::before{content:"";position:absolute;left:0;right:0;top:0;height:47%;background:url(../../img/kumara-path.jpg) 50% 70%/cover;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.looking>.glass::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px 6px rgba(0,0,0,.6);background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));pointer-events:none}   /* a little sheen on the glass */
 .looking>.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
-.looking>.kx{position:absolute;top:-10px;right:-8px;z-index:3}
-.looking>.inner{position:absolute;z-index:2;left:17%;right:17%;top:34%;bottom:13%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.looking>.kx{position:absolute;top:-6px;right:-14px;z-index:3}
+.looking>.inner{position:absolute;z-index:2;left:14%;right:14%;top:42.5%;bottom:16%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .looking .inner .kmk{margin:0 0 .45rem!important;font-size:.62rem}
 .looking .inner h2{font-size:1.45rem;margin:0 0 .5rem}
 .looking .inner p{font-size:.88rem;line-height:1.4;margin:0 0 .2rem}
-.looking .inner .mform{width:104%;margin:.85rem 0 .1rem}
+.looking .inner .mform{width:100%;margin:.85rem 0 .1rem}
 .looking .inner .mform input{padding:.7rem 6.4rem .7rem .95rem;font-size:.92rem}
 .looking .inner .mform button{padding:0 .85rem;font-size:.82rem!important}
 .looking .inner .mfine{margin-top:.55rem!important}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
-#endNote.looking .inner{top:40%}
+#endNote.looking .inner{top:46%}
 #endNote .gotit{margin-top:1rem;width:auto;padding:.7rem 1.8rem}
 .endcard h2{margin:0 0 .6rem;font:400 1.6rem/1.15 var(--display);color:var(--ink)}
 .endcard h2 em{color:var(--clay)}
@@ -713,10 +713,10 @@ footer a{color:var(--muted)}
     <div class="endveil" id="endVeil" hidden></div>
     <div class="endcard looking" id="endCard" role="dialog" aria-modal="false" aria-labelledby="endTitle" hidden data-mini-course>
       <div class="glass" aria-hidden="true"></div>
-      <img class="frame" src="../../img/looking-glass.webp" alt="" aria-hidden="true">
+      <img class="frame" src="../../img/looking-glass-wood.webp" alt="" aria-hidden="true">
       <button class="kx" type="button" id="endClose" aria-label="Not now">×</button>
       <div class="inner">
-        <p class="kmk">Free 5-day mini course</p>
+        <p class="kmk">Design your year</p>
         <h2 id="endTitle">What do you<br><em>want in 2027?</em></h2>
         <p>A guided 5-day process for designing your year around what you most want to create.</p>
         <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
@@ -726,10 +726,10 @@ footer a{color:var(--muted)}
     </div>
     <div class="endcard looking" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
       <div class="glass" aria-hidden="true"></div>
-      <img class="frame" src="../../img/looking-glass.webp" alt="" aria-hidden="true">
+      <img class="frame" src="../../img/looking-glass-wood.webp" alt="" aria-hidden="true">
       <button class="kx" type="button" id="noteClose" aria-label="Close">×</button>
       <div class="inner">
-        <p class="kmk">Free 5-day mini course</p>
+        <p class="kmk">Design your year</p>
         <h2 id="noteTitle">Your mini course<br><em>is on its way.</em></h2>
         <p>When you’re done here, check your email for the next step.</p>
         <button class="gotit" type="button" id="noteOk">Got it</button>
