@@ -337,23 +337,27 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 
 /* the free 5-day mini course: a form at the foot of the Kūm card, and a card over the last screen */
 .kmini{margin:.9rem 0 0;padding:.55rem 0 0;border-top:1px solid rgba(255,255,255,.12)}
-.kmtog{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;padding:.35rem 0;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun);transition:opacity .25s}
-.kmtog:hover{opacity:.8}.kmtog:focus-visible{outline:1px solid var(--sun);outline-offset:3px;border-radius:2px}
-.kmtog i{font-style:normal;font-size:.95rem;line-height:1;display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.kmtog{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;display:inline-flex;align-items:center;gap:.55rem;padding:.35rem 0;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun);transition:opacity .25s}
+@media (hover:hover){.kmtog:hover{opacity:.8}}.kmtog:focus-visible{outline:1px solid var(--sun);outline-offset:3px;border-radius:2px}
+.kmtog i{position:relative;flex:none;width:9px;height:9px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.kmtog i::before,.kmtog i::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;margin-top:-.75px;border-radius:1px;background:currentColor}
+.kmtog i::after{transform:rotate(90deg)}
 .kmini.open .kmtog i{transform:rotate(45deg)}
 .kmbody{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1),opacity .4s ease}
 .kmbody>div{overflow:hidden;min-height:0}
 .kmini.open .kmbody{grid-template-rows:1fr;opacity:1}
 .kmbody .kmt{padding-top:.45rem}
 .kmin{padding-bottom:1.1rem}
+.kmin p,.endcard p{text-wrap:pretty}
 .kmini.gone{opacity:0;transition:opacity .4s}
 .endcard .kmk{margin:0 0 .35rem;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
 .kpop .kmini .kmt{margin:0 0 .35rem;font:400 1.15rem/1.2 var(--display);color:var(--ink)}
 .kpop .kmini p.kms{font-size:.95rem;color:rgba(244,237,227,.8);margin:0 0 .8rem}
-.mform{display:flex;gap:8px}
-.mform input{flex:1;min-width:0;padding:.7rem .85rem;border-radius:999px;border:1px solid rgba(244,237,227,.22);background:rgba(14,10,18,.35);color:var(--ink);font:inherit;font-size:1rem}
+.mform{position:relative;display:block}
+.mform input{display:block;box-sizing:border-box;width:100%;padding:.8rem 7.4rem .8rem 1.05rem;transition:border-color .25s,background .25s;border-radius:999px;border:1px solid rgba(244,237,227,.22);background:rgba(14,10,18,.35);color:var(--ink);font:inherit;font-size:1rem}
 .mform input::placeholder{color:var(--soft)}
-.mform button{flex:none;padding:.7rem 1.05rem;border:0;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font:500 .95rem/1 var(--body);cursor:pointer;transition:filter .2s,opacity .3s}
+.mform input:focus{outline:0;border-color:rgba(255,227,107,.55);background:rgba(14,10,18,.5)}
+.mform button{position:absolute;top:5px;right:5px;bottom:5px;padding:0 1rem;font-size:.88rem!important;border:0;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font:500 .95rem/1 var(--body);cursor:pointer;transition:filter .2s,opacity .3s}
 .mform button:disabled{opacity:.6}
 .merr{min-height:0;margin:.4rem 0 0!important;font-size:.85rem!important;color:#FFB4C8!important}
 .merr:empty{display:none}
@@ -605,12 +609,12 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.42</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.44</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
-        <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true">+</i></button>
+        <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
-          <p class="kmt">Clarify what you’re creating in 2027.</p>
-          <p class="kms">One short email a day for 5 days.</p>
+          <p class="kmt">What are you creating in 2027?</p>
+          <p class="kms">A guided 5-day process for designing your year around what you most want to create.</p>
           <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
           <p class="merr" aria-live="polite"></p>
           <p class="mfine">Free. Unsubscribe anytime.</p>
@@ -633,8 +637,8 @@ footer a{color:var(--muted)}
     <div class="endcard" id="endCard" role="dialog" aria-modal="false" aria-labelledby="endTitle" hidden data-mini-course>
       <button class="kx" type="button" id="endClose" aria-label="Not now">×</button>
       <p class="kmk">Free 5-day mini course</p>
-      <h2 id="endTitle">Clarify what you’re <em>creating in 2027.</em></h2>
-      <p>One short email a day for 5 days.</p>
+      <h2 id="endTitle">What are you<br><em>creating in 2027?</em></h2>
+      <p>A guided 5-day process for designing your year around what you most want to create.</p>
       <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
       <p class="merr" aria-live="polite"></p>
       <p class="mfine">Free. Unsubscribe anytime.</p>
