@@ -174,6 +174,13 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .track .tk{width:1px;height:5px;margin:-2.5px 0 0 -.5px;background:rgba(244,237,227,.28)}
 .track .td{left:calc(var(--p) * 100%);width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff8ea;box-shadow:0 0 4px var(--pc,var(--c)),0 0 10px var(--pc,var(--c))}
 .p3 .track{--pc:#ffc2b4}
+/* the glass groove: a recessed channel the pearl rolls along, a soft trail of light behind it */
+.track{height:22px;margin-bottom:-6px;border-radius:99px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.35));box-shadow:inset 0 2px 5px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.track .tl,.track .tk,.track .te{display:none}
+.track .tf{left:4px;width:calc(var(--p) * (100% - 8px));height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pc,var(--c)) 55%,transparent));filter:blur(2px)}
+.track .td{left:calc(4px + var(--p) * (100% - 22px));width:14px;height:14px;margin:-7px 0 0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0,#fff6e0 18%,color-mix(in srgb,var(--pc,var(--c)) 70%,#fff) 45%,color-mix(in srgb,var(--pc,var(--c)) 60%,#3a2a10) 100%);
+  box-shadow:0 0 10px color-mix(in srgb,var(--pc,var(--c)) 80%,transparent),0 2px 4px rgba(0,0,0,.6)}
 .bl{transform:scale(calc(.8 + var(--b,.7) * .24))}
 .bl{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
 .bl span{grid-area:1/1;font:italic 400 1.05rem/1 var(--display);letter-spacing:.02em;white-space:nowrap;opacity:0;transition:opacity .9s ease;text-align:center}
@@ -701,7 +708,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.70</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.71</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
