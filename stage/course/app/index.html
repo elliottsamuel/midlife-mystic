@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>[STAGING] The Mystic Method · 5-Day Mini Course</title>
 <meta name="theme-color" content="#16111B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -92,6 +92,21 @@ dialog h2{font-size:1.5rem;margin-bottom:.5rem}
 dialog p{color:var(--muted);margin:0 0 1.2rem}
 dialog .row{display:flex;gap:10px;justify-content:flex-end}
 .solid{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.7em 1.2em;font-weight:500;cursor:pointer}
+.welcome{margin:0 0 18px;padding:.7rem 1rem;border-radius:14px;background:color-mix(in srgb,var(--teal) 16%,transparent);border:1px solid color-mix(in srgb,var(--teal) 40%,transparent);color:var(--ink);animation:fadein .6s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+a.enroll{display:inline-flex;margin-top:22px;padding:.95rem 1.6rem;border-radius:999px;text-decoration:none}
+.story{margin-top:34px;padding:24px 20px;border-radius:22px;background:var(--card2);border:1px solid var(--rule);animation:fadein .6s ease both}
+.story h2{margin:6px 0 8px}
+.story .stars{display:flex;gap:6px;margin:6px 0 14px}
+.story .stars button{width:44px;height:44px;border-radius:12px;border:1px solid var(--rule);background:transparent;color:var(--muted);font-size:1.3rem;cursor:pointer;transition:color .25s,background .25s,border-color .25s}
+.story .stars button.on{color:#FFD43B;border-color:color-mix(in srgb,#FFD43B 50%,transparent);background:color-mix(in srgb,#FFD43B 12%,transparent)}
+.story input[name=first_name]{width:100%;padding:.75rem .9rem;border-radius:14px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit}
+.story .check{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;color:var(--muted);font-size:.95rem;line-height:1.4}
+.story .check input{margin-top:.2em;accent-color:var(--clay)}
+.story .err{margin:10px 0 0;color:#FFB4C8;font-size:.9rem}
+.story .err:empty{display:none}
+.story.told p{color:var(--muted);margin:0}
+.devlink{display:block;width:100%;margin:26px 0 0;padding:.8rem 1rem;border-radius:999px;font-size:.92rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -99,9 +114,19 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end}
 <dialog id="dlg"></dialog>
 <script>
 (() => {
-  /* Prototype: everything saves in this browser only. Test mode opens every day; add ?locked to see the daily unlocks. */
-  const TEST = !/[?&]locked\b/.test(location.search);
+  /* Access: Stripe sends buyers here with ?paid=<checkout session>; that unlocks the course in this browser.
+     ?preview opens it without paying (test mode: every day open; add &locked to see the daily unlocks).
+     Progress saves in this browser only, for now. */
+  const ACCESS = 'mm-course-access';
+  const paidMatch = location.search.match(/[?&]paid=([^&]+)/);
+  let welcome = false;
+  if (paidMatch) { try { localStorage.setItem(ACCESS, JSON.stringify({ session: decodeURIComponent(paidMatch[1]), at: new Date().toISOString() })); } catch (e) {} welcome = true; history.replaceState(null, '', location.pathname); }
+  const PREVIEW = /[?&]preview\b/.test(location.search);
+  const hasAccess = (() => { try { return PREVIEW || !!localStorage.getItem(ACCESS); } catch (e) { return PREVIEW; } })();
+  const TEST = PREVIEW && !/[?&]locked\b/.test(location.search);
   const KEY = 'mm-course-proto-v1';
+  const SB = 'https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/course_testimonials', SBK = 'sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3';
+  const STAGE = /^\/stage\//.test(location.pathname);
   const PATHS = {
     personal: { icon: '🌙', name: 'A personal challenge', short: 'Personal challenge', c: 'var(--clay)', what: 'Something you’re navigating, on your own or with the people in your life.', it: 'this challenge' },
     product: { icon: '✦', name: 'A product you’re creating', short: 'Product', c: 'var(--teal)', what: 'An offer, a program, a business. Something you’re bringing into the world.', it: 'your product' },
@@ -132,13 +157,23 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end}
   const qs = i => { const d = DAYS[i]; return (d.q[st.path] || d.q.all).map(q => q.replace('{it}', PATHS[st.path].it)); };
   const setTheme = c => document.documentElement.style.setProperty('--c', c);
 
-  const top = () => `${TEST ? `<div class="test">Test mode: every day is open. <a href="?locked">See the daily unlocks</a></div>` : ''}
+  const top = () => `${TEST ? `<div class="test">Preview: every day is open. <a href="?preview&locked">See the daily unlocks</a></div>` : ''}
     <div class="top"><a class="mark" href="../"><span class="sun"></span>Midlife Mystic</a>
     ${st.path ? `<button class="badge" data-act="switch" style="--pc:${PATHS[st.path].c}" aria-label="Your path: ${PATHS[st.path].short}. Change"><i>${PATHS[st.path].icon}</i>${PATHS[st.path].short}</button>` : ''}</div>`;
 
+  const myLink = () => { try { const a = JSON.parse(localStorage.getItem(ACCESS)); return a && a.session ? location.origin + location.pathname + '?paid=' + encodeURIComponent(a.session) : ''; } catch (e) { return ''; } };
+  function gate() {
+    setTheme('var(--clay)');
+    return `<div class="top"><a class="mark" href="../"><span class="sun"></span>Midlife Mystic</a></div>
+      <span class="eyebrow">The Mystic Method · 5-day mini course</span>
+      <h1>This is where your <em>five days</em> begin.</h1>
+      <p class="lede">The course opens here once you’ve enrolled. Already enrolled? Open your personal course link on this device. Lost it? Reply to your receipt email and I’ll send it to you.</p>
+      <a class="solid enroll" href="../#get">See the course</a>`;
+  }
+
   function choose() {
     setTheme('var(--clay)');
-    return `${top()}<span class="eyebrow">The Mystic Method · 5-day mini course</span>
+    return `${top()}${welcome ? '<div class="welcome">You’re in. Welcome to The Mystic Method. Bookmark this page to come back anytime.</div>' : ''}<span class="eyebrow">The Mystic Method · 5-day mini course</span>
       <h1>What would you like to <em>work through?</em></h1>
       <p class="lede">Choose one thing to bring through all five days.</p>
       <div class="paths">${Object.entries(PATHS).map(([k, p]) => `<button class="pathbtn" data-act="path" data-path="${k}" style="--pc:${p.c}"><i aria-hidden="true">${p.icon}</i><span><strong>${p.name}</strong><span>${p.what}</span></span></button>`).join('')}</div>
@@ -154,7 +189,26 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end}
       <ol class="map">${DAYS.map((d, i) => { const o = open(i), dn = done[i + 1];
         return `<li><button class="tile ${o ? '' : 'locked'} ${dn ? 'done' : ''}" style="--dc:${d.c}" data-act="${o ? 'day' : ''}" data-i="${i}" ${o ? '' : 'aria-disabled="true"'}>
           <img src="../../img/step-${i + 1}.jpg" alt=""><span><span class="n">Day ${i + 1}</span><h3>${d.t}</h3><span class="st">${d.s}</span></span>
-          <span class="chip">${dn ? '✓ Done' : o ? 'Open' : 'Unlocks ' + unlockOn(i)}</span></button></li>`; }).join('')}</ol>`;
+          <span class="chip">${dn ? '✓ Done' : o ? 'Open' : 'Unlocks ' + unlockOn(i)}</span></button></li>`; }).join('')}</ol>
+      ${st.finished ? story() : ''}
+      ${myLink() ? `<button class="ghost devlink" data-act="copylink">Copy your personal link, to open the course on another device</button>` : ''}`;
+  }
+
+  // After the five days: ask how it went. Saved to Supabase only when they send it; sharing is opt-in.
+  function story() {
+    if (st.told) return `<div class="story told"><h2>Thank you for <em>sharing.</em></h2><p>It means a lot, and it helps the next person decide to begin.</p></div>`;
+    return `<form class="story" id="story">
+      <span class="eyebrow">You walked all five days</span>
+      <h2>How did it <em>go?</em></h2>
+      <p class="lede">A few words from you help me make this better, and help the next person decide to begin.</p>
+      <div class="stars" role="radiogroup" aria-label="How helpful was it?">${[1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="false" aria-label="${n} of 5" data-act="rate" data-n="${n}">★</button>`).join('')}</div>
+      <label class="q"><span>What changed for you over these five days?</span><textarea name="what_changed" rows="3" maxlength="3000"></textarea></label>
+      <label class="q"><span>If a friend asked about it, what would you tell them?</span><textarea name="quote" rows="2" maxlength="1000"></textarea></label>
+      <label class="q"><span>Your first name</span><input name="first_name" maxlength="80" autocomplete="given-name"></label>
+      <label class="check"><input type="checkbox" name="may_share"> Mystic may share what I wrote, with my first name.</label>
+      <button class="done-btn" type="submit">Send</button>
+      <p class="err" id="storyErr"></p>
+    </form>`;
   }
 
   function day(i) {
@@ -175,7 +229,7 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end}
   }
 
   function render() {
-    app.innerHTML = !st.path ? choose() : view.day == null ? home() : day(view.day);
+    app.innerHTML = !hasAccess ? gate() : !st.path ? choose() : view.day == null ? home() : day(view.day);
     app.querySelectorAll('textarea').forEach(fit);
   }
   const fit = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
@@ -193,8 +247,24 @@ dialog .row{display:flex;gap:10px;justify-content:flex-end}
     if (act === 'switch') ask('Switch paths?', 'You can save progress for one project at a time. Switching clears what you’ve written so far' + (st.finished ? '.' : ', and the days unlock one at a time again.'), 'Switch', () => {
       const fin = st.finished; st = { finished: fin }; save(); view.day = null; render(); scrollTo(0, 0); });
     if (act === 'day') { view.day = i; render(); scrollTo(0, 0); }
+    if (act === 'copylink') { const done = () => { el.textContent = 'Copied. Open it on your other device.'; setTimeout(() => render(), 2400); }; navigator.clipboard ? navigator.clipboard.writeText(myLink()).then(done, () => prompt('Your personal link:', myLink())) : prompt('Your personal link:', myLink()); }
+    if (act === 'rate') { const n = +el.dataset.n; app.querySelectorAll('[data-act=rate]').forEach(b => { const on = +b.dataset.n <= n; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(+b.dataset.n === n)); }); app.querySelector('#story').dataset.rating = n; }
     if (act === 'home') { view.day = null; render(); scrollTo(0, 0); }
     if (act === 'done') { st.done = st.done || {}; st.done[i + 1] = true; if (Object.keys(st.done).length === 5) st.finished = true; save(); view.day = null; render(); scrollTo(0, 0); }
+  });
+  app.addEventListener('submit', async e => {
+    if (e.target.id !== 'story') return; e.preventDefault();
+    const f = e.target, err = f.querySelector('#storyErr'), btn = f.querySelector('button[type=submit]');
+    const row = { course: STAGE ? 'mystic-method-mini-course-stage' : 'mystic-method-mini-course', path: st.path || null, worked_on: (st.name || '').slice(0, 500) || null,
+      what_changed: f.what_changed.value.trim() || null, quote: f.quote.value.trim() || null, first_name: f.first_name.value.trim() || null,
+      may_share: f.may_share.checked, rating: +f.dataset.rating || null };
+    if (!row.what_changed && !row.quote && !row.rating) { err.textContent = 'Add a few words, or tap a star.'; return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; err.textContent = '';
+    try {
+      const r = await fetch(SB, { method: 'POST', headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      if (!r.ok) throw new Error(r.status);
+      st.told = true; save(); render();
+    } catch (x) { btn.disabled = false; btn.textContent = 'Send'; err.textContent = 'That didn’t send. Please try again.'; }
   });
   let tmr;
   app.addEventListener('input', e => {
