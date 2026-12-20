@@ -335,6 +335,46 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .ch:not(.on) .vol{opacity:.35}
 
 
+/* the free 5-day mini course: a form at the foot of the Kūm card, and a card over the last screen */
+.kmini{margin:1rem -24px -18px -22px;padding:16px 22px 18px;border-top:1px solid rgba(255,255,255,.14);background:linear-gradient(170deg,rgba(255,227,107,.07),rgba(255,79,154,.06))}
+.kmini .kmk,.endcard .kmk{margin:0 0 .35rem;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
+.kpop .kmini .kmt{margin:0 0 .35rem;font:400 1.15rem/1.2 var(--display);color:var(--ink)}
+.kpop .kmini p.kms{font-size:.95rem;color:rgba(244,237,227,.8);margin:0 0 .8rem}
+.mform{display:flex;gap:8px}
+.mform input{flex:1;min-width:0;padding:.7rem .85rem;border-radius:999px;border:1px solid rgba(244,237,227,.22);background:rgba(14,10,18,.35);color:var(--ink);font:inherit;font-size:1rem}
+.mform input::placeholder{color:var(--soft)}
+.mform button{flex:none;padding:.7rem 1.05rem;border:0;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font:500 .95rem/1 var(--body);cursor:pointer;transition:filter .2s,opacity .3s}
+.mform button:disabled{opacity:.6}
+.merr{min-height:0;margin:.4rem 0 0!important;font-size:.85rem!important;color:#FFB4C8!important}
+.merr:empty{display:none}
+.mdone{margin:0!important;font-size:1rem!important;color:var(--ink)!important;animation:in .5s ease both}
+.mdone b{color:var(--sun)!important;font-weight:500}
+.mfine{margin:.5rem 0 0!important;font-size:.78rem!important;color:var(--soft)!important}
+.endcard{position:absolute;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));z-index:6;width:min(360px,90vw);padding:22px 22px 18px;text-align:left;border-radius:10px;
+  background:linear-gradient(165deg,rgba(54,40,62,.92),rgba(30,22,36,.94));border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -18px rgba(0,0,0,.8);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  opacity:0;transform:translateX(-50%) translateY(14px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.endcard.open{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.endcard[hidden]{display:block;visibility:hidden}
+.endcard h2{margin:0 0 .45rem;font:400 1.6rem/1.15 var(--display);color:var(--ink)}
+.endcard h2 em{color:var(--clay)}
+.endcard p{margin:0 0 .9rem;color:rgba(244,237,227,.85);font-size:1rem;line-height:1.45}
+.endcard .kx{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:4px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.15rem;line-height:1;cursor:pointer}
+.endnote{position:fixed;left:50%;top:calc(100px + env(safe-area-inset-top));z-index:6;width:max-content;max-width:min(340px,88vw);margin:0;padding:.6rem 1.1rem;border-radius:18px;text-wrap:balance;font-size:.92rem;text-align:center;color:var(--ink);
+  background:rgba(255,212,59,.12);border:1px solid rgba(255,212,59,.35);opacity:0;transform:translateX(-50%) translateY(-6px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.endnote.open{opacity:1;transform:translateX(-50%)}
+/* leaving for the Midlife Mystic page */
+#leave .dk{margin:0 0 .5rem;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+#leave h2 em{color:var(--clay)}
+#leave a.go{display:flex;justify-content:center;width:100%;padding:.85rem 1rem;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font-weight:500;font-size:1rem;text-decoration:none}
+#leave .close{width:100%;background:rgba(244,237,227,.08);color:var(--ink);border:1px solid var(--rule)}
+dialog{opacity:0;transform:translateY(10px) scale(.98);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),overlay .45s allow-discrete,display .45s allow-discrete}
+dialog[open]{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(10px) scale(.98)}}
+dialog::backdrop{transition:opacity .35s ease,overlay .45s allow-discrete,display .45s allow-discrete;opacity:0}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]::backdrop{opacity:0}}
+
 /* the Kumara modal */
 dialog{max-width:400px;width:calc(100% - 36px);border:1px solid var(--rule);border-radius:26px;background:var(--card);color:var(--ink);padding:26px 24px 22px;text-align:center}
 dialog::backdrop{background:rgba(8,5,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -555,7 +595,15 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.36</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.37</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <div class="kmini" data-mini-course>
+        <p class="kmk">Free 5-day mini course</p>
+        <p class="kmt">Get clear on what you want.</p>
+        <p class="kms">One short email a day for 5 days. It starts where Kumara starts: knowing what you truly want.</p>
+        <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
+        <p class="merr" aria-live="polite"></p>
+        <p class="mfine">Free. Unsubscribe anytime.</p>
+      </div>
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -569,6 +617,16 @@ footer a{color:var(--muted)}
       <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Learn more</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap for controls</p>
+    <div class="endcard" id="endCard" role="dialog" aria-modal="false" aria-labelledby="endTitle" hidden data-mini-course>
+      <button class="kx" type="button" id="endClose" aria-label="Not now">×</button>
+      <p class="kmk">Free 5-day mini course</p>
+      <h2 id="endTitle">Get clear on <em>what you want.</em></h2>
+      <p>You just took the first step. Keep going with one short email a day for 5 days.</p>
+      <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
+      <p class="merr" aria-live="polite"></p>
+      <p class="mfine">Free. Unsubscribe anytime.</p>
+    </div>
+    <p class="endnote" id="endNote" aria-live="polite">When you’re done here, check your email for Day 1 of your mini course.</p>
   </div>
 </main>
 
@@ -1146,6 +1204,7 @@ footer a{color:var(--muted)}
     $('prev').setAttribute('aria-label', 'Start over'); $('next').setAttribute('aria-label', 'The Mystic Method');
     if (POPS && $('soundPop').classList.contains('open')) pop('soundPop', false);
     markToday(); track('songs_offered');
+    setTimeout(() => window.mmEndInvite && window.mmEndInvite(true), 2400);
   }
   function mainDone() {   // the meditation's track has run out
     cancelAnimationFrame(raf); if (!atSongs) { showStep(CORE); enterFinal(); }
@@ -1239,7 +1298,7 @@ footer a{color:var(--muted)}
       headReset = setTimeout(() => { if (headKey) return; const pn0 = $('finKick').closest('.panel'); $('finKick').style.visibility = ''; $('finKick').innerHTML = FIN.kick; $('finHead').innerHTML = FIN.head; $('finSub').innerHTML = FIN.sub; $('finHead').style.minHeight = ''; pn0.classList.remove('songing', 'lyrics'); placeHead(false);
         const pn = $('finKick').closest('.panel'); pn.classList.add('snap'); pn.style.setProperty('--lift', '0px'); pn.offsetHeight; pn.classList.remove('snap'); }, 1400); }
     if (song) song.pause(); song = null; songKey = null; atSongs = false; cancelAnimationFrame(songRaf);
-    $('console').classList.remove('final'); $('rail').classList.remove('one');
+    $('console').classList.remove('final'); $('rail').classList.remove('one'); if (window.mmEndInvite) window.mmEndInvite(false);
     $('prev').setAttribute('aria-label', 'Previous step'); $('next').setAttribute('aria-label', 'Next step');
     if ($('fivePop').classList.contains('open')) pop('fivePop', false);
     uiPlaying(false);
@@ -1380,6 +1439,69 @@ footer a{color:var(--muted)}
     : `Press <strong>${mac ? '⌘+D' : 'Ctrl+D'}</strong> to bookmark this page, so it’s there every day.`;
   if (navigator.share && (ios || android)) { const b = $('share'); b.hidden = false; b.onclick = () => navigator.share({ title: 'Relax: a 5-minute meditation', url: location.href.split('?')[0] }).catch(() => {}); }
   $('deeper').addEventListener('click', () => track('relax_deeper_click'));
+})();
+</script>
+<dialog id="leave" aria-labelledby="leaveTitle">
+  <h2 id="leaveTitle">Learn more about<br><em>Midlife Mystic</em></h2>
+  <p>We’ll pause your meditation here, so you can pick up right where you left off when you come back.</p>
+  <div class="row"><a class="go" id="leaveGo" href="../../" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Stay here</button></div>
+</dialog>
+<script>
+/* The name at the top: a gentle stop before leaving. Pauses the experience and opens the Midlife Mystic page alongside it. */
+(() => {
+  const $ = id => document.getElementById(id), dlg = $('leave');
+  const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
+  document.querySelector('.top .brand').addEventListener('click', e => { e.preventDefault(); if (!dlg.open) { dlg.showModal(); track('brand_tapped'); } });
+  $('leaveStay').addEventListener('click', () => dlg.close());
+  $('leaveGo').addEventListener('click', () => {
+    const play = $('play'); if (play.getAttribute('aria-label') === 'Pause') play.click();   // pause, wherever they are (meditation or song)
+    track('brand_learn_more'); setTimeout(() => dlg.close(), 150);
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+})();
+
+/* The free 5-day mini course. One signup per device; the message depends on where they are in the experience. */
+(() => {
+  const $ = id => document.getElementById(id);
+  const KIT_FORM_ID = '10309781', KEY = 'mm-mini-course';
+  const stage = /^\/stage\//.test(location.pathname);
+  const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
+  const joined = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const done = () => document.getElementById('console').classList.contains('final');
+  const thanks = () => done() ? 'You’re in. <b>Check your email</b> to start Day 1.' : 'You’re in. Enjoy the rest of your meditation, then <b>check your email</b> to start Day 1.';
+  const settle = fresh => document.querySelectorAll('[data-mini-course]').forEach(box => {
+    if (!joined()) return; const form = box.querySelector('.mform'); if (!form) return;
+    const msg = document.createElement('p'); msg.className = 'mdone'; msg.innerHTML = fresh ? thanks() : 'You’re signed up. <b>Check your email</b> for each day of your mini course.';
+    box.querySelectorAll('.mform,.merr,.mfine,.kms').forEach(el => el.remove()); box.appendChild(msg);
+  });
+  document.querySelectorAll('[data-mini-course] .mform').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault(); e.stopPropagation();
+    const box = form.closest('[data-mini-course]'), input = form.elements.email, err = box.querySelector('.merr'), btn = form.querySelector('button'), v = input.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { err.textContent = 'That email doesn’t look quite right.'; input.focus(); return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = 'One moment…';
+    if (!stage) {
+      const body = () => { const d = new FormData(); d.append('email_address', v); return d; };
+      const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+      await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() })
+        .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
+    }
+    try { localStorage.setItem(KEY, '1'); } catch (x) {}
+    track('mini_course_signup', { from: box.id === 'endCard' ? 'end_card' : 'kumara_card', during: done() ? 'songs' : 'meditation' });
+    settle(true);
+    if (box.id === 'endCard') setTimeout(() => invite(false), 4200);
+  }));
+  document.querySelectorAll('[data-mini-course]').forEach(box => box.addEventListener('click', e => e.stopPropagation()));
+  const card = $('endCard'), note = $('endNote');
+  let dismissed = false;
+  function invite(on) {
+    if (on && !done()) return;
+    if (on && joined()) { note.classList.add('open'); setTimeout(() => note.classList.remove('open'), 7000); return; }
+    if (on && !dismissed) { card.hidden = false; requestAnimationFrame(() => card.classList.add('open')); track('mini_course_invited'); return; }
+    card.classList.remove('open'); note.classList.remove('open'); setTimeout(() => { if (!card.classList.contains('open')) card.hidden = true; }, 700);
+  }
+  window.mmEndInvite = invite;
+  $('endClose').addEventListener('click', e => { e.stopPropagation(); dismissed = true; invite(false); track('mini_course_dismissed'); });
+  settle(false);
 })();
 </script>
 </body>
