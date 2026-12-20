@@ -662,7 +662,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.62</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.63</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1178,7 +1178,11 @@ footer a{color:var(--muted)}
   addEventListener('keydown', e => { if (e.key === 'Escape') Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
 
   document.querySelectorAll('.scene .sky').forEach(v => { const r = v.closest('.s0') ? 1 : .8, slow = () => { v.playbackRate = r; };   /* the background loops: slowed, and started on the first tap where a phone holds back autoplay */
-    v.addEventListener('loadedmetadata', slow); slow(); v.play && v.play().catch(() => {}); document.addEventListener('pointerdown', () => { if (v.paused) v.play().catch(() => {}); }, { passive: true }); });   /* the sky loop: half speed, so the stars barely breathe */
+    const scene = v.closest('.scene'), on = () => scene.classList.contains('on'); let rest;
+    const sync = () => { clearTimeout(rest); if (on()) { slow(); v.play().catch(() => {}); } else rest = setTimeout(() => { if (!on()) v.pause(); }, 4200); };   /* only the step on screen plays (after the 4s fade), so the phone isn’t decoding four videos under the audio */
+    v.addEventListener('loadedmetadata', slow); new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['class'] });
+    v.removeAttribute('autoplay'); if (on()) v.play().catch(() => {}); else v.pause();
+    document.addEventListener('pointerdown', () => { if (on() && v.paused) v.play().catch(() => {}); }, { passive: true }); });   /* the sky loop: half speed, so the stars barely breathe */
   /* ---------- notes: kept on this device only for now, never sent anywhere ---------- */
   const NKEY = 'mm-relax-notes';
   const NQ = [
