@@ -345,6 +345,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .kmbody>div{overflow:hidden;min-height:0}
 .kmini.open .kmbody{grid-template-rows:1fr;opacity:1}
 .kmbody .kmt{padding-top:.45rem}
+.kmin{padding-bottom:1.1rem}
 .kmini.gone{opacity:0;transition:opacity .4s}
 .endcard .kmk{margin:0 0 .35rem;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun)}
 .kpop .kmini .kmt{margin:0 0 .35rem;font:400 1.15rem/1.2 var(--display);color:var(--ink)}
@@ -604,7 +605,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.41</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.42</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true">+</i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1495,13 +1496,20 @@ footer a{color:var(--muted)}
   const KIT_FORM_ID = '10309781', KEY = 'mm-mini-course';
   const stage = /^\/stage\//.test(location.pathname);
   const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
+  const MAIL = 'mm-mini-email';
+  if (new URLSearchParams(location.search).has('new')) { try { localStorage.removeItem(KEY); localStorage.removeItem(MAIL); } catch (e) {} }   /* ?new: see it as a first-time visitor */
+  const saved = () => { try { return localStorage.getItem(MAIL) || ''; } catch (e) { return ''; } };
   const joined = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const done = () => document.getElementById('console').classList.contains('final');
-  const thanks = () => 'You’re in. <b>Check your email</b> for the next step.';
+  const thanks = box => box && box.dataset.again ? 'Sent. <b>Check your email</b> for the next step.' : 'You’re in. <b>Check your email</b> for the next step.';
   const settle = fresh => document.querySelectorAll('[data-mini-course]').forEach(box => {
     if (!joined()) return; const form = box.querySelector('.mform'); if (!form) return;
-    if (!fresh && box.closest('#kumara')) { box.remove(); return; }   /* already signed up: keep the Kūm card about Kūm */
-    const msg = document.createElement('p'); msg.className = 'mdone'; msg.innerHTML = fresh ? thanks() : 'You’re signed up. <b>Check your email</b> for the next step.';
+    if (!fresh && box.closest('#kumara')) {   /* already signed up: a way to get the emails again, in case they never arrived or got lost */
+      box.dataset.again = '1'; box.querySelector('.kmt').textContent = 'You’re signed up.';
+      box.querySelector('.kms').textContent = 'Not seeing the emails? Check your spam or promotions folder, or send them again.';
+      form.elements.email.value = saved(); form.querySelector('button').textContent = 'Send again'; box.querySelector('.mfine').remove(); return;
+    }
+    const msg = document.createElement('p'); msg.className = 'mdone'; msg.innerHTML = fresh ? thanks(box) : 'You’re signed up. <b>Check your email</b> for the next step.';
     box.querySelectorAll('.mform,.merr,.mfine,.kms').forEach(el => el.remove()); (box.querySelector('.kmin') || box).appendChild(msg);
   });
   document.querySelectorAll('[data-mini-course] .mform').forEach(form => form.addEventListener('submit', async e => {
@@ -1515,7 +1523,8 @@ footer a{color:var(--muted)}
       await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() })
         .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
     }
-    try { localStorage.setItem(KEY, '1'); } catch (x) {}
+    try { localStorage.setItem(KEY, '1'); localStorage.setItem(MAIL, v); } catch (x) {}
+    if (box.dataset.again) { track('mini_course_resend'); settle(true); return; }
     track('mini_course_signup', { from: box.id === 'endCard' ? 'end_card' : 'kumara_card', during: done() ? 'songs' : 'meditation' });
     if (box.id === 'endCard') { swapToNote(); return; }   /* the card stays until they close it: crossfade to the same note a returning visitor sees */
     settle(true);
