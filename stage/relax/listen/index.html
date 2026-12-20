@@ -437,6 +437,19 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .looking .inner .mfine{margin-top:.55rem!important}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
 #endNote.looking .inner{top:45%}
+/* the frame arrives: it tips up out of the dark and settles, the pool comes into focus through the glass, light crosses it once, then the words rise one by one */
+.endcard.looking{transform:translate(-50%,-50%) perspective(1000px) translateY(46px) rotateX(16deg) scale(.9);transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1)}
+.endcard.looking.open{transform:translate(-50%,-50%) perspective(1000px)}
+.looking>.glass::before{transform:scale(1.2);filter:blur(10px) brightness(1.6);opacity:0;transition:transform 3s cubic-bezier(.2,.7,.2,1) .15s,filter 2s ease .25s,opacity 1.2s ease .15s}
+.looking.open>.glass::before{transform:none;filter:none;opacity:1}
+.looking>.glass::after{background:linear-gradient(115deg,transparent 40%,rgba(255,250,235,.16) 50%,transparent 60%) 130% 0/300% 100% no-repeat,linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));transition:background-position 2.2s cubic-bezier(.4,0,.2,1) .7s}
+.looking.open>.glass::after{background-position:-30% 0,0 0}
+.looking>.shade{opacity:0;transition:opacity 1.2s ease .3s}.looking.open>.shade{opacity:1}
+.looking .inner>*{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform 1s cubic-bezier(.22,1,.36,1)}
+.looking.open .inner>*{opacity:1;transform:none}
+.looking.open .inner>:nth-child(1){transition-delay:.6s}.looking.open .inner>:nth-child(2){transition-delay:.72s}.looking.open .inner>:nth-child(3){transition-delay:.86s}.looking.open .inner>:nth-child(4){transition-delay:1s}.looking.open .inner>:nth-child(n+5){transition-delay:1.12s}
+.endcard.looking>.kx{opacity:0;transition:opacity .6s ease}.endcard.looking.open>.kx{opacity:.62;transition-delay:1.2s}
+@media (prefers-reduced-motion:reduce){.endcard.looking,.endcard.looking.open{transform:translate(-50%,-50%)}.looking>.glass::before,.looking .inner>*{transform:none;filter:none;transition:opacity .6s ease}}
 #endNote .gotit{margin-top:1rem;width:auto;padding:.7rem 1.8rem}
 .endcard h2{margin:0 0 .6rem;font:400 1.6rem/1.15 var(--display);color:var(--ink)}
 .endcard h2 em{color:var(--clay)}
@@ -688,7 +701,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.68</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.69</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
