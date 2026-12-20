@@ -62,11 +62,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .console .kpop.kcenter::after{display:none}
 .kpop.kcenter{padding:22px 22px 20px;width:min(360px,92vw)}
 .kpop.kcenter .kt{padding-right:34px}
-.kcenter .uses{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:.9rem}
-.kcenter .uses li{position:relative;overflow:hidden;flex-direction:column;justify-content:flex-start;gap:.7rem;padding:1rem .5rem .85rem;min-height:128px;border-radius:12px;white-space:normal;text-align:center;font-size:.86rem;line-height:1.25;
+.kcenter .uses{gap:9px;margin-top:.9rem}
+.kcenter .uses li{position:relative;overflow:hidden;gap:.85rem;padding:.7rem .8rem;border-radius:12px;white-space:normal;font-size:1rem;line-height:1.25;
   background:linear-gradient(180deg,color-mix(in srgb,var(--u) 16%,transparent),color-mix(in srgb,var(--u) 5%,transparent));border:1px solid color-mix(in srgb,var(--u) 30%,transparent)}
-.kcenter .uses li::before{content:"";position:absolute;left:50%;top:-30px;width:110px;height:110px;margin-left:-55px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--u) 40%,transparent),transparent);pointer-events:none}
-.kcenter .uses i{position:relative;width:46px;height:46px;border-radius:50%;font-size:1.35rem;color:var(--deep);background:radial-gradient(circle at 35% 30%,#fff 0,var(--u) 45%,color-mix(in srgb,var(--u) 70%,#000) 100%);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--u) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
+.kcenter .uses li::before{content:"";position:absolute;left:-28px;top:50%;width:110px;height:110px;margin-top:-55px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--u) 40%,transparent),transparent);pointer-events:none}
+.kcenter .uses i{position:relative;flex:none;width:40px;height:40px;border-radius:50%;font-size:1.2rem;color:var(--deep);background:radial-gradient(circle at 35% 30%,#fff 0,var(--u) 45%,color-mix(in srgb,var(--u) 70%,#000) 100%);box-shadow:0 6px 18px -4px color-mix(in srgb,var(--u) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.6)}
 .kcenter .uses span{position:relative}
 .kpop .kt em{font-style:italic;color:var(--clay)}
 .console .kpop::after{display:none}
@@ -485,6 +485,12 @@ dialog a{color:var(--clay);font-size:.95rem}
 .prog-card.pc2{border-color:rgba(46,196,182,.35);box-shadow:0 24px 50px -22px rgba(46,196,182,.45)}
 .prog-card:hover{transform:translateY(-4px)}
 .pc-art{position:relative;display:block;height:136px;overflow:hidden}
+.pc1 .pc-art{height:218px}
+.pc1 .pc-tarot{width:122px;right:30px;top:24px}
+.pc2 .pc-art{height:176px}
+.pc-steps{position:absolute;z-index:1;left:0;right:0;top:78px;display:flex;justify-content:center;gap:9px}
+.pc-steps i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;font:500 .85rem/1 var(--body);font-style:normal;color:var(--deep);background:linear-gradient(160deg,#FFE36B,#FF8A3D 60%,#FF4F9A);box-shadow:0 6px 18px -4px rgba(255,79,154,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.pc-steps i:nth-child(2){transform:translateY(-6px)}.pc-steps i:nth-child(3){transform:translateY(-10px)}.pc-steps i:nth-child(4){transform:translateY(-6px)}
 .pc-art::before{content:"";position:absolute;inset:0;background:url(../../img/tex-6.jpg) center 70%/cover;filter:brightness(1.9) saturate(1.35)}
 .pc2 .pc-art::before{background-image:url(../../img/tex-3.jpg);background-position:center 40%}
 .pc-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--card))}
@@ -634,7 +640,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.48</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.49</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -741,12 +747,12 @@ footer a{color:var(--muted)}
         <span class="pc-body">Find your message and magnetize an audience of loyal fans.</span>
         <span class="pc-cta">Explore the curriculum <span aria-hidden="true">→</span></span>
       </a>
-      <a class="prog-card pc2" href="https://whatiskumara.com/offerings/five-weeks-back-to-yourself" target="_blank" rel="noopener" data-prog="work_stress">
-        <span class="pc-art" aria-hidden="true"><span class="pc-badge">1:1</span></span>
-        <span class="pc-meta">5-week private coaching</span>
-        <span class="pc-title">Heal Your Work Stress <em>in 5 Weeks</em></span>
-        <span class="pc-body">Form a new relationship with your work.</span>
-        <span class="pc-cta">Learn more <span aria-hidden="true">→</span></span>
+      <a class="prog-card pc2" href="../../course/" target="_blank" rel="noopener" data-prog="mystic_method">
+        <span class="pc-art" aria-hidden="true"><span class="pc-badge">Founding price</span><span class="pc-steps"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></span>
+        <span class="pc-meta">5-day course</span>
+        <span class="pc-title">The Mystic <em>Method</em></span>
+        <span class="pc-body">One step a day for 5 days. Bring one challenge, product, or piece of marketing, and find your way forward.</span>
+        <span class="pc-cta">See the course <span aria-hidden="true">→</span></span>
       </a>
     </div>
     <button class="again" type="button" id="again">↺ Do it again</button>
