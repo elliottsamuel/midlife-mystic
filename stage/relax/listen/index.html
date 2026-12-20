@@ -30,8 +30,9 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .s0{background:radial-gradient(80% 60% at 50% 35%,rgba(255,79,154,.22),transparent 70%),radial-gradient(70% 50% at 20% 90%,rgba(107,75,255,.25),transparent 70%),var(--deep)}
 /* step 1 · align with your desire: a star you steer by */
 .s1{background:#05060d;overflow:hidden}
-.s1 .sky{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;background:url(../../img/sky-1.jpg) center/cover;animation:skydrift 90s ease-in-out infinite alternate;will-change:transform}
-@keyframes skydrift{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.06) translate3d(-1.2%,-1%,0)}}
+.s1 .sky{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;background:url(../../img/sky-1.jpg) center/cover;animation:skydrift 38s ease-in-out infinite alternate;will-change:transform}
+.s1::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.33)}   /* a touch darker, so the words sit clearly */
+@keyframes skydrift{from{transform:scale(1) rotate(0deg) translate3d(0,0,0)}to{transform:scale(1.1) rotate(1.5deg) translate3d(-2%,-1.5%,0)}}
 
 /* each step keeps its own colour while it fades out, so the light never takes on the next step’s colour */
 .panel.p1{--c:var(--sun)}.panel.p2{--c:#8DB6FF}.panel.p3{--c:var(--teal)}
@@ -644,7 +645,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.55</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.56</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1159,7 +1160,7 @@ footer a{color:var(--muted)}
   document.addEventListener('click', e => { if (!e.target.closest('.kpop')) Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   addEventListener('keydown', e => { if (e.key === 'Escape') Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
 
-  { const v = document.querySelector('.s1 .sky'); if (v) { const slow = () => { v.playbackRate = .5; }; v.addEventListener('loadedmetadata', slow); slow(); v.play && v.play().catch(() => {}); } }   /* the sky loop: half speed, so the stars barely breathe */
+  { const v = document.querySelector('.s1 .sky'); if (v) { const slow = () => { v.playbackRate = .8; }; v.addEventListener('loadedmetadata', slow); slow(); v.play && v.play().catch(() => {}); document.addEventListener('pointerdown', () => { if (v.paused) v.play().catch(() => {}); }, { passive: true }); } }   /* the sky loop: half speed, so the stars barely breathe */
   /* ---------- notes: kept on this device only for now, never sent anywhere ---------- */
   const NKEY = 'mm-relax-notes';
   const NQ = [
