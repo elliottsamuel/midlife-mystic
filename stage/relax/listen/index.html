@@ -69,10 +69,10 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 @keyframes lakedrift{from{transform:scale(1.02) translate3d(2%,0,0)}to{transform:scale(1.12) translate3d(-2%,0,0)}}
 .s2::after,.s3::after{content:"";position:absolute;z-index:2;inset:0;background:rgba(0,0,0,.33)}
 .s3::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.5))}
-.s4{background:#05060d;overflow:hidden}
-.s4 .sky{position:absolute;left:-6%;right:-6%;top:-2%;width:112%;height:118%;object-fit:cover;object-position:center;background:url(../../img/sky-4.jpg) center/cover;transform-origin:50% 80%;animation:firedrift 22s ease-in-out infinite alternate;will-change:transform}
+.s4{background:radial-gradient(ellipse 90% 60% at 50% 100%,#120c1c,#04050b 70%);overflow:hidden}
+.s4 .sky{position:absolute;left:-2%;top:auto;bottom:-11%;width:104%;height:auto;aspect-ratio:720/1264;object-fit:cover;background:url(../../img/sky-4.jpg) center/cover;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%);animation:firedrift 22s ease-in-out infinite alternate;will-change:transform}
 @keyframes firedrift{from{transform:scale(1)}to{transform:scale(1.07)}}
-.s4::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.5) 55%,rgba(0,0,0,.25))}   /* darker behind the words, the fire left glowing below */   /* the lake is bright: a little darker, so the words stay clear */
+.s4::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.45) 40%,rgba(0,0,0,.18) 75%,rgba(0,0,0,.3))}   /* dark at the top behind the words, the fire left glowing below */
 
 .top{position:relative;display:flex;align-items:center;justify-content:center}
 .tools{position:absolute;right:0;top:50%;transform:translateY(calc(-50% + 5px));display:flex;gap:8px;z-index:6}
@@ -701,7 +701,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.69</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.70</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1241,7 +1241,7 @@ footer a{color:var(--muted)}
   document.addEventListener('click', e => { if (!e.target.closest('.kpop')) Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
   addEventListener('keydown', e => { if (e.key === 'Escape') Object.keys(POPS).forEach(o => $(o).classList.contains('open') && pop(o, false)); });
 
-  document.querySelectorAll('.scene .sky').forEach(v => { const r = v.closest('.s0') ? 1 : .8, slow = () => { v.playbackRate = r; };   /* the background loops: slowed, and started on the first tap where a phone holds back autoplay */
+  document.querySelectorAll('.scene .sky').forEach(v => { const r = v.closest('.s0') ? 1 : v.closest('.s4') ? .6 : .8, slow = () => { v.playbackRate = r; };   /* the background loops: slowed, and started on the first tap where a phone holds back autoplay */
     const scene = v.closest('.scene'), on = () => scene.classList.contains('on'); let rest;
     const sync = () => { clearTimeout(rest); if (on()) { slow(); v.play().catch(() => {}); } else rest = setTimeout(() => { if (!on()) v.pause(); }, 4200); };   /* only the step on screen plays (after the 4s fade), so the phone isn’t decoding four videos under the audio */
     v.addEventListener('loadedmetadata', slow); new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ['class'] });
