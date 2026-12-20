@@ -8,7 +8,7 @@
 <meta name="description" content="The Mystic Method, one step a day for 5 days. Bring one challenge, product, or piece of marketing, and find your way forward.">
 <meta name="theme-color" content="#16111B">
 <meta property="og:title" content="The Mystic Method · 5-Day Mini Course">
-<meta property="og:description" content="One step a day for 5 days. $5 for a limited time.">
+<meta property="og:description" content="One step a day for 5 days. Pre-order for $5.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,12 +110,12 @@ footer a{color:var(--muted)}
   <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
   <main>
   <section class="hero">
-    <span class="label">5-day mini course</span>
+    <span class="label">5-day mini course · Pre-order</span>
     <h1>The Mystic <em>Method</em></h1>
     <p class="lede">One step a day for five days. Bring one thing you’re working through, and find the way forward that’s been waiting for you.</p>
-    <div class="price"><s>$50</s><b>$5</b><small>lifetime access</small></div>
-    <div class="cta"><a class="btn buy" href="#get" data-where="hero">Start for $5</a></div>
-    <p class="soon">$5 only until the first testimonials come in.</p>
+    <div class="price"><s>$50</s><b>$5</b><small>pre-order</small></div>
+    <div class="cta"><a class="btn buy" href="#get" data-where="hero">Pre-order for $5</a></div>
+    <p class="soon">Pre-order now, and you’ll get an email the moment it opens.</p>
   </section>
 
   <section id="paths">
@@ -171,8 +171,8 @@ footer a{color:var(--muted)}
         <li>Guided reflection for your path</li>
         <li>Lifetime access</li>
       </ul>
-      <a class="btn buy" href="https://buy.stripe.com/dRmcN51qFaLS2dBa6Z7ok07?prefilled_promo_code=FOUNDING" data-where="offer">Start for $5</a>
-      <p class="soon">The price goes up to $50 once the first testimonials are in. Start now and keep lifetime access.</p>
+      <a class="btn buy" href="https://buy.stripe.com/dRmcN51qFaLS2dBa6Z7ok07?prefilled_promo_code=FOUNDING" data-where="offer">Pre-order for $5</a>
+      <p class="soon">This is a pre-order. You’ll get an email as soon as the course opens, and you’ll keep lifetime access. The price goes up to $50 after launch.</p>
     </div>
   </section>
 
@@ -182,11 +182,11 @@ footer a{color:var(--muted)}
   </main>
   <footer>© Midlife Mystic · <a href="/">midlife-mystic.com</a></footer>
 </div>
-<div class="bar" id="bar" aria-hidden="true"><span class="p"><s>$50</s><b>$5</b></span><a class="btn buy" href="#get" data-where="bar" tabindex="-1">Start for $5</a></div>
+<div class="bar" id="bar" aria-hidden="true"><span class="p"><s>$50</s><b>$5</b></span><a class="btn buy" href="#get" data-where="bar" tabindex="-1">Pre-order for $5</a></div>
 <script src="../track.js" defer></script>
 <script>
 (() => {
-  /* “Start for $5” in the offer card goes to Stripe checkout; after paying, Stripe sends them to the course (app/?paid=…). The hero and bar buttons scroll to the offer. */
+  /* “Pre-order for $5” in the offer card goes to Stripe checkout; after paying, Stripe sends them to the course (app/?paid=…). The hero and bar buttons scroll to the offer. */
   const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
   document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', () => track('course_cta_click', { where: b.dataset.where })));
   const bar = document.getElementById('bar'), hero = document.querySelector('.hero .cta'), get = document.getElementById('get');

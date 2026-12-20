@@ -173,7 +173,7 @@ a.enroll{display:inline-flex;margin-top:22px;padding:.95rem 1.6rem;border-radius
 
   function choose() {
     setTheme('var(--clay)');
-    return `${top()}${welcome ? '<div class="welcome">You’re in. Welcome to The Mystic Method. Bookmark this page to come back anytime.</div>' : ''}<span class="eyebrow">The Mystic Method · 5-day mini course</span>
+    return `${top()}${welcome ? '<div class="welcome">Your pre-order is in. Thank you. You’ll get an email as soon as the course opens. Bookmark this page to come back to it.</div>' : ''}<span class="eyebrow">The Mystic Method · 5-day mini course</span>
       <h1>What would you like to <em>work through?</em></h1>
       <p class="lede">Choose one thing to bring through all five days.</p>
       <div class="paths">${Object.entries(PATHS).map(([k, p]) => `<button class="pathbtn" data-act="path" data-path="${k}" style="--pc:${p.c}"><i aria-hidden="true">${p.icon}</i><span><strong>${p.name}</strong><span>${p.what}</span></span></button>`).join('')}</div>
