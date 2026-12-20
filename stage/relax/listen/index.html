@@ -555,7 +555,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.35</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.36</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -790,7 +790,8 @@ footer a{color:var(--muted)}
      a gain sets their level. Everywhere else they play straight from their elements, which is the steadiest for the beat.
      ?route forces the Web Audio path, ?direct the straight one, to compare */
   const VOL_IGNORED = (() => { try { const a = document.createElement('audio'); a.volume = .5; return Math.abs(a.volume - .5) > .01; } catch (e) { return false; } })();
-  const ROUTE = /[?&]route\b/.test(location.search) || (VOL_IGNORED && !/[?&]direct\b/.test(location.search));
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);   // newer iPhones report the volume they were given, even though they ignore it
+  const ROUTE = /[?&]route\b/.test(location.search) || ((VOL_IGNORED || IOS) && !/[?&]direct\b/.test(location.search));
   const gainOf = k => { const v = level(k); return v * v; };   // loudness follows the slider evenly: what we hear goes roughly with the square of the level
   const route = (el, k) => { if (!ROUTE || !ctx || !el || el.__routed) return; try { ctx.createMediaElementSource(el).connect(bus[k]); el.__routed = true; } catch (e) {} };
   const level = k => { const c = CH.find(x => x.k === k); return c && c.on ? c.v : 0; };
@@ -804,6 +805,7 @@ footer a{color:var(--muted)}
   function ensureAudio() {
     if (ctx) return ctx.resume();
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // plays like music, even with the ringer switch on silent
     ctx = new AC();
     const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
     CH.forEach(c => { bus[c.k] = ctx.createGain(); bus[c.k].gain.value = 0; bus[c.k].connect(master); });
@@ -838,7 +840,7 @@ footer a{color:var(--muted)}
   window.__gains = () => ctx ? CH.map(c => c.k + ' ' + bus[c.k].gain.value.toFixed(2)).join(', ') + (ROUTE ? ' (routed)' : '') : 'no ctx';
   /* ?sync on the address: a small readout of the sound's clock against the picture's, for checking on a phone */
   if (/[?&]sync\b/.test(location.search)) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));z-index:99;font:11px/1.35 ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
-    document.body.appendChild(d); setInterval(() => { const lat = ctx && ctx.outputLatency ? ctx.outputLatency : 0; d.textContent = `sound ${full ? full.currentTime.toFixed(2) : '-'}  picture ${t.toFixed(2)}\ngap ${full ? ((t - full.currentTime) * 1000).toFixed(0) : '-'}ms  latency ${(lat * 1000).toFixed(0)}ms  lead ${(LEAD * 1000).toFixed(0)}ms  ${heard ? 'moving' : 'holding'}`; }, 200); }   // for checking the picture against the sound
+    document.body.appendChild(d); setInterval(() => { const lat = ctx && ctx.outputLatency ? ctx.outputLatency : 0; d.textContent = `sound ${full ? full.currentTime.toFixed(2) : '-'}  picture ${t.toFixed(2)}\ngap ${full ? ((t - full.currentTime) * 1000).toFixed(0) : '-'}ms  latency ${(lat * 1000).toFixed(0)}ms  lead ${(LEAD * 1000).toFixed(0)}ms  ${heard ? 'moving' : 'holding'}\npath ${ROUTE ? 'mixer' : 'direct'}  sound ${ctx ? ctx.state : 'not started'}  ${ctx ? CH.map(c => c.k + ' ' + Math.round(bus[c.k].gain.value * 100) + '%').join('  ') : ''}  ${full && full.__routed ? 'music routed' : ''}`; }, 200); }   // for checking the picture against the sound
   const startOf = i => STEPS.slice(0, i).reduce((a, s) => a + s.secs, 0);
   const stepAt = x => { for (let i = 0; i < STEPS.length; i++) if (x < startOf(i + 1)) return i; return STEPS.length - 1; };
   /* 0 at the bottom of an exhale, 1 at the top of an inhale */
