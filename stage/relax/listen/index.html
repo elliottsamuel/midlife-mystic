@@ -555,7 +555,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.34</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.35</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -786,25 +786,31 @@ footer a{color:var(--muted)}
   drawMixer();
 
   let ctx = null, bus = {}, files = {};
+  /* iPhones and iPads ignore a page's volume setting (only mute works), so there the music, voice and songs go through Web Audio, where
+     a gain sets their level. Everywhere else they play straight from their elements, which is the steadiest for the beat.
+     ?route forces the Web Audio path, ?direct the straight one, to compare */
+  const VOL_IGNORED = (() => { try { const a = document.createElement('audio'); a.volume = .5; return Math.abs(a.volume - .5) > .01; } catch (e) { return false; } })();
+  const ROUTE = /[?&]route\b/.test(location.search) || (VOL_IGNORED && !/[?&]direct\b/.test(location.search));
+  const gainOf = k => { const v = level(k); return v * v; };   // loudness follows the slider evenly: what we hear goes roughly with the square of the level
+  const route = (el, k) => { if (!ROUTE || !ctx || !el || el.__routed) return; try { ctx.createMediaElementSource(el).connect(bus[k]); el.__routed = true; } catch (e) {} };
   const level = k => { const c = CH.find(x => x.k === k); return c && c.on ? c.v : 0; };
   function setLevels(ramp = .4) {
-    if (full) { full.volume = Math.min(1, level('music')); full.muted = !level('music'); }   // phones that ignore volume still honour mute
-    if (voiceEl) { voiceEl.volume = Math.min(1, level('voice')); voiceEl.muted = !level('voice'); }
-    try { Object.values(songEls).forEach(a => { a.volume = Math.min(1, level('music') * .9); a.muted = !level('music'); }); } catch (e) {}   // songs too, straight on the element
+    if (full) { full.volume = ROUTE ? 1 : gainOf('music'); full.muted = !level('music'); }   // mute as well: it's honoured everywhere
+    if (voiceEl) { voiceEl.volume = ROUTE ? 1 : gainOf('voice'); voiceEl.muted = !level('voice'); }
+    try { Object.values(songEls).forEach(a => { a.volume = ROUTE ? 1 : gainOf('music') * .9; a.muted = !level('music'); }); } catch (e) {}   // songs too, straight on the element
     if (!ctx) return;
-    CH.forEach(c => bus[c.k] && bus[c.k].gain.setTargetAtTime(level(c.k) * (c.k === 'music' ? .5 : c.k === 'breath' ? .55 : 1), ctx.currentTime, ramp / 3));
+    CH.forEach(c => bus[c.k] && bus[c.k].gain.setTargetAtTime(gainOf(c.k), ctx.currentTime, ramp / 3));
   }
   function ensureAudio() {
     if (ctx) return ctx.resume();
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     ctx = new AC();
-    const master = ctx.createGain(); master.gain.value = .9; master.connect(ctx.destination);
+    const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
     CH.forEach(c => { bus[c.k] = ctx.createGain(); bus[c.k].gain.value = 0; bus[c.k].connect(master); });
     setLevels(.01);
     STEPS.forEach((s, i) => Object.entries(s.files).forEach(([k, url]) => { if (!url) return;
       const a = new Audio(url); a.preload = 'auto'; a.crossOrigin = 'anonymous'; ctx.createMediaElementSource(a).connect(bus[k]); files[i + ':' + k] = a; }));
-    /* the meditation plays straight from its element, not through Web Audio: routed, phones add an unreported delay that shifts
-       with every pause, and the picture drifts from what you hear. Played directly, the element's clock is what you hear. */
+    route(full, 'music'); route(voiceEl, 'voice'); Object.values(songEls).forEach(a => route(a, 'music'));   // only where volume needs it (see ROUTE)
     return ctx.resume();
   }
 
@@ -829,6 +835,7 @@ footer a{color:var(--muted)}
     if (vSlip >= 2) { voiceEl.currentTime = full.currentTime + vLead; vSlip = 0; vFix = 2; }
   }
   window.__clock = () => [t, full ? full.currentTime : null, heard];
+  window.__gains = () => ctx ? CH.map(c => c.k + ' ' + bus[c.k].gain.value.toFixed(2)).join(', ') + (ROUTE ? ' (routed)' : '') : 'no ctx';
   /* ?sync on the address: a small readout of the sound's clock against the picture's, for checking on a phone */
   if (/[?&]sync\b/.test(location.search)) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;left:8px;top:max(8px,env(safe-area-inset-top));z-index:99;font:11px/1.35 ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
     document.body.appendChild(d); setInterval(() => { const lat = ctx && ctx.outputLatency ? ctx.outputLatency : 0; d.textContent = `sound ${full ? full.currentTime.toFixed(2) : '-'}  picture ${t.toFixed(2)}\ngap ${full ? ((t - full.currentTime) * 1000).toFixed(0) : '-'}ms  latency ${(lat * 1000).toFixed(0)}ms  lead ${(LEAD * 1000).toFixed(0)}ms  ${heard ? 'moving' : 'holding'}`; }, 200); }   // for checking the picture against the sound
@@ -924,7 +931,7 @@ footer a{color:var(--muted)}
       else if (want < have) pn.dataset.beat = want; }
     const left = document.querySelector('.panel.on .left'); if (left) { const h = `<span>${fmt(TIMERS[i] * Math.min(1, (s.secs - into) / s.run))}</span><small>remaining</small><small class="of">in step ${step + 1}</small>`; if (left.innerHTML !== h) left.innerHTML = h; }
     /* the breath rides the music: counted in beats from the bar where the timer starts (falls back to 4 in, 6 out without beats) */
-    const lat = (ctx && ctx.outputLatency ? ctx.outputLatency : 0) - LEAD, tv = t - lat;   // what you hear lags the clock by the output's delay, where the browser reports one (Safari's own clock already includes it)
+    const lat = (ctx ? (ctx.outputLatency || (ROUTE ? ctx.baseLatency || 0 : 0)) : 0) - LEAD, tv = t - lat;   // what you hear lags the clock by the output's delay, where the browser reports one (Safari's own clock already includes it)
     const core = i >= 0 && !s.extra, gt = core ? into - s.guide : -1, guiding = core && gt - lat >= 0, nowB = beatAt(tv);   // the breath starts when you hear its first in-breath, on the same delayed clock it follows
     let q = 0, inhale = false;
     let qi = 0, qo = 0, cyc = 0, share = BIN / (BIN + BOUT);
@@ -951,7 +958,7 @@ footer a{color:var(--muted)}
      won't start without a tap, show it as paused so one tap on play brings it back, rather than words moving in silence */
   function wakeSound() {
     if (!playing || document.hidden) return;
-    if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+    if (ctx && ctx.state !== 'running') { ctx.resume().catch(() => {}); if (ROUTE) setTimeout(() => { if (playing && ctx.state !== 'running') setPlaying(false); }, 600); }
     const el = atSongs && song ? song : (full && !full.ended ? full : null);
     if (el && el.paused) { if (el === full) full.currentTime = full.currentTime; el.play().catch(() => setPlaying(false)); if (el === full) playVoice(); }
   }
@@ -1245,7 +1252,7 @@ footer a{color:var(--muted)}
         if (song === a) { playing = false; uiPlaying(false); songTo(1); } });
       a.addEventListener('play', () => { if (song === a) songTick(); });
     }
-    a.volume = Math.min(1, level('music') * .9); a.muted = !level('music');
+    a.volume = ROUTE ? 1 : gainOf('music') * .9; a.muted = !level('music'); route(a, 'music');
     a.currentTime = 0; song = a; songKey = key; a.play().catch(() => {}); playing = true; songTo(0);
     $('miniName').textContent = SONGS[key].name; songHead(key); uiPlaying(true); track('song_played', { song: key });
     clearTimeout(hideTimer); $('console').classList.add('show-ctl'); $('tapHint').classList.remove('on');
