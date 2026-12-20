@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>[STAGING] The Mystic Method · 5-Day Mini Course · Midlife Mystic</title>
 <meta name="description" content="The Mystic Method, one step a day for 5 days. Bring one challenge, product, or piece of marketing, and find your way forward.">
 <meta name="theme-color" content="#16111B">
@@ -171,7 +171,7 @@ footer a{color:var(--muted)}
         <li>Guided reflection for your path</li>
         <li>Lifetime access</li>
       </ul>
-      <a class="btn buy" href="app/" data-where="offer">Start for $5</a>
+      <a class="btn buy" href="https://buy.stripe.com/14A8wPfhv4nubOba6Z7ok06" data-where="offer">Start for $5</a>
       <p class="soon">The price goes up to $50 once the first testimonials are in. Start now and keep lifetime access.</p>
     </div>
   </section>
@@ -186,7 +186,7 @@ footer a{color:var(--muted)}
 <script src="../track.js" defer></script>
 <script>
 (() => {
-  /* While the course is being built, “Start” opens the course preview. Later it opens sign-in, then Stripe. */
+  /* “Start for $5” in the offer card goes to Stripe checkout; after paying, Stripe sends them to the course (app/?paid=…). The hero and bar buttons scroll to the offer. */
   const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
   document.querySelectorAll('.buy').forEach(b => b.addEventListener('click', () => track('course_cta_click', { where: b.dataset.where })));
   const bar = document.getElementById('bar'), hero = document.querySelector('.hero .cta'), get = document.getElementById('get');
