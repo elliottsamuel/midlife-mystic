@@ -485,8 +485,9 @@ dialog a{color:var(--clay);font-size:.95rem}
 .prog-card.pc2{border-color:rgba(46,196,182,.35);box-shadow:0 24px 50px -22px rgba(46,196,182,.45)}
 .prog-card:hover{transform:translateY(-4px)}
 .pc-art{position:relative;display:block;height:136px;overflow:hidden}
-.pc1 .pc-art{height:218px}
-.pc1 .pc-tarot{width:122px;right:30px;top:24px}
+.pc1 .pc-art{height:204px;overflow:visible;z-index:0}
+.pc1 .pc-tarot{width:122px;right:28px;top:26px}   /* runs down behind the words, for a little depth */
+.pc1 .pc-meta,.pc1 .pc-title{text-shadow:0 2px 14px rgba(22,17,27,.9),0 1px 3px rgba(22,17,27,.8)}
 .pc2 .pc-art{height:176px}
 .pc-steps{position:absolute;z-index:1;left:0;right:0;top:78px;display:flex;justify-content:center;gap:9px}
 .pc-steps i{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;font:500 .85rem/1 var(--body);font-style:normal;color:var(--deep);background:linear-gradient(160deg,#FFE36B,#FF8A3D 60%,#FF4F9A);box-shadow:0 6px 18px -4px rgba(255,79,154,.55),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -640,7 +641,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.49</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.50</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -677,7 +678,6 @@ footer a{color:var(--muted)}
     </div>
     <div class="endcard" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
       <button class="kx" type="button" id="noteClose" aria-label="Close">×</button>
-      <ol class="edays" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li></ol>
       <p class="kmk">Free 5-day mini course</p>
       <h2 id="noteTitle">Your mini course<br><em>is on its way.</em></h2>
       <p>When you’re done here, check your email for the next step.</p>
