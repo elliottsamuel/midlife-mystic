@@ -68,7 +68,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 @keyframes treedrift{from{transform:scale(1) translate3d(-2%,0,0)}to{transform:scale(1.1) translate3d(2%,0,0)}}
 @keyframes lakedrift{from{transform:scale(1.02) translate3d(2%,0,0)}to{transform:scale(1.12) translate3d(-2%,0,0)}}
 .s2::after,.s3::after{content:"";position:absolute;z-index:2;inset:0;background:rgba(0,0,0,.33)}
-.s3::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.5))}   /* the lake is bright: a little darker, so the words stay clear */
+.s3::after{background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.5))}
+.s4{background:#05060d;overflow:hidden}
+.s4 .sky{position:absolute;left:-6%;right:-6%;top:-2%;width:112%;height:118%;object-fit:cover;object-position:center;background:url(../../img/sky-4.jpg) center/cover;transform-origin:50% 80%;animation:firedrift 22s ease-in-out infinite alternate;will-change:transform}
+@keyframes firedrift{from{transform:scale(1)}to{transform:scale(1.07)}}
+.s4::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.5) 55%,rgba(0,0,0,.25))}   /* darker behind the words, the fire left glowing below */   /* the lake is bright: a little darker, so the words stay clear */
 
 .top{position:relative;display:flex;align-items:center;justify-content:center}
 .tools{position:absolute;right:0;top:50%;transform:translateY(calc(-50% + 5px));display:flex;gap:8px;z-index:6}
@@ -596,7 +600,7 @@ footer a{color:var(--muted)}
   .p3 .tri{--vs:98px;margin-top:calc(var(--vs) * .09 + .9rem)}.p3 h1{font-size:clamp(1.7rem,7vw,2.2rem)}}
 @media (max-height:640px){.orb,.merk,.tri{--vs:88px}.orb,.merk{margin-top:calc(var(--vs) * .1 + .7rem)}.panel .left{font-size:1.45rem}.foot{margin-top:.6rem}.prompt{font-size:1rem;margin-top:.6rem}.kick{margin-bottom:.45rem}.panel h1{font-size:1.75rem}
   .p3 .tri{--vs:80px;margin-top:calc(var(--vs) * .09 + .6rem);margin-bottom:30px}.p3 h1{font-size:1.65rem}.p3 .prompt{margin-top:.5rem}.p3 .foot{margin-top:.5rem}}
-@media (prefers-reduced-motion:reduce){.s2 .sky,.s3 .sky,.s1::before,.s0::before,.s0 .sky,.s1 .sky,.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
+@media (prefers-reduced-motion:reduce){.s4 .sky,.s2 .sky,.s3 .sky,.s1::before,.s0::before,.s0 .sky,.s1 .sky,.stars,.aurora,.s3 .water,.s3 .glint,.p1 .orb .star{animation:none}}
 </style>
 </head>
 <body>
@@ -606,6 +610,7 @@ footer a{color:var(--muted)}
   <div class="scene s0 on" data-scene="0"><video class="sky" src="../../img/intro-mist.mp4" poster="../../img/intro-mist.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
   <div class="scene s1" data-scene="1"><video class="sky" src="../../img/sky-1.mp4" poster="../../img/sky-1.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
   <div class="scene s2" data-scene="2"><video class="sky" src="../../img/sky-2.mp4" poster="../../img/sky-2.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+  <div class="scene s4" data-scene="4"><video class="sky" src="../../img/sky-4.mp4" poster="../../img/sky-4.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
   <div class="scene s3" data-scene="3"><video class="sky" src="../../img/sky-3.mp4" poster="../../img/sky-3.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
@@ -681,7 +686,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.64</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.65</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1050,7 +1055,7 @@ footer a{color:var(--muted)}
     if (i === step) return; const prev = step; step = i;
     const s = STEPS[i], con = $('console');
     con.style.setProperty('--c', s ? s.c : 'var(--clay)');
-    document.querySelectorAll('.scene').forEach(el => el.classList.toggle('on', +el.dataset.scene === (i < 0 ? 0 : Math.min(i + 1, CORE))));
+    document.querySelectorAll('.scene').forEach(el => el.classList.toggle('on', +el.dataset.scene === (i < 0 ? 0 : Math.min(i + 1, CORE + 1))));   // the last frame gets its own scene: the campfire
     document.querySelectorAll('.panel').forEach(el => { const on = +el.dataset.panel === (i < 0 ? 0 : i + 1); el.classList.toggle('on', on); if (on) openStep(el); });
     con.classList.toggle('intro', i < 0);
     Object.entries(files).forEach(([key, a]) => { if (+key.split(':')[0] !== i) a.pause(); });
