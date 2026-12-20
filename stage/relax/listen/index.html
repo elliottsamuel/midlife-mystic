@@ -555,7 +555,7 @@ footer a{color:var(--muted)}
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
       <a href="https://whatiskumara.com" target="_blank" rel="noopener" id="kumaraMore">Learn more ›</a>
-      <p class="kver" id="kver">v1.30</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.31</p>   <!-- v1.N: raise N by one with every update pushed -->
     </div>
     <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
@@ -1097,7 +1097,7 @@ footer a{color:var(--muted)}
     showAfter();
   }
   /* ---------- the songs ---------- */
-  const SONGS = { upbeat: { name: 'Broken Promises', src: 'broken-promises.mp3', about: 'A song about being yourself' }, mellow: { name: 'Hold Onto Me', src: 'hold-onto-me.mp3' } };
+  const SONGS = { upbeat: { name: 'Broken Promises', src: 'broken-promises.mp3', about: 'A song about being yourself' }, mellow: { name: 'Hold Onto Me', src: 'hold-onto-me.mp3', about: 'A song about faith' } };
   let atSongs = false, song = null, songKey = null; const songEls = {};
   function uiPlaying(on) {
     document.body.classList.toggle('music-on', on); $('miniPlay').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
