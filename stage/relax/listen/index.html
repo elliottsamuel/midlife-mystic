@@ -398,6 +398,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .mdone{margin:0!important;font-size:1rem!important;color:var(--ink)!important;animation:in .5s ease both}
 .mdone b{color:var(--sun)!important;font-weight:500}
 .mfine{margin:.5rem 0 0!important;font-size:.78rem!important;color:var(--soft)!important}
+.tools{transition:opacity .5s}body:has(.endveil.open) .tools{opacity:0;pointer-events:none}
 .endcard{position:fixed;left:50%;top:50%;bottom:auto;z-index:31;width:min(360px,90vw);padding:30px 26px 24px;overflow:hidden;text-align:left;border-radius:10px;
   background:linear-gradient(165deg,rgba(54,40,62,.92),rgba(30,22,36,.94));border:1px solid rgba(255,255,255,.2);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -18px rgba(0,0,0,.8);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
@@ -422,7 +423,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .endcard.looking::before{display:none}
 .looking>.glass{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 50% 60%,#0d2622,#040b0a 82%);-webkit-mask:url(../../img/looking-glass-mask.png) center/100% 100% no-repeat;mask:url(../../img/looking-glass-mask.png) center/100% 100% no-repeat}
 .looking>.glass::before{content:"";position:absolute;left:0;right:0;top:0;height:47%;background:url(../../img/kumara-path.jpg) 50% 70%/cover;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
-.looking>.glass::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px 6px rgba(0,0,0,.6);background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));pointer-events:none}   /* a little sheen on the glass */
+.looking>.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));pointer-events:none}   /* a little sheen on the glass */
+.looking>.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../../img/looking-glass-shadow.png) center/100% 100% no-repeat}   /* the frame’s shadow on the glass, deepest under the top */
 .looking>.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .looking>.kx{position:absolute;top:-6px;right:-14px;z-index:3}
 .looking>.inner{position:absolute;z-index:2;left:14%;right:14%;top:42.5%;bottom:16%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
@@ -713,6 +715,7 @@ footer a{color:var(--muted)}
     <div class="endveil" id="endVeil" hidden></div>
     <div class="endcard looking" id="endCard" role="dialog" aria-modal="false" aria-labelledby="endTitle" hidden data-mini-course>
       <div class="glass" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
       <img class="frame" src="../../img/looking-glass-wood.webp" alt="" aria-hidden="true">
       <button class="kx" type="button" id="endClose" aria-label="Not now">×</button>
       <div class="inner">
@@ -726,12 +729,13 @@ footer a{color:var(--muted)}
     </div>
     <div class="endcard looking" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
       <div class="glass" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
       <img class="frame" src="../../img/looking-glass-wood.webp" alt="" aria-hidden="true">
       <button class="kx" type="button" id="noteClose" aria-label="Close">×</button>
       <div class="inner">
         <p class="kmk">Design your year</p>
         <h2 id="noteTitle">Your mini course<br><em>is on its way.</em></h2>
-        <p>When you’re done here, check your email for the next step.</p>
+        <p>Check your email for the next step.</p>
         <button class="gotit" type="button" id="noteOk">Got it</button>
       </div>
     </div>
@@ -951,7 +955,7 @@ footer a{color:var(--muted)}
   }
   drawMixer();
 
-  let ctx = null, bus = {}, files = {};
+  let ctx = null, bus = {}, files = {}, masterG = null;
   /* iPhones and iPads ignore a page's volume setting (only mute works), so there the music, voice and songs go through Web Audio, where
      a gain sets their level. Everywhere else they play straight from their elements, which is the steadiest for the beat.
      ?route forces the Web Audio path, ?direct the straight one, to compare */
@@ -973,7 +977,7 @@ footer a{color:var(--muted)}
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // plays like music, even with the ringer switch on silent
     ctx = new AC();
-    const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+    const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination); masterG = master;
     CH.forEach(c => { bus[c.k] = ctx.createGain(); bus[c.k].gain.value = 0; bus[c.k].connect(master); });
     setLevels(.01);
     STEPS.forEach((s, i) => Object.entries(s.files).forEach(([k, url]) => { if (!url) return;
@@ -1154,7 +1158,23 @@ footer a{color:var(--muted)}
     if (on) hideTimer = setTimeout(hideCtl, 4500);
     else con.classList.add('show-ctl');
   }
-  function jump(i) { t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; if (full) full.currentTime = t; Object.values(files).forEach(a => a.pause()); lastTick = performance.now(); if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } }
+  /* skipping: hush the sound, stop both recordings, seek them together, and only start again once both have landed, so no tail of
+     the old step plays over the new one (a phone keeps a little sound queued, and a recording that seeks while playing can let it out) */
+  let jumpN = 0;
+  function jump(i) {
+    t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; Object.values(files).forEach(a => a.pause()); lastTick = performance.now();
+    if (full) {
+      const n = ++jumpN, resume = playing && !atSongs, els = [full, voiceEl].filter(Boolean);
+      if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(0, now + .04); }
+      els.forEach(a => a.pause());
+      const landed = els.map(a => new Promise(r => { a.addEventListener('seeked', r, { once: true }); setTimeout(r, 900); }));
+      els.forEach(a => { a.currentTime = t; });
+      Promise.all(landed).then(() => { if (n !== jumpN) return;
+        if (resume && playing) { full.play().catch(() => {}); playVoice(); }
+        if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime + .05; g.cancelScheduledValues(now); g.setValueAtTime(0, now); g.linearRampToValueAtTime(1, now + .25); } });
+    }
+    if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  }
 
   $('play').addEventListener('click', () => setPlaying(!playing));
   document.querySelectorAll('.done-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); track('meditation_done', { at: Math.round(t) }); openFeedback(); }));
