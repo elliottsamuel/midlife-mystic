@@ -178,14 +178,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .track{height:22px;margin-bottom:-6px;border-radius:99px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.35));box-shadow:inset 0 2px 5px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .track .tl,.track .tk,.track .te,.track .tf,.track .td{display:none}
 .track .comet{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:99px}   /* the comet is drawn here, frame by frame */
-/* when the comet reaches an end: a few wide, flat rings spread out like ripples on a lake, bending whatever is behind them a little */
-.ripple{position:fixed;z-index:18;width:440px;height:170px;margin:-85px 0 0 -220px;border-radius:50%;pointer-events:none;opacity:0;transform:scale(.05);
-  -webkit-backdrop-filter:blur(1.2px) brightness(1.2) saturate(1.2);backdrop-filter:blur(1.2px) brightness(1.2) saturate(1.2);
-  -webkit-mask:radial-gradient(closest-side,transparent 78%,#000 86%,#000 90%,transparent 97%);mask:radial-gradient(closest-side,transparent 78%,#000 86%,#000 90%,transparent 97%);
-  background:radial-gradient(closest-side,transparent 80%,rgba(255,255,255,.04) 87%,rgba(0,0,0,.08) 92%,transparent 97%);
-  animation:ripple 3.2s cubic-bezier(.15,.55,.3,1) forwards}
-@keyframes ripple{0%{opacity:0;transform:scale(.05)}10%{opacity:1}55%{opacity:.75}100%{opacity:0;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.ripple{display:none}}
+.water-gl{position:absolute;display:none;pointer-events:none}   /* the background, redrawn through a ripple of water when the comet turns */
 .track .tf{left:4px;width:calc(var(--p) * (100% - 8px));height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pc,var(--c)) 55%,transparent));filter:blur(2px)}
 .track .td{left:calc(4px + var(--p) * (100% - 22px));width:14px;height:14px;margin:-7px 0 0;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff 0,#fff6e0 18%,color-mix(in srgb,var(--pc,var(--c)) 70%,#fff) 45%,color-mix(in srgb,var(--pc,var(--c)) 60%,#3a2a10) 100%);
@@ -723,7 +716,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.74</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.75</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1025,11 +1018,54 @@ footer a{color:var(--muted)}
      a white-hot head with a flickering glow, a tail of light that trails behind it and tapers away, sparks that shed off as it
      moves, and a small burst of sparks each time it turns at the end of a breath. Drawn on a canvas inside the groove. */
   const comets = new WeakMap();
-  function ripple(tk, x) {
-    const r = tk.getBoundingClientRect(), cx = r.left + x, cy = r.top + r.height / 2;
-    [0, .38, .8].forEach((d, k) => { const e = document.createElement('i'); e.className = 'ripple'; e.style.left = cx + 'px'; e.style.top = cy + 'px';
-      e.style.animationDelay = d + 's'; if (k) e.style.animationDuration = (3.2 + k * .5) + 's'; document.body.appendChild(e); e.addEventListener('animationend', () => e.remove()); });
-  }
+  /* when the comet reaches an end, the picture behind the page ripples like the surface of water: the scene's own video is redrawn
+     through a real refraction of a spreading ring of waves, with light catching the crests, then handed back untouched */
+  const WATER = (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+    const cv = document.createElement('canvas'); cv.className = 'water-gl';
+    let gl; try { gl = cv.getContext('webgl', { premultipliedAlpha: false, alpha: false, antialias: false }); } catch (e) {}
+    if (!gl) return null;
+    const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;uniform vec2 box;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*box;gl_Position=vec4(a,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D tex;uniform vec4 cover;uniform vec4 R[4];varying vec2 p;
+      void main(){vec2 g=vec2(0.);
+        for(int i=0;i<4;i++){vec4 r=R[i];if(r.w<=0.)continue;vec2 d=p-r.xy;d.y*=1.5;float l=length(d)+.001;float x=l-115.*r.z;
+          float env=exp(-x*x/2600.)*r.w*exp(-r.z/2.8)/(1.+l/300.);g+=env*.2*cos(.2*x)*d/l;}
+        vec2 uv=(p+g*36.-cover.xy)/cover.zw;vec4 c=texture2D(tex,clamp(uv,.001,.999));
+        float lt=dot(g,vec2(-.45,-.9));c.rgb=c.rgb*(1.+lt*1.1)+vec3(1.,.97,.9)*max(lt,0.)*.35;gl_FragColor=vec4(c.rgb,1.);}`));
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const al = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
+    const uBox = gl.getUniformLocation(pr, 'box'), uCover = gl.getUniformLocation(pr, 'cover'), uR = gl.getUniformLocation(pr, 'R');
+    let vid = null, rips = [], raf = 0, W = 0, H = 0;
+    const place = () => { cv.style.left = vid.offsetLeft + 'px'; cv.style.top = vid.offsetTop + 'px'; cv.style.width = vid.offsetWidth + 'px'; cv.style.height = vid.offsetHeight + 'px';
+      const cs = getComputedStyle(vid); cv.style.transformOrigin = cs.transformOrigin; cv.style.transform = cs.transform;
+      W = vid.offsetWidth; H = vid.offsetHeight; const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } };
+    function draw(now) {
+      rips = rips.filter(r => now - r.t0 < 6500);
+      if (!rips.length || !vid || !vid.isConnected) { cv.style.display = 'none'; raf = 0; return; }
+      place(); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uBox, W, H);
+      const vw = vid.videoWidth, vh = vid.videoHeight, k = Math.max(W / vw, H / vh), dw = vw * k, dh = vh * k;
+      const op = getComputedStyle(vid).objectPosition.split(' ').map(v => parseFloat(v) / 100); const px = isNaN(op[0]) ? .5 : op[0], py = isNaN(op[1]) ? .5 : op[1];
+      gl.uniform4f(uCover, (W - dw) * px, (H - dh) * py, dw, dh);
+      const u = new Float32Array(16); rips.slice(-4).forEach((r, j) => { u.set([r.x, r.y, (now - r.t0) / 1000, 1], j * 4); }); gl.uniform4fv(uR, u);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid); } catch (e) { rips = []; }
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); cv.style.display = 'block';
+      raf = requestAnimationFrame(draw);
+    }
+    return (sx, sy) => {
+      const v = document.querySelector('.scene.on video.sky'); if (!v || v.readyState < 2 || !v.videoWidth) return;
+      if (v !== vid) { vid = v; rips = []; v.after(cv); }
+      place(); const b = vid.getBoundingClientRect(); if (!b.width) return;
+      rips.push({ x: (sx - b.left) * W / b.width, y: (sy - b.top) * H / b.height, t0: performance.now() });
+      if (!raf) raf = requestAnimationFrame(draw);
+    };
+  })();
+  function ripple(tk, x) { if (!WATER) return; const r = tk.getBoundingClientRect(); WATER(r.left + x, r.top + r.height / 2); }
   function comet(tk, p, now) {
     let c = comets.get(tk);
     if (!c) { const cv = document.createElement('canvas'); cv.className = 'comet'; tk.appendChild(cv); c = { cv, g: cv.getContext('2d'), hist: [], sparks: [], rgb: null, w: 0, h: 0, last: now, acc: 0, dir: 0 }; comets.set(tk, c); }
