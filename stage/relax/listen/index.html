@@ -176,7 +176,8 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p3 .track{--pc:#ffc2b4}
 /* the glass groove: a recessed channel the pearl rolls along, a soft trail of light behind it */
 .track{height:22px;margin-bottom:-6px;border-radius:99px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.35));box-shadow:inset 0 2px 5px rgba(0,0,0,.8),inset 0 -1px 0 rgba(255,255,255,.14),0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.track .tl,.track .tk,.track .te{display:none}
+.track .tl,.track .tk,.track .te,.track .tf,.track .td{display:none}
+.track .comet{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:99px}   /* the comet is drawn here, frame by frame */
 .track .tf{left:4px;width:calc(var(--p) * (100% - 8px));height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pc,var(--c)) 55%,transparent));filter:blur(2px)}
 .track .td{left:calc(4px + var(--p) * (100% - 22px));width:14px;height:14px;margin:-7px 0 0;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff 0,#fff6e0 18%,color-mix(in srgb,var(--pc,var(--c)) 70%,#fff) 45%,color-mix(in srgb,var(--pc,var(--c)) 60%,#3a2a10) 100%);
@@ -708,7 +709,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.71</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.72</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1006,6 +1007,49 @@ footer a{color:var(--muted)}
     return ctx.resume();
   }
 
+  /* ---------- the comet in the breath groove ----------
+     a white-hot head with a flickering glow, a tail of light that trails behind it and tapers away, sparks that shed off as it
+     moves, and a small burst of sparks each time it turns at the end of a breath. Drawn on a canvas inside the groove. */
+  const comets = new WeakMap();
+  function comet(tk, p, now) {
+    let c = comets.get(tk);
+    if (!c) { const cv = document.createElement('canvas'); cv.className = 'comet'; tk.appendChild(cv); c = { cv, g: cv.getContext('2d'), hist: [], sparks: [], rgb: null, w: 0, h: 0, last: now, acc: 0, dir: 0 }; comets.set(tk, c); }
+    const w = tk.clientWidth, h = tk.clientHeight; if (!w) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), g = c.g;
+    if (c.w !== w || c.h !== h) { c.w = w; c.h = h; c.cv.width = Math.round(w * dpr); c.cv.height = Math.round(h * dpr); }
+    if (!c.rgb) { const cs = getComputedStyle(tk), col = cs.getPropertyValue('--pc').trim() || cs.getPropertyValue('--c').trim() || '#FFD43B';
+      g.fillStyle = '#ffd43b'; g.fillStyle = col; const v = g.fillStyle;
+      c.rgb = v[0] === '#' ? [1, 3, 5].map(i => parseInt(v.slice(i, i + 2), 16)) : (v.match(/[\d.]+/g) || [255, 212, 59]).slice(0, 3).map(Number); }
+    const [R, G, B] = c.rgb, col = a => `rgba(${R},${G},${B},${a})`;
+    const dt = Math.min(.05, Math.max(0, (now - c.last) / 1000)); c.last = now;
+    const e = .5 - .5 * Math.cos(Math.PI * Math.max(0, Math.min(1, p))), pad = h / 2, x = pad + e * (w - 2 * pad), y = h / 2;
+    c.hist.push({ x, t: now }); while (c.hist.length > 2 && now - c.hist[0].t > 1100) c.hist.shift();
+    const prev = c.hist.length > 1 ? c.hist[c.hist.length - 2] : null, vx = prev && dt ? (x - prev.x) / dt : 0;
+    const dir = Math.abs(vx) > 4 ? Math.sign(vx) : c.dir;
+    const spark = (n, burst) => { for (let k = 0; k < n; k++) { const a = Math.random() * Math.PI * 2, sp = burst ? 12 + Math.random() * 26 : 4 + Math.random() * 10;
+      c.sparks.push({ x: x + (Math.random() - .5) * 3, y: y + (Math.random() - .5) * 3, vx: burst ? Math.cos(a) * sp - dir * 6 : -vx * .18 + Math.cos(a) * sp, vy: Math.sin(a) * sp * .7, life: 0, max: .3 + Math.random() * (burst ? .5 : .4), s: .5 + Math.random() * 1.1 }); } };
+    if (c.dir && dir !== c.dir) spark(14, true);   // the turn at the end of a breath
+    c.dir = dir;
+    c.acc += dt * (8 + Math.abs(vx) * .7); while (c.acc > 1) { c.acc--; spark(1, false); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    /* the tail: older points thinner and fainter, a wide soft glow under a bright thin core */
+    const H = c.hist;
+    for (let i = 1; i < H.length; i++) { const a = i / (H.length - 1 || 1); if (Math.abs(H[i].x - H[i - 1].x) < .05) continue;
+      g.strokeStyle = col(a * a * .2); g.lineWidth = 2 + a * 13; g.beginPath(); g.moveTo(H[i - 1].x, y); g.lineTo(H[i].x, y); g.stroke();
+      g.strokeStyle = col(Math.pow(a, 1.6) * .7); g.lineWidth = .6 + a * 5; g.beginPath(); g.moveTo(H[i - 1].x, y); g.lineTo(H[i].x, y); g.stroke();
+      g.strokeStyle = `rgba(255,246,225,${a * a * .75})`; g.lineWidth = .5 + a * 1.6; g.beginPath(); g.moveTo(H[i - 1].x, y); g.lineTo(H[i].x, y); g.stroke(); }
+    /* the sparks */
+    c.sparks = c.sparks.filter(q => (q.life += dt) < q.max);
+    for (const q of c.sparks) { q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= .94; q.vy *= .94; const f = 1 - q.life / q.max;
+      g.fillStyle = q.life < .08 ? `rgba(255,244,220,${f})` : col(f * .9); g.beginPath(); g.arc(q.x, q.y, q.s * (.4 + f * .6), 0, 7); g.fill(); }
+    /* the head: a flickering glow round a white-hot core */
+    const fl = 1 + Math.sin(now / 83) * .05 + Math.sin(now / 37) * .03, r = h * .55 * fl;
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, 'rgba(255,255,250,1)'); rg.addColorStop(.18, 'rgba(255,246,222,.95)'); rg.addColorStop(.42, col(.6)); rg.addColorStop(1, col(0));
+    g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    g.fillStyle = '#fffdf6'; g.beginPath(); g.arc(x, y, h * .11, 0, 7); g.fill();
+  }
+
   /* ---------- the clock ---------- */
   let t = 0, playing = false, lastTick = 0, step = -1, finished = false, raf = 0, wake = null, heard = false, heldAt = 0, lastCt = -1;
   if (full) { const sync = () => { t = full.currentTime; lastTick = performance.now(); };
@@ -1136,7 +1180,7 @@ footer a{color:var(--muted)}
     const pulse = nowB ? Math.exp(-nowB.since * 3.2) * (nowB.bar ? 1 : .55) : 0;
     const n = core && s.count && into >= s.count[0] && gt < 0 ? 3 - s.count.filter(x => into >= x).length + 1 : 0;
     const cd = pn && pn.querySelector('.bl .cd'); if (cd && String(n || '') !== cd.textContent) { cd.textContent = n || ''; if (n) held(cd.animate([{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none', offset: .35 }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: (n && s.count[1] - s.count[0] || 3) * 1000 / SPEED, easing: 'ease-in-out', fill: 'both' })); }
-    const tk = pn && pn.querySelector('.track'); if (tk) tk.style.setProperty('--p', guiding ? (inhale ? qi : 1 - qo).toFixed(4) : '0');
+    const tk = pn && pn.querySelector('.track'); if (tk) { const tp = guiding ? (inhale ? qi : 1 - qo) : 0; tk.style.setProperty('--p', tp.toFixed(4)); comet(tk, tp, performance.now()); }
     const con = $('console'); con.classList.toggle('inhale', guiding && inhale); con.classList.toggle('exhale', guiding && !inhale); con.style.setProperty('--b', (.62 + .38 * b).toFixed(3)); con.style.setProperty('--pulse', pulse.toFixed(3)); con.style.setProperty('--m', Math.min(1, into / s.secs * (i === 1 ? 1.15 : 0)).toFixed(3));
     Object.entries(files).forEach(([key, a]) => { const [si] = key.split(':'); if (+si !== i) return;
       if (playing && a.paused) { a.currentTime = Math.min(into, a.duration || into); a.play().catch(() => {}); }
