@@ -194,6 +194,12 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .orb .core{background:radial-gradient(circle at 40% 36%,#fff6d6,var(--c) 45%,transparent 72%);filter:blur(2px)}
 .orb .halo{inset:-30%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 40%,transparent),transparent 65%);opacity:calc(.4 + (var(--b,.62) - .62) * 1.2)}
 .orb .ring{inset:-8%;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);transform:scale(calc(var(--b,.7) * 1.15))}
+/* step 1: a slowly turning twenty-sided ball in fine gold lines, breathing; a faint sheen on the faces turned toward you */
+.ico svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:scale(calc(var(--b,.7) * 1.08));filter:drop-shadow(0 0 3px rgba(255,212,59,.35))}
+.ico line{stroke-linecap:round}
+.ico .halo{inset:-34%;background:radial-gradient(circle,rgba(255,200,80,.2),transparent 62%);opacity:calc(.35 + (var(--b,.62) - .62) * 1.2)}
+.orb.ico .bl span{color:var(--ink);text-shadow:0 1px 10px rgba(6,10,24,.85)}
+.orb.ico .bl{background:radial-gradient(circle,rgba(6,8,18,.6),rgba(6,8,18,.3) 30%,transparent 46%)}
 /* step 1: a four-point star inside the light */
 .p1 .orb .star{inset:18%;background:conic-gradient(from 45deg,transparent 0 10%,#fff4 12% 13%,transparent 15% 35%,#fff4 37% 38%,transparent 40% 60%,#fff4 62% 63%,transparent 65% 85%,#fff4 87% 88%,transparent 90%);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:spin 40s linear infinite}
 /* step 2: two lights, now and then, drawing together */
@@ -652,7 +658,7 @@ footer a{color:var(--muted)}
       <p class="kick">Step 1 · Align with your desire</p>
       <h1>What do <em>you want?</em></h1>
       <p class="prompt">As you breathe, reflect<br>on your deepest desires.</p>
-      <div class="orb" aria-hidden="true"><i class="halo"></i><i class="core"></i><i class="star"></i><span class="track"><i class="tl"></i><i class="tk" style="left:25%"></i><i class="tk" style="left:50%"></i><i class="tk" style="left:75%"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
+      <div class="orb ico" aria-hidden="true"><i class="halo"></i><svg viewBox="-1.3 -1.3 2.6 2.6"><g id="icoF"></g><g id="icoG"></g></svg><span class="track"><i class="tl"></i><i class="tk" style="left:25%"></i><i class="tk" style="left:50%"></i><i class="tk" style="left:75%"></i><i class="tf"></i><i class="te e0"></i><i class="te e1"></i><i class="td"></i></span><b class="bl"><span class="cd"></span><span class="in">In<small>through your</small>nose</span><span class="out">Out<small>through your</small>mouth</span></b></div>
       <div class="foot">
         <p class="left" aria-label="Time left in this step"></p>
         <button class="notes-btn" type="button" data-step="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Notes<i aria-hidden="true"></i></button>
@@ -709,7 +715,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.72</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.73</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1143,6 +1149,30 @@ footer a{color:var(--muted)}
         l.setAttribute('x1', p[0].toFixed(3)); l.setAttribute('y1', p[1].toFixed(3)); l.setAttribute('x2', q[0].toFixed(3)); l.setAttribute('y2', q[1].toFixed(3));
         l.setAttribute('stroke', j < 6 ? '#b9cdf2' : '#6f93d6'); l.setAttribute('stroke-width', (.018 + .01 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.2 + .14 * (z + 1)).toFixed(2)); }); };
   })();
+  /* step 1's ball: an icosahedron, turned on a tilted axis so it never sits square */
+  const ICO = (() => {
+    const f = (1 + Math.sqrt(5)) / 2, V = [];
+    [1, -1].forEach(a => [1, -1].forEach(b => { V.push([0, a, b * f], [a, b * f, 0], [b * f, 0, a]); }));
+    const P0 = V.map(v => { const n = Math.hypot(...v); return v.map(x => x / n); }), d2 = (p, q) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2;
+    const edge = Math.min(...P0.slice(1).map(q => d2(P0[0], q))) * 1.01, E = [], F = [];
+    for (let a = 0; a < 12; a++) for (let b = a + 1; b < 12; b++) if (d2(P0[a], P0[b]) < edge) { E.push([a, b]); for (let c = b + 1; c < 12; c++) if (d2(P0[a], P0[c]) < edge && d2(P0[b], P0[c]) < edge) F.push([a, b, c]); }
+    const NS = 'http://www.w3.org/2000/svg', gF = document.getElementById('icoF'), gE = document.getElementById('icoG');
+    if (!gF) return () => {};
+    const PL = F.map(() => { const e = document.createElementNS(NS, 'polygon'); gF.appendChild(e); return e; }), LN = E.map(() => { const e = document.createElementNS(NS, 'line'); gE.appendChild(e); return e; });
+    const tilt = .42, ct = Math.cos(tilt), st = Math.sin(tilt), Lt = [-.4, -.65, .65];
+    return th => { const c = Math.cos(th), s = Math.sin(th), R = .98;
+      const P = P0.map(v => { const x = v[0] * c + v[2] * s, z = -v[0] * s + v[2] * c, y = v[1]; return [x * R, (y * ct - z * st) * R, (y * st + z * ct) * R]; });
+      F.forEach((fc, j) => { const [a, b, d] = fc.map(k => P[k]), u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+        let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const m = Math.hypot(...n); n = n.map(x => x / m);
+        if (n[0] * (a[0] + b[0] + d[0]) + n[1] * (a[1] + b[1] + d[1]) + n[2] * (a[2] + b[2] + d[2]) < 0) n = n.map(x => -x);   // point outward
+        const e = PL[j], lit = Math.max(0, n[0] * Lt[0] + n[1] * Lt[1] + n[2] * Lt[2]);
+        e.setAttribute('points', [a, b, d].map(q => q[0].toFixed(3) + ',' + q[1].toFixed(3)).join(' '));
+        e.setAttribute('fill', '#ffd86b'); e.setAttribute('fill-opacity', n[2] > 0 ? (.02 + .13 * lit * lit).toFixed(3) : '0'); });
+      E.forEach(([a, b], j) => { const p = P[a], q = P[b], z = (p[2] + q[2]) / 2, l = LN[j];
+        l.setAttribute('x1', p[0].toFixed(3)); l.setAttribute('y1', p[1].toFixed(3)); l.setAttribute('x2', q[0].toFixed(3)); l.setAttribute('y2', q[1].toFixed(3));
+        l.setAttribute('stroke', z > 0 ? '#ffe7a3' : '#c99335'); l.setAttribute('stroke-width', (.014 + .012 * (z + 1)).toFixed(3)); l.setAttribute('stroke-opacity', (.1 + .34 * (z + 1)).toFixed(2)); }); };
+  })();
+  ICO(0);
   function frame(now) {
     /* the picture follows the recording: between the recording's own (coarse) clock updates it runs on, but only while sound is really
        coming out. Starting, resuming, seeking and buffering all hold it on the recording's position, so a pause can't put the two apart */
@@ -1157,6 +1187,7 @@ footer a{color:var(--muted)}
     const into = t - startOf(i), s = STEPS[i];
     if (i >= CORE) enterFinal();
     if (!atSongs) document.querySelectorAll('.rail i').forEach((el, j) => el.style.setProperty('--p', (j < i ? 1 : j > i ? 0 : Math.max(0, Math.min(1, (into - s.guide) / s.run))) * 100 + '%'));   // each bar fills with its timer
+    if (i === 0) ICO(into * Math.PI * 2 / 40);   // one slow turn every 40 seconds
     if (i === 1) MERK(into * Math.PI * 2 / 48);   // one slow turn every 48 seconds
     const pn = document.querySelector('.panel.on');
     if (pn && +pn.dataset.beat < 3) dropWords(pn);   // stays right if the layout settles late or the screen turns
