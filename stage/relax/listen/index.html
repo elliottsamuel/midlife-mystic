@@ -96,7 +96,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .kpop .kt em{font-style:italic;color:var(--clay)}
 .console .kpop::after{display:none}
 .brand{position:relative;top:5px;display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}   /* a touch lower, level with the icons beside it */
-.brand .logo{display:block;height:52px;margin-top:-10px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
+.brand .logo{display:block;height:46px;margin-top:-6px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 .brand .kw{font:400 1.75rem/1 var(--display);letter-spacing:.03em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
 .mu{position:relative;display:inline-block;line-height:1}
@@ -325,6 +325,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .tbtn svg{width:17px;height:17px;fill:currentColor}
 .tbtn .alt{display:none}.tbtn svg.alt{fill:none;width:20px;height:20px}
 .final .tbtn>svg:not(.alt){display:none}.final .tbtn .alt{display:block}
+.final #next{background:linear-gradient(160deg,#FF7FB6,#FF4F9A 60%,#E8367F);border-color:rgba(255,255,255,.28);color:#fff;box-shadow:0 6px 22px -6px rgba(255,79,154,.75),inset 0 1px 0 rgba(255,255,255,.35)}
 .tbtn .five{font:italic 400 1.35rem/1 var(--display);margin-top:-2px}
 .final .tools #soundBtn{opacity:0;pointer-events:none}
 .tools #kumaraBtn{transition:opacity .8s ease,transform .8s cubic-bezier(.25,.1,.25,1),color .3s,border-color .3s}
@@ -435,7 +436,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* a phone on its side: words on the left, the breathing shape on the right, everything inside the screen */
 @media (orientation:landscape) and (max-height:540px){
   .console{min-height:0;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
-  .brand .kw{font-size:1.3rem}.brand .logo{height:28px}.brand .by{font-size:.7rem}
+  .brand .kw{font-size:1.3rem}.brand .logo{height:26px}.brand .by{font-size:.7rem}
   .controls{min-height:84px;gap:8px}
   .p1,.p2,.p3,.p4{display:grid;grid-template-columns:minmax(0,24rem) auto;grid-auto-flow:dense;column-gap:clamp(2rem,7vw,5rem);align-content:center;justify-content:center;justify-items:start;text-align:left}
   .p1>*,.p2>*,.p3>*,.p4>*{grid-column:1}
@@ -456,8 +457,9 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .orb .bl,.merk .bl,.tri .bl{background:radial-gradient(circle,rgba(5,7,16,.62),rgba(5,7,16,.32) 34%,transparent 58%)}   /* a soft dark pool behind the breathing words */
 .orb .bl span,.merk .bl span,.tri .bl span{font-size:1.3rem}.orb .bl small,.merk .bl small,.tri .bl small{font-size:.74rem}
 /* the last screen: no transport until a song is chosen */
-.console.final:not(.has-song) .transport{opacity:0;visibility:hidden;pointer-events:none}.transport{transition:opacity .8s ease,visibility .8s}
-body:has(.console.final:not(.has-song)) #tapHint{display:none}
+.transport{transition:opacity .8s ease,visibility .8s}
+body:has(.console.final) #tapHint{display:none}
+.console.final .ctl,.console.final.playing:not(.show-ctl) .play{opacity:1;pointer-events:auto}.console.final.playing:not(.show-ctl){cursor:auto}   /* the songs screen keeps its controls in view */
 .nsave{display:block;margin:.9rem 0 0 auto;padding:.62rem 1.5rem;border:0;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font:500 .95rem/1 var(--body);cursor:pointer;transition:opacity .3s,transform .2s}.nsave:active{transform:scale(.97)}.nsave.done{opacity:.75}
 .tools{transition:opacity .5s}body:has(.endveil.open) .tools{opacity:0;pointer-events:none}
 .endcard{position:fixed;left:50%;top:50%;bottom:auto;z-index:31;width:min(360px,90vw);padding:30px 26px 24px;overflow:hidden;text-align:left;border-radius:10px;
@@ -539,7 +541,7 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .mw-k{margin:0 0 .5rem!important;font:500 .66rem/1 var(--body)!important;letter-spacing:.24em;text-transform:uppercase;color:#FFB48A!important;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 #fivePop .kt{margin:0;padding:0;font:400 clamp(2rem,8.5vw,2.8rem)/1.05 var(--display);color:var(--ink);text-shadow:0 2px 24px rgba(0,0,0,.6)}
 #fivePop .kt em{color:#FF9FB8}
-.mw-lead{margin:0 0 .8rem!important;font-size:1rem!important;color:rgba(244,237,227,.85)!important}
+.mw-lead{margin:0!important;max-width:24em;font-size:1.12rem!important;line-height:1.5!important;color:rgba(244,237,227,.92)!important;text-shadow:0 1px 14px rgba(0,0,0,.85);text-wrap:pretty}
 .mw-uses{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;justify-items:start}
 .mw-uses li{display:flex;align-items:center;gap:.7rem;font-size:1.05rem;line-height:1.2;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .mw-uses i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:.85rem;font-style:normal;color:var(--deep);background:radial-gradient(circle at 35% 30%,#fff 0,var(--u) 45%,color-mix(in srgb,var(--u) 70%,#000) 100%);box-shadow:0 0 16px -2px color-mix(in srgb,var(--u) 75%,transparent)}
@@ -558,10 +560,10 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 #fivePop .mw-top>*,#fivePop .mw-bot>*,#fivePop>.kx{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
 #fivePop.open .mw-top>*,#fivePop.open .mw-bot>*,#fivePop.open>.kx{opacity:1;transform:none;transition:opacity .9s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
 #fivePop.open .mw-top>:nth-child(1){transition-delay:.5s}#fivePop.open .mw-top>:nth-child(2){transition-delay:.65s}
-#fivePop.open .mw-bot>:nth-child(1){transition-delay:2.1s}#fivePop.open .mw-bot>:nth-child(2){transition-delay:2.3s}#fivePop.open .mw-bot>:nth-child(3){transition-delay:2.55s}
+#fivePop.open .mw-bot>:nth-child(1){transition-delay:2.1s}#fivePop.open .mw-bot>:nth-child(2){transition-delay:2.4s}
 #fivePop.open>.kx{opacity:.7;transition-delay:1.2s}
 @media (min-aspect-ratio:4/5){.mw-view{height:100%;width:auto;min-width:100%;left:50%}.mw-glass::after{background:linear-gradient(rgba(3,6,14,.55),rgba(3,6,14,0) 26%,rgba(3,8,14,0) 50%,rgba(3,10,16,.8) 78%,rgba(3,10,16,.95))}.mw-uses{grid-auto-flow:column;gap:1.6rem}}
-@media (orientation:landscape) and (max-height:540px){.mw-top{top:22px}#fivePop .kt{font-size:1.7rem}.mw-bot{bottom:20px}.mw-lead{margin-bottom:.5rem!important;font-size:.9rem!important}.mw-uses li{font-size:.9rem}.mw-uses i{width:22px;height:22px;font-size:.7rem}#fivePop a.kcta{margin-top:.8rem;padding:.7rem 1rem}.mw-frame{border-width:16px}#fivePop>.kx{top:22px;right:26px}}
+@media (orientation:landscape) and (max-height:540px){.mw-top{top:22px}#fivePop .kt{font-size:1.7rem}.mw-bot{bottom:20px}.mw-lead{font-size:.95rem!important}.mw-uses li{font-size:.9rem}.mw-uses i{width:22px;height:22px;font-size:.7rem}#fivePop a.kcta{margin-top:.8rem;padding:.7rem 1rem}.mw-frame{border-width:16px}#fivePop>.kx{top:22px;right:26px}}
 @media (prefers-reduced-motion:reduce){#fivePop .mw-glass,#fivePop .mw-frame,#fivePop .mw-view img{transform:none;scale:1;transition:opacity .4s}#fivePop.open .mw-view i{animation:none;opacity:.35}}
 .kx:focus-visible,.sx:focus-visible{opacity:1;outline:1px solid rgba(244,237,227,.5)}
 @media (hover:hover){.kx:hover,.sx:hover{opacity:1;background:rgba(255,255,255,.06)}}
@@ -735,7 +737,7 @@ footer a{color:var(--muted)}
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
   <div class="top">
-    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><img class="logo" src="../../img/kum-logo.webp" alt="" width="148" height="96"><span class="by">by The Midlife Mystic</span></a>
+    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><img class="logo" src="../../img/kum-logo2.webp" alt="" width="410" height="200"><span class="by">by The Midlife Mystic</span></a>
     <div class="tools"><button class="sbtn" id="kumaraBtn" type="button" aria-label="What is Kūm?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button><button class="sbtn" id="soundBtn" type="button" aria-label="Sound" aria-expanded="false" aria-controls="soundPop"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
@@ -806,7 +808,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.85</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.86</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -828,16 +830,11 @@ footer a{color:var(--muted)}
         <div class="mw-sheen" aria-hidden="true"></div>
         <div class="mw-top">
           <p class="mw-k">The Mystic Method</p>
-          <p class="kt" id="fTitle">Building <em>something?</em></p>
+          <p class="kt" id="fTitle">Ready to<br><em>make it real?</em></p>
         </div>
         <div class="mw-bot">
-          <p class="mw-lead">Learn a simple 5-step process for:</p>
-          <ul class="mw-uses">
-            <li style="--u:#FFD43B"><i aria-hidden="true">☀︎</i>Producing engaging marketing</li>
-            <li style="--u:#2EC4B6"><i aria-hidden="true">✦</i>Designing a great product</li>
-            <li style="--u:#A795FF"><i aria-hidden="true">☾</i>Navigating a challenge</li>
-          </ul>
-          <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Build something meaningful</a>
+          <p class="mw-lead">You’ve just felt what you want. The Mystic Method is a simple 5-step process for creating it, whether it’s a business, a product or a whole new chapter.</p>
+          <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Show me the 5 steps</a>
         </div>
       </div>
       <div class="mw-frame" aria-hidden="true"></div>
@@ -1387,6 +1384,7 @@ footer a{color:var(--muted)}
   document.addEventListener('pointerdown', () => { if (playing && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); }, true);
   async function setPlaying(on) {
     if (finished) return;
+    if (atSongs && !song && on && (!full || full.paused)) return pickSong('upbeat');   // play before choosing: start with the first song
     if (atSongs && song) { if (on) song.play().catch(() => {}); else song.pause(); playing = on; uiPlaying(on); return; }
     if (atSongs && full && (full.ended || t >= TOTAL - .2)) return;
     if (on && ctx) ctx.resume();   // wake the sound path in the same tap, before the recording starts
