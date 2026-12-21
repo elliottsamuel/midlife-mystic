@@ -500,7 +500,7 @@ body:has(.console.final) #tapHint{display:none}
 .looking .inner .mform button{padding:0 .85rem;font-size:.82rem!important}
 .looking .inner .mfine{margin-top:.55rem!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
-#endNote.looking .inner{top:51%}
+#endNote.looking .inner,#endMeadow.looking .inner{top:51%}
 /* the frame arrives: it tips up out of the dark and settles, the pool comes into focus through the glass, light crosses it once, then the words rise one by one */
 .endcard.looking{transform:translate(-50%,-50%) scale(var(--fit,1)) perspective(1000px) translateY(46px) rotateX(16deg) scale(.9);transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1)}
 .endcard.looking.open{transform:translate(-50%,-50%) scale(var(--fit,1)) perspective(1000px)}
@@ -514,8 +514,8 @@ body:has(.console.final) #tapHint{display:none}
 .looking.open .inner>:nth-child(1){transition-delay:.6s}.looking.open .inner>:nth-child(2){transition-delay:.72s}.looking.open .inner>:nth-child(3){transition-delay:.86s}.looking.open .inner>:nth-child(4){transition-delay:1s}.looking.open .inner>:nth-child(n+5){transition-delay:1.12s}
 .endcard.looking>.kx{opacity:0;transition:opacity .6s ease}.endcard.looking.open>.kx{opacity:.62;transition-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.endcard.looking,.endcard.looking.open{transform:translate(-50%,-50%) scale(var(--fit,1))}.looking>.glass::before,.looking .inner>*{transform:none;filter:none;transition:opacity .6s ease}}
-#endNote .gotit{display:inline-block;margin-top:1rem;width:auto;padding:.75rem 1.6rem;text-decoration:none}
-#endNote .later{margin-top:.5rem;padding:.4rem 1rem;border:0;background:none;color:var(--soft);font:400 .85rem/1 var(--body);cursor:pointer}
+#endNote .gotit,#endMeadow .gotit{display:inline-block;margin-top:1rem;width:auto;padding:.75rem 1.6rem;text-decoration:none}
+#endNote .later,#endMeadow .later{margin-top:.5rem;padding:.4rem 1rem;border:0;background:none;color:var(--soft);font:400 .85rem/1 var(--body);cursor:pointer}
 .kpop a.acct{display:inline-block;margin-top:.7rem;color:var(--sun);font-size:.95rem;font-weight:500;text-decoration:none}
 .endcard h2{margin:0 0 .6rem;font:400 1.6rem/1.15 var(--display);color:var(--ink)}
 .endcard h2 em{color:var(--clay)}
@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.110</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.111</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -855,6 +855,18 @@ footer a{color:var(--muted)}
         <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Get it</button></form>
         <p class="merr" aria-live="polite"></p>
         <p class="mfine">Free. Unsubscribe anytime.</p>
+      </div>
+    </div>
+    <div class="endcard looking" id="endMeadow" role="dialog" aria-modal="false" aria-labelledby="meadowTitle" hidden>
+      <div class="glass" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <img class="frame" src="../../img/frame-wood.webp" alt="" aria-hidden="true">
+      <button class="kx" type="button" id="meadowClose" aria-label="Close">×</button>
+      <div class="inner">
+        <p class="kmk">Mystic Meadow</p>
+        <h2 id="meadowTitle">Kūm<br><em>complete.</em></h2>
+        <a class="gotit" id="meadowGo" href="https://app.mysticmethod.com/learn/">Return to the Mystic Meadow</a>
+        <button class="later" type="button" id="meadowStay">Stay here</button>
       </div>
     </div>
     <div class="endcard looking" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
@@ -2027,14 +2039,17 @@ footer a{color:var(--muted)}
   document.querySelectorAll('[data-mini-course]').forEach(box => box.addEventListener('click', e => e.stopPropagation()));
   const card = $('endCard'), note = $('endNote'), veil = $('endVeil');
   let dismissed = false;
+  /* opened from the library (the Mystic Meadow): at the end, offer the way back instead of the mini course */
+  const meadow = $('endMeadow'), FROM_MEADOW = /[?&]from=meadow\b/.test(location.search);
   function invite(on) {
     if (on && !done()) return;
     const show = el => { el.hidden = veil.hidden = false; requestAnimationFrame(() => { el.classList.add('open'); veil.classList.add('open'); }); };
     if (on && dismissed) return;
+    if (on && FROM_MEADOW) { show(meadow); track('meadow_return_offered'); return; }
     if (on && joined()) { show(note); track('mini_course_reminded'); return; }
     if (on) { show(card); track('mini_course_invited'); return; }
-    [card, note, veil].forEach(el => el.classList.remove('open'));
-    setTimeout(() => [card, note, veil].forEach(el => { if (!el.classList.contains('open')) el.hidden = true; }), 700);
+    [card, note, meadow, veil].forEach(el => el.classList.remove('open'));
+    setTimeout(() => [card, note, meadow, veil].forEach(el => { if (!el.classList.contains('open')) el.hidden = true; }), 700);
   }
   window.mmEndInvite = invite;
   /* the end card is designed at one size and scaled to fit whatever screen it's on */
@@ -2054,6 +2069,10 @@ footer a{color:var(--muted)}
   const notNow = e => { e.stopPropagation(); dismissed = true; invite(false); track('mini_course_dismissed'); };
   $('endClose').addEventListener('click', notNow); veil.addEventListener('click', notNow);
   ['noteClose', 'noteOk'].forEach(id => $(id).addEventListener('click', e => { e.stopPropagation(); dismissed = true; invite(false); }));
+  ['meadowClose', 'meadowStay'].forEach(id => $(id).addEventListener('click', e => { e.stopPropagation(); dismissed = true; invite(false); }));
+  meadow.addEventListener('click', e => e.stopPropagation());
+  /* back to the library: this page was opened in its own window, so close it and the library is right there; if the phone won’t close it, go there */
+  $('meadowGo').addEventListener('click', e => { e.preventDefault(); track('meadow_return'); try { window.close(); } catch (x) {} setTimeout(() => { location.href = $('meadowGo').href; }, 250); });
   note.addEventListener('click', e => e.stopPropagation());
   settle(false);
 })();
