@@ -716,7 +716,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.76</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.77</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1030,7 +1030,7 @@ footer a{color:var(--muted)}
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a;uniform vec2 box;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5)*box;gl_Position=vec4(a,0.,1.);}'));
     gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D tex;uniform vec4 cover;uniform vec4 R[4];varying vec2 p;
       void main(){vec2 g=vec2(0.);
-        for(int i=0;i<4;i++){vec4 r=R[i];if(r.w==0.)continue;vec2 d=p-r.xy;d.y*=1.5;float l=length(d)+.001;float x=l-48.*r.z;
+        for(int i=0;i<4;i++){vec4 r=R[i];if(r.w==0.)continue;vec2 d=p-r.xy;d.y*=1.08;float l=length(d)+.001;float x=l-48.*r.z;
           float side=.12+.88*smoothstep(-.35,.85,dot(d/l,vec2(sign(r.w),0.)));
           float env=exp(-x*x/1500.)*abs(r.w)*side*exp(-r.z/1.9)*exp(-l/190.);g+=env*.45*cos(.095*x)*d/l;}
         vec2 uv=(p+g*30.-cover.xy)/cover.zw;vec4 c=texture2D(tex,clamp(uv,.001,.999));
