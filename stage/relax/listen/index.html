@@ -446,6 +446,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
   .orb,.merk,.tri{--vs:96px}
   .panel[data-beat]{padding-bottom:0}
 }
+/* during the meditation the shapes are hidden: only the words to breathe in and out remain, centred in their space, swelling a little with each breath */
+.orb.ico>.halo,.orb.ico>svg,.merk::before,.merk>svg,.tri::before,.tri>svg{display:none}
+.orb .bl,.merk .bl,.tri .bl{inset:0;transform:scale(calc(.88 + var(--b,.7) * .16));transform-origin:50% 50%}
+.orb.ico .bl{background:none}
+.orb .bl span,.merk .bl span,.tri .bl span{font-size:1.3rem}.orb .bl small,.merk .bl small,.tri .bl small{font-size:.74rem}
 /* the last screen: no transport until a song is chosen */
 .console.final:not(.has-song) .transport{opacity:0;visibility:hidden;pointer-events:none}.transport{transition:opacity .8s ease,visibility .8s}
 body:has(.console.final:not(.has-song)) #tapHint{display:none}
@@ -479,7 +484,7 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .looking>.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../../img/frame-shadow.png) center/100% 100% no-repeat}   /* the frame’s shadow on the glass, deepest under the top */
 .looking>.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .endcard.looking>.kx{position:absolute;top:-46px;right:-6px;z-index:3}
-.looking>.inner{position:absolute;z-index:2;left:12%;right:12%;top:49%;bottom:6%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.looking>.inner{position:absolute;z-index:2;left:12%;right:12%;top:44.5%;bottom:6%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .looking .inner .kmk{margin:0 0 .45rem!important;font-size:.62rem}
 .looking .inner h2{font-size:1.45rem;margin:0 0 .5rem;text-shadow:0 2px 16px rgba(0,0,0,.75)}.looking .inner .kmk{text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .looking .inner p{font-size:.88rem;line-height:1.4;margin:0 0 .2rem;text-shadow:0 1px 12px rgba(0,0,0,.7)}
@@ -488,7 +493,7 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .looking .inner .mform button{padding:0 .85rem;font-size:.82rem!important}
 .looking .inner .mfine{margin-top:.55rem!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
-#endNote.looking .inner{top:56%}
+#endNote.looking .inner{top:51%}
 /* the frame arrives: it tips up out of the dark and settles, the pool comes into focus through the glass, light crosses it once, then the words rise one by one */
 .endcard.looking{transform:translate(-50%,-50%) scale(var(--fit,1)) perspective(1000px) translateY(46px) rotateX(16deg) scale(.9);transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1)}
 .endcard.looking.open{transform:translate(-50%,-50%) scale(var(--fit,1)) perspective(1000px)}
@@ -753,13 +758,13 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.82</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.83</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
-        <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
+        <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
-          <p class="kmt">What do you want in 2027?</p>
-          <p class="kms">A 5-day mini course for designing your year around what you most want to create.</p>
-          <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
+          <p class="kmt">Free 5-day mini course</p>
+          <p class="kms">One small step a day to get clear on what you want most next year, and start creating it.</p>
+          <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Get it</button></form>
           <p class="merr" aria-live="polite"></p>
           <p class="mfine">Free. Unsubscribe anytime.</p>
         </div></div>
@@ -787,7 +792,7 @@ footer a{color:var(--muted)}
         <p class="kmk">Design your year</p>
         <h2 id="endTitle">What do you<br><em>want in 2027?</em></h2>
         <p>A 5-day mini course for designing your year around what you most want to create.</p>
-        <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Start free</button></form>
+        <form class="mform" novalidate><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" required><button type="submit">Get it</button></form>
         <p class="merr" aria-live="polite"></p>
         <p class="mfine">Free. Unsubscribe anytime.</p>
       </div>
@@ -1419,22 +1424,22 @@ footer a{color:var(--muted)}
   /* ---------- notes: kept on this device only for now, never sent anywhere ---------- */
   const NKEY = 'mm-relax-notes';
   const NQ = [
-    { q: 'What do <em>you want?</em>', ph: 'I have a life where…' },
-    { q: 'Who are <em>you?</em>', ph: 'I am…' },
-    { q: 'What do you <em>want to feel?</em>', ph: 'I feel…' } ];
+    { q: 'What do <em>you want?</em>', ph: 'I have a life where…', sub: 'Write it in present tense, as if it’s already yours.' },
+    { q: 'Who do you <em>want to be?</em>', ph: 'I am…', sub: 'Write it knowing it’s who you already are.' },
+    { q: 'What do you <em>want to feel?</em>', ph: 'I feel…', sub: 'Write it while allowing yourself to feel it now.' } ];
   const nLoad = () => { try { return JSON.parse(localStorage.getItem(NKEY) || '{}'); } catch (e) { return {}; } };
   const nSave = all => { try { localStorage.setItem(NKEY, JSON.stringify(all)); } catch (e) {} };
   const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const stepColor = i => i === 2 ? '#7fe8dc' : STEPS[i].c;
-  let nStep = 0;
+  let nStep = 0, drafts = {};   // what they've typed this time, kept only when they save (or close with ×)
   function today() { const all = nLoad(), k = ymd(new Date()); return [all, k, all[k] || {}]; }
   function noteDots() { const [, , d] = today(); document.querySelectorAll('.notes-btn').forEach(b => { const e = d[b.dataset.step]; b.classList.toggle('has', !!(e && (e.text || (e.tags || []).length))); }); }
   function drawNotes() {
     const [all, k, d] = today(), e = d[nStep] || { tags: [], text: '' }, Q = NQ[nStep];
     $('notes').style.setProperty('--tc', stepColor(nStep));
     $('nTabs').innerHTML = STEPS.slice(0, CORE).map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === nStep}" style="--tc:${stepColor(i)}">Step ${i + 1}</button>`).join('');
-    $('nPage').innerHTML = `<h3>${Q.q}</h3><p class="psub">Write it in present tense, as if it’s already yours.</p>
-      <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(e.text || '')}</textarea>
+    $('nPage').innerHTML = `<h3>${Q.q}</h3><p class="psub">${Q.sub}</p>
+      <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(nStep in drafts ? drafts[nStep] : (e.text || ''))}</textarea>
       <button type="button" class="nsave" id="nSave">Save</button>`;
     const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
     $('nSub').textContent = `Week of Monday, ${mon.toLocaleDateString('en-US', { month: 'short' })} ${mon.getDate()}`;
@@ -1456,12 +1461,13 @@ footer a{color:var(--muted)}
     const els = [full, voiceEl].filter(Boolean), from = els.map(a => a.volume), goal = els.map((a, j) => back && heldVol ? heldVol[j] : to), t0 = performance.now();
     return new Promise(res => { const step = now => { const k = Math.min(1, (now - t0) / ms); els.forEach((a, j) => { try { a.volume = from[j] + (goal[j] - from[j]) * k; } catch (e) {} }); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
   }
-  function openNotes(i) { nStep = i; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 });
+  function openNotes(i) { nStep = i; drafts = {}; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 });
     if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [full, voiceEl].filter(Boolean).map(a => a.volume); fadeSound(0, 600).then(() => { if (notesHeld && playing) setPlaying(false); }); } }
   function closeNotes() { $('notes').classList.remove('open'); $('scrim').classList.remove('open');
+    drafts = {};
     if (notesHeld) { notesHeld = false; fadeSound(0, 1); Promise.resolve(setPlaying(true)).then(() => fadeSound(1, 700, true)); } }
   document.querySelectorAll('.notes-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openNotes(+b.dataset.step); }));
-  $('notesClose').addEventListener('click', closeNotes);
+  $('notesClose').addEventListener('click', () => { commitNotes(); closeNotes(); });   // the × saves, like Save
   /* switching steps: the page eases out, the sheet settles to its new height, the next page eases in */
   let nBusy = false;
   $('nTabs').addEventListener('click', async e => { const b = e.target.closest('button'); if (!b || nBusy || +b.dataset.i === nStep) return;
@@ -1473,9 +1479,10 @@ footer a{color:var(--muted)}
     pg.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 380, easing: 'cubic-bezier(.25,.1,.25,1)' });
     await pg.animate([{ opacity: 0, transform: `translateX(${14 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).finished;
     pg.getAnimations().forEach(a => a.cancel()); nBusy = false; });
-  $('nPage').addEventListener('input', e => { if (e.target.id === 'nText') nPut(x => { x.text = e.target.value; }); });
+  $('nPage').addEventListener('input', e => { if (e.target.id === 'nText') drafts[nStep] = e.target.value; });
+  const commitNotes = () => { const keep = nStep; Object.keys(drafts).forEach(i => { nStep = +i; nPut(x => { x.text = drafts[i]; }); }); nStep = keep; drafts = {}; };
   $('nPage').addEventListener('click', e => { const b = e.target.closest('#nSave'); if (!b) return; e.stopPropagation();
-    const t = $('nText'); if (t) nPut(x => { x.text = t.value; }); b.textContent = 'Saved'; b.classList.add('done'); track('meditation_note_saved', { step: nStep + 1 });
+    commitNotes(); b.textContent = 'Saved'; b.classList.add('done'); track('meditation_note_saved', { step: nStep + 1 });
     setTimeout(closeNotes, 650); });
   document.addEventListener('click', e => { if ($('notes').classList.contains('open') && !e.composedPath().some(x => x.id === 'notes' || (x.classList && x.classList.contains('notes-btn')))) closeNotes(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeNotes(); });
