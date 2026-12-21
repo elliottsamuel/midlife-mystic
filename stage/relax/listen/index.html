@@ -97,13 +97,13 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .console .kpop::after{display:none}
 .brand{position:relative;top:5px;display:grid;justify-items:center;gap:3px;text-decoration:none;line-height:1}   /* a touch lower, level with the icons beside it */
 .brand .logo{position:relative;z-index:1;display:block;height:35px;margin-top:-6px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
-.brand .kw{font:400 1.8rem/1 "Abril Fatface",var(--display);letter-spacing:.01em;padding:0 .04em;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .kw{display:inline-flex;font:400 1.8rem/1 "Abril Fatface",var(--display);letter-spacing:.01em;padding:0 .04em}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
 .mu{position:relative;display:inline-block;line-height:1}
 .mu::after{content:"";position:absolute;left:14%;right:14%;top:.08em;height:max(1px,.065em);border-radius:1px;background:currentColor}
-.brand .kw{position:relative}
-.brand .kw .kk{margin-right:0}   /* K and u a touch closer; no positioned boxes inside the gradient text, or Safari drops their letters */
-.brand .kw::after{content:"";position:absolute;left:.8em;width:.44em;top:.262em;height:.066em;border-radius:1em;background:linear-gradient(90deg,#FFA448,#FF8040)}   /* the long u: a fine line sitting just above the u */
+.brand .kw .kl{display:inline-block;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);background-size:var(--kw,2.3em) 100%;-webkit-background-clip:text;background-clip:text;color:transparent}   /* each letter clips its own slice of one gradient (sized and placed by script), so the u can carry its line in every browser */
+.brand .kw .mu{position:relative}
+.brand .kw .mu::after{content:"";position:absolute;left:3%;right:3%;top:.228em;height:.088em;border-radius:1em;background:linear-gradient(90deg,#FFA448,#FF8040)}   /* the long u: attached to the u itself, across its full width, just above it */
 .kick .mu::after{top:-.18em}
 .brand .by{display:flex;align-items:center;gap:8px;margin-top:-3px;font:italic 400 .84rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
@@ -740,7 +740,7 @@ footer a{color:var(--muted)}
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
   <div class="top">
-    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><span class="kw" aria-hidden="true"><span class="kk">K</span>um</span><span class="by">by The Midlife Mystic</span></a>
+    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><span class="kw" aria-hidden="true"><span class="kl">K</span><span class="kl mu">u</span><span class="kl">m</span></span><span class="by">by The Midlife Mystic</span></a>
     <div class="tools"><button class="sbtn" id="kumaraBtn" type="button" aria-label="What is Kūm?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button><button class="sbtn" id="soundBtn" type="button" aria-label="Sound" aria-expanded="false" aria-controls="soundPop"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.99</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.101</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1543,9 +1543,19 @@ footer a{color:var(--muted)}
   function holdOff(k) { if (!holds.delete(k) || holds.size) return;
     if (notesHeld) { notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
       if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(0, ctx.currentTime); }
-      Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); }   /* land exactly on the mix */
+      Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); }   /* land exactly on the mix */
     else if (songHeld) { const { el, v0 } = songHeld; songHeld = null; if (el !== song) return; el.volume = 0; setPlaying(true); const t0 = performance.now();
       const f = now => { const k2 = Math.min(1, (now - t0) / 700); el.volume = v0 * k2; if (k2 < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }
+  /* after a pause for the Kūm card, notes or the logo, make sure the sound really came back. Phones can refuse to restart it
+     from some taps (a tap on the background, say); then try again on the next touch, and if it still won’t play, show the
+     player as paused rather than letting the picture run on in silence, so one tap on play brings everything back */
+  const silent = () => playing && !atSongs && full && (full.paused || (ROUTE && ctx && ctx.state !== 'running'));
+  const kick = () => { try { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); if (full && full.paused) full.play().catch(() => {}); if (voiceEl && voiceEl.paused && !voiceEl.ended && voiceEl.currentTime > 0) voiceEl.play().catch(() => {}); } catch (e) {} };
+  function checkResumed() {
+    setTimeout(() => { if (holds.size || !silent()) return; kick();
+      const once = () => { if (silent()) kick(); }; document.addEventListener('pointerdown', once, { capture: true, once: true });
+      setTimeout(() => { document.removeEventListener('pointerdown', once, true); if (!holds.size && silent()) setPlaying(false); }, 1500); }, 700);
+  }
   window.__hold = { on: holdOn, off: holdOff };
   let heldVol = null;
   let fadeId = 0;
@@ -1887,6 +1897,10 @@ footer a{color:var(--muted)}
     after: 'Midlife Mystic opens in a new tab. This page will be right here when you come back.',
     afterPlaying: 'We’ll pause the music and open Midlife Mystic in a new tab. Everything will be right here when you come back.' };
   let goingOut = false;
+  /* one gradient across Kūm: give each letter the whole word’s gradient, shifted to where that letter sits */
+  const kwFit = () => { const kw = document.querySelector('.brand .kw'); if (!kw) return; const L = kw.getBoundingClientRect().left, W = kw.getBoundingClientRect().width;
+    kw.querySelectorAll('.kl').forEach(s => { s.style.backgroundSize = W + 'px 100%'; s.style.backgroundPosition = (L - s.getBoundingClientRect().left) + 'px 0'; }); };
+  kwFit(); if (document.fonts) document.fonts.ready.then(kwFit); addEventListener('resize', kwFit);
   document.querySelector('.top .brand').addEventListener('click', e => {
     e.preventDefault(); if (dlg.open) return;
     const w = where(), playing = $('play').getAttribute('aria-label') === 'Pause';
