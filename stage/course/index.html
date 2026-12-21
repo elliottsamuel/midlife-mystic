@@ -121,6 +121,17 @@ footer a{color:var(--muted)}
 .bar .p b{font-weight:400;color:var(--sun);font-size:1.35rem}
 .bar .btn{padding:.85rem 1.3rem;font-size:1rem}
 @media (max-width:420px){.inside{grid-template-columns:1fr}.inside div{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 18px}.inside span{margin:0}}
+header{position:relative}
+.acct{position:absolute;right:0;top:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(22,17,27,.45);border:1px solid var(--rule);color:var(--ink);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .2s;-webkit-tap-highlight-color:transparent;padding:0}
+.acct:hover{border-color:rgba(244,237,227,.4)}
+.acct svg{width:19px;height:19px}
+.acct-dlg{border:1px solid var(--rule);border-radius:22px;background:var(--card);color:var(--ink);padding:2.7rem 1.6rem 1.6rem;width:min(340px,calc(100vw - 2.4rem));text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.acct-dlg::backdrop{background:rgba(10,7,13,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.acct-dlg h2{font-size:1.6rem;text-wrap:balance}
+.acct-dlg p{color:var(--muted);font-size:1rem;margin:.5rem 0 1.4rem;text-wrap:pretty}
+.acct-dlg .btn{width:100%;box-sizing:border-box}
+.acct-dlg .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--soft);font-size:1.4rem;line-height:1;cursor:pointer}
+.acct-dlg .x:hover{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -131,7 +142,14 @@ footer a{color:var(--muted)}
 </div>
 <div class="hero-art" aria-hidden="true"></div>
 <div class="wrap">
-  <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
+  <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a>
+    <button class="acct" id="acctBtn" type="button" aria-label="Sign in to your account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.6c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg></button></header>
+  <dialog class="acct-dlg" id="acctDlg" aria-labelledby="acctH">
+    <button class="x" type="button" aria-label="Close" id="acctX">×</button>
+    <h2 id="acctH">Already have an account?</h2>
+    <p>Tap below to sign in.</p>
+    <a class="btn" href="https://app.mysticmethod.com/learn/">Sign in</a>
+  </dialog>
   <main>
   <section class="hero">
     <span class="label">5-day mini course · Pre-order</span>
@@ -238,6 +256,13 @@ footer a{color:var(--muted)}
   const show = () => { const on = heroOut && !getIn; bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', String(!on)); bar.querySelector('a').tabIndex = on ? 0 : -1; };
   new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting && e.boundingClientRect.top < 0; show(); }).observe(hero);
   new IntersectionObserver(([e]) => { getIn = e.isIntersecting; show(); }, { threshold: .2 }).observe(get);
+})();
+</script>
+<script>
+(() => { const d = document.getElementById('acctDlg');
+  document.getElementById('acctBtn').addEventListener('click', () => d.showModal());
+  document.getElementById('acctX').addEventListener('click', () => d.close());
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });   // tap outside to close
 })();
 </script>
 </body>
