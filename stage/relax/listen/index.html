@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.103</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.104</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1400,6 +1400,7 @@ footer a{color:var(--muted)}
   /* phones only let the sound engine wake from a real touch, and some count the end of a touch rather than its start, so try on each */
   ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if ((playing || notesHeld) && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); }, true));
   async function setPlaying(on) {
+    window.__dbgNote?.('setPlaying ' + on);
     if (finished) return;
     if (atSongs && !song && on && (!full || full.paused)) return pickSong('upbeat');   // play before choosing: start with the first song
     if (atSongs && song) { if (on) song.play().catch(() => {}); else song.pause(); playing = on; uiPlaying(on); return; }
@@ -1537,11 +1538,11 @@ footer a{color:var(--muted)}
      the notes picks it up again where it stopped, fading back in */
   let notesHeld = false; const holds = new Set(); let songHeld = null;
   /* anything that takes them out of the moment (notes, the Kūm card, the logo) pauses it with a short fade, and picks it up again when the last of them closes */
-  function holdOn(k) { const first = !holds.size; holds.add(k); if (!first) return;
+  function holdOn(k) { window.__dbgNote?.('hold on ' + k); const first = !holds.size; holds.add(k); if (!first) return;
     if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [[full, 'music'], [voiceEl, 'voice']].filter(([a]) => a).map(([, k]) => ROUTE ? 1 : gainOf(k));   /* the mix level, not whatever a fade left it at */ fadeSound(0, 600).then(() => { if (notesHeld && playing && holds.size) setPlaying(false); }); }
     else if (song && !song.paused) { const el = song, v0 = el.volume, t0 = performance.now(); songHeld = { el, v0 };
       const f = now => { if (songHeld?.el !== el) return; const k2 = Math.min(1, (now - t0) / 600); el.volume = v0 * (1 - k2); k2 < 1 ? requestAnimationFrame(f) : (song === el && holds.size ? setPlaying(false) : null); }; requestAnimationFrame(f); } }
-  function holdOff(k) { if (!holds.delete(k) || holds.size) return;
+  function holdOff(k) { window.__dbgNote?.('hold off ' + k); if (!holds.delete(k) || holds.size) return;
     if (notesHeld) { { notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
         if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(0, ctx.currentTime); }
         Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); } }   /* land exactly on the mix */
@@ -1563,6 +1564,33 @@ footer a{color:var(--muted)}
       setTimeout(() => { document.removeEventListener('pointerdown', once, true); if (!holds.size && stuck(c1)) setPlaying(false); }, 1500); }, 1200);
   }
   window.__hold = { on: holdOn, off: holdOff };
+  /* ---------- ?debug: a small live readout of the sound, for finding phone-only problems (off unless the link asks for it) ---------- */
+  if (/[?&]debug\b/.test(location.search)) (() => {
+    const box = document.createElement('div'); box.id = 'dbg';
+    box.style.cssText = 'position:fixed;left:6px;right:6px;bottom:6px;z-index:99999;background:rgba(0,0,0,.82);color:#9f9;font:10px/1.35 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:8px;pointer-events:none;white-space:pre-wrap;max-height:46vh;overflow:hidden';
+    document.body.appendChild(box); const log = [], t0 = performance.now();
+    const note = m => { log.unshift(((performance.now() - t0) / 1000).toFixed(1) + ' ' + m); log.length = Math.min(log.length, 16); };
+    window.__dbgNote = note;
+    const nm = el => el === full ? 'music' : el === voiceEl ? 'voice' : el.tagName === 'VIDEO' ? 'video' : 'audio';
+    const P = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { const el = this, w = nm(el); if (w !== 'video') note(w + ' play()'); const r = P.call(el);
+      if (r && r.catch) r.catch(e => note('✗ ' + w + ' play refused: ' + (e && e.name))); return r; };
+    [full, voiceEl].filter(Boolean).forEach(el => ['pause', 'playing', 'waiting', 'stalled', 'suspend', 'emptied', 'error', 'ended'].forEach(ev => el.addEventListener(ev, () => note(nm(el) + ' ' + ev))));
+    ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, e => note(ev + ' on ' + (e.target.id || e.target.className || e.target.tagName).toString().slice(0, 24)), true));
+    let seen = null, last = { t: 0, at: 0 }, moving = '';
+    const draw = () => {
+      if (ctx && ctx !== seen) { seen = ctx; ctx.addEventListener('statechange', () => note('engine ' + ctx.state)); }
+      const now = performance.now();
+      if (full && now - last.at > 900) { moving = full.paused ? 'no' : (full.currentTime - last.t > .3 ? 'yes' : 'NO'); last = { t: full.currentTime, at: now }; }
+      const g = x => x ? x.gain.value.toFixed(2) : '–';
+      box.textContent = '' + ($('kver') ? $('kver').textContent : '') + '  route:' + ROUTE + '  playing:' + playing + '  held:' + [...holds].join(',') + (notesHeld ? ' (notesHeld)' : '') + '  duck:' + duck + '\n'
+        + 'music ' + (full ? (full.paused ? 'paused' : 'on') + ' @' + full.currentTime.toFixed(1) + ' moving:' + moving + ' vol:' + full.volume.toFixed(2) + ' muted:' + full.muted + ' rs:' + full.readyState : '–') + '\n'
+        + 'voice ' + (voiceEl ? (voiceEl.paused ? 'paused' : 'on') + ' @' + voiceEl.currentTime.toFixed(1) + ' vol:' + voiceEl.volume.toFixed(2) : '–') + '\n'
+        + 'engine ' + (ctx ? ctx.state + ' t' + ctx.currentTime.toFixed(1) : 'none') + '  master:' + g(masterG) + '  music bus:' + g(bus.music) + '  voice bus:' + g(bus.voice) + '\n'
+        + '— recent —\n' + log.join('\n');
+      requestAnimationFrame(draw); };
+    requestAnimationFrame(draw);
+  })();
   let heldVol = null;
   let fadeId = 0;
   function fadeSound(to, ms, back) {
