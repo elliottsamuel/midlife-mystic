@@ -62,6 +62,10 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.2rem}
 .path i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font-style:normal;font-size:1.5rem;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
 .path strong{display:block;font:400 1.3rem/1.2 var(--display)}
 .path span{color:var(--muted);font-size:1.02rem;line-height:1.35}
+.path{position:relative;overflow:hidden;padding-top:0}
+.path-art{grid-column:1/-1;display:block;width:calc(100% + 38px);margin:0 -20px -34px -18px;aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}   /* a picture of the path, fading into the card */
+.path>i,.path>div{position:relative;z-index:1}
+@media (min-width:520px){.path-art{aspect-ratio:2.3/1}}
 /* the five days */
 .days{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .day{position:relative;display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;min-height:136px;background:var(--card);border:1px solid var(--rule);border-radius:22px;overflow:hidden;padding:0 20px 0 0}
@@ -130,9 +134,9 @@ footer a{color:var(--muted)}
     <span class="kicker">Choose your path</span>
     <h2>Use it for what <em>matters most right now.</em></h2>
     <div class="paths">
-      <div class="path" style="--c:var(--clay)"><i aria-hidden="true">🌙</i><div><strong>A personal challenge</strong><span>Something you’re navigating, on your own or with the people in your life.</span></div></div>
-      <div class="path" style="--c:var(--teal)"><i aria-hidden="true">✦</i><div><strong>A product you’re creating</strong><span>An offer, a program, a business. Something you’re bringing into the world.</span></div></div>
-      <div class="path" style="--c:var(--sun)"><i aria-hidden="true">☀︎</i><div><strong>A piece of marketing</strong><span>A post, a campaign, a launch. Something you want the right people to feel.</span></div></div>
+      <div class="path" style="--c:var(--clay)"><img class="path-art" src="../img/path-challenge.webp" alt="" loading="lazy"><i aria-hidden="true">🌙</i><div><strong>A personal challenge</strong><span>Something you’re navigating, on your own or with the people in your life.</span></div></div>
+      <div class="path" style="--c:var(--teal)"><img class="path-art" src="../img/path-product.webp" alt="" loading="lazy"><i aria-hidden="true">✦</i><div><strong>A product you’re creating</strong><span>An offer, a program, a business. Something you’re bringing into the world.</span></div></div>
+      <div class="path" style="--c:var(--sun)"><img class="path-art" src="../img/path-marketing.webp" alt="" loading="lazy"><i aria-hidden="true">☀︎</i><div><strong>A piece of marketing</strong><span>A post, a campaign, a launch. Something you want the right people to feel.</span></div></div>
     </div>
   </section>
 
