@@ -259,11 +259,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .songs .fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
 /* the last screen's buttons, pressed into the glass like the breath groove: dark and recessed, a lip of light along the bottom edge;
    touched, a warm glow pools inside; the song that's playing holds a low ember glow */
-.songs .song-btn,.songs .fb-btn{border:0;border-radius:99px;padding:1.12rem 1.2rem;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(26,20,34,.42));
-  box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,214,170,.28),inset 0 -14px 22px -14px rgba(255,150,70,.32),0 0 0 1px rgba(255,255,255,.07),0 1px 0 rgba(255,255,255,.1),0 10px 24px -12px rgba(0,0,0,.8);
-  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);transition:box-shadow .5s ease,background .5s ease,transform .25s ease}   /* lit faintly from below by the fire */
-.songs .song-btn:hover,.songs .fb-btn:hover{box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,214,170,.4),inset 0 -16px 26px -12px rgba(255,150,70,.45),0 0 0 1px rgba(255,255,255,.1),0 1px 0 rgba(255,255,255,.1),0 10px 24px -12px rgba(0,0,0,.8)}
-.songs .song-btn:active,.songs .fb-btn:active{transform:translateY(1px);box-shadow:inset 0 3px 9px rgba(0,0,0,.95),inset 0 -1px 0 rgba(255,214,170,.3),inset 0 -16px 26px -12px rgba(255,150,70,.5),0 0 0 1px rgba(255,255,255,.08)}
+.songs .song-btn,.songs .fb-btn{border:0;border-radius:99px;padding:1.1rem 1.2rem;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.32));
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:box-shadow .5s ease,background .5s ease,transform .25s ease}
+.songs .song-btn:hover,.songs .fb-btn:hover{box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.26),inset 0 -10px 22px -8px rgba(255,150,70,.22),0 1px 0 rgba(255,255,255,.16)}
+.songs .song-btn:active,.songs .fb-btn:active{transform:translateY(1px);box-shadow:inset 0 3px 9px rgba(0,0,0,.95),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 -10px 24px -8px rgba(255,150,70,.32)}
 .songs .song-btn.on{background:radial-gradient(ellipse 70% 140% at 50% 120%,rgba(255,120,60,.26),transparent 70%),linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.32));
   box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,190,140,.35),0 1px 0 rgba(255,255,255,.07),0 0 18px -6px rgba(255,120,60,.35)}
 .panel h1.song{font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:1.2;max-width:14em}
@@ -422,9 +422,34 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .mdone{margin:0!important;font-size:1rem!important;color:var(--ink)!important;animation:in .5s ease both}
 .mdone b{color:var(--sun)!important;font-weight:500}
 .mfine{margin:.5rem 0 0!important;font-size:.78rem!important;color:var(--soft)!important}
+
+/* wide screens: the backgrounds are tall pictures, so aim the slice that shows at what matters in each */
+@media (min-aspect-ratio:4/5){
+  .s1 .sky{object-position:50% 80%;background-position:50% 80%}
+  .s2 .sky{object-position:50% 58%;background-position:50% 58%}
+  .s4 .sky{left:50%;width:auto;height:84%;bottom:-4%;margin-left:calc(84vh * -720 / 1264 / 2);margin-left:calc(84dvh * -720 / 1264 / 2);
+    -webkit-mask-image:radial-gradient(ellipse 50% 58% at 50% 62%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 58% at 50% 62%,#000 55%,transparent 100%)}
+}
+/* a phone on its side: words on the left, the breathing shape on the right, everything inside the screen */
+@media (orientation:landscape) and (max-height:540px){
+  .console{min-height:0;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  .brand .kw{font-size:1.3rem}.brand .by{font-size:.7rem}
+  .controls{min-height:84px;gap:8px}
+  .p1,.p2,.p3,.p4{display:grid;grid-template-columns:minmax(0,24rem) auto;grid-auto-flow:dense;column-gap:clamp(2rem,7vw,5rem);align-content:center;justify-content:center;justify-items:start;text-align:left}
+  .p1>*,.p2>*,.p3>*,.p4>*{grid-column:1}
+  .p1>.orb,.p2>.merk,.p3>.tri,.p4>.songs{grid-column:2;grid-row:1 / span 4;align-self:center;justify-self:center;margin:0 0 26px}
+  .p4>.songs{margin:0;width:min(300px,40vw)}
+  .panel h1{font-size:clamp(1.6rem,4.2vw,2.1rem);max-width:none}
+  .kick{margin-bottom:.5rem}.prompt{font-size:.95rem;margin:.6rem 0 0;text-align:left}
+  .foot{align-items:flex-start;flex-direction:row;gap:1.2rem;margin-top:.9rem}
+  .panel .left{font-size:1.3rem}
+  .orb,.merk,.tri{--vs:96px}
+  .panel[data-beat]{padding-bottom:0}
+}
 /* the last screen: no transport until a song is chosen */
 .console.final:not(.has-song) .transport{opacity:0;visibility:hidden;pointer-events:none}.transport{transition:opacity .8s ease,visibility .8s}
 body:has(.console.final:not(.has-song)) #tapHint{display:none}
+.nsave{display:block;margin:.9rem 0 0 auto;padding:.62rem 1.5rem;border:0;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font:500 .95rem/1 var(--body);cursor:pointer;transition:opacity .3s,transform .2s}.nsave:active{transform:scale(.97)}.nsave.done{opacity:.75}
 .tools{transition:opacity .5s}body:has(.endveil.open) .tools{opacity:0;pointer-events:none}
 .endcard{position:fixed;left:50%;top:50%;bottom:auto;z-index:31;width:min(360px,90vw);padding:30px 26px 24px;overflow:hidden;text-align:left;border-radius:10px;
   background:linear-gradient(165deg,rgba(54,40,62,.92),rgba(30,22,36,.94));border:1px solid rgba(255,255,255,.2);
@@ -446,15 +471,15 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .endcard.open .edays li:nth-child(1){transition-delay:.25s}.endcard.open .edays li:nth-child(2){transition-delay:.33s}.endcard.open .edays li:nth-child(3){transition-delay:.41s}.endcard.open .edays li:nth-child(4){transition-delay:.49s}.endcard.open .edays li:nth-child(5){transition-delay:.57s}
 .endcard .kmk{margin-bottom:.55rem!important}
 /* the looking glass: a walnut picture frame, the five stones of Kumara at the top of the glass, the words below */
-.endcard.looking{width:min(360px,92vw,62svh);aspect-ratio:640/900;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;text-align:center}
+.endcard.looking{width:360px;aspect-ratio:640/900;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible;text-align:center}
 .endcard.looking::before{display:none}
 .looking>.glass{position:absolute;left:7.4%;right:7.4%;top:5.2%;bottom:5.2%;border-radius:3px;overflow:hidden;background:radial-gradient(ellipse 80% 60% at 50% 62%,#0d2622,#040b0a 85%)}
-.looking>.glass::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 40% at 50% 68%,rgba(4,11,10,.68),transparent),linear-gradient(rgba(4,11,10,0) 28%,rgba(4,11,10,.32) 46%,rgba(4,11,10,.5) 70%,rgba(4,11,10,.62)),url(../../img/kumara-path.jpg) 50% 50%/cover}   /* the pool fills the glass, settling into shadow behind the words */
+.looking>.glass::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,9,8,0) 36%,rgba(4,9,8,.5) 47%,rgba(4,9,8,.8) 60%,rgba(4,9,8,.9) 78%,rgba(4,9,8,.94)),url(../../img/kumara-path-tall.jpg) 50% 0/cover}   /* the pool and its five stones above, the shore below sinking into shadow behind the words */
 .looking>.glass::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));pointer-events:none}   /* a little sheen on the glass */
 .looking>.shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:url(../../img/frame-shadow.png) center/100% 100% no-repeat}   /* the frame’s shadow on the glass, deepest under the top */
 .looking>.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
 .endcard.looking>.kx{position:absolute;top:-46px;right:-6px;z-index:3}
-.looking>.inner{position:absolute;z-index:2;left:12%;right:12%;top:45%;bottom:7%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.looking>.inner{position:absolute;z-index:2;left:12%;right:12%;top:49%;bottom:6%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
 .looking .inner .kmk{margin:0 0 .45rem!important;font-size:.62rem}
 .looking .inner h2{font-size:1.45rem;margin:0 0 .5rem;text-shadow:0 2px 16px rgba(0,0,0,.75)}.looking .inner .kmk{text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .looking .inner p{font-size:.88rem;line-height:1.4;margin:0 0 .2rem;text-shadow:0 1px 12px rgba(0,0,0,.7)}
@@ -463,10 +488,10 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .looking .inner .mform button{padding:0 .85rem;font-size:.82rem!important}
 .looking .inner .mfine{margin-top:.55rem!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
-#endNote.looking .inner{top:50%}
+#endNote.looking .inner{top:56%}
 /* the frame arrives: it tips up out of the dark and settles, the pool comes into focus through the glass, light crosses it once, then the words rise one by one */
-.endcard.looking{transform:translate(-50%,-50%) perspective(1000px) translateY(46px) rotateX(16deg) scale(.9);transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1)}
-.endcard.looking.open{transform:translate(-50%,-50%) perspective(1000px)}
+.endcard.looking{transform:translate(-50%,-50%) scale(var(--fit,1)) perspective(1000px) translateY(46px) rotateX(16deg) scale(.9);transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1)}
+.endcard.looking.open{transform:translate(-50%,-50%) scale(var(--fit,1)) perspective(1000px)}
 .looking>.glass::before{transform:scale(1.2);filter:blur(10px) brightness(1.6);opacity:0;transition:transform 3s cubic-bezier(.2,.7,.2,1) .15s,filter 2s ease .25s,opacity 1.2s ease .15s}
 .looking.open>.glass::before{transform:none;filter:none;opacity:1}
 .looking>.glass::after{background:linear-gradient(115deg,transparent 40%,rgba(255,250,235,.16) 50%,transparent 60%) 130% 0/300% 100% no-repeat,linear-gradient(125deg,rgba(255,255,255,.09),transparent 30%,transparent 70%,rgba(255,255,255,.04));transition:background-position 2.2s cubic-bezier(.4,0,.2,1) .7s}
@@ -476,7 +501,7 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .looking.open .inner>*{opacity:1;transform:none}
 .looking.open .inner>:nth-child(1){transition-delay:.6s}.looking.open .inner>:nth-child(2){transition-delay:.72s}.looking.open .inner>:nth-child(3){transition-delay:.86s}.looking.open .inner>:nth-child(4){transition-delay:1s}.looking.open .inner>:nth-child(n+5){transition-delay:1.12s}
 .endcard.looking>.kx{opacity:0;transition:opacity .6s ease}.endcard.looking.open>.kx{opacity:.62;transition-delay:1.2s}
-@media (prefers-reduced-motion:reduce){.endcard.looking,.endcard.looking.open{transform:translate(-50%,-50%)}.looking>.glass::before,.looking .inner>*{transform:none;filter:none;transition:opacity .6s ease}}
+@media (prefers-reduced-motion:reduce){.endcard.looking,.endcard.looking.open{transform:translate(-50%,-50%) scale(var(--fit,1))}.looking>.glass::before,.looking .inner>*{transform:none;filter:none;transition:opacity .6s ease}}
 #endNote .gotit{margin-top:1rem;width:auto;padding:.7rem 1.8rem}
 .endcard h2{margin:0 0 .6rem;font:400 1.6rem/1.15 var(--display);color:var(--ink)}
 .endcard h2 em{color:var(--clay)}
@@ -728,7 +753,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.81</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.82</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1409,7 +1434,8 @@ footer a{color:var(--muted)}
     $('notes').style.setProperty('--tc', stepColor(nStep));
     $('nTabs').innerHTML = STEPS.slice(0, CORE).map((s, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="${i === nStep}" style="--tc:${stepColor(i)}">Step ${i + 1}</button>`).join('');
     $('nPage').innerHTML = `<h3>${Q.q}</h3><p class="psub">Write it in present tense, as if it’s already yours.</p>
-      <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(e.text || '')}</textarea>`;
+      <textarea id="nText" placeholder="${Q.ph}" aria-label="Note for step ${nStep + 1}">${esc(e.text || '')}</textarea>
+      <button type="button" class="nsave" id="nSave">Save</button>`;
     const now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
     $('nSub').textContent = `Week of Monday, ${mon.toLocaleDateString('en-US', { month: 'short' })} ${mon.getDate()}`;
     drawDays($('nDays'));
@@ -1421,8 +1447,19 @@ footer a{color:var(--muted)}
       return rows ? `<div class="eday"><b>${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</b>${rows}</div>` : ''; }).join('');
   }
   function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
-  function openNotes(i) { nStep = i; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 }); }
-  function closeNotes() { $('notes').classList.remove('open'); $('scrim').classList.remove('open'); }
+  /* writing pauses the meditation: the sound fades out in under a second and everything holds, so nothing drifts apart; closing
+     the notes picks it up again where it stopped, fading back in */
+  let notesHeld = false;
+  let heldVol = null;
+  function fadeSound(to, ms, back) {
+    if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + ms / 1000); }
+    const els = [full, voiceEl].filter(Boolean), from = els.map(a => a.volume), goal = els.map((a, j) => back && heldVol ? heldVol[j] : to), t0 = performance.now();
+    return new Promise(res => { const step = now => { const k = Math.min(1, (now - t0) / ms); els.forEach((a, j) => { try { a.volume = from[j] + (goal[j] - from[j]) * k; } catch (e) {} }); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
+  }
+  function openNotes(i) { nStep = i; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 });
+    if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [full, voiceEl].filter(Boolean).map(a => a.volume); fadeSound(0, 600).then(() => { if (notesHeld && playing) setPlaying(false); }); } }
+  function closeNotes() { $('notes').classList.remove('open'); $('scrim').classList.remove('open');
+    if (notesHeld) { notesHeld = false; fadeSound(0, 1); Promise.resolve(setPlaying(true)).then(() => fadeSound(1, 700, true)); } }
   document.querySelectorAll('.notes-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openNotes(+b.dataset.step); }));
   $('notesClose').addEventListener('click', closeNotes);
   /* switching steps: the page eases out, the sheet settles to its new height, the next page eases in */
@@ -1437,6 +1474,9 @@ footer a{color:var(--muted)}
     await pg.animate([{ opacity: 0, transform: `translateX(${14 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).finished;
     pg.getAnimations().forEach(a => a.cancel()); nBusy = false; });
   $('nPage').addEventListener('input', e => { if (e.target.id === 'nText') nPut(x => { x.text = e.target.value; }); });
+  $('nPage').addEventListener('click', e => { const b = e.target.closest('#nSave'); if (!b) return; e.stopPropagation();
+    const t = $('nText'); if (t) nPut(x => { x.text = t.value; }); b.textContent = 'Saved'; b.classList.add('done'); track('meditation_note_saved', { step: nStep + 1 });
+    setTimeout(closeNotes, 650); });
   document.addEventListener('click', e => { if ($('notes').classList.contains('open') && !e.composedPath().some(x => x.id === 'notes' || (x.classList && x.classList.contains('notes-btn')))) closeNotes(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') closeNotes(); });
 
@@ -1811,6 +1851,10 @@ footer a{color:var(--muted)}
     setTimeout(() => [card, note, veil].forEach(el => { if (!el.classList.contains('open')) el.hidden = true; }), 700);
   }
   window.mmEndInvite = invite;
+  /* the end card is designed at one size and scaled to fit whatever screen it's on */
+  const fitCard = () => { const f = Math.min(1, (innerWidth - 28) / 360, (innerHeight - 70) / (360 * 900 / 640)); document.documentElement.style.setProperty('--fit', f.toFixed(3)); };
+  fitCard(); addEventListener('resize', fitCard);
+
   function swapToNote() {
     card.classList.remove('open');
     setTimeout(() => { card.hidden = true; settle(true); note.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => note.classList.add('open'))); $('noteOk').focus({ preventScroll: true }); }, 450);
