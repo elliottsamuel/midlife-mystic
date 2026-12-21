@@ -74,7 +74,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 @keyframes firedrift{from{transform:scale(1)}to{transform:scale(1.07)}}
 .s4::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.45) 40%,rgba(0,0,0,.18) 75%,rgba(0,0,0,.3))}   /* dark at the top behind the words, the fire left glowing below */
 
-.top{position:relative;display:flex;align-items:center;justify-content:center}
+.top{position:relative;display:flex;align-items:center;justify-content:center;transform:translateZ(0)}   /* its own layer, so Safari never draws the moving sky videos over it */
 .tools{position:absolute;right:0;top:50%;transform:translateY(calc(-50% + 5px));display:flex;gap:8px;z-index:6}
 .tools .sbtn{width:30px;height:30px;opacity:.9;color:var(--ink);border-color:rgba(244,237,227,.3);transition:opacity .3s,color .3s,border-color .3s}
 .tools .sbtn:hover,.tools .sbtn[aria-expanded="true"]{opacity:1}
@@ -810,7 +810,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.93</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.94</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
