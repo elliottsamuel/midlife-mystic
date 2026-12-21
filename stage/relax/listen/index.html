@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Jost:wght@300;400;500&family=Abril+Fatface&display=swap" rel="stylesheet">
 <style>
+html{touch-action:manipulation}   /* no double-tap zoom; pinch still works */
 :root{--bg:#16111B;--deep:#0E0A12;--card:#261F2E;--ink:#F4EDE3;--muted:#BCB1C0;--soft:#8A7F90;--rule:rgba(244,237,227,.13);
   --pink:#FF4F9A;--clay:#FF6FAE;--sun:#FFD43B;--teal:#2EC4B6;--violet:#6B4BFF;--lav:#A795FF;--c:var(--sun);
   --display:"Fraunces",Georgia,serif;--body:"Jost","Futura","Century Gothic",system-ui,sans-serif}
@@ -840,7 +841,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.113</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.114</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
