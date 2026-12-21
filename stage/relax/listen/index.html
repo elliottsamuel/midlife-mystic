@@ -104,7 +104,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .brand .kw .mu{color:#FF8A3D;-webkit-text-fill-color:#FF8A3D;background:none}
 .brand .kw .mu::after{background:#FF8A3D;top:.2em}
 .kick .mu::after{top:-.18em}
-.brand .by{display:flex;align-items:center;gap:8px;margin-top:-11px;font:italic 400 .9rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
+.brand .by{display:flex;align-items:center;gap:8px;margin-top:-6px;font:italic 400 .9rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
 .mark{display:inline-flex;align-items:center;gap:9px;font:italic 400 1.02rem var(--display);color:var(--ink);text-decoration:none}
 .sun{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 55%,#FF4F9A);box-shadow:0 0 0 4px rgba(255,79,154,.14)}
@@ -396,7 +396,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 
 
 /* the free 5-day mini course: a form at the foot of the Kūm card, and a card over the last screen */
-.kmini{margin:.9rem -24px 0 0;padding:.55rem 0 0;transition:padding .5s cubic-bezier(.22,1,.36,1);border-top:1px solid rgba(255,255,255,.12)}
+.kmini{margin:.9rem 0 0;padding:.55rem 0 0;transition:padding .5s cubic-bezier(.22,1,.36,1);border-top:1px solid rgba(255,255,255,.12)}
 .kmtog{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;display:inline-flex;align-items:center;gap:.3rem;padding:.35rem 0;font:500 .7rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sun);transition:opacity .25s}
 @media (hover:hover){.kmtog:hover{opacity:.8}}.kmtog:focus-visible{outline:1px solid var(--sun);outline-offset:3px;border-radius:2px}
 .kmtog i{position:relative;top:-1px;flex:none;width:9px;height:9px;transition:transform .4s cubic-bezier(.22,1,.36,1)}
@@ -423,7 +423,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .merr:empty{display:none}
 .mdone{margin:0!important;font-size:1rem!important;color:var(--ink)!important;animation:in .5s ease both}
 .mdone b{color:var(--sun)!important;font-weight:500}
-#kumara{padding-right:22px}#kumara>.kt{padding-right:34px}
+#kumara{padding-left:24px;padding-right:24px}#kumara>.kt{padding-right:34px}
 .mfine{margin:.5rem 0 0!important;font-size:.78rem!important;color:var(--soft)!important}
 
 /* wide screens: the backgrounds are tall pictures, so aim the slice that shows at what matters in each */
@@ -806,7 +806,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.87</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.88</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
