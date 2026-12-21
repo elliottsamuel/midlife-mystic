@@ -101,10 +101,11 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 /* the long u of Kūm, drawn so it sits squarely over the u in any font */
 .mu{position:relative;display:inline-block;line-height:1}
 .mu::after{content:"";position:absolute;left:14%;right:14%;top:.08em;height:max(1px,.065em);border-radius:1px;background:currentColor}
-.brand .kw .mu{display:inline;margin-left:-.025em}   /* one gradient across the whole word; K and u drawn a touch closer */
-.brand .kw .mu::after{left:12%;right:12%;top:.31em;height:.075em;border-radius:.04em;background:linear-gradient(90deg,#FFA448,#FF8040)}   /* the long u: centred over the bowl, weighted like the letters */
+.brand .kw{position:relative}
+.brand .kw .kk{margin-right:-.025em}   /* K and u a touch closer; no positioned boxes inside the gradient text, or Safari drops their letters */
+.brand .kw::after{content:"";position:absolute;left:.842em;width:.417em;top:.139em;height:.125em;border-radius:.03em;background:linear-gradient(90deg,#FFA448,#FF8040)}   /* the long u: its top level with the top of the K, sitting just above the u */
 .kick .mu::after{top:-.18em}
-.brand .by{display:flex;align-items:center;gap:8px;margin-top:1px;font:italic 400 .84rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
+.brand .by{display:flex;align-items:center;gap:8px;margin-top:-3px;font:italic 400 .84rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
 .mark{display:inline-flex;align-items:center;gap:9px;font:italic 400 1.02rem var(--display);color:var(--ink);text-decoration:none}
 .sun{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFE36B,#FF8A3D 55%,#FF4F9A);box-shadow:0 0 0 4px rgba(255,79,154,.14)}
@@ -739,7 +740,7 @@ footer a{color:var(--muted)}
   <p class="welcome" id="welcome">You’re in. Your meditation is ready.</p>
 
   <div class="top">
-    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><span class="kw" aria-hidden="true">K<span class="mu">u</span>m</span><span class="by">by The Midlife Mystic</span></a>
+    <a class="brand" href="../../" aria-label="Kūm, by The Midlife Mystic"><span class="kw" aria-hidden="true"><span class="kk">K</span>um</span><span class="by">by The Midlife Mystic</span></a>
     <div class="tools"><button class="sbtn" id="kumaraBtn" type="button" aria-label="What is Kūm?" aria-expanded="false" aria-controls="kumara"><span class="ii" aria-hidden="true">i</span></button><button class="sbtn" id="soundBtn" type="button" aria-label="Sound" aria-expanded="false" aria-controls="soundPop"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
   </div>
   <div class="rail" id="rail" aria-hidden="true"></div>
@@ -810,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.96</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.97</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
