@@ -76,6 +76,12 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.2rem}
 .day .n{display:block;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:.35rem}
 .day h3{font-size:1.45rem;line-height:1.15}
 .day p{margin:.35rem 0 0;color:var(--muted);font-size:1rem;line-height:1.4}
+/* like the paths above: the picture across the top, fading into the card, the words below */
+.day{grid-template-columns:1fr;min-height:0;padding:0 22px}
+.day::before{background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%)}
+.day img{position:relative;grid-column:1;width:calc(100% + 44px);height:auto;margin:0 -22px -30px;aspect-ratio:16/9;object-fit:cover;object-position:center;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.day>div{grid-column:1;position:relative;z-index:1;padding:0 0 20px}
+@media (min-width:520px){.day img{aspect-ratio:2.3/1}}
 /* what's inside each day */
 .inside{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .inside div{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:18px 14px;text-align:center}
@@ -128,7 +134,7 @@ footer a{color:var(--muted)}
     <p class="lede">One step a day for five days. Bring one thing you’re working through, and find the way forward that’s been waiting for you.</p>
     <div class="price"><s>$50</s><b>$5</b><small>pre-order</small></div>
     <div class="cta"><a class="btn buy" href="#get" data-where="hero">Pre-order for $5</a></div>
-    <p class="soon">Pre-order now, and you’ll get an email the moment it opens.</p>
+    <p class="soon">Opens within a week.<br>Pre-order now, and you’ll get an email the moment it does.</p>
   </section>
 
   <section id="paths">
@@ -145,11 +151,11 @@ footer a{color:var(--muted)}
     <span class="kicker">Five days, five steps</span>
     <h2>A new step <em>unlocks each day.</em></h2>
     <ol class="days">
-      <li class="day" style="--c:var(--sun)"><img src="../img/step-1.jpg" alt="" loading="lazy"><div><span class="n">Day 1</span><h3>Clarify your destination</h3><p>See where you really want to go.</p></div></li>
-      <li class="day" style="--c:var(--teal)"><img src="../img/step-2.jpg" alt="" loading="lazy"><div><span class="n">Day 2</span><h3>Visualize the path</h3><p>See where you are, and the way from here to there.</p></div></li>
-      <li class="day" style="--c:var(--clay)"><img src="../img/step-3.jpg" alt="" loading="lazy"><div><span class="n">Day 3</span><h3>Feel the transformation</h3><p>Feel it as if it’s already done.</p></div></li>
-      <li class="day" style="--c:var(--orange)"><img src="../img/step-4.jpg" alt="" loading="lazy"><div><span class="n">Day 4</span><h3>Follow your strategy</h3><p>Find the next step, and take it.</p></div></li>
-      <li class="day" style="--c:var(--lav)"><img src="../img/step-5.jpg" alt="" loading="lazy"><div><span class="n">Day 5</span><h3>Be yourself</h3><p>Let who you are lead the way.</p></div></li>
+      <li class="day" style="--c:var(--sun)"><img src="../img/step-1-wide.webp" alt="" loading="lazy"><div><span class="n">Day 1</span><h3>Clarify your destination</h3><p>See where you really want to go.</p></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="../img/step-2-wide.webp" alt="" loading="lazy"><div><span class="n">Day 2</span><h3>Visualize the path</h3><p>See where you are, and the way from here to there.</p></div></li>
+      <li class="day" style="--c:var(--clay)"><img src="../img/step-3-wide.webp" alt="" loading="lazy"><div><span class="n">Day 3</span><h3>Feel the transformation</h3><p>Feel it as if it’s already done.</p></div></li>
+      <li class="day" style="--c:var(--orange)"><img src="../img/step-4-wide.webp" alt="" loading="lazy"><div><span class="n">Day 4</span><h3>Follow your strategy</h3><p>Find the next step, and take it.</p></div></li>
+      <li class="day" style="--c:var(--lav)"><img src="../img/step-5-wide.webp" alt="" loading="lazy"><div><span class="n">Day 5</span><h3>Be yourself</h3><p>Let who you are lead the way.</p></div></li>
     </ol>
   </section>
 
