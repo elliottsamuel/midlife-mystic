@@ -103,7 +103,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .mu::after{content:"";position:absolute;left:14%;right:14%;top:.08em;height:max(1px,.065em);border-radius:1px;background:currentColor}
 .brand .kw .kl{display:inline-block;background:linear-gradient(100deg,#FFE36B,#FF8A3D 45%,#FF4F9A);background-size:var(--kw,2.3em) 100%;-webkit-background-clip:text;background-clip:text;color:transparent}   /* each letter clips its own slice of one gradient (sized and placed by script), so the u can carry its line in every browser */
 .brand .kw .mu{position:relative}
-.brand .kw .mu::after{content:"";position:absolute;left:3%;right:3%;top:.228em;height:.088em;border-radius:1em;background:linear-gradient(90deg,#FFA448,#FF8040)}   /* the long u: attached to the u itself, across its full width, just above it */
+.brand .kw .mu::after{content:"";position:absolute;left:9.5%;right:11.5%;top:.228em;height:.088em;border-radius:1em;background:linear-gradient(90deg,#FFA448,#FF8040)}   /* the long u: attached to the u itself, across its full width, just above it */
 .kick .mu::after{top:-.18em}
 .brand .by{display:flex;align-items:center;gap:8px;margin-top:-3px;font:italic 400 .84rem/1 var(--display);color:var(--soft);letter-spacing:.02em}
 .brand .by::before,.brand .by::after{content:"";width:14px;height:1px;background:rgba(244,237,227,.22)}
@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.101</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.102</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1534,16 +1534,19 @@ footer a{color:var(--muted)}
   function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
   /* writing pauses the meditation: the sound fades out in under a second and everything holds, so nothing drifts apart; closing
      the notes picks it up again where it stopped, fading back in */
-  let notesHeld = false; const holds = new Set(); let songHeld = null;
+  let notesHeld = false; const holds = new Set(); let songHeld = null; let resumeT = 0;
   /* anything that takes them out of the moment (notes, the Kūm card, the logo) pauses it with a short fade, and picks it up again when the last of them closes */
   function holdOn(k) { const first = !holds.size; holds.add(k); if (!first) return;
     if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [[full, 'music'], [voiceEl, 'voice']].filter(([a]) => a).map(([, k]) => ROUTE ? 1 : gainOf(k));   /* the mix level, not whatever a fade left it at */ fadeSound(0, 600).then(() => { if (notesHeld && playing && holds.size) setPlaying(false); }); }
     else if (song && !song.paused) { const el = song, v0 = el.volume, t0 = performance.now(); songHeld = { el, v0 };
       const f = now => { if (songHeld?.el !== el) return; const k2 = Math.min(1, (now - t0) / 600); el.volume = v0 * (1 - k2); k2 < 1 ? requestAnimationFrame(f) : (song === el && holds.size ? setPlaying(false) : null); }; requestAnimationFrame(f); } }
   function holdOff(k) { if (!holds.delete(k) || holds.size) return;
-    if (notesHeld) { notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
-      if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(0, ctx.currentTime); }
-      Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); }   /* land exactly on the mix */
+    if (notesHeld) { clearTimeout(resumeT);
+      /* pick it up a beat after the close, never inside the closing tap itself: on iPhones a restart from inside a tap on the
+         background could leave the picture running in silence, while the same restart a moment later (as Save does) works */
+      resumeT = setTimeout(() => { if (holds.size || !notesHeld) return; notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
+        if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(0, ctx.currentTime); }
+        Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); }, 300); }   /* land exactly on the mix */
     else if (songHeld) { const { el, v0 } = songHeld; songHeld = null; if (el !== song) return; el.volume = 0; setPlaying(true); const t0 = performance.now();
       const f = now => { const k2 = Math.min(1, (now - t0) / 700); el.volume = v0 * k2; if (k2 < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }
   /* after a pause for the Kūm card, notes or the logo, make sure the sound really came back. Phones can refuse to restart it
@@ -1551,10 +1554,15 @@ footer a{color:var(--muted)}
      player as paused rather than letting the picture run on in silence, so one tap on play brings everything back */
   const silent = () => playing && !atSongs && full && (full.paused || (ROUTE && ctx && ctx.state !== 'running'));
   const kick = () => { try { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); if (full && full.paused) full.play().catch(() => {}); if (voiceEl && voiceEl.paused && !voiceEl.ended && voiceEl.currentTime > 0) voiceEl.play().catch(() => {}); } catch (e) {} };
+  /* “playing” isn’t enough: also check the music is actually moving on, and that the volume didn’t get left at zero */
   function checkResumed() {
-    setTimeout(() => { if (holds.size || !silent()) return; kick();
+    const c0 = full ? full.currentTime : 0;
+    const stuck = c => silent() || (playing && !atSongs && full && full.currentTime - c < .3);
+    setTimeout(() => { if (holds.size || !playing || atSongs || !full) return;
+      if (!duck && ((masterG && masterG.gain.value < .05) || (!ROUTE && full.volume < .05))) fadeSound(1, 500, true).then(() => { if (!holds.size && playing) setLevels(); });
+      if (!stuck(c0)) return; kick(); const c1 = full.currentTime;
       const once = () => { if (silent()) kick(); }; document.addEventListener('pointerdown', once, { capture: true, once: true });
-      setTimeout(() => { document.removeEventListener('pointerdown', once, true); if (!holds.size && silent()) setPlaying(false); }, 1500); }, 700);
+      setTimeout(() => { document.removeEventListener('pointerdown', once, true); if (!holds.size && stuck(c1)) setPlaying(false); }, 1500); }, 1200);
   }
   window.__hold = { on: holdOn, off: holdOff };
   let heldVol = null;
