@@ -810,7 +810,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.92</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.93</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -985,6 +985,20 @@ footer a{color:var(--muted)}
   <footer>© Midlife Mystic · <a href="../../">midlife-mystic.com</a></footer>
 </div>
 <script src="../../track.js" defer></script>
+<script>
+/* Keep the player pinned to the top. A reload used to put the page back where it was scrolled
+   (after the keyboard or the toolbar nudged it), which hid the header until a new window. */
+(() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const pin = () => { if (document.body.classList.contains('done-player')) return;
+    if (scrollY || document.documentElement.scrollTop) scrollTo(0, 0);
+    const c = document.getElementById('console'); if (c && c.scrollTop) c.scrollTop = 0; };
+  addEventListener('pageshow', pin); addEventListener('load', pin);
+  addEventListener('focusout', () => setTimeout(pin, 250));
+  addEventListener('orientationchange', () => setTimeout(pin, 400));
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => setTimeout(pin, 150));
+})();
+</script>
 <script>
 (() => {
   const $ = id => document.getElementById(id);
