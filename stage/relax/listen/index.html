@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.104</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.106</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1100,7 +1100,7 @@ footer a{color:var(--muted)}
   }
   drawMixer();
 
-  let ctx = null, bus = {}, files = {}, masterG = null, duck = false;
+  let ctx = null, bus = {}, files = {}, masterG = null, duck = false, meter = null;
   /* iPhones and iPads ignore a page's volume setting (only mute works), so there the music, voice and songs go through Web Audio, where
      a gain sets their level. Everywhere else they play straight from their elements, which is the steadiest for the beat.
      ?route forces the Web Audio path, ?direct the straight one, to compare */
@@ -1111,8 +1111,8 @@ footer a{color:var(--muted)}
   const route = (el, k) => { if (!ROUTE || !ctx || !el || el.__routed) return; try { ctx.createMediaElementSource(el).connect(bus[k]); el.__routed = true; } catch (e) {} };
   const level = k => { const c = CH.find(x => x.k === k); return c && c.on ? c.v : 0; };
   function setLevels(ramp = .4) {
-    if (full) { full.volume = duck ? 0 : ROUTE ? 1 : gainOf('music'); full.muted = !level('music'); }   // mute as well: it's honoured everywhere
-    if (voiceEl) { voiceEl.volume = duck ? 0 : ROUTE ? 1 : gainOf('voice'); voiceEl.muted = !level('voice'); }
+    if (full) { full.volume = ROUTE ? 1 : duck ? 0 : gainOf('music'); full.muted = !level('music'); }   // mute as well: it's honoured everywhere
+    if (voiceEl) { voiceEl.volume = ROUTE ? 1 : duck ? 0 : gainOf('voice'); voiceEl.muted = !level('voice'); }
     try { Object.values(songEls).forEach(a => { a.volume = ROUTE ? 1 : gainOf('music') * .9; a.muted = !level('music'); }); } catch (e) {}   // songs too, straight on the element
     if (!ctx) return;
     CH.forEach(c => bus[c.k] && bus[c.k].gain.setTargetAtTime(gainOf(c.k), ctx.currentTime, ramp / 3));
@@ -1123,6 +1123,7 @@ footer a{color:var(--muted)}
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // plays like music, even with the ringer switch on silent
     ctx = new AC();
     const master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination); masterG = master;
+    try { meter = ctx.createAnalyser(); meter.fftSize = 2048; master.connect(meter); } catch (e) {}   // listens to what actually reaches the speaker
     CH.forEach(c => { bus[c.k] = ctx.createGain(); bus[c.k].gain.value = 0; bus[c.k].connect(master); });
     setLevels(.01);
     STEPS.forEach((s, i) => Object.entries(s.files).forEach(([k, url]) => { if (!url) return;
@@ -1232,7 +1233,7 @@ footer a{color:var(--muted)}
   if (voiceEl) { const follow = () => { if (Math.abs(voiceEl.currentTime - full.currentTime) > .02) voiceEl.currentTime = full.currentTime; };
     full.addEventListener('pause', () => voiceEl.pause()); full.addEventListener('seeking', follow); full.addEventListener('playing', follow);
     full.addEventListener('ratechange', () => { voiceEl.playbackRate = full.playbackRate; }); full.addEventListener('ended', () => voiceEl.pause()); }
-  const playVoice = () => { if (voiceEl && full) { voiceEl.currentTime = full.currentTime; voiceEl.playbackRate = full.playbackRate; voiceEl.play().catch(() => {}); } };
+  const playVoice = () => { if (voiceEl && full) { if (Math.abs(voiceEl.currentTime - full.currentTime) > .25) voiceEl.currentTime = full.currentTime;   /* only if it has really drifted: a seek replays a sliver */ voiceEl.playbackRate = full.playbackRate; voiceEl.play().catch(() => {}); } };
   /* every second or so, check the two are still together; if the voice has slipped more than a fifth of a second twice running, put it back */
   let vCheck = 0, vSlip = 0, vLead = 0, vFix = 0;   // vLead: how far ahead to aim, learned from how far a jump lands behind (the music moves on while the voice seeks)
   function keepVoice(now) {
@@ -1406,7 +1407,6 @@ footer a{color:var(--muted)}
     if (atSongs && song) { if (on) song.play().catch(() => {}); else song.pause(); playing = on; uiPlaying(on); return; }
     if (atSongs && full && (full.ended || t >= TOTAL - .2)) return;
     if (on && ctx) ctx.resume();   // wake the sound path in the same tap, before the recording starts
-    if (on && full && !atSongs && full.currentTime > 0) full.currentTime = full.currentTime;   // resuming: re-seek in place, so the phone's sound pipeline restarts exactly where its clock says (the picture holds until it moves)
     if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); playVoice(); }   // start both right on the tap, as phones require
     if (on) { await Promise.race([ensureAudio(), new Promise(r => setTimeout(r, 500))]); setLevels();   /* a phone can leave the wake-up hanging; don’t let that stall the player */ if (t === 0) track('meditation_play'); lastTick = performance.now(); }
     else if (full) full.pause();
@@ -1430,13 +1430,14 @@ footer a{color:var(--muted)}
     t = startOf(Math.max(0, Math.min(STEPS.length - 1, i))) + .01; Object.values(files).forEach(a => a.pause()); lastTick = performance.now();
     if (full) {
       const n = ++jumpN, resume = playing && !atSongs, els = [full, voiceEl].filter(Boolean);
-      if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(0, now + .04); }
+      if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(0); g.value = 0; }
       els.forEach(a => a.pause());
       const landed = els.map(a => new Promise(r => { a.addEventListener('seeked', r, { once: true }); setTimeout(r, 900); }));
       els.forEach(a => { a.currentTime = t; });
       Promise.all(landed).then(() => { if (n !== jumpN) return;
         if (resume && playing) { full.play().catch(() => {}); playVoice(); }
-        if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime + .05; g.cancelScheduledValues(now); g.setValueAtTime(0, now); g.linearRampToValueAtTime(1, now + .25); } });
+        if (masterG && ctx) { const g = masterG.gain, t1 = performance.now() + 50; g.cancelScheduledValues(0); g.value = 0;
+          const up = now => { if (n !== jumpN) return; const k = Math.max(0, Math.min(1, (now - t1) / 250)); g.value = k; if (k < 1) requestAnimationFrame(up); }; requestAnimationFrame(up); } });
     }
     if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
   }
@@ -1543,8 +1544,8 @@ footer a{color:var(--muted)}
     else if (song && !song.paused) { const el = song, v0 = el.volume, t0 = performance.now(); songHeld = { el, v0 };
       const f = now => { if (songHeld?.el !== el) return; const k2 = Math.min(1, (now - t0) / 600); el.volume = v0 * (1 - k2); k2 < 1 ? requestAnimationFrame(f) : (song === el && holds.size ? setPlaying(false) : null); }; requestAnimationFrame(f); } }
   function holdOff(k) { window.__dbgNote?.('hold off ' + k); if (!holds.delete(k) || holds.size) return;
-    if (notesHeld) { { notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
-        if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(0, ctx.currentTime); }
+    if (notesHeld) { { notesHeld = false; duck = true; if (!ROUTE) [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
+        if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(0); g.value = 0; }
         Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); } }   /* land exactly on the mix */
     else if (songHeld) { const { el, v0 } = songHeld; songHeld = null; if (el !== song) return; el.volume = 0; setPlaying(true); const t0 = performance.now();
       const f = now => { const k2 = Math.min(1, (now - t0) / 700); el.volume = v0 * k2; if (k2 < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }
@@ -1554,12 +1555,20 @@ footer a{color:var(--muted)}
   const silent = () => playing && !atSongs && full && (full.paused || (ROUTE && ctx && ctx.state !== 'running'));
   const kick = () => { try { if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); if (full && full.paused) full.play().catch(() => {}); if (voiceEl && voiceEl.paused && !voiceEl.ended && voiceEl.currentTime > 0) voiceEl.play().catch(() => {}); } catch (e) {} };
   /* “playing” isn’t enough: also check the music is actually moving on, and that the volume didn’t get left at zero */
+  /* is anything actually reaching the speaker? listen for about a second */
+  function audible() { return new Promise(res => { if (!meter) return res(true); const buf = new Float32Array(meter.fftSize); let n = 0, peak = 0;
+    const look = () => { meter.getFloatTimeDomainData(buf); for (let i = 0; i < buf.length; i++) peak = Math.max(peak, Math.abs(buf[i])); if (peak > 1e-4) return res(true); if (++n >= 10) return res(false); setTimeout(look, 100); }; look(); }); }
   function checkResumed() {
     const c0 = full ? full.currentTime : 0;
     const stuck = c => silent() || (playing && !atSongs && full && full.currentTime - c < .3);
     setTimeout(() => { if (holds.size || !playing || atSongs || !full) return;
-      if (!duck && ((masterG && masterG.gain.value < .05) || (!ROUTE && full.volume < .05))) fadeSound(1, 500, true).then(() => { if (!holds.size && playing) setLevels(); });
-      if (!stuck(c0)) return; kick(); const c1 = full.currentTime;
+      if (!duck && masterG && masterG.gain.value < .9) { masterG.gain.cancelScheduledValues(0); masterG.gain.value = 1; }
+      if (!duck && !ROUTE && full.volume < .05) fadeSound(1, 500, true).then(() => { if (!holds.size && playing) setLevels(); });
+      if (!stuck(c0)) { if (ROUTE && meter && gainOf('music') > 0) audible().then(ok => { if (ok || holds.size || !playing || atSongs) return; window.__dbgNote?.('silence: pause and play');
+          full.pause(); if (voiceEl) voiceEl.pause(); setTimeout(() => { if (holds.size || !playing) return; full.play().catch(() => {}); playVoice();
+            setTimeout(() => audible().then(ok2 => { if (!ok2 && !holds.size && playing) { window.__dbgNote?.('still silent: show paused'); setPlaying(false); } }), 900); }, 120); });
+        return; }
+      kick(); const c1 = full.currentTime;
       const once = () => { if (silent()) kick(); }; document.addEventListener('pointerdown', once, { capture: true, once: true });
       setTimeout(() => { document.removeEventListener('pointerdown', once, true); if (!holds.size && stuck(c1)) setPlaying(false); }, 1500); }, 1200);
   }
@@ -1586,7 +1595,7 @@ footer a{color:var(--muted)}
       box.textContent = '' + ($('kver') ? $('kver').textContent : '') + '  route:' + ROUTE + '  playing:' + playing + '  held:' + [...holds].join(',') + (notesHeld ? ' (notesHeld)' : '') + '  duck:' + duck + '\n'
         + 'music ' + (full ? (full.paused ? 'paused' : 'on') + ' @' + full.currentTime.toFixed(1) + ' moving:' + moving + ' vol:' + full.volume.toFixed(2) + ' muted:' + full.muted + ' rs:' + full.readyState : '–') + '\n'
         + 'voice ' + (voiceEl ? (voiceEl.paused ? 'paused' : 'on') + ' @' + voiceEl.currentTime.toFixed(1) + ' vol:' + voiceEl.volume.toFixed(2) : '–') + '\n'
-        + 'engine ' + (ctx ? ctx.state + ' t' + ctx.currentTime.toFixed(1) : 'none') + '  master:' + g(masterG) + '  music bus:' + g(bus.music) + '  voice bus:' + g(bus.voice) + '\n'
+        + 'engine ' + (ctx ? ctx.state + ' t' + ctx.currentTime.toFixed(1) : 'none') + '  level:' + (meter ? (() => { const b = new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(b); let m = 0; for (const x of b) m = Math.max(m, Math.abs(x)); return m.toFixed(3); })() : '–') + '  master:' + g(masterG) + '  music bus:' + g(bus.music) + '  voice bus:' + g(bus.voice) + '\n'
         + '— recent —\n' + log.join('\n');
       requestAnimationFrame(draw); };
     requestAnimationFrame(draw);
@@ -1595,9 +1604,12 @@ footer a{color:var(--muted)}
   let fadeId = 0;
   function fadeSound(to, ms, back) {
     const id = ++fadeId;   // a newer fade replaces an older one, so a closing fade can’t drag the sound back down
-    if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + ms / 1000); }
-    const els = [full, voiceEl].filter(Boolean), from = els.map(a => a.volume), goal = els.map((a, j) => back && heldVol ? heldVol[j] : to), t0 = performance.now();
-    return new Promise(res => { const step = now => { if (id !== fadeId) return res(); const k = Math.min(1, (now - t0) / ms); els.forEach((a, j) => { try { a.volume = from[j] + (goal[j] - from[j]) * k; } catch (e) {} }); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
+    /* the master level is stepped frame by frame, not scheduled on the sound engine’s clock: after a pause a phone can hold that clock
+       still for a while, and a scheduled fade then never arrives, leaving the music running at zero */
+    let g0 = 0; if (masterG && ctx) { const g = masterG.gain; g0 = g.value; g.cancelScheduledValues(0); g.value = g0; }
+    const els = ROUTE ? [] : [full, voiceEl].filter(Boolean), from = els.map(a => a.volume)   /* routed (iPhone): fade only the master; turning the recordings’ own volume down there can leave them silent until paused and played again */
+    , goal = els.map((a, j) => back && heldVol ? heldVol[j] : to), t0 = performance.now();
+    return new Promise(res => { const step = now => { if (id !== fadeId) return res(); const k = Math.min(1, (now - t0) / ms); if (masterG) { try { masterG.gain.value = g0 + (to - g0) * k; } catch (e) {} } els.forEach((a, j) => { try { a.volume = from[j] + (goal[j] - from[j]) * k; } catch (e) {} }); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
   }
   function openNotes(i) { nStep = i; drafts = {}; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 });
     holdOn('notes'); }
