@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.111</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.112</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1243,12 +1243,12 @@ footer a{color:var(--muted)}
     ['pause', 'waiting', 'seeking', 'emptied'].forEach(ev => full.addEventListener(ev, () => { heard = false; heldAt = full.currentTime; })); }
   if (full) full.addEventListener('ended', () => mainDone());
   if (voiceEl) { const follow = () => { if (Math.abs(voiceEl.currentTime - full.currentTime) > .02) voiceEl.currentTime = full.currentTime; };
-    full.addEventListener('pause', () => voiceEl.pause()); full.addEventListener('seeking', follow); full.addEventListener('playing', follow);
+    full.addEventListener('pause', () => voiceEl.pause()); full.addEventListener('seeking', follow); if (!ROUTE) full.addEventListener('playing', follow);   /* on a phone a move on every restart lands behind: the restart lines it up instead, while silent */
     full.addEventListener('ratechange', () => { voiceEl.playbackRate = full.playbackRate; }); full.addEventListener('ended', () => voiceEl.pause()); }
   if (voiceEl) { voiceEl.preservesPitch = true; voiceEl.webkitPreservesPitch = true; }
   const playVoice = () => { if (voiceEl && full) { if (Math.abs(voiceEl.currentTime - full.currentTime) > 1) voiceEl.currentTime = full.currentTime;   /* only if far out: smaller gaps are eased away by keepVoice */ voiceEl.playbackRate = full.playbackRate; voiceEl.play().catch(() => {}); } };
   /* every second or so, check the two are still together; if the voice has slipped more than a fifth of a second twice running, put it back */
-  let vCheck = 0, resumedAt = 0;
+  let vCheck = 0, resumedAt = 0, vMoved = 0, vLead = .3, vLearn = false;
   /* on a phone, a restart first replays the half second it had queued before the pause, then jumps ahead to the real place:
      keep it silent through that (this long), then fade in */
   const SETTLE = 750;
@@ -1265,10 +1265,25 @@ footer a{color:var(--muted)}
   }
   /* keep the voice with the music by easing its speed a touch (up to 5%, pitch kept), never by jumping it: on a phone every jump
      lands a little behind where it was sent, and is heard as a stutter. Only a gap of over a second is moved, with a soft dip */
+  /* on a phone, changing the voice’s speed makes it stall for a moment (heard as a stutter, and it falls further behind), so there
+     the speed is never touched: the voice is moved only when clearly out, sent ahead by what the phone was last seen to lose */
+  function alignVoice(why) {
+    if (!voiceEl || !full) return 0;
+    const g = voiceEl.currentTime - full.currentTime;
+    window.__dbgNote?.('voice ' + why + ' ' + g.toFixed(2) + ' lead ' + vLead.toFixed(2));
+    voiceEl.playbackRate = full.playbackRate; voiceEl.currentTime = full.currentTime + vLead * full.playbackRate; vMoved = performance.now(); vLearn = true; return g;
+  }
   function keepVoice(now) {
     if (!voiceEl || !full || full.paused || now - vCheck < 500) return; vCheck = now;
     if (voiceEl.paused && !full.ended) { playVoice(); return; }
     const base = full.playbackRate, g = voiceEl.currentTime - full.currentTime;
+    if (ROUTE) {
+      if (Math.abs(voiceEl.playbackRate - base) > .002) voiceEl.playbackRate = base;
+      if (now - resumedAt < 1500) return;
+      if (vLearn && now - vMoved > 900) { vLearn = false; vLead = Math.max(0, Math.min(1, vLead - g)); window.__dbgNote?.('voice landed ' + g.toFixed(2)); }   // learn how far behind the last move landed
+      if (Math.abs(g) > .25 && now - vMoved > 4000) { const vb = bus.voice && bus.voice.gain; if (vb) { const to = full.currentTime; nudgeVoice(to + vLead); vMoved = now; vLearn = true; window.__dbgNote?.('voice moved ' + g.toFixed(2) + ' lead ' + vLead.toFixed(2)); } else alignVoice('moved'); }
+      return;
+    }
     if (now - resumedAt < 1500) { voiceEl.playbackRate = base; return; }   // let a restart settle first
     if (Math.abs(g) > 1) { window.__dbgNote?.('voice moved ' + g.toFixed(2)); voiceEl.playbackRate = base; nudgeVoice(full.currentTime); return; }
     const want = Math.abs(g) < .03 ? base : base * (1 - Math.max(-.05, Math.min(.05, g * .5)));
@@ -1442,7 +1457,8 @@ footer a{color:var(--muted)}
     if (masked) { masterG.gain.cancelScheduledValues(0); masterG.gain.value = 0; }
     if (on) resumedAt = performance.now();
     if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); playVoice(); }   // start both right on the tap, as phones require
-    if (on) { await Promise.race([ensureAudio(), new Promise(r => setTimeout(r, 500))]); if (masked) setTimeout(() => { if (playing && !duck && !holds.size) fadeSound(1, 400); }, Math.max(0, SETTLE - (performance.now() - resumedAt))); setLevels();   /* a phone can leave the wake-up hanging; don’t let that stall the player */ if (t === 0) track('meditation_play'); lastTick = performance.now(); }
+    if (on) { await Promise.race([ensureAudio(), new Promise(r => setTimeout(r, 500))]); if (masked) setTimeout(() => { if (!playing || duck || holds.size) return; const g = voiceEl ? voiceEl.currentTime - full.currentTime : 0;
+        if (voiceEl && Math.abs(g) > .1) { alignVoice('lined up'); setTimeout(() => { if (playing && !duck && !holds.size) fadeSound(1, 400); }, 450); } else fadeSound(1, 400); }, Math.max(0, SETTLE - (performance.now() - resumedAt))); setLevels();   /* a phone can leave the wake-up hanging; don’t let that stall the player */ if (t === 0) track('meditation_play'); lastTick = performance.now(); }
     else if (full) full.pause();
     playing = on;
     document.body.classList.toggle('music-on', on); $('miniPlay').setAttribute('aria-label', on ? 'Pause' : 'Play');
@@ -1580,7 +1596,7 @@ footer a{color:var(--muted)}
   function holdOff(k) { window.__dbgNote?.('hold off ' + k); if (!holds.delete(k) || holds.size) return;
     if (notesHeld) { { notesHeld = false; duck = true; if (!ROUTE) [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
         if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(0); g.value = 0; }
-        Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, ROUTE ? SETTLE : 120))).then(() => { duck = false; return fadeSound(1, ROUTE ? 600 : 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); } }   /* land exactly on the mix */
+        Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, ROUTE ? SETTLE : 120))).then(() => ROUTE && voiceEl && playing && Math.abs(voiceEl.currentTime - full.currentTime) > .1 ? (alignVoice('lined up'), new Promise(r => setTimeout(r, 450))) : 0).then(() => { duck = false; return fadeSound(1, ROUTE ? 600 : 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); } }   /* land exactly on the mix */
     else if (songHeld) { const { el, v0 } = songHeld; songHeld = null; if (el !== song) return; el.volume = 0; setPlaying(true); const t0 = performance.now();
       const f = now => { const k2 = Math.min(1, (now - t0) / 700); el.volume = v0 * k2; if (k2 < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }
   /* after a pause for the Kūm card, notes or the logo, make sure the sound really came back. Phones can refuse to restart it
