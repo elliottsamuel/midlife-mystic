@@ -716,7 +716,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.77</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.78</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">Free 5-day mini course <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1032,7 +1032,7 @@ footer a{color:var(--muted)}
       void main(){vec2 g=vec2(0.);
         for(int i=0;i<4;i++){vec4 r=R[i];if(r.w==0.)continue;vec2 d=p-r.xy;d.y*=1.08;float l=length(d)+.001;float x=l-48.*r.z;
           float side=.12+.88*smoothstep(-.35,.85,dot(d/l,vec2(sign(r.w),0.)));
-          float env=exp(-x*x/1500.)*abs(r.w)*side*exp(-r.z/1.9)*exp(-l/190.);g+=env*.45*cos(.095*x)*d/l;}
+          float rise=smoothstep(0.,1.1,r.z);float wid=500.+1000.*rise;float env=exp(-x*x/wid)*abs(r.w)*side*rise*rise*exp(-r.z/2.1)*exp(-l/190.);g+=env*.45*cos(.095*x)*d/l;}
         vec2 uv=(p+g*30.-cover.xy)/cover.zw;vec4 c=texture2D(tex,clamp(uv,.001,.999));
         float lt=dot(g,vec2(-.75,-.66));c.rgb=c.rgb*(1.+lt*1.6)+vec3(.85,.88,1.)*max(lt,0.)*.42;gl_FragColor=vec4(c.rgb,1.);}`));
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
@@ -1047,7 +1047,7 @@ footer a{color:var(--muted)}
       W = vid.offsetWidth; H = vid.offsetHeight; const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } };
     function draw(now) {
-      rips = rips.filter(r => now - r.t0 < 5500);
+      rips = rips.filter(r => now - r.t0 < 6000);
       if (!rips.length || !vid || !vid.isConnected) { cv.style.display = 'none'; raf = 0; return; }
       place(); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(uBox, W, H);
       const vw = vid.videoWidth, vh = vid.videoHeight, k = Math.max(W / vw, H / vh), dw = vw * k, dh = vh * k;
