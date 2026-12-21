@@ -413,7 +413,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .kpop .kmini .kmt{margin:0 0 .35rem;font:400 1.15rem/1.2 var(--display);color:var(--ink)}
 .kpop .kmini p.kms{font-size:.95rem;color:rgba(244,237,227,.8);margin:0 0 .8rem}
 .mform{position:relative;display:block}
-.mform input{display:block;box-sizing:border-box;width:100%;padding:.8rem 7.4rem .8rem 1.05rem;transition:border-color .25s,background .25s;border-radius:999px;border:1px solid rgba(244,237,227,.22);background:rgba(14,10,18,.35);color:var(--ink);font:inherit;font-size:1rem}
+.mform input{display:block;box-sizing:border-box;width:100%;padding:.8rem 1.6rem .8rem 1.05rem;transition:border-color .25s,background .25s;border-radius:999px;border:1px solid rgba(244,237,227,.22);background:rgba(14,10,18,.35);color:var(--ink);font:inherit;font-size:1rem}
 .mform input::placeholder{color:var(--soft)}
 .mform input:focus{outline:0;border-color:rgba(255,227,107,.55);background:rgba(14,10,18,.5)}
 .mform button{position:absolute;top:5px;right:5px;bottom:5px;padding:0 1rem;font-size:.88rem!important;border:0;border-radius:999px;background:linear-gradient(160deg,#FFE36B,#FF8A3D 55%,#FF4F9A);color:var(--deep);font:500 .95rem/1 var(--body);cursor:pointer;transition:filter .2s,opacity .3s}
@@ -422,6 +422,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .merr:empty{display:none}
 .mdone{margin:0!important;font-size:1rem!important;color:var(--ink)!important;animation:in .5s ease both}
 .mdone b{color:var(--sun)!important;font-weight:500}
+#kumara{padding-right:22px}#kumara>.kt{padding-right:34px}
 .mfine{margin:.5rem 0 0!important;font-size:.78rem!important;color:var(--soft)!important}
 
 /* wide screens: the backgrounds are tall pictures, so aim the slice that shows at what matters in each */
@@ -449,7 +450,9 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 }
 /* during the meditation the shapes are hidden: only the words to breathe in and out remain, centred in their space, swelling a little with each breath */
 .orb.ico>.halo,.orb.ico>svg,.merk::before,.merk>svg,.tri::before,.tri>svg{display:none}
-.orb .bl,.merk .bl,.tri .bl{inset:0;transform:scale(calc(.88 + var(--b,.7) * .16));transform-origin:50% 50%}
+.panel.p1[data-beat],.panel.p2[data-beat],.panel.p3[data-beat]{padding-top:clamp(1.2rem,4svh,2.4rem)}
+.p1 .orb,.p2 .merk,.p3 .tri{margin-top:calc(var(--vs) * .1 + clamp(.4rem,1.5svh,1rem))}
+.orb .bl,.merk .bl,.tri .bl{inset:0;transform:scale(calc(.6 + var(--b,.7) * .5));transform-origin:50% 50%}
 .orb .bl,.merk .bl,.tri .bl{background:radial-gradient(circle,rgba(5,7,16,.62),rgba(5,7,16,.32) 34%,transparent 58%)}   /* a soft dark pool behind the breathing words */
 .orb .bl span,.merk .bl span,.tri .bl span{font-size:1.3rem}.orb .bl small,.merk .bl small,.tri .bl small{font-size:.74rem}
 /* the last screen: no transport until a song is chosen */
@@ -490,7 +493,7 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .looking .inner h2{font-size:1.45rem;margin:0 0 .5rem;text-shadow:0 2px 16px rgba(0,0,0,.75)}.looking .inner .kmk{text-shadow:0 1px 10px rgba(0,0,0,.8)}
 .looking .inner p{font-size:.88rem;line-height:1.4;margin:0 0 .2rem;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .looking .inner .mform{width:100%;margin:.85rem 0 .1rem}
-.looking .inner .mform input{padding:.7rem 6.4rem .7rem .95rem;font-size:.92rem}
+.looking .inner .mform input{padding:.7rem 1.4rem .7rem .95rem;font-size:.92rem}
 .looking .inner .mform button{padding:0 .85rem;font-size:.82rem!important}
 .looking .inner .mfine{margin-top:.55rem!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
@@ -516,6 +519,50 @@ body:has(.console.final:not(.has-song)) #tapHint{display:none}
 .kpop .kmini .mform{margin:1.15rem 0 .2rem}
 .mform + .merr + .mfine,.mform ~ .mfine{margin-top:.75rem!important}
 .endcard p{color:rgba(244,237,227,.85);font-size:1rem;line-height:1.45}
+/* the 5: a window. The room goes dark, you step up to the glass, and out there five stones light one by one across the water */
+#fivePop.mwin{position:fixed;inset:0;left:0;bottom:0;top:0;width:auto;max-height:none;padding:0;z-index:60;overflow:hidden;border:0;border-radius:0;background:#020306;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;opacity:0;transition:opacity .4s ease;text-align:left}
+#fivePop.mwin.open{opacity:1;transition:opacity .5s ease}
+#fivePop.mwin::after{display:none}
+.mw-room{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,rgba(255,140,90,.10),transparent 70%),#030407}
+.mw-glass,.mw-frame{position:absolute;inset:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.mw-glass{overflow:hidden;background:#041925;border-radius:2px}
+.mw-frame{border:22px solid transparent;border-image:url(../../img/frame-wood.webp) 49 stretch;filter:brightness(.42) saturate(.8) contrast(1.1) drop-shadow(0 0 30px rgba(0,0,0,.8));pointer-events:none}
+.mw-frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 14px 26px -6px rgba(0,0,0,.85),inset 0 0 40px rgba(0,0,0,.6)}   /* the frame’s shadow falls on the glass */
+.mw-view{position:absolute;left:50%;top:0;height:max(86%,calc(100vw * .602));aspect-ratio:1000/602;translate:-50% 0;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.mw-view img{display:block;width:100%;height:100%}
+.mw-view i{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:2.6;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,170,70,.55) 45%,rgba(255,110,60,.18) 75%,transparent);mix-blend-mode:screen;opacity:0}
+.mw-glass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(3,6,14,.55),rgba(3,6,14,0) 26%,rgba(3,8,14,0) 56%,rgba(3,10,16,.72) 74%,rgba(3,10,16,.92))}   /* dusk at the top for the title, dark water below for the words */
+.mw-sheen{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,250,235,.12) 50%,transparent 60%) 140% 0/300% 100% no-repeat,linear-gradient(125deg,rgba(255,255,255,.06),transparent 28%,transparent 72%,rgba(255,255,255,.03))}
+.mw-top,.mw-bot{position:absolute;z-index:2;left:0;right:0;padding:0 clamp(32px,9vw,64px);text-align:center}
+.mw-top{top:clamp(40px,7svh,80px)}
+.mw-bot{bottom:clamp(34px,5svh,60px);display:flex;flex-direction:column;align-items:center}
+.mw-k{margin:0 0 .5rem!important;font:500 .66rem/1 var(--body)!important;letter-spacing:.24em;text-transform:uppercase;color:#FFB48A!important;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+#fivePop .kt{margin:0;padding:0;font:400 clamp(2rem,8.5vw,2.8rem)/1.05 var(--display);color:var(--ink);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+#fivePop .kt em{color:#FF9FB8}
+.mw-lead{margin:0 0 .8rem!important;font-size:1rem!important;color:rgba(244,237,227,.85)!important}
+.mw-uses{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;justify-items:start}
+.mw-uses li{display:flex;align-items:center;gap:.7rem;font-size:1.05rem;line-height:1.2;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.mw-uses i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:.85rem;font-style:normal;color:var(--deep);background:radial-gradient(circle at 35% 30%,#fff 0,var(--u) 45%,color-mix(in srgb,var(--u) 70%,#000) 100%);box-shadow:0 0 16px -2px color-mix(in srgb,var(--u) 75%,transparent)}
+#fivePop a.kcta{margin-top:1.3rem;width:min(100%,320px);padding:.95rem 1rem;box-sizing:border-box}
+#fivePop>.kx{position:absolute;z-index:4;top:calc(max(12px,env(safe-area-inset-top)) + 26px);right:34px;color:var(--ink)}
+/* the arrival */
+#fivePop .mw-glass,#fivePop .mw-frame{transform:scale(1.18);transition:transform .5s ease}
+#fivePop.open .mw-glass,#fivePop.open .mw-frame{transform:none;transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+#fivePop .mw-view img{filter:brightness(.35) blur(6px);scale:1.12;transition:filter .4s,scale .4s}
+#fivePop.open .mw-view img{filter:none;scale:1;transition:filter 2s ease .2s,scale 4s cubic-bezier(.2,.7,.2,1)}
+#fivePop.open .mw-view i{animation:mwLight 1.1s ease-out forwards,mwBreath 5s ease-in-out infinite alternate}
+#fivePop.open .mw-view i:nth-of-type(1){animation-delay:.9s,2s}#fivePop.open .mw-view i:nth-of-type(2){animation-delay:1.15s,2.25s}#fivePop.open .mw-view i:nth-of-type(3){animation-delay:1.4s,2.5s}#fivePop.open .mw-view i:nth-of-type(4){animation-delay:1.65s,2.75s}#fivePop.open .mw-view i:nth-of-type(5){animation-delay:1.9s,3s}
+@keyframes mwLight{0%{opacity:0;scale:.6}45%{opacity:.95;scale:1.15}100%{opacity:.45;scale:1}}
+@keyframes mwBreath{from{opacity:.45}to{opacity:.2}}
+#fivePop.open .mw-sheen{background-position:-40% 0,0 0;transition:background-position 2.6s cubic-bezier(.3,.1,.2,1) .7s}
+#fivePop .mw-top>*,#fivePop .mw-bot>*,#fivePop>.kx{opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s}
+#fivePop.open .mw-top>*,#fivePop.open .mw-bot>*,#fivePop.open>.kx{opacity:1;transform:none;transition:opacity .9s ease,transform 1.2s cubic-bezier(.22,1,.36,1)}
+#fivePop.open .mw-top>:nth-child(1){transition-delay:.5s}#fivePop.open .mw-top>:nth-child(2){transition-delay:.65s}
+#fivePop.open .mw-bot>:nth-child(1){transition-delay:2.1s}#fivePop.open .mw-bot>:nth-child(2){transition-delay:2.3s}#fivePop.open .mw-bot>:nth-child(3){transition-delay:2.55s}
+#fivePop.open>.kx{opacity:.7;transition-delay:1.2s}
+@media (min-aspect-ratio:4/5){.mw-view{height:100%;width:auto;min-width:100%;left:50%}.mw-glass::after{background:linear-gradient(rgba(3,6,14,.55),rgba(3,6,14,0) 26%,rgba(3,8,14,0) 50%,rgba(3,10,16,.8) 78%,rgba(3,10,16,.95))}.mw-uses{grid-auto-flow:column;gap:1.6rem}}
+@media (orientation:landscape) and (max-height:540px){.mw-top{top:22px}#fivePop .kt{font-size:1.7rem}.mw-bot{bottom:20px}.mw-lead{margin-bottom:.5rem!important;font-size:.9rem!important}.mw-uses li{font-size:.9rem}.mw-uses i{width:22px;height:22px;font-size:.7rem}#fivePop a.kcta{margin-top:.8rem;padding:.7rem 1rem}.mw-frame{border-width:16px}#fivePop>.kx{top:22px;right:26px}}
+@media (prefers-reduced-motion:reduce){#fivePop .mw-glass,#fivePop .mw-frame,#fivePop .mw-view img{transform:none;scale:1;transition:opacity .4s}#fivePop.open .mw-view i{animation:none;opacity:.35}}
 .kx:focus-visible,.sx:focus-visible{opacity:1;outline:1px solid rgba(244,237,227,.5)}
 @media (hover:hover){.kx:hover,.sx:hover{opacity:1;background:rgba(255,255,255,.06)}}
 .endcard .kx{position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);opacity:.62;font:300 1.75rem/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .25s,background .25s}
@@ -759,7 +806,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.84</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.85</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -771,16 +818,30 @@ footer a{color:var(--muted)}
         </div></div>
       </div>
     </div>
-    <div class="kpop kcenter" id="fivePop" role="dialog" aria-modal="false" aria-labelledby="fTitle" hidden>
+    <div class="kpop mwin" id="fivePop" role="dialog" aria-modal="true" aria-labelledby="fTitle" hidden>
+      <div class="mw-room" aria-hidden="true"></div>
+      <div class="mw-glass">
+        <div class="mw-view" aria-hidden="true">
+          <img src="../../img/mm-path.jpg" alt="">
+          <i style="--x:51.3%;--y:44.6%;--w:7%"></i><i style="--x:54.2%;--y:47.8%;--w:11%"></i><i style="--x:56.2%;--y:51.6%;--w:14%"></i><i style="--x:53.4%;--y:59.4%;--w:21%"></i><i style="--x:51%;--y:77%;--w:36%"></i>
+        </div>
+        <div class="mw-sheen" aria-hidden="true"></div>
+        <div class="mw-top">
+          <p class="mw-k">The Mystic Method</p>
+          <p class="kt" id="fTitle">Building <em>something?</em></p>
+        </div>
+        <div class="mw-bot">
+          <p class="mw-lead">Learn a simple 5-step process for:</p>
+          <ul class="mw-uses">
+            <li style="--u:#FFD43B"><i aria-hidden="true">☀︎</i>Producing engaging marketing</li>
+            <li style="--u:#2EC4B6"><i aria-hidden="true">✦</i>Designing a great product</li>
+            <li style="--u:#A795FF"><i aria-hidden="true">☾</i>Navigating a challenge</li>
+          </ul>
+          <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Build something meaningful</a>
+        </div>
+      </div>
+      <div class="mw-frame" aria-hidden="true"></div>
       <button class="kx" type="button" id="fiveClose" aria-label="Close">×</button>
-      <p class="kt" id="fTitle">Building <em>something?</em></p>
-      <p>Learn a simple 5-step process for:</p>
-      <ul class="uses">
-        <li style="--u:#FFD43B"><i aria-hidden="true">☀︎</i><span>Producing engaging marketing</span></li>
-        <li style="--u:#2EC4B6"><i aria-hidden="true">✦</i><span>Designing a great product</span></li>
-        <li style="--u:#A795FF"><i aria-hidden="true">☾</i><span>Navigating a challenge</span></li>
-      </ul>
-      <a class="kcta" href="../../course/" target="_blank" rel="noopener" id="fiveMore">Build something meaningful</a>
     </div>
     <p class="tap-hint" id="tapHint">Tap for controls</p>
     <div class="endveil" id="endVeil" hidden></div>
@@ -1391,6 +1452,7 @@ footer a{color:var(--muted)}
 
 
   /* two small glass popovers above the controls: Kumara (eye, left) and Sound (right); one at a time */
+  document.body.appendChild($('fivePop'));
   const POPS = { kumara: $('kumaraBtn'), soundPop: $('soundBtn'), fivePop: $('next') };
   function pop(id, open) {
     const el = $(id), btn = POPS[id];
@@ -1398,12 +1460,14 @@ footer a{color:var(--muted)}
     if (open) {
       Object.keys(POPS).forEach(o => o !== id && $(o).classList.contains('open') && pop(o, false));
       if (id === 'soundPop') drawMixer();
+      if (id === 'kumara') window.__hold?.on('kumara');
       el.hidden = false;
       el.style.setProperty('--popt', Math.round($('rail').getBoundingClientRect().bottom + 12) + 'px');
       requestAnimationFrame(() => el.classList.add('open'));
       clearTimeout(hideTimer); $('console').classList.add('show-ctl');
       track(id === 'kumara' ? 'kumara_clicked' : id === 'fivePop' ? 'mystic_method_opened' : 'meditation_sound_opened');
     } else {
+      if (id === 'kumara') window.__hold?.off('kumara');
       el.classList.remove('open'); setTimeout(() => { if (!el.classList.contains('open')) el.hidden = true; }, 400);
       if (playing) showCtl();
     }
@@ -1455,7 +1519,17 @@ footer a{color:var(--muted)}
   function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
   /* writing pauses the meditation: the sound fades out in under a second and everything holds, so nothing drifts apart; closing
      the notes picks it up again where it stopped, fading back in */
-  let notesHeld = false;
+  let notesHeld = false; const holds = new Set(); let songHeld = null;
+  /* anything that takes them out of the moment (notes, the Kūm card, the logo) pauses it with a short fade, and picks it up again when the last of them closes */
+  function holdOn(k) { const first = !holds.size; holds.add(k); if (!first) return;
+    if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [full, voiceEl].filter(Boolean).map(a => a.volume); fadeSound(0, 600).then(() => { if (notesHeld && playing && holds.size) setPlaying(false); }); }
+    else if (song && !song.paused) { const el = song, v0 = el.volume, t0 = performance.now(); songHeld = { el, v0 };
+      const f = now => { if (songHeld?.el !== el) return; const k2 = Math.min(1, (now - t0) / 600); el.volume = v0 * (1 - k2); k2 < 1 ? requestAnimationFrame(f) : (song === el && holds.size ? setPlaying(false) : null); }; requestAnimationFrame(f); } }
+  function holdOff(k) { if (!holds.delete(k) || holds.size) return;
+    if (notesHeld) { notesHeld = false; fadeSound(0, 1); Promise.resolve(setPlaying(true)).then(() => fadeSound(1, 700, true)); }
+    else if (songHeld) { const { el, v0 } = songHeld; songHeld = null; if (el !== song) return; el.volume = 0; setPlaying(true); const t0 = performance.now();
+      const f = now => { const k2 = Math.min(1, (now - t0) / 700); el.volume = v0 * k2; if (k2 < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }
+  window.__hold = { on: holdOn, off: holdOff };
   let heldVol = null;
   function fadeSound(to, ms, back) {
     if (masterG && ctx) { const g = masterG.gain, now = ctx.currentTime; g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(to, now + ms / 1000); }
@@ -1463,10 +1537,10 @@ footer a{color:var(--muted)}
     return new Promise(res => { const step = now => { const k = Math.min(1, (now - t0) / ms); els.forEach((a, j) => { try { a.volume = from[j] + (goal[j] - from[j]) * k; } catch (e) {} }); k < 1 ? requestAnimationFrame(step) : res(); }; requestAnimationFrame(step); });
   }
   function openNotes(i) { nStep = i; drafts = {}; drawNotes(); $('notes').classList.add('open'); $('scrim').classList.add('open'); track('meditation_notes_opened', { step: i + 1 });
-    if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [full, voiceEl].filter(Boolean).map(a => a.volume); fadeSound(0, 600).then(() => { if (notesHeld && playing) setPlaying(false); }); } }
+    holdOn('notes'); }
   function closeNotes() { $('notes').classList.remove('open'); $('scrim').classList.remove('open');
     drafts = {};
-    if (notesHeld) { notesHeld = false; fadeSound(0, 1); Promise.resolve(setPlaying(true)).then(() => fadeSound(1, 700, true)); } }
+    holdOff('notes'); }
   document.querySelectorAll('.notes-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openNotes(+b.dataset.step); }));
   $('notesClose').addEventListener('click', () => { commitNotes(); closeNotes(); });   // the × saves, like Save
   /* switching steps: the page eases out, the sheet settles to its new height, the next page eases in */
@@ -1518,7 +1592,7 @@ footer a{color:var(--muted)}
     if (document.body.classList.contains('done-player') || swapping) return; swapping = true;
     markToday(); track('meditation_finished', { music_on: !atSongs || !!song });
     swapOut([[$('console'), 'translateY(0)']], -8).then(() => {
-      if (playing || song) { document.body.classList.add('mini-on'); $('mini').hidden = false; $('miniName').textContent = song && songKey ? SONGS[songKey].name : 'Kūm'; }
+      if ((song && !song.paused) || (playing && !atSongs)) { document.body.classList.add('mini-on'); $('mini').hidden = false; $('miniName').textContent = song && songKey ? SONGS[songKey].name : 'Kūm'; }
       showAfter(); $('console').getAnimations().forEach(a => a.cancel());
       swapIn([[$('after'), 'translateY(0)']].concat($('mini').hidden ? [] : [[$('mini'), 'translateX(-50%)']]), 8); swapping = false; });
   }
@@ -1793,18 +1867,20 @@ footer a{color:var(--muted)}
     during: 'We’ll pause your meditation here, so you can pick up right where you left off when you come back.',
     after: 'Midlife Mystic opens in a new tab. This page will be right here when you come back.',
     afterPlaying: 'We’ll pause the music and open Midlife Mystic in a new tab. Everything will be right here when you come back.' };
+  let goingOut = false;
   document.querySelector('.top .brand').addEventListener('click', e => {
     e.preventDefault(); if (dlg.open) return;
     const w = where(), playing = $('play').getAttribute('aria-label') === 'Pause';
     $('leaveSay').textContent = SAY[w === 'after' && playing ? 'afterPlaying' : w];
-    dlg.showModal(); track('brand_tapped', { where: w });
+    dlg.showModal(); window.__hold?.on('brand'); track('brand_tapped', { where: w });
   });
   $('leaveStay').addEventListener('click', () => dlg.close());
   $('leaveGo').addEventListener('click', () => {
-    const play = $('play'); if (play.getAttribute('aria-label') === 'Pause') play.click();   // pause, wherever they are (meditation or song)
+    goingOut = true; window.__hold?.off('brand'); const play = $('play'); if (play.getAttribute('aria-label') === 'Pause') play.click();   // pause, wherever they are (meditation or song)
     track('brand_learn_more'); setTimeout(() => dlg.close(), 150);
   });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (!goingOut) window.__hold?.off('brand'); goingOut = false; });
 })();
 
 /* The free 5-day mini course. One signup per device; the message depends on where they are in the experience. */
