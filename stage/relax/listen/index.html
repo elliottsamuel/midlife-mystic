@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.107</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.108</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1239,14 +1239,25 @@ footer a{color:var(--muted)}
   /* on a phone, a restart first replays the half second it had queued before the pause, then jumps ahead to the real place:
      keep it silent through that (this long), then fade in */
   const SETTLE = 750;
+  /* move the voice without a click: on a phone, dip it out for a moment, move it, then bring it back */
+  function nudgeVoice(to) {
+    const vb = ROUTE && ctx && bus.voice ? bus.voice.gain : null;
+    if (!vb) { voiceEl.currentTime = to; return; }
+    const g0 = gainOf('voice'), t0 = performance.now();
+    const down = now => { const k = Math.min(1, (now - t0) / 80); vb.cancelScheduledValues(0); vb.value = g0 * (1 - k);
+      if (k < 1) return requestAnimationFrame(down);
+      voiceEl.currentTime = to + .08; const t1 = performance.now() + 60;
+      const up = n2 => { const k2 = Math.max(0, Math.min(1, (n2 - t1) / 180)); vb.value = gainOf('voice') * k2; if (k2 < 1) requestAnimationFrame(up); }; requestAnimationFrame(up); };
+    requestAnimationFrame(down);
+  }
   function keepVoice(now) {
     if (!voiceEl || !full || full.paused || now - vCheck < 1000) return; vCheck = now;
     if (now - resumedAt < 3000) { vSlip = 0; return; }   // just after a restart a phone’s clocks wobble for a moment: don’t chase that, or the voice skips
     if (voiceEl.paused && !full.ended) { playVoice(); return; }
     const g = voiceEl.currentTime - full.currentTime;
-    if (vFix) { vFix--; vLead = Math.max(0, Math.min(.3, vLead - g)); if (Math.abs(g) > .04 && vFix) { window.__dbgNote?.('voice refine ' + g.toFixed(2)); voiceEl.currentTime = full.currentTime + vLead; } else vFix = 0; return; }   // at most one refining jump
+    if (vFix) { vFix--; vLead = Math.max(0, Math.min(.3, vLead - g)); if (Math.abs(g) > .04 && vFix) { window.__dbgNote?.('voice refine ' + g.toFixed(2)); nudgeVoice(full.currentTime + vLead); } else vFix = 0; return; }   // at most one refining jump
     vSlip = Math.abs(g) > .2 ? vSlip + 1 : 0;
-    if (vSlip >= 2) { window.__dbgNote?.('voice realigned ' + g.toFixed(2)); voiceEl.currentTime = full.currentTime + vLead; vSlip = 0; vFix = 2; }
+    if (vSlip >= 2) { window.__dbgNote?.('voice realigned ' + g.toFixed(2)); nudgeVoice(full.currentTime + vLead); vSlip = 0; vFix = 2; }
   }
   window.__clock = () => [t, full ? full.currentTime : null, heard];
   window.__gains = () => ctx ? CH.map(c => c.k + ' ' + bus[c.k].gain.value.toFixed(2)).join(', ') + (ROUTE ? ' (routed)' : '') : 'no ctx';
@@ -1414,6 +1425,11 @@ footer a{color:var(--muted)}
     const masked = on && ROUTE && masterG && !duck && full && !atSongs && full.currentTime > 0;   // resuming on a phone: start silent, then fade in, so the sliver it replays from before the pause isn’t heard
     if (masked) { masterG.gain.cancelScheduledValues(0); masterG.gain.value = 0; }
     if (on) resumedAt = performance.now();
+    /* while it’s still silent after a restart, line the voice up with the music: a phone can bring the two back a little apart,
+       and putting that right later (once it’s audible) is heard as a stutter */
+    if (on && ROUTE && voiceEl && full && !atSongs && full.currentTime > 0) { const at = resumedAt;
+      [SETTLE - 300, SETTLE - 120].forEach(ms => setTimeout(() => { if (!playing || resumedAt !== at || full.paused) return; const g = voiceEl.currentTime - full.currentTime;
+        if (Math.abs(g) > .08) { window.__dbgNote?.('voice lined up (silent) ' + g.toFixed(2)); voiceEl.currentTime = full.currentTime + vLead; } }, ms)); }
     if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); playVoice(); }   // start both right on the tap, as phones require
     if (on) { await Promise.race([ensureAudio(), new Promise(r => setTimeout(r, 500))]); if (masked) setTimeout(() => { if (playing && !duck && !holds.size) fadeSound(1, 400); }, Math.max(0, SETTLE - (performance.now() - resumedAt))); setLevels();   /* a phone can leave the wake-up hanging; don’t let that stall the player */ if (t === 0) track('meditation_play'); lastTick = performance.now(); }
     else if (full) full.pause();
