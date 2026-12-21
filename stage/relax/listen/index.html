@@ -811,7 +811,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.102</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.103</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1397,7 +1397,8 @@ footer a{color:var(--muted)}
     if (el && el.paused) { if (el === full) full.currentTime = full.currentTime; el.play().catch(() => setPlaying(false)); if (el === full) playVoice(); }
   }
   document.addEventListener('visibilitychange', wakeSound); window.addEventListener('pageshow', wakeSound); window.addEventListener('focus', wakeSound);
-  document.addEventListener('pointerdown', () => { if (playing && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); }, true);
+  /* phones only let the sound engine wake from a real touch, and some count the end of a touch rather than its start, so try on each */
+  ['pointerdown', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, () => { if ((playing || notesHeld) && ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); }, true));
   async function setPlaying(on) {
     if (finished) return;
     if (atSongs && !song && on && (!full || full.paused)) return pickSong('upbeat');   // play before choosing: start with the first song
@@ -1406,7 +1407,7 @@ footer a{color:var(--muted)}
     if (on && ctx) ctx.resume();   // wake the sound path in the same tap, before the recording starts
     if (on && full && !atSongs && full.currentTime > 0) full.currentTime = full.currentTime;   // resuming: re-seek in place, so the phone's sound pipeline restarts exactly where its clock says (the picture holds until it moves)
     if (on && full) { full.playbackRate = Math.min(SPEED, 16); full.play().catch(() => {}); playVoice(); }   // start both right on the tap, as phones require
-    if (on) { await ensureAudio(); setLevels(); if (t === 0) track('meditation_play'); lastTick = performance.now(); }
+    if (on) { await Promise.race([ensureAudio(), new Promise(r => setTimeout(r, 500))]); setLevels();   /* a phone can leave the wake-up hanging; don’t let that stall the player */ if (t === 0) track('meditation_play'); lastTick = performance.now(); }
     else if (full) full.pause();
     playing = on;
     document.body.classList.toggle('music-on', on); $('miniPlay').setAttribute('aria-label', on ? 'Pause' : 'Play');
@@ -1534,19 +1535,16 @@ footer a{color:var(--muted)}
   function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
   /* writing pauses the meditation: the sound fades out in under a second and everything holds, so nothing drifts apart; closing
      the notes picks it up again where it stopped, fading back in */
-  let notesHeld = false; const holds = new Set(); let songHeld = null; let resumeT = 0;
+  let notesHeld = false; const holds = new Set(); let songHeld = null;
   /* anything that takes them out of the moment (notes, the Kūm card, the logo) pauses it with a short fade, and picks it up again when the last of them closes */
   function holdOn(k) { const first = !holds.size; holds.add(k); if (!first) return;
     if (playing && !atSongs && !notesHeld) { notesHeld = true; heldVol = [[full, 'music'], [voiceEl, 'voice']].filter(([a]) => a).map(([, k]) => ROUTE ? 1 : gainOf(k));   /* the mix level, not whatever a fade left it at */ fadeSound(0, 600).then(() => { if (notesHeld && playing && holds.size) setPlaying(false); }); }
     else if (song && !song.paused) { const el = song, v0 = el.volume, t0 = performance.now(); songHeld = { el, v0 };
       const f = now => { if (songHeld?.el !== el) return; const k2 = Math.min(1, (now - t0) / 600); el.volume = v0 * (1 - k2); k2 < 1 ? requestAnimationFrame(f) : (song === el && holds.size ? setPlaying(false) : null); }; requestAnimationFrame(f); } }
   function holdOff(k) { if (!holds.delete(k) || holds.size) return;
-    if (notesHeld) { clearTimeout(resumeT);
-      /* pick it up a beat after the close, never inside the closing tap itself: on iPhones a restart from inside a tap on the
-         background could leave the picture running in silence, while the same restart a moment later (as Save does) works */
-      resumeT = setTimeout(() => { if (holds.size || !notesHeld) return; notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
+    if (notesHeld) { { notesHeld = false; duck = true; [full, voiceEl].filter(Boolean).forEach(a => { try { a.volume = 0; } catch (e) {} });
         if (masterG && ctx) { const g = masterG.gain; g.cancelScheduledValues(ctx.currentTime); g.setValueAtTime(0, ctx.currentTime); }
-        Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); }, 300); }   /* land exactly on the mix */
+        Promise.resolve(setPlaying(true)).then(() => new Promise(r => setTimeout(r, 120))).then(() => { duck = false; return fadeSound(1, 900, true); }).then(() => { if (!holds.size && playing) setLevels(); }); checkResumed(); } }   /* land exactly on the mix */
     else if (songHeld) { const { el, v0 } = songHeld; songHeld = null; if (el !== song) return; el.volume = 0; setPlaying(true); const t0 = performance.now();
       const f = now => { const k2 = Math.min(1, (now - t0) / 700); el.volume = v0 * k2; if (k2 < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }
   /* after a pause for the Kūm card, notes or the logo, make sure the sound really came back. Phones can refuse to restart it
