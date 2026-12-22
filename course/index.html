@@ -104,8 +104,10 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.2rem}
 /* the offer */
 .get{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:28px;padding:32px 24px 28px;text-align:center;overflow:hidden;scroll-margin-top:20px}
 .get::before{content:"";position:absolute;inset:-40% -20% auto;height:80%;background:radial-gradient(closest-side,rgba(255,79,154,.22),transparent);pointer-events:none}
-.strip{display:flex;justify-content:center;gap:6px;margin:0 auto 20px}
-.strip img{width:38px;height:96px;object-fit:cover;border-radius:10px;border:1px solid var(--rule)}
+.get{padding-top:0}
+.get-art{position:relative;margin:0 -24px;height:clamp(190px,46vw,300px);background:url(../img/mm-path-wide.jpg) center 58%/cover;-webkit-mask:linear-gradient(#000 50%,transparent);mask:linear-gradient(#000 50%,transparent)}
+.strip{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;margin:-38px auto 20px}
+.strip img{width:46px;height:46px;object-fit:cover;object-position:center 42%;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 18px color-mix(in srgb,var(--c) 30%,transparent)}
 .get h2{margin-bottom:.4rem}
 .get ul{list-style:none;margin:1.2rem auto 0;padding:0;max-width:22em;text-align:left;display:grid;gap:.7rem;color:var(--muted);font-size:1.02rem}
 .get li{display:grid;grid-template-columns:1.4em 1fr;line-height:1.4;text-wrap:pretty}.get li::before{content:"✓";color:var(--teal)}
@@ -158,7 +160,7 @@ header{position:relative}
     <p class="lede"><b>Working hard to grow, but not sure what will actually move the needle?</b></p>
     <p class="lede">The Mystic Method is a 5-day online course that gives you a simple process for clearer marketing and better products.</p>
     <p class="lede">One short lesson a day. Then you apply it to your own business.</p>
-    <div class="price"><s>$50</s><b>$5</b><small>pre-order</small></div>
+    <div class="price"><s>$500</s><b>$5</b><small>pre-order</small></div>
     <div class="cta"><a class="btn buy" href="#get" data-where="hero">Pre-order for $5</a></div>
     <p class="soon">Opening within a week.<br>Pre-order now, and you’ll get an email<br>the moment it does.</p>
   </section>
@@ -185,8 +187,8 @@ header{position:relative}
     <span class="kicker">Choose your path</span>
     <h2>Use it for what<br><em>matters most right now.</em></h2>
     <div class="paths">
-      <div class="path" style="--c:var(--sun)"><img class="path-art" src="../img/path-marketing.webp" alt="" loading="lazy"><div><strong>A piece of marketing</strong><span>A post, a campaign, a launch.<br>Find the message that makes the right people lean in.</span></div></div>
-      <div class="path" style="--c:var(--teal)"><img class="path-art" src="../img/path-product.webp" alt="" loading="lazy"><div><strong>A product you’re creating</strong><span>An offer, a program, a business.<br>Shape it around what your people actually want.</span></div></div>
+      <div class="path" style="--c:var(--sun)"><img class="path-art" src="../img/path-marketing-ad.webp" alt="" loading="lazy"><div><strong>A piece of marketing</strong><span>A post, a campaign, a launch.<br>Find the message that makes the right people lean in.</span></div></div>
+      <div class="path" style="--c:var(--teal)"><img class="path-art" src="../img/path-product-studio.webp" alt="" loading="lazy"><div><strong>A product you’re creating</strong><span>An offer, a program, a business.<br>Shape it around what your people actually want.</span></div></div>
       <div class="path" style="--c:var(--clay)"><img class="path-art" src="../img/path-challenge.webp" alt="" loading="lazy"><div><strong>A personal challenge</strong><span>A decision, a crossroads, a crisis.<br>Find a way through you can trust.</span></div></div>
     </div>
   </section>
@@ -195,11 +197,11 @@ header{position:relative}
     <span class="kicker">5 days, 5 steps</span>
     <h2>A new step<br><em>unlocks each day.</em></h2>
     <ol class="days">
-      <li class="day" style="--c:var(--sun)"><img src="../img/step-1-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 1 / Step 1</b><i aria-hidden="true">·</i>Clarify your destination</span><h3>Know exactly what you’re reaching for.</h3><p>Name what you’re building and what success really looks like, so every choice after this has a clear target.</p></div></li>
-      <li class="day" style="--c:var(--teal)"><img src="../img/step-2-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 2 / Step 2</b><i aria-hidden="true">·</i>Visualize the path</span><h3>See the way from here to there.</h3><p>Get honest about where you stand and what’s in the way, then map a path you can actually walk.</p></div></li>
-      <li class="day" style="--c:var(--clay)"><img src="../img/step-3-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 3 / Step 3</b><i aria-hidden="true">·</i>Feel the transformation</span><h3>Feel it working before it exists.</h3><p>Step into the finished version of your dream and find the conviction that carries you through the hard parts.</p></div></li>
-      <li class="day" style="--c:var(--orange)"><img src="../img/step-4-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 4 / Step 4</b><i aria-hidden="true">·</i>Follow your strategy</span><h3>Turn the vision into your next move.</h3><p>Pick the simplest step that matters, decide when you’ll take it, and plan for doubt before it shows up.</p></div></li>
-      <li class="day" style="--c:var(--lav)"><img src="../img/step-5-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 5 / Step 5</b><i aria-hidden="true">·</i>Be yourself</span><h3>Build it in a way only you could.</h3><p>Find where your dream lets you be fully yourself, and leave trusting your own instincts to lead.</p></div></li>
+      <li class="day" style="--c:var(--sun)"><img src="../img/step-1-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 1 / Step 1</b><i aria-hidden="true">·</i>Clarify your destination</span><h3>Know exactly what you’re reaching for.</h3><p>Name what you’re building and what success really looks like, so every choice after this has a clear target.</p></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="../img/step-2-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 2 / Step 2</b><i aria-hidden="true">·</i>Visualize the path</span><h3>See the way from here to there.</h3><p>Get honest about where you stand and what’s in the way, then map a path you can actually walk.</p></div></li>
+      <li class="day" style="--c:var(--clay)"><img src="../img/step-3-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 3 / Step 3</b><i aria-hidden="true">·</i>Feel the transformation</span><h3>Feel it working before it exists.</h3><p>Step into the finished version of your dream and find the conviction that carries you through the hard parts.</p></div></li>
+      <li class="day" style="--c:var(--orange)"><img src="../img/step-4-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 4 / Step 4</b><i aria-hidden="true">·</i>Follow your strategy</span><h3>Turn the vision into your next move.</h3><p>Pick the simplest step that matters, decide when you’ll take it, and plan for doubt before it shows up.</p></div></li>
+      <li class="day" style="--c:var(--lav)"><img src="../img/step-5-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 5 / Step 5</b><i aria-hidden="true">·</i>Be yourself</span><h3>Build it in a way only you could.</h3><p>Find where your dream lets you be fully yourself, and leave trusting your own instincts to lead.</p></div></li>
     </ol>
   </section>
 
@@ -224,9 +226,10 @@ header{position:relative}
 
   <section>
     <div class="get" id="get">
-      <div class="strip" aria-hidden="true"><img src="../img/step-1.jpg" alt=""><img src="../img/step-2.jpg" alt=""><img src="../img/step-3.jpg" alt=""><img src="../img/step-4.jpg" alt=""><img src="../img/step-5.jpg" alt=""></div>
+      <div class="get-art" aria-hidden="true"></div>
+      <div class="strip" aria-hidden="true"><img src="../img/step-1.jpg" alt="" style="--c:var(--sun)"><img src="../img/step-2.jpg" alt="" style="--c:var(--teal)"><img src="../img/step-3.jpg" alt="" style="--c:var(--clay)"><img src="../img/step-4.jpg" alt="" style="--c:var(--orange)"><img src="../img/step-5.jpg" alt="" style="--c:var(--lav)"></div>
       <h2>The Mystic <em>Method</em></h2>
-      <div class="price"><s>$50</s><b>$5</b></div>
+      <div class="price"><s>$500</s><b>$5</b></div>
       <ul>
         <li>Marketing that sounds like you and reaches the people it’s for, without feeling salesy</li>
         <li>A product or offer shaped around what your people really need</li>
@@ -235,7 +238,7 @@ header{position:relative}
         <li>A simple 5-step process you can come back to every time you feel stuck</li>
       </ul>
       <a class="btn buy" href="https://buy.stripe.com/dRmcN51qFaLS2dBa6Z7ok07?prefilled_promo_code=FOUNDING" data-where="offer">Pre-order for $5</a>
-      <p class="soon">This is a pre-order. You’ll get an email as soon as the course opens, and you’ll keep lifetime access. The price goes up to $50 after launch.</p>
+      <p class="soon">This is a pre-order. You’ll get an email as soon as the course opens, and you’ll keep lifetime access. The price goes up after launch.</p>
     </div>
   </section>
 
@@ -245,7 +248,7 @@ header{position:relative}
   </main>
   <footer>© Midlife Mystic · <a href="/about/">midlife-mystic.com</a></footer>
 </div>
-<div class="bar" id="bar" aria-hidden="true"><span class="p"><s>$50</s><b>$5</b></span><a class="btn buy" href="#get" data-where="bar" tabindex="-1">Pre-order for $5</a></div>
+<div class="bar" id="bar" aria-hidden="true"><span class="p"><s>$500</s><b>$5</b></span><a class="btn buy" href="#get" data-where="bar" tabindex="-1">Pre-order for $5</a></div>
 <script src="../track.js" defer></script>
 <script>
 (() => {
