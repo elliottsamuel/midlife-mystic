@@ -267,6 +267,7 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .p4 .prompt{margin-top:.9rem}
 .songs .fb-btn{margin:0;width:100%;padding:.85rem 1.2rem;border-radius:22px;background:rgba(20,14,24,.45);border:1px solid rgba(244,237,227,.18);color:var(--ink);font:400 1.15rem/1.2 var(--display);text-align:center;transition:border-color .4s,background .4s}   /* the same as the song buttons */
 .songs .fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
+.songs>[hidden]{display:none}
 /* the last screen's buttons, pressed into the glass like the breath groove: dark and recessed, a lip of light along the bottom edge;
    touched, a warm glow pools inside; the song that's playing holds a low ember glow */
 .songs .song-btn,.songs .fb-btn{border:0;border-radius:99px;padding:1.1rem 1.2rem;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.32));
@@ -829,6 +830,9 @@ footer a{color:var(--muted)}
         <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
         <button class="song-btn" type="button" data-song="mellow"><span class="sb-t">Something mellow</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
         <button class="done-btn fb-btn" type="button">Give feedback</button>
+        <button class="fb-btn feel-btn" type="button" data-v="loved" hidden>I loved it</button>
+        <button class="fb-btn feel-btn" type="button" data-v="ok" hidden>It was OK</button>
+        <button class="fb-btn feel-btn" type="button" data-v="not" hidden>I didn’t enjoy it</button>
       </div>
     </div>
   </div>
@@ -852,7 +856,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.123</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.124</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1557,7 +1561,16 @@ footer a{color:var(--muted)}
   }
 
   $('play').addEventListener('click', () => setPlaying(!playing));
-  document.querySelectorAll('.done-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); track('meditation_done', { at: Math.round(t) }); openFeedback(); }));
+  /* “Give feedback” stays on this page: the three buttons become the three answers, and an answer opens the note */
+  const songBtns = () => [...document.querySelectorAll('.p4 .songs>.song-btn, .p4 .songs>.done-btn')], feelBtns = () => [...document.querySelectorAll('.p4 .feel-btn')];
+  function swapBtns(toFeel) {
+    const out = toFeel ? songBtns() : feelBtns(), inn = toFeel ? feelBtns() : songBtns();
+    const sb = $('finSub'); if (!songKey && !lyOn) { sb.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 760, easing: 'ease-in-out' }); setTimeout(() => { sb.innerHTML = toFeel ? 'How was your experience?' : FIN.sub; }, 380); }
+    Promise.all(out.map(b => b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' }).finished)).then(() => {
+      out.forEach(b => { b.hidden = true; b.getAnimations().forEach(a => a.cancel()); }); inn.forEach((b, i) => { b.hidden = false; b.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 70, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }); }); });
+  }
+  document.querySelectorAll('.done-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); track('meditation_done', { at: Math.round(t) }); swapBtns(true); }));
+  feelBtns().forEach(b => b.addEventListener('click', e => { e.stopPropagation(); feel(b.dataset.v, true); openFeedback('askShare'); }));
   $('next').addEventListener('click', e => { if (atSongs) { e.stopPropagation(); return pop('fivePop', !$('fivePop').classList.contains('open')); }
     if (step >= STEPS.length - 1) return openFeedback(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
   $('prev').addEventListener('click', e => { if (atSongs) { e.stopPropagation(); restart(); setPlaying(true); track('meditation_start_over'); return; } jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)); if (!playing) setPlaying(true); });
@@ -1777,12 +1790,12 @@ footer a{color:var(--muted)}
   const SWAP = 'cubic-bezier(.45,0,.55,1)', SWAP_OUT = 420, SWAP_IN = 640; let swapping = false;
   const swapOut = (els, dy) => Promise.all(els.map(([e, x]) => e.animate([{ opacity: 1, transform: x }, { opacity: 0, transform: `${x} translateY(${dy}px)` }], { duration: SWAP_OUT, easing: SWAP, fill: 'forwards' }).finished));
   const swapIn = (els, dy) => els.forEach(([e, x]) => { e.getAnimations().forEach(a => a.cancel()); e.animate([{ opacity: 0, transform: `${x} translateY(${dy}px)` }, { opacity: 1, transform: x }], { duration: SWAP_IN, easing: SWAP }); });
-  function openFeedback() {
+  function openFeedback(to) {
     if (document.body.classList.contains('done-player') || swapping) return; swapping = true;
     markToday(); track('meditation_finished', { music_on: !atSongs || !!song });
     swapOut([[$('console'), 'translateY(0)']], -8).then(() => {
       if ((song && !song.paused) || (playing && !atSongs)) { document.body.classList.add('mini-on'); $('mini').hidden = false; $('miniName').textContent = song && songKey ? SONGS[songKey].name : 'Kūm'; }
-      showAfter(); $('console').getAnimations().forEach(a => a.cancel());
+      showAfter(to); if (to === 'askShare') setTimeout(() => $('reflection').focus({ preventScroll: true }), SWAP_IN); $('console').getAnimations().forEach(a => a.cancel());
       swapIn([[$('after'), 'translateY(0)']].concat($('mini').hidden ? [] : [[$('mini'), 'translateX(-50%)']]), 8); swapping = false; });
   }
   /* ---------- the songs ---------- */
@@ -1922,7 +1935,7 @@ footer a{color:var(--muted)}
   $('mini').addEventListener('click', e => { if (e.target.closest('#miniPlay') || !(playing || song) || !document.body.classList.contains('done-player') || swapping) return; swapping = true;
     const af = $('after'), mi = $('mini');   // the reverse of the way in: feedback drifts down and away, the player settles back from above
     swapOut([[af, 'translateY(0)'], [mi, 'translateX(-50%)']], 8).then(() => {
-      document.body.classList.remove('done-player', 'mini-on'); mi.hidden = true; af.hidden = true; [af, mi].forEach(x => x.getAnimations().forEach(a => a.cancel())); scrollTo(0, 0);
+      document.body.classList.remove('done-player', 'mini-on'); mi.hidden = true; af.hidden = true; if (!feelBtns()[0].hidden) { feelBtns().forEach(b => b.hidden = true); songBtns().forEach(b => b.hidden = false); if (!songKey && !lyOn) $('finSub').innerHTML = FIN.sub; } [af, mi].forEach(x => x.getAnimations().forEach(a => a.cancel())); scrollTo(0, 0);
       setCtlH(); placeHead(false); clearTimeout(hideTimer); $('console').classList.add('show-ctl');
       swapIn([[$('console'), 'translateY(0)']], -8); swapping = false; }); });
   /* the console never scrolls (a focused button could nudge it sideways, the backdrop being wider than the screen) */
@@ -1959,15 +1972,17 @@ footer a{color:var(--muted)}
     setTimeout(() => { $('thanksHead').innerHTML = skipped ? 'Thank <em>you.</em>' : 'Thank you for <em>sharing.</em>'; show('thanks'); }, 300);
   }
   document.querySelectorAll('.prog-card').forEach(a => a.addEventListener('click', () => track('program_clicked', { program: a.dataset.prog, answer: feeling })));
-  function showAfter() { document.body.classList.add('done-player'); $('after').hidden = false; show(feeling ? 'thanks' : 'askFeel'); scrollTo(0, 0); }
-  document.querySelectorAll('.enjoy button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.enjoy button').forEach(x => x.classList.toggle('on', x === b));
-    feeling = b.dataset.v; track('meditation_enjoyed', { answer: feeling }); save({ feeling });
+  function showAfter(to) { document.body.classList.add('done-player'); $('after').hidden = false; show(to || (feeling ? 'thanks' : 'askFeel')); scrollTo(0, 0); }
+  function feel(v, now) {
+    document.querySelectorAll('.enjoy button').forEach(x => x.classList.toggle('on', x.dataset.v === v));
+    feeling = v; track('meditation_enjoyed', { answer: feeling }); save({ feeling });
     const [head, ask, ph] = REPLIES[feeling];
     $('replyHead').innerHTML = head; $('reply').innerHTML = ask; $('reflection').placeholder = ph;
     $('testi').hidden = feeling !== 'loved';   // only those who loved it are asked about a testimonial
+    if (now) return;
     setTimeout(() => { show('askShare'); $('reflection').focus({ preventScroll: true }); }, 350);
-  }));
+  }
+  document.querySelectorAll('.enjoy button').forEach(b => b.addEventListener('click', () => feel(b.dataset.v)));
   /* the testimonial: permission first, then how they'd like to be named */
   $('tOk').addEventListener('change', () => { $('tName').hidden = !$('tOk').checked; if ($('tOk').checked) track('testimonial_opted_in'); });
   /* their picture: one of 5 avatars, or a photo they upload (made small here, sent only with the testimonial) */
