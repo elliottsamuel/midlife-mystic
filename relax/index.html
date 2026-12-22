@@ -96,9 +96,10 @@ footer a{color:var(--muted)}
 .get .err:empty{display:none}
 .get .fine{margin-top:.9rem!important;font-size:.82rem}
 /* a meadow at dusk behind the top of the page, fading into the night */
-body::before{content:"";position:absolute;left:0;right:0;top:0;height:min(92vh,760px);background:linear-gradient(180deg,rgba(22,17,27,.25) 0%,rgba(22,17,27,.68) 55%,var(--bg) 100%),url(../img/meadow.webp) center 35%/cover no-repeat;z-index:0;pointer-events:none}
+body::before{content:"";position:absolute;left:0;right:0;top:0;height:min(92vh,760px);background:linear-gradient(180deg,rgba(22,17,27,.25) 0%,rgba(22,17,27,.6) 60%,rgba(22,17,27,.8) 100%),url(../img/meadow.webp) center 35%/cover no-repeat;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 .mark-av{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,227,107,.55),0 0 14px rgba(255,138,61,.35)}
 .bq2{display:block;margin-top:.7em}
+.day .badge{font-size:.6rem;letter-spacing:.12em;padding:.32rem .65rem;margin-bottom:.6rem}
 </style>
 </head>
 <body>
