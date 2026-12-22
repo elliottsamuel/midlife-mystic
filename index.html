@@ -270,13 +270,16 @@ h1 em,h2 em{font-style:italic;font-weight:300;color:var(--clay)}
 .songs .fb-btn:hover{color:var(--ink);border-color:rgba(244,237,227,.4)}
 .songs>[hidden]{display:none}
 .fbbar.nosong .mini-meta i{display:none}.fbbar.nosong .mini-play svg{display:none}.fbbar.nosong .mini-play::before{content:"‹";font:400 1.5rem/1 var(--body);color:var(--deep);margin-top:-3px}
-.songs .fbbar{display:flex;align-items:center;gap:14px;box-sizing:border-box;min-height:58px;padding:8px 22px 8px 8px;border-radius:99px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.32));box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;text-align:left}
-.songs .fbbar .mini-play{width:42px;height:42px;box-shadow:0 0 16px -2px rgba(255,120,80,.55)}
-.songs .fbbar .mini-meta span{font:500 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--ink)}
+.songs .fbbar{display:flex;justify-self:center;width:min(250px,82%);margin-top:.3rem;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;padding:6px 18px 6px 6px;border-radius:99px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.32));box-shadow:inset 0 2px 6px rgba(0,0,0,.85),inset 0 -1px 0 rgba(255,255,255,.2),0 1px 0 rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;text-align:left}
+.songs .fbbar .mini-play{width:32px;height:32px;box-shadow:0 0 16px -2px rgba(255,120,80,.55)}
+.songs .fbbar .mini-meta{gap:6px}.songs .fbbar .mini-meta span{font:500 .88rem/1 var(--body);letter-spacing:.01em;font-style:normal;color:var(--ink)}.songs .fbbar .mini-play svg{width:14px;height:14px}
 .songs .fbbar[hidden]{display:none}
 .controls{transition:opacity .45s ease}.console.feeling .controls{opacity:0;pointer-events:none}
-.songs .fbredo{display:flex;align-items:center;justify-content:center;gap:.6rem;box-sizing:border-box;min-height:58px;margin:0;padding:0 1.2rem;border-radius:99px;border:1px solid rgba(244,237,227,.24);background:rgba(10,7,13,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:500 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,background .3s}
-.songs .fbredo:hover{border-color:rgba(244,237,227,.45);background:rgba(10,7,13,.4)}.fbredo svg{width:16px;height:16px}
+#finKick,#finHead,#finSub{transition:opacity .5s ease}.console.feeling #finKick,.console.feeling #finHead,.console.feeling #finSub{opacity:0!important}
+.feelq{position:absolute;margin:0;transform:translateY(-50%);text-align:inherit;font:400 clamp(1.9rem,7.5vw,2.6rem)/1.08 var(--display);color:var(--ink);opacity:0;pointer-events:none;transition:opacity .6s ease .15s}.feelq em{color:var(--c)}
+.console.feeling .feelq{opacity:1}
+.songs .fbredo{display:inline-flex;justify-self:center;align-items:center;justify-content:center;gap:.5rem;box-sizing:border-box;min-height:40px;margin:0;padding:0 1.15rem;border-radius:99px;border:1px solid rgba(244,237,227,.24);background:rgba(10,7,13,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font:500 .88rem/1 var(--body);letter-spacing:.01em;cursor:pointer;transition:border-color .3s,background .3s}
+.songs .fbredo:hover{border-color:rgba(244,237,227,.45);background:rgba(10,7,13,.4)}.fbredo svg{width:14px;height:14px}
 /* the last screen's buttons, pressed into the glass like the breath groove: dark and recessed, a lip of light along the bottom edge;
    touched, a warm glow pools inside; the song that's playing holds a low ember glow */
 .songs .song-btn,.songs .fb-btn{border:0;border-radius:99px;padding:1.1rem 1.2rem;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(20,16,30,.32));
@@ -640,7 +643,7 @@ dialog a{color:var(--clay);font-size:.95rem}
 .testi[hidden],.tname[hidden]{display:none}
 .tcheck,.topts label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;color:var(--ink);font-size:1rem;line-height:1.35}
 .tcheck input,.topts input{flex:none;width:18px;height:18px;margin:.1rem 0 0;accent-color:var(--clay)}
-.tname{margin:14px 0 0 28px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--rule)}
+.tname{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--rule)}
 .tq{margin:0 0 10px;color:var(--muted);font-size:.95rem}
 .topts{display:grid;gap:9px;margin-bottom:12px}
 .topts label{color:var(--muted);font-size:.98rem}
@@ -680,6 +683,7 @@ dialog a{color:var(--clay);font-size:.95rem}
 .av .avc{display:grid;place-items:center;border:1px dashed var(--rule);background:rgba(8,5,10,.4);overflow:hidden;background-size:cover;background-position:center}
 .av .avc svg{width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round}
 .av .avc.has{border:0}.av .avc.has svg{display:none}
+.av.mk .avc.has svg,.av.mk .avc svg{display:block;width:100%;height:100%;fill:initial;stroke:initial;stroke-width:initial;stroke-linejoin:initial}   /* the drawn avatar shows in its circle */
 .av:hover img,.av:hover .avc{opacity:1}
 .av input:checked+img,.av input:checked+.avc{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--clay);transform:scale(1.04)}
 .av input:focus-visible+img,.av input:focus-visible+.avc{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
@@ -844,6 +848,7 @@ footer a{color:var(--muted)}
       <p class="kick" id="finKick">K<span class="mu">u</span>m is complete</p>
       <h1 id="finHead"><span>Stay as long<br>as <em>you’d like.</em></span></h1>
       <p class="prompt" id="finSub">How about a song?</p>
+      <h2 class="feelq" id="feelQ" aria-live="polite">How was your<br><em>experience?</em></h2>
       <div class="songs">
         <button class="song-btn" type="button" data-song="upbeat"><span class="sb-t">Something upbeat</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
         <button class="song-btn" type="button" data-song="mellow"><span class="sb-t">Something mellow</span><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i></button>
@@ -876,7 +881,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.129</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.131</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -995,7 +1000,7 @@ footer a{color:var(--muted)}
         <label class="tcheck"><input type="checkbox" id="tOk"> <span>You can share what I wrote as a testimonial</span></label>
         <div class="tname" id="tName" hidden>
           <p class="tq">Your name, as you’d like it shown</p>
-          <input type="text" id="tWho" maxlength="80" placeholder="e.g. Sam E., or Anonymous" autocomplete="name" aria-label="Your name, as you’d like it shown">
+          <input type="text" id="tWho" maxlength="80" placeholder="Leave blank to stay anonymous" autocomplete="name" aria-label="Your name, as you’d like it shown">
           <p class="tq tq2">Make an avatar, or add a photo</p>
           <div class="avs" role="radiogroup" aria-label="Your picture" id="avs">
             <label class="av up" title="Upload a photo"><input type="radio" name="tav" value="upload"><span class="avc" id="upPrev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1.4-2h6.2l1.4 2h2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.8" r="3.4"/></svg></span><span class="sr">Upload a photo</span></label>
@@ -1036,7 +1041,7 @@ footer a{color:var(--muted)}
         <span class="pc-cta">Build something meaningful <span aria-hidden="true">→</span></span>
       </a>
     </div>
-    <button class="again" type="button" id="again">↺ Do it again</button>
+    <button class="again" type="button" id="again">↺ Repeat the meditation</button>
   </section>
   <div class="mini" id="mini" hidden>
     <button class="mini-play" id="miniPlay" type="button" aria-label="Pause">
@@ -1595,7 +1600,8 @@ footer a{color:var(--muted)}
     if (toFeel) $('fbName').textContent = song ? SONGS[songKey].name : 'Back to the songs';
     $('console').classList.toggle('feeling', toFeel); $('fbBar').classList.toggle('nosong', !song);
     const out = toFeel ? songBtns() : feelBtns().filter(b => !b.hidden), inn = toFeel ? feelBtns() : songBtns();
-    const sb = $('finSub'); if (!lyOn) { sb.animate([{ opacity: 1 }, { opacity: 0 }, { opacity: 1 }], { duration: 760, easing: 'ease-in-out' }); setTimeout(() => { sb.innerHTML = toFeel ? 'How was your experience?' : songKey ? 'by Mystic' : FIN.sub; }, 380); }
+    if (toFeel) { const pn = $('finHead').closest('.panel'), h = $('finHead').getBoundingClientRect(), k = $('finKick').getBoundingClientRect(), b = pn.getBoundingClientRect(), q = $('feelQ');   // the question takes the place of the title, lyrics and credit
+      const top = Math.min(h.top, k.top), bot = $('finSub').getBoundingClientRect().bottom; q.style.top = ((top + bot) / 2 - b.top) + 'px'; const w = Math.min(b.width - 40, 360), lefty = getComputedStyle(pn).textAlign === 'left'; q.style.width = w + 'px'; q.style.left = (lefty ? h.left - b.left : h.left + h.width / 2 - w / 2 - b.left) + 'px'; }
     Promise.all(out.map(b => b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease-in', fill: 'forwards' }).finished)).then(() => {
       out.forEach(b => { b.hidden = true; b.getAnimations().forEach(a => a.cancel()); }); inn.forEach((b, i) => { b.hidden = false; b.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: i * 70, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }); }); });
   }
@@ -1603,7 +1609,7 @@ footer a{color:var(--muted)}
   document.querySelectorAll('.p4 .feel-btn[data-v]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); feel(b.dataset.v, true); openFeedback('askShare'); }));
   $('fbBar').addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('#fbPlay') && song) return setPlaying(!playing); swapBtns(false); });
   $('fbBar').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); swapBtns(false); } });   // back to the song, its words or title above
-  $('fbRedo').addEventListener('click', e => { e.stopPropagation(); $('console').classList.remove('feeling'); feelBtns().forEach(b => b.hidden = true); songBtns().forEach(b => b.hidden = false); if (!lyOn) $('finSub').innerHTML = songKey ? 'by Mystic' : FIN.sub; $('prev').click(); });
+  $('fbRedo').addEventListener('click', e => { e.stopPropagation(); $('console').classList.remove('feeling'); feelBtns().forEach(b => b.hidden = true); songBtns().forEach(b => b.hidden = false); $('prev').click(); });
   $('next').addEventListener('click', e => { if (atSongs) { e.stopPropagation(); return pop('fivePop', !$('fivePop').classList.contains('open')); }
     if (step >= STEPS.length - 1) return openFeedback(); jump(step + 1); if (!playing) setPlaying(true); track('meditation_skip', { to: step + 2 }); });
   $('prev').addEventListener('click', e => { if (atSongs) { e.stopPropagation(); restart(); setPlaying(true); track('meditation_start_over'); return; } jump(step <= 0 ? 0 : (t - startOf(step) < 3 ? step - 1 : step)); if (!playing) setPlaying(true); });
@@ -1968,7 +1974,7 @@ footer a{color:var(--muted)}
   $('mini').addEventListener('click', e => { if (e.target.closest('#miniPlay') || !(playing || song) || !document.body.classList.contains('done-player') || swapping) return; swapping = true;
     const af = $('after'), mi = $('mini');   // the reverse of the way in: feedback drifts down and away, the player settles back from above
     swapOut([[af, 'translateY(0)'], [mi, 'translateX(-50%)']], 8).then(() => {
-      document.body.classList.remove('done-player', 'mini-on'); mi.hidden = true; af.hidden = true; if (!feelBtns()[0].hidden) { $('console').classList.remove('feeling'); feelBtns().forEach(b => b.hidden = true); songBtns().forEach(b => b.hidden = false); if (!lyOn) $('finSub').innerHTML = songKey ? 'by Mystic' : FIN.sub; } [af, mi].forEach(x => x.getAnimations().forEach(a => a.cancel())); scrollTo(0, 0);
+      document.body.classList.remove('done-player', 'mini-on'); mi.hidden = true; af.hidden = true; if (!feelBtns()[0].hidden) { $('console').classList.remove('feeling'); feelBtns().forEach(b => b.hidden = true); songBtns().forEach(b => b.hidden = false); } [af, mi].forEach(x => x.getAnimations().forEach(a => a.cancel())); scrollTo(0, 0);
       setCtlH(); placeHead(false); clearTimeout(hideTimer); $('console').classList.add('show-ctl');
       swapIn([[$('console'), 'translateY(0)']], -8); swapping = false; }); });
   /* the console never scrolls (a focused button could nudge it sideways, the backdrop being wider than the screen) */
@@ -2020,7 +2026,12 @@ footer a{color:var(--muted)}
   }
   document.querySelectorAll('.enjoy button').forEach(b => b.addEventListener('click', () => feel(b.dataset.v)));
   /* the testimonial: permission first, then how they'd like to be named */
-  $('tOk').addEventListener('change', () => { $('tName').hidden = !$('tOk').checked; if ($('tOk').checked) track('testimonial_opted_in'); });
+  /* the name and picture: the space opens first, pushing what's below down, then they fade in; closing is the reverse */
+  $('tOk').addEventListener('change', () => { const tn = $('tName'), on = $('tOk').checked; tn.getAnimations().forEach(a => a.cancel());
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tn.hidden = !on; } else if (on) { tn.hidden = false; const h = tn.offsetHeight, m = getComputedStyle(tn).marginTop;
+      tn.style.overflow = 'hidden'; tn.animate([{ height: '0px', marginTop: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }, { height: h + 'px', marginTop: m, opacity: 0, offset: .55 }, { height: h + 'px', marginTop: m, opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.45,0,.2,1)' }).finished.then(() => { tn.style.overflow = ''; }).catch(() => {});
+    } else { const h = tn.offsetHeight; tn.style.overflow = 'hidden'; tn.animate([{ height: h + 'px', opacity: 1 }, { height: h + 'px', opacity: 0, offset: .4 }, { height: '0px', marginTop: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.45,0,.2,1)' }).finished.then(() => { tn.hidden = true; tn.style.overflow = ''; }).catch(() => {}); }
+    if (on) track('testimonial_opted_in'); });
   /* their picture: one of 5 avatars, or a photo they upload (made small here, sent only with the testimonial) */
   let photo = null;
   const upInput = document.querySelector('input[name=tav][value=upload]');
@@ -2089,11 +2100,10 @@ footer a{color:var(--muted)}
       return r.ok ? 'photo:' + path : null;
     } catch (e) { return null; }
   }
-  const testimonialName = () => $('tWho').value.trim().replace(/\s+/g, ' ') || null;
+  const testimonialName = () => $('tWho').value.trim().replace(/\s+/g, ' ') || 'Anonymous';
   $('askShare').addEventListener('submit', async e => {
     e.preventDefault(); const text = $('reflection').value.trim(); if (!text) return $('reflection').focus();
     const ok = feeling === 'loved' && $('tOk').checked, name = ok ? testimonialName() : null;
-    if (ok && !name) return $('tWho').focus();
     track('meditation_reflection_sent', { answer: feeling, length: text.length, testimonial: ok });
     const send = $('askShare').querySelector('.send'); send.disabled = true;
     const avatar = ok ? await testimonialAvatar() : null;
@@ -2102,7 +2112,7 @@ footer a{color:var(--muted)}
   });
   $('skipShare').addEventListener('click', () => { track('meditation_reflection_skipped', { answer: feeling }); finish(true); });
   function restart() {
-    leaveSongs();
+    leaveSongs(); $('console').classList.remove('feeling'); feelBtns().forEach(b => b.hidden = true); songBtns().forEach(b => b.hidden = false);   // the feedback view's buttons and hidden controls go back to normal
     document.body.classList.remove('done-player', 'mini-on'); $('mini').hidden = true; $('after').hidden = true; finished = false; t = 0; if (full) full.currentTime = 0; step = -2; marks.clear();
     showStep(-1); document.querySelectorAll('.rail i').forEach(i => i.style.setProperty('--p', '0%')); $('console').classList.remove('is-paused');
     scrollTo(0, 0);
