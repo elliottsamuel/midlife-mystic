@@ -77,6 +77,18 @@ footer{text-align:center;color:var(--soft);font-size:.9rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.orb{animation:none}}
 .turn-p{max-width:34rem;margin:1.2rem auto 0;color:var(--muted);text-align:center}
+/* the 3 steps: cards like the Mystic Method page, with Kūm’s own scenes */
+.days{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:14px;text-align:left}
+.day{position:relative;display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--rule);border-radius:24px;overflow:hidden;padding:0 22px}
+.day::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%);pointer-events:none}
+.day img{position:relative;width:calc(100% + 44px);height:auto;margin:0 -22px -34px;aspect-ratio:16/10;object-fit:cover;display:block;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.day>div{position:relative;z-index:1;padding:0 0 22px}
+.day .badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.15rem .4rem;max-width:100%;padding:.42rem .8rem;margin-bottom:.75rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,rgba(10,7,14,.55));font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.day .badge b{color:var(--c);font-weight:600}.day .badge i{font-style:normal;opacity:.6}
+.day h3{font:400 1.5rem/1.15 var(--display);font-variation-settings:"SOFT" 100;letter-spacing:-.01em;margin:0}
+.day p{margin:.45rem 0 0;color:var(--muted);font-size:1rem;line-height:1.45}
+@media (min-width:560px){.day img{aspect-ratio:2.2/1}}
+.get-art{display:block;width:calc(100% + 48px);margin:-30px -24px -10px;aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 </style>
 </head>
 <body>
@@ -103,16 +115,16 @@ footer a{color:var(--muted)}
   <section>
     <span class="kicker">The lesson</span>
     <h2>3 steps. <em>5 minutes.</em></h2>
-    <ol class="reasons">
-      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear.</strong></div></li>
-      <li style="--c:var(--sun)"><b>2</b><div><strong>Find your path.</strong></div></li>
-      <li style="--c:var(--teal)"><b>3</b><div><strong>Let your intuition lead.</strong></div></li>
+    <ol class="days">
+      <li class="day" style="--c:var(--sun)"><img src="../img/sky-1.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div><span class="badge"><b>Step 1</b><i aria-hidden="true">·</i>Align with your desire</span><h3>Get clear on what you really want.</h3><p>As you breathe, reflect on your deepest desires.</p></div></li>
+      <li class="day" style="--c:#8DB6FF"><img src="../img/sky-2.jpg" alt="" loading="lazy" style="object-position:50% 62%"><div><span class="badge"><b>Step 2</b><i aria-hidden="true">·</i>Remember who you are</span><h3>Meet the version of you who gets it.</h3><p>Bring to mind the version of you who gets what you want.</p></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="../img/sky-3.jpg" alt="" loading="lazy" style="object-position:50% 45%"><div><span class="badge"><b>Step 3</b><i aria-hidden="true">·</i>Feel the Lake</span><h3>Feel it as if it’s already yours.</h3><p>Embody the feeling of your desire fulfilled, right now.</p></div></li>
     </ol>
   </section>
 
   <section>
     <div class="get" id="get">
-      <div class="orb" aria-hidden="true"></div>
+      <img class="get-art" src="../img/kumara-path.jpg" alt="">
       <h2>Your free <em>5-minute</em> lesson</h2>
       <form id="f" novalidate>
         <input type="email" name="email" id="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" required>

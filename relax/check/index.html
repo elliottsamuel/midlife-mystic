@@ -90,13 +90,25 @@ footer a{color:var(--muted)}
 .help a{color:var(--clay)}
 footer{padding:3vh 0 5vh}
 @media (prefers-reduced-motion:reduce){.env{animation:none}}
-.inbox{margin-top:2.2rem;padding:1.6rem 1.4rem;border-radius:22px;border:1px solid var(--rule);background:rgba(244,237,227,.04);text-align:center}
-.inbox h2{font:400 1.5rem/1.25 var(--display);margin:.6rem 0 .5rem}
-.inbox h2 em{color:var(--clay)}
-.inbox .why{font-size:.9rem;color:var(--soft)}
-.inbox .env{width:64px;height:64px;margin:0 auto}
 .check main>.label{align-self:center}
 .sent{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+/* the 3 steps: cards like the Mystic Method page, with Kūm’s own scenes */
+.days{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:14px;text-align:left}
+.day{position:relative;display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--rule);border-radius:24px;overflow:hidden;padding:0 22px}
+.day::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%);pointer-events:none}
+.day img{position:relative;width:calc(100% + 44px);height:auto;margin:0 -22px -34px;aspect-ratio:16/10;object-fit:cover;display:block;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.day>div{position:relative;z-index:1;padding:0 0 22px}
+.day .badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.15rem .4rem;max-width:100%;padding:.42rem .8rem;margin-bottom:.75rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,rgba(10,7,14,.55));font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.day .badge b{color:var(--c);font-weight:600}.day .badge i{font-style:normal;opacity:.6}
+.day h3{font:400 1.5rem/1.15 var(--display);font-variation-settings:"SOFT" 100;letter-spacing:-.01em;margin:0}
+.day p{margin:.45rem 0 0;color:var(--muted);font-size:1rem;line-height:1.45}
+@media (min-width:560px){.day img{aspect-ratio:2.2/1}}
+.check h1{font-size:clamp(2rem,7.4vw,2.8rem);line-height:1.1}
+.nw{white-space:nowrap}
+.check h1,.glance h2{text-wrap:balance}
+.why{font-size:.92rem;color:var(--soft);margin:.2rem 0 0}
+.glance{margin-top:3.2rem;text-align:left}
+.glance h2{font-size:clamp(1.7rem,6vw,2.2rem);line-height:1.12;text-align:center}
 </style>
 </head>
 <body>
@@ -107,21 +119,19 @@ footer{padding:3vh 0 5vh}
 <div class="wrap check">
   <header><a class="mark" href="/about/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
   <main>
-    <span class="label">Your free lesson</span>
-    <h1>Your <em>3 steps.</em></h1>
-    <p class="lede">Here’s the practice at a glance.</p>
-    <ol class="steps">
-      <li style="--c:var(--pink)"><b>1</b><span><strong>Get clear.</strong> If you could have anything, what would it be?</span></li>
-      <li style="--c:var(--sun)"><b>2</b><span><strong>Find your path.</strong> There’s a creative way forward you haven’t found yet.</span></li>
-      <li style="--c:var(--teal)"><b>3</b><span><strong>Let your intuition lead.</strong> Your best work is led by your heart, not your head.</span></li>
+    <div class="env" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg></div>
+    <h1>A link to the guided meditation <span class="nw">is <em>in your inbox.</em></span></h1>
+    <p class="lede" id="lede">I just sent you an email. Tap the button inside to confirm, and the guided meditation opens right away.</p>
+    <p class="why">Confirming makes sure the meditation, and my notes, actually reach you.</p>
+    <p class="help">Don’t see it in a minute or two? Check your Promotions or Spam folder. Wrong email? <a href="../#get">Try again</a>.</p>
+    <section class="glance">
+      <h2>Here’s the practice <span class="nw"><em>at a glance.</em></span></h2>
+    <ol class="days">
+      <li class="day" style="--c:var(--sun)"><img src="../../img/sky-1.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div><span class="badge"><b>Step 1</b><i aria-hidden="true">·</i>Align with your desire</span><h3>Get clear on what you really want.</h3><p>As you breathe, reflect on your deepest desires.</p></div></li>
+      <li class="day" style="--c:#8DB6FF"><img src="../../img/sky-2.jpg" alt="" loading="lazy" style="object-position:50% 62%"><div><span class="badge"><b>Step 2</b><i aria-hidden="true">·</i>Remember who you are</span><h3>Meet the version of you who gets it.</h3><p>Bring to mind the version of you who gets what you want.</p></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="../../img/sky-3.jpg" alt="" loading="lazy" style="object-position:50% 45%"><div><span class="badge"><b>Step 3</b><i aria-hidden="true">·</i>Feel the Lake</span><h3>Feel it as if it’s already yours.</h3><p>Embody the feeling of your desire fulfilled, right now.</p></div></li>
     </ol>
-    <div class="inbox">
-      <div class="env" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg></div>
-      <h2>The guided meditation is <em>in your inbox.</em></h2>
-      <p id="lede">I just sent you an email. Tap the button inside to confirm, and the guided meditation opens right away.</p>
-      <p class="why">Confirming makes sure the meditation, and my notes, actually reach you.</p>
-      <p class="help">Don’t see it in a minute or two? Check your Promotions or Spam folder. Wrong email? <a href="../#get">Try again</a>.</p>
-    </div>
+    </section>
   </main>
   <footer>© Midlife Mystic · <a href="/about/">midlife-mystic.com</a></footer>
 </div>
