@@ -501,7 +501,7 @@ body:has(.console.final) #tapHint{display:none}
 .looking .inner .mform button{padding:0 .85rem;font-size:.82rem!important}
 .looking .inner .mfine{margin-top:.55rem!important;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .looking .inner .mdone{margin-top:.8rem!important;font-size:.95rem!important}
-#endNote.looking .inner,#endMeadow.looking .inner{top:51%}
+#endNote.looking .inner,#endMeadow.looking .inner,#cfmNote.looking .inner{top:51%}
 #endNote.looking .inner{top:47.5%}
 #endNote .gotit{margin-top:.8rem}
 #endNote .later{margin-top:.25rem}
@@ -518,7 +518,7 @@ body:has(.console.final) #tapHint{display:none}
 .looking.open .inner>:nth-child(1){transition-delay:.6s}.looking.open .inner>:nth-child(2){transition-delay:.72s}.looking.open .inner>:nth-child(3){transition-delay:.86s}.looking.open .inner>:nth-child(4){transition-delay:1s}.looking.open .inner>:nth-child(n+5){transition-delay:1.12s}
 .endcard.looking>.kx{opacity:0;transition:opacity .6s ease}.endcard.looking.open>.kx{opacity:.62;transition-delay:1.2s}
 @media (prefers-reduced-motion:reduce){.endcard.looking,.endcard.looking.open{transform:translate(-50%,-50%) scale(var(--fit,1))}.looking>.glass::before,.looking .inner>*{transform:none;filter:none;transition:opacity .6s ease}}
-#endNote .gotit,#endMeadow .gotit{display:inline-block;margin-top:1rem;width:auto;padding:.75rem 1.6rem;text-decoration:none}
+#cfmNote .gotit,#endNote .gotit,#endMeadow .gotit{display:inline-block;margin-top:1rem;width:auto;padding:.75rem 1.6rem;text-decoration:none}
 #endNote .later{display:inline-block;text-decoration:none}
 #endNote .later,#endMeadow .later{margin-top:.5rem;padding:.4rem 1rem;border:0;background:none;color:var(--soft);font:400 .85rem/1 var(--body);cursor:pointer}
 .kpop a.acct{display:inline-block;margin-top:.7rem;color:var(--sun);font-size:.95rem;font-weight:500;text-decoration:none}
@@ -841,7 +841,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.114</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.115</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -897,6 +897,19 @@ footer a{color:var(--muted)}
         <h2 id="meadowTitle">Kūm<br><em>complete.</em></h2>
         <a class="gotit" id="meadowGo" href="https://app.mysticmethod.com/learn/">Return to the Mystic Meadow</a>
         <button class="later" type="button" id="meadowStay">Stay here</button>
+      </div>
+    </div>
+    <div class="endveil" id="cfmVeil" hidden></div>
+    <div class="endcard looking" id="cfmNote" role="dialog" aria-modal="true" aria-labelledby="cfmTitle" hidden>
+      <div class="glass" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <img class="frame" src="../../img/frame-wood.webp" alt="" aria-hidden="true">
+      <button class="kx" type="button" id="cfmClose" aria-label="Close">×</button>
+      <div class="inner">
+        <p class="kmk">You’re confirmed</p>
+        <h2 id="cfmTitle">Take 5 with this<br><em>guided meditation.</em></h2>
+        <p>I’ll let you know as soon as the 5-day program is ready.</p>
+        <button class="gotit" type="button" id="cfmGo">Start the meditation</button>
       </div>
     </div>
     <div class="endcard looking" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
@@ -1048,6 +1061,16 @@ footer a{color:var(--muted)}
   const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
   const fmt = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   if (/[?&]welcome\b/.test(location.search)) { $('welcome').classList.add('on'); history.replaceState(null, '', location.pathname); }
+  /* ?confirmed: Kit sends people here after they confirm their email. A note over the meditation, then they begin. */
+  if (/[?&]confirmed\b/.test(location.search)) {
+    try { localStorage.setItem('mm-mini-course', '1'); } catch (e) {}   /* signed up: don't ask them again */
+    history.replaceState(null, '', location.pathname); track('mini_course_confirmed');
+    const note = $('cfmNote'), veil = $('cfmVeil');
+    const close = go => { note.classList.remove('open'); veil.classList.remove('open'); setTimeout(() => { note.hidden = veil.hidden = true; }, 600); if (go) $('play').click(); };
+    note.hidden = veil.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { note.classList.add('open'); veil.classList.add('open'); $('cfmGo').focus({ preventScroll: true }); }));
+    $('cfmGo').addEventListener('click', () => close(true));
+    $('cfmClose').addEventListener('click', () => close(false)); veil.addEventListener('click', () => close(false));
+  }
 
   /* ---------- the three steps. Drop recorded files in here as they're ready (null = not yet). ---------- */
   const STEPS = [
