@@ -189,7 +189,7 @@
   /* exploring applicants join the meditation list in Kit */
   function addToList(email) {
     const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
-    const body = () => { const f = new FormData(); f.append("email_address", email); return f; };
+    const body = () => { const f = new FormData(); f.append("email_address", email); f.append("fields[signup_source]", "apply_exploring"); return f; };
     fetch(url, { method: "POST", headers: { Accept: "application/json" }, body: body() })
       .catch(() => fetch(url, { method: "POST", mode: "no-cors", body: body() })) /* Kit still records it; we just can’t read the reply */
       .then(() => track("apply_listed")).catch(() => {});

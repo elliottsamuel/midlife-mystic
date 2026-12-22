@@ -143,7 +143,7 @@ footer a{color:var(--muted)}
     if (!/^\S+@\S+\.\S+$/.test(v)) { err.textContent = 'That email doesn’t look quite right.'; email.focus(); return; }
     err.textContent = ''; go.disabled = true; go.textContent = 'One moment…';
     if (KIT_FORM_ID && !stage && !f.elements.website.value) {
-      const body = () => { const d = new FormData(); d.append('email_address', v); return d; };
+      const body = () => { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', 'relax_page'); return d; };
       const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
       await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() })
         .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
