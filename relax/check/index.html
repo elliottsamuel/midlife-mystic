@@ -90,6 +90,13 @@ footer a{color:var(--muted)}
 .help a{color:var(--clay)}
 footer{padding:3vh 0 5vh}
 @media (prefers-reduced-motion:reduce){.env{animation:none}}
+.inbox{margin-top:2.2rem;padding:1.6rem 1.4rem;border-radius:22px;border:1px solid var(--rule);background:rgba(244,237,227,.04);text-align:center}
+.inbox h2{font:400 1.5rem/1.25 var(--display);margin:.6rem 0 .5rem}
+.inbox h2 em{color:var(--clay)}
+.inbox .why{font-size:.9rem;color:var(--soft)}
+.inbox .env{width:64px;height:64px;margin:0 auto}
+.check main>.label{align-self:center}
+.sent{display:inline-block;max-width:100%;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -100,15 +107,21 @@ footer{padding:3vh 0 5vh}
 <div class="wrap check">
   <header><a class="mark" href="/about/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
   <main>
-    <div class="env" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg></div>
-    <h1>Check your <em>inbox.</em></h1>
-    <p class="lede" id="lede">I just sent you an email. Tap the button inside to confirm, and your meditation opens right away.</p>
+    <span class="label">Your free lesson</span>
+    <h1>Your <em>3 steps.</em></h1>
+    <p class="lede">Here’s the practice at a glance.</p>
     <ol class="steps">
-      <li style="--c:var(--pink)"><b>1</b><span>Open the email from <strong>Midlife Mystic</strong>.</span></li>
-      <li style="--c:var(--sun)"><b>2</b><span>Tap <strong>Get my meditation</strong>.</span></li>
-      <li style="--c:var(--teal)"><b>3</b><span>Find a quiet spot and <strong>press play</strong>.</span></li>
+      <li style="--c:var(--pink)"><b>1</b><span><strong>Get clear.</strong> If you could have anything, what would it be?</span></li>
+      <li style="--c:var(--sun)"><b>2</b><span><strong>Find your path.</strong> There’s a creative way forward you haven’t found yet.</span></li>
+      <li style="--c:var(--teal)"><b>3</b><span><strong>Let your intuition lead.</strong> Your best work is led by your heart, not your head.</span></li>
     </ol>
-    <p class="help">Don’t see it in a minute or two? Check your Promotions or Spam folder. Wrong email? <a href="../#get">Try again</a>.</p>
+    <div class="inbox">
+      <div class="env" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7l8.2 6 8.2-6"/></svg></div>
+      <h2>The guided meditation is <em>in your inbox.</em></h2>
+      <p id="lede">I just sent you an email. Tap the button inside to confirm, and the guided meditation opens right away.</p>
+      <p class="why">Confirming makes sure the meditation, and my notes, actually reach you.</p>
+      <p class="help">Don’t see it in a minute or two? Check your Promotions or Spam folder. Wrong email? <a href="../#get">Try again</a>.</p>
+    </div>
   </main>
   <footer>© Midlife Mystic · <a href="/about/">midlife-mystic.com</a></footer>
 </div>
@@ -121,7 +134,7 @@ footer{padding:3vh 0 5vh}
     const l = document.getElementById('lede');
     l.textContent = 'I just sent an email to ';
     const s = document.createElement('span'); s.className = 'sent'; s.textContent = e;
-    l.append(s, '. Tap the button inside to confirm, and your meditation opens right away.');
+    l.append(s, '. Tap the button inside to confirm, and the guided meditation opens right away.');
   }
 })();
 </script>
