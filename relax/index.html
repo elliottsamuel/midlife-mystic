@@ -89,6 +89,15 @@ footer a{color:var(--muted)}
 .day p{margin:.45rem 0 0;color:var(--muted);font-size:1rem;line-height:1.45}
 @media (min-width:560px){.day img{aspect-ratio:2.2/1}}
 .get-art{display:block;width:calc(100% + 48px);margin:-30px -24px -10px;aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+/* the sign-up box, tighter so it fits on a phone above the browser bar */
+.get{padding:24px 22px 20px}
+.get-art{aspect-ratio:2.3/1!important;margin:-24px -22px -6px!important;width:calc(100% + 44px)!important}
+.get h2{margin-bottom:1rem;font-size:clamp(1.6rem,6.4vw,2rem)}
+.get .err:empty{display:none}
+.get .fine{margin-top:.9rem!important;font-size:.82rem}
+/* a meadow at dusk behind the top of the page, fading into the night */
+body::before{content:"";position:absolute;left:0;right:0;top:0;height:min(92vh,760px);background:linear-gradient(180deg,rgba(22,17,27,.25) 0%,rgba(22,17,27,.68) 55%,var(--bg) 100%),url(../img/meadow.webp) center 35%/cover no-repeat;z-index:0;pointer-events:none}
+.mark-av{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,227,107,.55),0 0 14px rgba(255,138,61,.35)}
 </style>
 </head>
 <body>
@@ -97,7 +106,7 @@ footer a{color:var(--muted)}
 <div class="glow" style="width:480px;height:480px;left:-220px;top:640px;background:var(--violet)"></div>
 </div>
 <div class="wrap">
-  <header><a class="mark" href="/about/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
+  <header><a class="mark" href="/about/"><img class="mark-av" src="../avatar.jpg" alt="">Midlife Mystic</a></header>
 
   <div class="hero">
     <span class="label">Free · 5-minute lesson</span>
@@ -125,7 +134,7 @@ footer a{color:var(--muted)}
   <section>
     <div class="get" id="get">
       <img class="get-art" src="../img/kumara-path.jpg" alt="">
-      <h2>Your free <em>5-minute</em> lesson</h2>
+      <h2>Your free <em>5-minute lesson</em></h2>
       <form id="f" novalidate>
         <input type="email" name="email" id="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" required>
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
