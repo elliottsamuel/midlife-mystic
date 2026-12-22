@@ -74,6 +74,8 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.2rem}
 .day>div{grid-column:2;padding:18px 0}
 .day .n{display:block;font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-bottom:.35rem}
 .day h3{font-size:1.45rem;line-height:1.15}
+.day .n.badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.15rem .4rem;width:max-content;max-width:100%;padding:.42rem .75rem;margin-bottom:.75rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,rgba(10,7,14,.55));letter-spacing:.08em;font-size:.64rem;line-height:1.25;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.day .n.badge b{font-weight:600}.day .n.badge i{font-style:normal;opacity:.6}.day .n.badge{color:var(--ink)}.day .n.badge b{color:var(--c)}
 .day p{margin:.35rem 0 0;color:var(--muted);font-size:1rem;line-height:1.4}
 /* like the paths above: the picture across the top, fading into the card, the words below */
 .day{grid-template-columns:1fr;min-height:0;padding:0 22px}
@@ -193,11 +195,11 @@ header{position:relative}
     <span class="kicker">5 days, 5 steps</span>
     <h2>A new step<br><em>unlocks each day.</em></h2>
     <ol class="days">
-      <li class="day" style="--c:var(--sun)"><img src="../img/step-1-wide.webp" alt="" loading="lazy"><div><span class="n">Day 1</span><h3>Clarify your destination</h3><p>See where you really want to go.</p></div></li>
-      <li class="day" style="--c:var(--teal)"><img src="../img/step-2-wide.webp" alt="" loading="lazy"><div><span class="n">Day 2</span><h3>Visualize the path</h3><p>See where you are, and the way from here to there.</p></div></li>
-      <li class="day" style="--c:var(--clay)"><img src="../img/step-3-wide.webp" alt="" loading="lazy"><div><span class="n">Day 3</span><h3>Feel the transformation</h3><p>Feel it as if it’s already done.</p></div></li>
-      <li class="day" style="--c:var(--orange)"><img src="../img/step-4-wide.webp" alt="" loading="lazy"><div><span class="n">Day 4</span><h3>Follow your strategy</h3><p>Find the next step, and take it.</p></div></li>
-      <li class="day" style="--c:var(--lav)"><img src="../img/step-5-wide.webp" alt="" loading="lazy"><div><span class="n">Day 5</span><h3>Be yourself</h3><p>Let who you are lead the way.</p></div></li>
+      <li class="day" style="--c:var(--sun)"><img src="../img/step-1-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 1 / Step 1</b><i aria-hidden="true">·</i>Clarify your destination</span><h3>Know exactly what you’re reaching for.</h3><p>Name what you’re building and what success really looks like, so every choice after this has a clear target.</p></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="../img/step-2-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 2 / Step 2</b><i aria-hidden="true">·</i>Visualize the path</span><h3>See the way from here to there.</h3><p>Get honest about where you stand and what’s in the way, then map a path you can actually walk.</p></div></li>
+      <li class="day" style="--c:var(--clay)"><img src="../img/step-3-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 3 / Step 3</b><i aria-hidden="true">·</i>Feel the transformation</span><h3>Feel it working before it exists.</h3><p>Step into the finished version of your dream and find the conviction that carries you through the hard parts.</p></div></li>
+      <li class="day" style="--c:var(--orange)"><img src="../img/step-4-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 4 / Step 4</b><i aria-hidden="true">·</i>Follow your strategy</span><h3>Turn the vision into your next move.</h3><p>Pick the simplest step that matters, decide when you’ll take it, and plan for doubt before it shows up.</p></div></li>
+      <li class="day" style="--c:var(--lav)"><img src="../img/step-5-wide.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 5 / Step 5</b><i aria-hidden="true">·</i>Be yourself</span><h3>Build it in a way only you could.</h3><p>Find where your dream lets you be fully yourself, and leave trusting your own instincts to lead.</p></div></li>
     </ol>
   </section>
 
