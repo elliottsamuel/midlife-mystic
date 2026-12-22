@@ -2040,13 +2040,16 @@ footer a{color:var(--muted)}
       [...$('thanks').children].forEach((c, i) => c.animate([{ opacity: 0, transform: 'translateY(10px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: SWAP_IN, delay: 120 + i * 90, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }));
       if (scrollY > 0) scrollTo({ top: 0, behavior: 'smooth' }); });
   }
+  /* where they came from (e.g. ?utm_source=instagram&utm_medium=dm&utm_campaign=relax), kept for the visit and added to every signup’s source */
+  window.ATTR = (() => { try { const q = new URLSearchParams(location.search), v = ['utm_source', 'utm_medium', 'utm_campaign'].map(k => q.get(k)).filter(Boolean).join('/');
+    if (v) sessionStorage.setItem('mm-attr', v); const a = v || sessionStorage.getItem('mm-attr'); return a ? ' · ' + a : ''; } catch (e) { return ''; } })();
   /* the breathe invite: its own source, so we always know where a signup came from */
   $('breathe').addEventListener('click', e => e.stopPropagation());
   $('breathe').querySelector('form').addEventListener('submit', async e => {
     e.preventDefault(); e.stopPropagation(); const f = e.currentTarget, v = f.elements.email.value.trim(), err = $('breathe').querySelector('.merr'), btn = f.querySelector('button');
     if (!/^\S+@\S+\.\S+$/.test(v)) { err.textContent = 'That email doesn’t look quite right.'; f.elements.email.focus(); return; }
     err.textContent = ''; btn.disabled = true; btn.textContent = 'One moment…';
-    if (!stage) { const body = () => { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', 'kum_breathe_reminder'); return d; }, url = 'https://app.kit.com/forms/10309781/subscriptions';
+    if (!stage) { const body = () => { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', 'kum_breathe_reminder' + (window.ATTR || '')); return d; }, url = 'https://app.kit.com/forms/10309781/subscriptions';
       await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() }).catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {}); }
     try { localStorage.setItem('mm-breathe', '1'); localStorage.setItem('mm-mini-email', v); } catch (x) {}
     track('breathe_reminder_signup');
@@ -2245,7 +2248,7 @@ footer a{color:var(--muted)}
     err.textContent = ''; btn.disabled = true; btn.textContent = 'One moment…';
     if (!stage) {
       const src = box.id === 'endCard' ? 'kum_end_card' : box.id === 'freeCard' ? 'kum_after_feedback' : 'kum_info_card';
-      const body = () => { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', src); return d; };
+      const body = () => { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', src + (window.ATTR || '')); return d; };
       const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
       await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() })
         .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
