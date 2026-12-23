@@ -822,7 +822,18 @@ footer a{color:var(--muted)}
 #wantCard.helping>.wpick{opacity:1;pointer-events:auto}
 #wantCard.looking.helping>.inner{opacity:0;pointer-events:none;position:absolute;left:0;right:0;bottom:0;margin:0 12%}
 #wantCard.helping>.wpick{position:relative;inset:auto;margin:26px}
-#wantCard>.inner{transition:opacity .45s ease}
+#wantCard>.inner{transition:opacity .5s ease .2s}
+#wantCard.helping>.inner{transition-delay:0s}
+#wantCard>.wpick{transition-delay:0s}
+#wantCard.helping>.wpick{transition-delay:.15s}
+/* picking an idea: the others step back, the chosen one glows, then the frame settles back to the field with it written in */
+#wantCard .wpick.picked .wlist button:not(.on){opacity:.15;transition:opacity .3s ease}
+#wantCard .wpick.picked .wlist button.on{color:#FF7CB8;transition:color .2s}
+#wantCard .wpick.picked .wlist button.on::before{opacity:0;transition:opacity .3s}
+#wantCard .wpick .wpl,#wantCard .wpick .kmk,#wantCard .wpick .wback{transition:opacity .3s ease}
+#wantCard .wpick.picked .wpl,#wantCard .wpick.picked .kmk,#wantCard .wpick.picked .wback{opacity:.15}
+#wantText.arrive{animation:wantArrive .9s ease .25s both}
+@keyframes wantArrive{from{color:rgba(255,124,184,0);}40%{color:#FF7CB8}to{color:var(--ink)}}
 #wantCard .wpick .kmk{margin:0 0 .4rem!important;font-size:.62rem}
 #wantCard .wpick .wpl{margin:0 0 1rem;font-size:.8rem;color:rgba(244,237,227,.72);text-align:center}
 #wantCard .wlist{width:100%;display:flex;flex-direction:column}
@@ -830,8 +841,8 @@ footer a{color:var(--muted)}
 #wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
 #wantCard .wlist{counter-reset:idea}
 
-#wantCard .wlist button{display:flex;justify-content:center;align-items:center;gap:.6rem;padding-left:.5rem;padding-right:.5rem;counter-increment:idea}
-#wantCard .wlist button span{flex:0 1 auto;text-align:center;text-wrap:balance}
+#wantCard .wlist button{display:flex;align-items:center;gap:.6rem;padding-left:.5rem;padding-right:.5rem;counter-increment:idea}
+#wantCard .wlist button span{flex:1;text-align:center;text-wrap:balance}
 #wantCard .wlist button::before{content:counter(idea);flex:none;width:1em;text-align:center;font:italic 400 1.05rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
 #wantCard .wlist button::after{content:"";flex:none;width:.38em;height:.38em;margin:0 .3em 0 .2em;border:solid #FF7CB8;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 0;opacity:.8;transition:opacity .2s,translate .25s}
 #wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;translate:.18em 0}
@@ -869,7 +880,7 @@ footer a{color:var(--muted)}
 #wantCard.saving .wf .gotit{min-width:100%}
 #wantCard .merr{min-height:0;margin:.3rem 0 0!important;font-size:.75rem!important;color:#FFB4C9}
 /* on a phone, the frame rises when the keyboard opens so the field and button stay in view */
-#wantCard.typing{top:38%}
+#wantCard.looking{top:calc(50% - var(--lift,0px));transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -1731,7 +1742,7 @@ footer a{color:var(--muted)}
     requestAnimationFrame(() => requestAnimationFrame(() => { want.card.classList.add('open'); want.veil.classList.add('open'); want.card.focus({ preventScroll: true }); }));
   }
   function closeWant(go) {
-    want.card.classList.remove('open', 'typing', 'helping'); want.veil.classList.remove('open');
+    want.card.classList.remove('open', 'helping'); want.card.style.setProperty('--lift', '0px'); want.veil.classList.remove('open');
     setTimeout(() => { want.card.hidden = want.veil.hidden = true; }, 600);
     if (go) setPlaying(true);
   }
@@ -1740,20 +1751,24 @@ footer a{color:var(--muted)}
   const ease = change => { const c = want.card, h0 = c.offsetHeight; change(); const h1 = c.offsetHeight; if (h0 === h1) return;
     c.style.height = h0 + 'px'; c.offsetHeight; c.style.height = h1 + 'px';
     clearTimeout(ease.t); ease.t = setTimeout(() => { c.style.height = ''; }, 650); };
-  /* each idea hugs its own lines, so its number and chevron sit the same distance from its words */
-  const hug = () => $('wantIdeas').querySelectorAll('.wlist span').forEach(sp => { sp.style.width = ''; const r = document.createRange(); r.selectNodeContents(sp);
-    const w = Math.max(...[...r.getClientRects()].map(x => x.width)); if (w > 0) sp.style.width = Math.ceil(w + 1) + 'px'; });
-  addEventListener('resize', () => { if (want.card.classList.contains('helping')) hug(); });
-  const helpOpen = on => { ease(() => { want.card.classList.toggle('helping', on); if (on) hug(); }); $('wantHelp').setAttribute('aria-expanded', on); $('wantIdeas').setAttribute('aria-hidden', !on); $('wantIdeas').querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); want.card.querySelectorAll('.inner input,.inner textarea,.inner button').forEach(b => b.tabIndex = on ? -1 : (b.id === 'wantEmail' && !$('wantSave').checked ? -1 : 0)); if (on) setTimeout(() => $('wantIdeas').querySelector('button').focus({ preventScroll: true }), 300); };
+  const helpOpen = on => { ease(() => want.card.classList.toggle('helping', on)); $('wantHelp').setAttribute('aria-expanded', on); $('wantIdeas').setAttribute('aria-hidden', !on); $('wantIdeas').querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); want.card.querySelectorAll('.inner input,.inner textarea,.inner button').forEach(b => b.tabIndex = on ? -1 : (b.id === 'wantEmail' && !$('wantSave').checked ? -1 : 0)); if (on) setTimeout(() => $('wantIdeas').querySelector('button').focus({ preventScroll: true }), 300); };
   $('wantBack').addEventListener('click', () => { helpOpen(false); $('wantHelp').focus(); });
   $('wantHelp').addEventListener('click', () => { const on = !want.card.classList.contains('helping'); helpOpen(on); track('want_help', { on }); });
   $('wantIdeas').addEventListener('click', e => { const b = e.target.closest('.wlist button'); if (!b) return;
     $('wantIdeas').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     $('wantText').value = b.textContent.trim(); track('want_idea', { circle: b.dataset.c });
-    setTimeout(() => { helpOpen(false); const t = $('wantText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 350); });
-  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; if (on) setTimeout(() => $('wantEmail').focus(), 250); track('want_save_toggled', { on }); });
-  want.card.addEventListener('focusin', e => { if (e.target.matches('textarea,input[type=email]') && matchMedia('(max-width: 700px)').matches) want.card.classList.add('typing'); });
-  want.card.addEventListener('focusout', () => setTimeout(() => { if (!want.card.contains(document.activeElement) || !document.activeElement.matches('textarea,input[type=email]')) want.card.classList.remove('typing'); }, 50));
+    $('wantIdeas').classList.add('picked');
+    setTimeout(() => { helpOpen(false); const t = $('wantText'); t.classList.remove('arrive'); t.offsetWidth; t.classList.add('arrive'); }, 650);
+    setTimeout(() => $('wantIdeas').classList.remove('picked'), 1400); });
+  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; track('want_save_toggled', { on }); });
+  /* only when a phone keyboard actually covers the field: lift the frame just enough to keep the field in view */
+  const lift = () => { const vv = window.visualViewport, el = document.activeElement, c = want.card;
+    if (!vv || !c.contains(el) || !el.matches('textarea,input[type=email]') || vv.height > innerHeight * .85) { c.style.setProperty('--lift', '0px'); return; }
+    const cur = parseFloat(c.style.getPropertyValue('--lift')) || 0, r = el.getBoundingClientRect(), bottom = vv.offsetTop + vv.height - 14;
+    c.style.setProperty('--lift', Math.max(0, cur + (r.bottom - bottom)) + 'px'); };
+  window.visualViewport?.addEventListener('resize', () => setTimeout(lift, 50));
+  want.card.addEventListener('focusin', () => setTimeout(lift, 300));
+  want.card.addEventListener('focusout', () => setTimeout(lift, 60));
   $('wantForm').addEventListener('submit', e => {
     e.preventDefault();
     const text = $('wantText').value.trim(), save = $('wantSave').checked, email = $('wantEmail').value.trim();
@@ -1764,7 +1779,7 @@ footer a{color:var(--muted)}
     track('want_begin', { wrote: !!text, saved: save });
     if (!save) return closeWant(true);
     /* saved: the frame settles down to a short note, then they begin */
-    $('wantEmail').blur(); want.card.classList.remove('typing');
+    $('wantEmail').blur();
     ease(() => { want.card.classList.add('saved'); $('wantDone').hidden = false; });
     setTimeout(() => $('wantBegin').focus({ preventScroll: true }), 400);
   });
