@@ -856,7 +856,11 @@ footer a{color:var(--muted)}
 #wantCard .wmail>div{overflow:hidden;min-height:0}
 #wantCard.saving .wmail{grid-template-rows:1fr}
 #wantCard .wmail input{margin-top:.55rem}
-#wantCard .wmail small{display:block;margin:.35rem 0 0;font-size:.72rem;color:rgba(244,237,227,.7);text-align:center}
+#wantCard .wdone{display:flex;flex-direction:column;align-items:center;text-align:center;animation:wdoneIn .6s ease both}
+#wantCard .wdone[hidden]{display:none}
+#wantCard .wdone .wl{margin-bottom:1.1rem}
+#wantCard.saved .inner>.kmk,#wantCard.saved .inner>h2,#wantCard.saved .inner>.wl,#wantCard.saved .wf{display:none}
+@keyframes wdoneIn{from{opacity:0;translate:0 8px}}
 #wantCard .gotit{display:inline-block;width:auto;margin-top:.7rem;flex:none;padding:.72rem 1.7rem;background:linear-gradient(160deg,#FF7CB8,#FF4F9A);color:#fff}
 #wantCard .merr{min-height:0;margin:.3rem 0 0!important;font-size:.75rem!important;color:#FFB4C9}
 /* on a phone, the frame rises when the keyboard opens so the field and button stay in view */
@@ -1055,11 +1059,16 @@ footer a{color:var(--muted)}
           <label class="wsave"><input type="checkbox" id="wantSave"> Save my answers</label>
           <div class="wmail"><div>
             <input type="email" name="email" id="wantEmail" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" tabindex="-1">
-            <small>We’ll also send you the free 5-day mini course.</small>
           </div></div>
           <p class="merr" id="wantErr" aria-live="polite"></p>
           <button class="gotit" type="submit" id="wantGo">Begin</button>
         </form>
+        <div class="wdone" id="wantDone" aria-live="polite" hidden>
+          <p class="kmk">Thank you</p>
+          <h2>Your answers are <em>saved</em></h2>
+          <p class="wl">After this meditation, check your email for a link to your account, where you can see your answers. The free <span style="white-space:nowrap">5-day</span> mini course will be there too.</p>
+          <button class="gotit" type="button" id="wantBegin">Begin</button>
+        </div>
       </div>
     </div>
     <div class="endcard looking" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
@@ -1732,7 +1741,7 @@ footer a{color:var(--muted)}
     $('wantIdeas').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     $('wantText').value = b.textContent.trim(); track('want_idea', { circle: b.dataset.c });
     setTimeout(() => { helpOpen(false); const t = $('wantText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 350); });
-  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and begin' : 'Begin'; $('wantErr').textContent = ''; if (on) setTimeout(() => $('wantEmail').focus(), 250); track('want_save_toggled', { on }); });
+  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; if (on) setTimeout(() => $('wantEmail').focus(), 250); track('want_save_toggled', { on }); });
   want.card.addEventListener('focusin', e => { if (e.target.matches('textarea,input[type=email]') && matchMedia('(max-width: 700px)').matches) want.card.classList.add('typing'); });
   want.card.addEventListener('focusout', () => setTimeout(() => { if (!want.card.contains(document.activeElement) || !document.activeElement.matches('textarea,input[type=email]')) want.card.classList.remove('typing'); }, 50));
   $('wantForm').addEventListener('submit', e => {
@@ -1743,8 +1752,13 @@ footer a{color:var(--muted)}
     try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
     /* to do: saving creates their Meadow account, stores the answer there, and signs them up for the mini course */
     track('want_begin', { wrote: !!text, saved: save });
-    closeWant(true);
+    if (!save) return closeWant(true);
+    /* saved: the frame settles down to a short note, then they begin */
+    $('wantEmail').blur(); want.card.classList.remove('typing');
+    ease(() => { want.card.classList.add('saved'); $('wantDone').hidden = false; });
+    setTimeout(() => $('wantBegin').focus({ preventScroll: true }), 400);
   });
+  $('wantBegin').addEventListener('click', () => closeWant(true));
   $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
   want.veil.addEventListener('click', () => closeWant(false));
   $('play').addEventListener('click', () => { if (!playing && !wantAsked) return openWant(); setPlaying(!playing); });
