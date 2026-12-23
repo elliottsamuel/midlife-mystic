@@ -982,7 +982,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.137</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.138</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1780,10 +1780,10 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     const d = (y + el.offsetHeight / 2 - c.offsetHeight / 2) * k;            /* field's centre, measured from the frame's centre */
     const L = Math.round(full / 2 + d - (vv.offsetTop + vv.height / 2));     /* lift that puts it mid-way down the visible space */
     c.style.setProperty('--lift', L + 'px'); };
-  const liftSoon = () => { clearTimeout(liftSoon.t); liftSoon.t = setTimeout(lift, 90); };
+  /* settle once the keyboard has finished opening or closing; never chase the phone's own scrolling, which only makes the two fight */
+  const liftSoon = () => { clearTimeout(liftSoon.t); liftSoon.t = setTimeout(lift, 160); };
   window.visualViewport?.addEventListener('resize', liftSoon);
-  window.visualViewport?.addEventListener('scroll', liftSoon);
-  want.card.addEventListener('focusin', () => { liftSoon(); setTimeout(lift, 500); });
+  want.card.addEventListener('focusin', () => { clearTimeout(liftSoon.t); liftSoon.t = setTimeout(lift, 380); });
   want.card.addEventListener('focusout', liftSoon);
   $('wantForm').addEventListener('submit', e => {
     e.preventDefault();
