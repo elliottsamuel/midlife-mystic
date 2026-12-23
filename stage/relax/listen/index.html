@@ -852,16 +852,21 @@ footer a{color:var(--muted)}
 #wantCard .wsave input{appearance:none;-webkit-appearance:none;width:17px;height:17px;margin:0;border-radius:5px;border:1.5px solid rgba(244,237,227,.5);background:rgba(14,10,18,.4);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
 #wantCard .wsave input:checked{background:#FF4F9A;border-color:#FF4F9A}
 #wantCard .wsave input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;translate:0 -1px}
-#wantCard .wmail{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
-#wantCard .wmail>div{overflow:hidden;min-height:0}
+#wantCard .wmail{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+#wantCard .wmail>div{overflow:hidden;min-height:0;opacity:0;translate:0 -6px;transition:opacity .35s ease,translate .5s cubic-bezier(.22,1,.36,1)}
+#wantCard.saving .wmail>div{opacity:1;translate:none;transition-delay:.15s}
 #wantCard.saving .wmail{grid-template-rows:1fr}
 #wantCard .wmail input{margin-top:.55rem}
 #wantCard .wdone{display:flex;flex-direction:column;align-items:center;text-align:center;animation:wdoneIn .6s ease both}
 #wantCard .wdone[hidden]{display:none}
-#wantCard .wdone .wl{margin-bottom:1.1rem}
+#wantCard .wdone .wl{margin-bottom:.55rem}
+#wantCard .wdone .wcourse{margin-bottom:1.1rem;color:var(--ink)}
+#wantCard .inner p.wl b{font-weight:600;color:var(--ink)}
 #wantCard.saved .inner>.kmk,#wantCard.saved .inner>h2,#wantCard.saved .inner>.wl,#wantCard.saved .wf{display:none}
 @keyframes wdoneIn{from{opacity:0;translate:0 8px}}
 #wantCard .gotit{display:inline-block;width:auto;margin-top:.7rem;flex:none;padding:.72rem 1.7rem;background:linear-gradient(160deg,#FF7CB8,#FF4F9A);color:#fff}
+#wantCard .wf .gotit{min-width:0;transition:min-width .55s cubic-bezier(.22,1,.36,1),filter .2s}
+#wantCard.saving .wf .gotit{min-width:100%}
 #wantCard .merr{min-height:0;margin:.3rem 0 0!important;font-size:.75rem!important;color:#FFB4C9}
 /* on a phone, the frame rises when the keyboard opens so the field and button stay in view */
 #wantCard.typing{top:38%}
@@ -1050,7 +1055,7 @@ footer a{color:var(--muted)}
       <div class="inner">
         <p class="kmk">Before you begin</p>
         <h2 id="wantTitle">What do you <em>want?</em></h2>
-        <p class="wl">K<span class="mu">u</span>m is a new approach to meditation that helps you bring about what you want. Start by naming it.</p>
+        <p class="wl">K<span class="mu">u</span>m is a new approach to meditation that helps you bring about what you want. <b>Start by naming it.</b></p>
         <form class="wf" id="wantForm" novalidate>
           <div class="wfield">
             <textarea name="want" id="wantText" rows="3" maxlength="240" placeholder="I want…" aria-label="What you want"></textarea>
@@ -1066,7 +1071,8 @@ footer a{color:var(--muted)}
         <div class="wdone" id="wantDone" aria-live="polite" hidden>
           <p class="kmk">Thank you</p>
           <h2>Your answers are <em>saved</em></h2>
-          <p class="wl">After this meditation, check your email for a link to your account, where you can see your answers. The free <span style="white-space:nowrap">5-day</span> mini course will be there too.</p>
+          <p class="wl">After this meditation, check your email for a link to your account, where you can see your answers.</p>
+          <p class="wl wcourse"><b>The free <span style="white-space:nowrap">5-day</span> mini course will be there too.</b></p>
           <button class="gotit" type="button" id="wantBegin">Begin</button>
         </div>
       </div>
