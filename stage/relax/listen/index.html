@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.149</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.150</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -2469,7 +2469,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     if (!joined()) return; if (box.id === 'freeCard' && !fresh) return; const form = box.querySelector('.mform'); if (!form) return;
     if (!fresh && box.closest('#kumara')) {   /* already signed up: a way to get the emails again, in case they never arrived or got lost */
       box.dataset.again = '1'; box.querySelector('.kmt').textContent = 'You’re signed up.';
-      box.querySelector('.kms').textContent = 'Not seeing the emails? Check your spam or promotions folder, or send them again.';
+      box.querySelector('.kms').textContent = 'Check your email after the meditation.';
       form.elements.email.value = saved(); form.querySelector('button').textContent = 'Send again'; box.querySelector('.mfine').remove(); return;
     }
     const msg = document.createElement('p'); msg.className = 'mdone'; msg.innerHTML = fresh ? thanks(box) : 'You’re signed up. <b>Check your email</b> for the next step.';
