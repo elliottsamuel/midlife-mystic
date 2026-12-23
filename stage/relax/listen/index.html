@@ -679,7 +679,7 @@ dialog a{color:var(--clay);font-size:.95rem}
 .aved-sw button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.12);background:var(--sw);cursor:pointer}
 .aved-sw button.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,179,107,.45)}
 .aved-foot{display:flex;justify-content:flex-end;padding:12px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(244,237,227,.08)}
-.aved-foot button{padding:.7em 1.6em;border:0;border-radius:999px;background:var(--ink);color:#17121f;font:inherit;font-weight:500;cursor:pointer}
+.aved-foot button{height:38px;padding:0 20px;font-size:.88rem;border:0;border-radius:999px;background:var(--ink);color:#17121f;font:inherit;font-weight:500;cursor:pointer}
 .av{position:relative;display:block;flex:0 1 40px;min-width:0;aspect-ratio:1;border-radius:50%;cursor:pointer}
 .av input{position:absolute;opacity:0;pointer-events:none}
 .av img,.av .avc{display:block;width:100%;height:100%;border-radius:50%;box-sizing:border-box;transition:box-shadow .25s,transform .25s,opacity .25s;opacity:.72}
@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.154</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.155</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -2335,16 +2335,20 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   /* the avatar maker: the library’s own (app.mysticmethod.com/learn/avatar.js), so a face drawn here looks the same there */
   const AV_URL = 'https://app.mysticmethod.com/learn/avatar.js?v=1';
   /* its choices come from the Meadow too (avatar-kit.js), so the maker is the same everywhere: change them there */
-  const AV_KIT = 'https://app.mysticmethod.com/learn/avatar-kit.js?v=1';
+  const AV_KIT = 'https://app.mysticmethod.com/learn/avatar-kit.js?v=2';
   let AV_PARTS = [], AV_EXTRA = {}, AV_COLORS = {}, avKit = null;
   let avM = null, drawn = null, sel = null;
   const avRnd = a => a[Math.floor(Math.random() * a.length)];
   const avFace = () => avKit.face(sel);
-  const avShuffle = () => { sel = avKit.shuffle(); return (drawn = avFace()); };
+  const avShuffle = () => { sel = avKit.fit5(avKit.shuffle()); return (drawn = avFace()); };
   const paintMk = () => { if (drawn) $('mkPrev').innerHTML = avM.avatarSvg(drawn); };
   Promise.all([import(AV_URL), import(AV_KIT)]).then(([m, k]) => { avM = m; avKit = k; ({ AV_PARTS, AV_EXTRA, AV_COLORS } = k); avShuffle(); paintMk(); }).catch(() => { $('avs').classList.add('no-mk'); const u = document.querySelector('input[name=tav][value=upload]'); if (u) u.checked = false; });
+  /* the choices are the Meadow’s own (avatar-kit.js mountChoices): label on the left, five round choices on the right */
+  let avCh = null;
   function avedDraw() {
     drawn = avFace(); $('avedBig').innerHTML = avM.avatarSvg(drawn);
+    if (!avCh) avCh = avKit.mountChoices($('avedRows'), { draw: avM.avatarSvg, start: sel, onChange: x => { sel = x; drawn = avFace(); $('avedBig').innerHTML = avM.avatarSvg(drawn); } });
+    else avCh.set(sel); return;
     $('avedRows').innerHTML = AV_PARTS.map(([k, n, o]) => { const i = o.indexOf(sel[k]);
         return `<div class="aved-row"><span>${n}</span><button type="button" data-a="prev" data-k="${k}" aria-label="Previous ${n}">‹</button><em>${k === 'extra' ? AV_EXTRA[sel[k]] : `${i + 1} of 5`}</em><button type="button" data-a="next" data-k="${k}" aria-label="Next ${n}">›</button></div>`; }).join('')
       + Object.entries(AV_COLORS).map(([k, [n, cs]]) => `<div class="aved-sw"><span>${n}</span><div>${cs.map(c => `<button type="button" class="${sel[k] === c ? 'on' : ''}" data-a="color" data-k="${k}" data-c="${c}" style="--sw:#${c}" aria-label="${n} ${c}"></button>`).join('')}</div></div>`).join('');
@@ -2357,6 +2361,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     if (a === 'prev' || a === 'next') { const o = AV_PARTS.find(x => x[0] === k)[2], i = o.indexOf(sel[k]); sel[k] = o[(i + (a === 'next' ? 1 : -1) + o.length) % o.length]; }
     if (a === 'color') sel[k] = b.dataset.c;
     if (a === 'shuffle') avShuffle();
+    if (a === 'color' || a === 'prev' || a === 'next') return;
     if (a === 'done') { $('aved').hidden = true; drawn = avFace(); paintMk(); return; }
     avedDraw(); });
   /* a drawn face is sent as a small picture, the same way as a photo */
