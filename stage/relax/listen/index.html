@@ -818,7 +818,7 @@ footer a{color:var(--muted)}
 #wantCard .whelp{position:absolute;right:.5rem;bottom:.45rem;padding:.3rem .65rem;border:1px solid rgba(255,124,184,.45);border-radius:999px;background:rgba(255,79,154,.12);color:#FFB4D6;font:500 .74rem/1 var(--body);cursor:pointer}
 #wantCard .whelp[aria-expanded=true]{background:rgba(255,79,154,.25)}
 /* Help me takes over the glass for a moment: five ideas, plainly, then back to the field */
-#wantCard>.wpick{position:absolute;inset:26px;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 9%;background:rgba(4,9,8,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s ease}
+#wantCard>.wpick{position:absolute;inset:26px;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 6%;background:rgba(4,9,8,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s ease}
 #wantCard.helping>.wpick{opacity:1;pointer-events:auto}
 #wantCard.helping>.inner{opacity:0;pointer-events:none}
 #wantCard>.inner{transition:opacity .45s ease}
@@ -829,6 +829,9 @@ footer a{color:var(--muted)}
 #wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
 #wantCard .wlist{counter-reset:idea}
 #wantCard .wlist button{counter-increment:idea;padding-top:.65rem}
+#wantCard .wlist button{position:relative;padding-left:1.5rem;padding-right:1.5rem;text-wrap:balance}
+#wantCard .wlist button::after{content:"";position:absolute;right:.35rem;top:50%;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -50%;opacity:.55;transition:opacity .2s,right .25s}
+#wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;right:.15rem}
 #wantCard .wlist button::before{content:counter(idea);display:block;margin:0 auto .2rem;font:italic 400 .82rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
 #wantCard .wlist button:hover,#wantCard .wlist button.on{color:#FF7CB8}
 #wantCard.helping .wlist button{opacity:1;translate:none}
@@ -1706,7 +1709,7 @@ footer a{color:var(--muted)}
   const want = { card: $('wantCard'), veil: $('wantVeil') };
   function openWant() {
     wantAsked = true; track('want_opened');
-    try { $('wantText').value = localStorage.getItem('kum-want') || ''; } catch (e) {}
+    try { $('wantText').value = sessionStorage.getItem('kum-want') ?? localStorage.getItem('kum-want') ?? ''; } catch (e) {}
     want.card.hidden = want.veil.hidden = false;
     requestAnimationFrame(() => requestAnimationFrame(() => { want.card.classList.add('open'); want.veil.classList.add('open'); want.card.focus({ preventScroll: true }); }));
   }
@@ -1731,7 +1734,8 @@ footer a{color:var(--muted)}
     e.preventDefault();
     const text = $('wantText').value.trim(), save = $('wantSave').checked, email = $('wantEmail').value.trim();
     if (save && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('wantErr').textContent = 'Add your email to save your answers.'; $('wantEmail').focus(); return; }
-    try { if (text) localStorage.setItem('kum-want', text); if (save) localStorage.setItem('kum-email', email); } catch (e) {}
+    /* kept for this visit either way, so a later frame can still save it; kept on the device only once they choose to save */
+    try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
     /* to do: saving creates their Meadow account, stores the answer there, and signs them up for the mini course */
     track('want_begin', { wrote: !!text, saved: save });
     closeWant(true);
