@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.148</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.149</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1823,6 +1823,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
     /* signs them up for the mini course; later cards then say it’s on its way instead of asking. To do: saving also creates their Meadow account and stores the answer there */
     if (save && window.mmMiniSignup) window.mmMiniSignup(email);
+    seedWant(text);
     track('want_begin', { wrote: !!text, saved: save });
     if (!save) return closeWant(true);
     /* saved: the frame settles down to a short note, then they begin */
@@ -1950,7 +1951,11 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
         return `<p style="--tc:${stepColor(i)}"><span>Step ${i + 1}</span>${esc([(x.tags || []).join(', '), x.text].filter(Boolean).join(' · '))}</p>`; }).join('');
       return rows ? `<div class="eday"><b>${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</b>${rows}</div>` : ''; }).join('');
   }
-  function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
+  /* what they named in the opening frame becomes today’s Step 1 note (“What do you want?”), ready to edit; never over their own writing */
+  function seedWant(text) { if (!text) return; const [all, k, d] = today(), e = d[0];
+    if (e && e.text && !e.fromWant) return;
+    d[0] = { tags: (e && e.tags) || [], text, fromWant: true }; all[k] = d; nSave(all); noteDots(); }
+  function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); if (nStep === 0) delete e.fromWant; d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
   /* writing pauses the meditation: the sound fades out in under a second and everything holds, so nothing drifts apart; closing
      the notes picks it up again where it stopped, fading back in */
   let notesHeld = false; const holds = new Set(); let songHeld = null;
