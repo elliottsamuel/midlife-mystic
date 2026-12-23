@@ -806,6 +806,91 @@ footer a{color:var(--muted)}
 #cfmNote .cfm-b{color:var(--ink);font-weight:500}
 #cfmNote{outline:none}
 .endcard .gotit:focus{outline:none}.endcard .gotit:focus-visible{box-shadow:0 0 0 2px var(--deep),0 0 0 4px rgba(255,227,107,.7)}
+/* before the first play: the looking glass asks what they want, so the meditation can work with it */
+#wantCard.looking{aspect-ratio:auto;height:auto;display:flex;flex-direction:column;transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1);transform:translate(-50%,-50%) scale(var(--wfit,1)) perspective(1000px) translateY(46px) rotateX(16deg) scale(.9)}
+#wantCard.looking.open{transform:translate(-50%,-50%) scale(var(--wfit,1)) perspective(1000px)}
+#wantCard>.glass{inset:26px}
+#wantCard>.bframe{position:absolute;inset:0;border:27px solid transparent;border-image:url(../../img/frame-wood.webp) 49 stretch;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+#wantCard>.glass::before{background:linear-gradient(rgba(4,9,8,0) 120px,rgba(4,9,8,.55) 185px,rgba(4,9,8,.85) 250px,rgba(4,9,8,.93) 360px,rgba(4,9,8,.95)),url(../../img/kumara-path-tall.jpg) 50% 0/100% auto no-repeat,#040b0a}
+#wantCard .wfield{position:relative;width:100%}
+#wantCard textarea{display:block;box-sizing:border-box;width:100%;min-height:5.6em;padding:.75rem .95rem 2.1rem;border-radius:16px;border:1px solid rgba(244,237,227,.26);background:rgba(14,10,18,.5);color:var(--ink);font:inherit;font-size:.92rem;line-height:1.4;resize:none;outline:none;transition:border-color .25s,background .25s}
+#wantCard textarea:focus{border-color:rgba(255,124,184,.7);background:rgba(14,10,18,.65)}
+#wantCard textarea::placeholder{color:rgba(244,237,227,.45)}
+#wantCard .whelp{position:absolute;right:.5rem;bottom:.45rem;padding:.3rem .65rem;border:1px solid rgba(255,124,184,.45);border-radius:999px;background:rgba(255,79,154,.12);color:#FFB4D6;font:500 .74rem/1 var(--body);cursor:pointer}
+#wantCard .whelp[aria-expanded=true]{background:rgba(255,79,154,.25)}
+/* Help me takes over the glass for a moment: five ideas, plainly, then back to the field */
+#wantCard>.wpick{position:absolute;inset:26px;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px 6%;background:rgba(4,9,8,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s ease}
+#wantCard.helping>.wpick{opacity:1;pointer-events:auto}
+#wantCard.looking.helping>.inner{opacity:0;pointer-events:none;position:absolute;left:0;right:0;bottom:0;margin:0 12%}
+#wantCard.helping>.wpick{position:relative;inset:auto;margin:26px}
+#wantCard>.inner{transition:opacity .5s ease .2s}
+#wantCard.helping>.inner{transition-delay:0s}
+#wantCard>.wpick{transition-delay:0s}
+#wantCard.helping>.wpick{transition-delay:.15s}
+/* picking an idea: the others step back, the chosen one glows, then the frame settles back to the field with it written in */
+#wantCard .wpick.picked .wlist button:not(.on){opacity:.15;transition:opacity .3s ease}
+#wantCard .wpick.picked .wlist button.on{color:#FF7CB8;transition:color .2s}
+#wantCard .wpick.picked .wlist button.on::before{opacity:0;transition:opacity .3s}
+#wantCard .wpick .wpl,#wantCard .wpick .kmk,#wantCard .wpick .wback{transition:opacity .3s ease}
+#wantCard .wpick.picked .wpl,#wantCard .wpick.picked .kmk,#wantCard .wpick.picked .wback{opacity:.15}
+#wantText.arrive{animation:wantArrive .9s ease .25s both}
+@keyframes wantArrive{from{color:rgba(255,124,184,0);}40%{color:#FF7CB8}to{color:var(--ink)}}
+#wantCard .wpick .kmk{margin:0 0 .4rem!important;font-size:.62rem}
+#wantCard .wpick .wpl{margin:0 0 1rem;font-size:.8rem;color:rgba(244,237,227,.72);text-align:center}
+#wantCard .wlist{width:100%;display:flex;flex-direction:column}
+#wantCard .wlist button{padding:.85rem .2rem;border:0;border-top:1px solid rgba(244,237,227,.12);background:none;color:var(--ink);font:400 .95rem/1.35 var(--display);text-align:center;cursor:pointer;opacity:0;translate:0 8px;transition:opacity .5s ease,translate .6s cubic-bezier(.22,1,.36,1),color .2s}
+#wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
+#wantCard .wlist{counter-reset:idea}
+
+#wantCard .wlist button{display:flex;align-items:center;gap:.6rem;padding-left:.5rem;padding-right:.5rem;counter-increment:idea}
+#wantCard .wlist button span{flex:1;text-align:center;text-wrap:balance}
+#wantCard .wlist button::before{content:counter(idea);flex:none;width:1em;text-align:center;font:italic 400 1.05rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
+#wantCard .wlist button::after{content:"";flex:none;width:.38em;height:.38em;margin:0 .3em 0 .2em;border:solid #FF7CB8;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 0;opacity:.8;transition:opacity .2s,translate .25s}
+#wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;translate:.18em 0}
+#wantCard .wlist button:hover,#wantCard .wlist button.on{color:#FF7CB8}
+#wantCard.helping .wlist button{opacity:1;translate:none}
+#wantCard.helping .wlist button:nth-child(1){transition-delay:.12s}#wantCard.helping .wlist button:nth-child(2){transition-delay:.18s}#wantCard.helping .wlist button:nth-child(3){transition-delay:.24s}#wantCard.helping .wlist button:nth-child(4){transition-delay:.3s}#wantCard.helping .wlist button:nth-child(5){transition-delay:.36s}
+#wantCard .wback{margin-top:1.1rem;padding:.4rem .9rem;border:0;background:none;color:rgba(244,237,227,.7);font:500 .8rem/1 var(--body);cursor:pointer}
+#wantCard.looking .inner{position:relative;inset:auto;margin:0 12%;padding:200px 0 calc(26px + 24px);justify-content:flex-end}
+#wantCard>.glass::after{box-shadow:inset 0 0 0 999px rgba(4,9,8,0);transition:box-shadow .5s ease,background-position 1.6s ease .5s}
+#wantCard.saving>.glass::after{box-shadow:inset 0 0 0 999px rgba(4,9,8,.45)}
+#wantCard .inner h2{font-size:1.5rem;margin-bottom:.45rem}
+#wantCard .inner p.wl{text-wrap:balance;font-size:.84rem;line-height:1.38;color:rgba(244,237,227,.86)}
+#wantCard .wf{width:100%;margin:.8rem 0 0;display:flex;flex-direction:column;align-items:center}
+#wantCard .wf input[type=email]{display:block;box-sizing:border-box;width:100%;padding:.7rem .95rem;border-radius:999px;border:1px solid rgba(244,237,227,.26);background:rgba(14,10,18,.45);color:var(--ink);font:inherit;font-size:.92rem;outline:none;transition:border-color .25s,background .25s}
+#wantCard .wf input:focus{border-color:rgba(255,124,184,.7);background:rgba(14,10,18,.6)}
+#wantCard .wf input::placeholder{color:rgba(244,237,227,.45)}
+#wantCard .wsave{display:flex;align-items:center;gap:.5rem;margin:.7rem 0 0;font-size:.8rem;color:rgba(244,237,227,.85);cursor:pointer;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#wantCard .wsave input{appearance:none;-webkit-appearance:none;width:17px;height:17px;margin:0;border-radius:5px;border:1.5px solid rgba(244,237,227,.5);background:rgba(14,10,18,.4);display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s}
+#wantCard .wsave input:checked{background:#FF4F9A;border-color:#FF4F9A}
+#wantCard .wsave input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;translate:0 -1px}
+#wantCard .wmail{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+#wantCard .wmail>div{overflow:hidden;min-height:0;padding:0 8px 3px;margin:0 -8px -3px;opacity:0;translate:0 -6px;transition:opacity .35s ease,translate .5s cubic-bezier(.22,1,.36,1)}
+#wantCard.saving .wmail>div{opacity:1;translate:none;transition-delay:.15s}
+#wantCard.saving .wmail{grid-template-rows:1fr}
+#wantCard .wmail input{margin-top:.55rem}
+#wantCard .wdone{display:flex;flex-direction:column;align-items:center;text-align:center;animation:wdoneIn .6s ease both}
+#wantCard .wdone[hidden]{display:none}
+#wantCard .wdone .wl{margin-bottom:.55rem}
+#wantCard .wdone .wcourse{margin-bottom:1.1rem;color:var(--ink)}
+#wantCard .inner p.wl b{font-weight:600;color:var(--ink)}
+#wantCard.saved .inner>.kmk,#wantCard.saved .inner>h2,#wantCard.saved .inner>.wl,#wantCard.saved .wf{display:none}
+@keyframes wdoneIn{from{opacity:0;translate:0 8px}}
+#wantCard .gotit{display:inline-block;width:auto;margin-top:.7rem;flex:none;padding:.72rem 1.7rem;background:linear-gradient(160deg,#FF7CB8,#FF4F9A);color:#fff}
+#wantCard .wf .gotit{min-width:0;transition:min-width .55s cubic-bezier(.22,1,.36,1),filter .2s}
+#wantCard.saving .wf .gotit{min-width:100%}
+/* the pink buttons match the fields’ height */
+#wantCard .gotit{box-sizing:border-box;height:48px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
+#wantCard .merr{min-height:0;margin:.3rem 0 0!important;font-size:.75rem!important;color:#FFB4C9}
+#wantCard .merr:empty{display:none}
+#wantCard .merr:not(:empty){animation:wdoneIn .4s ease both}
+#wantEmail{text-align:center}
+#wantCard.looking.kbfollow{transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top 0s}
+html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
+#wantEmail.bad{border-color:#FF7CB8!important;animation:wantNudge .4s ease}
+@keyframes wantNudge{25%{translate:-4px 0}50%{translate:4px 0}75%{translate:-2px 0}}
+/* on a phone, the frame rises when the keyboard opens so the field and button stay in view */
+#wantCard.looking{top:calc(50% - var(--lift,0px));transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top .32s cubic-bezier(.22,1,.36,1)}
 </style>
 </head>
 <body>
@@ -899,7 +984,7 @@ footer a{color:var(--muted)}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.137</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.152</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -968,6 +1053,49 @@ footer a{color:var(--muted)}
         <h2 id="cfmTitle">Take 5 with my<br><em>guided meditation.</em></h2>
         <p>Once you’re done meditating, check your inbox for <b class="cfm-b">Day 1 of my 5-day mini program</b> on clarifying what you want in 2027.</p>
         <button class="gotit" type="button" id="cfmGo">Start the meditation</button>
+      </div>
+    </div>
+    <div class="endveil" id="wantVeil" hidden></div>
+    <div class="endcard looking" id="wantCard" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="wantTitle" hidden>
+      <div class="glass" aria-hidden="true"></div>
+      <div class="shade" aria-hidden="true"></div>
+      <div class="bframe" aria-hidden="true"></div>
+      <button class="kx" type="button" id="wantClose" aria-label="Close">×</button>
+      <div class="wpick" id="wantIdeas" aria-hidden="true">
+        <p class="kmk">A few ideas</p>
+        <p class="wpl">Tap one to start from it, then make it yours.</p>
+        <div class="wlist">
+          <button type="button" data-c="self" tabindex="-1"><span>To feel calm and at home in my own body</span></button>
+          <button type="button" data-c="ohana" tabindex="-1"><span>Deeper, easier connection with the people I love</span></button>
+          <button type="button" data-c="collective" tabindex="-1"><span>Creative, meaningful work that pays me well</span></button>
+          <button type="button" data-c="afterglow" tabindex="-1"><span>To build something that outlasts me</span></button>
+          <button type="button" data-c="kumara" tabindex="-1"><span>To trust my intuition and follow what lights me up</span></button>
+        </div>
+        <button class="wback" type="button" id="wantBack" tabindex="-1">Back</button>
+      </div>
+      <div class="inner">
+        <p class="kmk">Before you begin</p>
+        <h2 id="wantTitle">What do you <em>want?</em></h2>
+        <p class="wl">K<span class="mu">u</span>m is a new approach to meditation that helps you bring about what you want. <b>Start by naming it.</b></p>
+        <form class="wf" id="wantForm" novalidate>
+          <div class="wfield">
+            <textarea name="want" id="wantText" rows="3" maxlength="240" placeholder="I want…" aria-label="What you want"></textarea>
+            <button class="whelp" type="button" id="wantHelp" aria-expanded="false" aria-controls="wantIdeas">✦ Help me</button>
+          </div>
+          <label class="wsave"><input type="checkbox" id="wantSave"> Save my answers</label>
+          <div class="wmail"><div>
+            <input type="email" name="email" id="wantEmail" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" tabindex="-1">
+          </div></div>
+          <p class="merr" id="wantErr" aria-live="polite"></p>
+          <button class="gotit" type="submit" id="wantGo">Begin</button>
+        </form>
+        <div class="wdone" id="wantDone" aria-live="polite" hidden>
+          <p class="kmk">Thank you</p>
+          <h2>Your answers are <em>saved</em></h2>
+          <p class="wl">After this meditation, check your email for a link to your account, where you can see your answers.</p>
+          <p class="wl wcourse"><b>I’ll also send you my free <span style="white-space:nowrap">5-day</span> mini course to help clarify what you want in 2027.</b></p>
+          <button class="gotit" type="button" id="wantBegin">Begin</button>
+        </div>
       </div>
     </div>
     <div class="endcard looking" id="endNote" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
@@ -1613,7 +1741,109 @@ footer a{color:var(--muted)}
     if (!playing) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
   }
 
-  $('play').addEventListener('click', () => setPlaying(!playing));
+
+  /* ---------- before the first play: what do you want more of? ---------- */
+  let wantAsked = false;
+  const want = { card: $('wantCard'), veil: $('wantVeil') };
+  function openWant() {
+    wantAsked = true; track('want_opened');
+    try { $('wantText').value = sessionStorage.getItem('kum-want') ?? localStorage.getItem('kum-want') ?? ''; } catch (e) {}
+    want.card.hidden = want.veil.hidden = false; document.documentElement.classList.add('want-open');
+    requestAnimationFrame(() => requestAnimationFrame(() => { want.card.classList.add('open'); want.veil.classList.add('open'); want.card.focus({ preventScroll: true }); }));
+  }
+  function closeWant(go) {
+    want.card.classList.remove('open', 'helping'); want.card.style.setProperty('--lift', '0px'); document.documentElement.classList.remove('want-open'); want.veil.classList.remove('open');
+    setTimeout(() => { want.card.hidden = want.veil.hidden = true; }, 600);
+    if (go) setPlaying(true);
+  }
+  const wfit = () => { const f = Math.min(1, (innerWidth - 28) / 360, (innerHeight - 70) / 640); document.documentElement.style.setProperty('--wfit', f.toFixed(3)); };
+  wfit(); addEventListener('resize', wfit);
+  const ease = change => { const c = want.card, h0 = c.offsetHeight; change(); const h1 = c.offsetHeight; if (h0 === h1) return;
+    c.style.height = h0 + 'px'; c.offsetHeight; c.style.height = h1 + 'px';
+    clearTimeout(ease.t); ease.t = setTimeout(() => { c.style.height = ''; }, 650); };
+  const helpOpen = on => { ease(() => want.card.classList.toggle('helping', on)); $('wantHelp').setAttribute('aria-expanded', on); $('wantIdeas').setAttribute('aria-hidden', !on); $('wantIdeas').querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); want.card.querySelectorAll('.inner input,.inner textarea,.inner button').forEach(b => b.tabIndex = on ? -1 : (b.id === 'wantEmail' && !$('wantSave').checked ? -1 : 0)); if (on) setTimeout(() => $('wantIdeas').querySelector('button').focus({ preventScroll: true }), 300); };
+  $('wantBack').addEventListener('click', () => { helpOpen(false); $('wantHelp').focus(); });
+  $('wantHelp').addEventListener('click', () => { const on = !want.card.classList.contains('helping'); helpOpen(on); track('want_help', { on }); });
+  $('wantIdeas').addEventListener('click', e => { const b = e.target.closest('.wlist button'); if (!b) return;
+    $('wantIdeas').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('wantText').value = b.textContent.trim(); track('want_idea', { circle: b.dataset.c });
+    $('wantIdeas').classList.add('picked');
+    setTimeout(() => { helpOpen(false); const t = $('wantText'); t.classList.remove('arrive'); t.offsetWidth; t.classList.add('arrive'); }, 650);
+    setTimeout(() => $('wantIdeas').classList.remove('picked'), 1400); });
+  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; $('wantEmail').classList.remove('bad'); track('want_save_toggled', { on }); });
+  /* when a phone keyboard opens, move the frame so the field sits in the middle of what is still visible above it */
+  /* Keyboard handling. One thing moves the frame: a single animation, run frame by frame, that
+       • glides the field to a planned spot above the keyboard (no waiting, no second move), and
+       • cancels any scroll the phone makes while its keyboard rises, inside the same frame, so nothing jumps.
+     A gentle settle at the end fixes any small difference between the planned and the real keyboard. */
+  const vh = () => document.documentElement.clientHeight;
+  const fieldOffset = el => { const c = want.card; let y = 0; for (let n = el; n && n !== c; n = n.offsetParent) y += n.offsetTop;
+    const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wfit')) || 1;
+    return (y + el.offsetHeight / 2 - c.offsetHeight / 2) * k; };           /* field's centre, measured from the frame's centre */
+  const kbOpen = () => { const vv = window.visualViewport; return vv && vv.height < vh() * .85; };
+  const typingIn = () => { const el = document.activeElement; return want.card.contains(el) && el.matches('textarea,input[type=email]') ? el : null; };
+  const curLift = () => parseFloat(want.card.style.getPropertyValue('--lift')) || 0;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  let glide = null;
+  /* move to the spot for a visible height h (planned or real) over ms, cancelling the phone's scroll every frame */
+  const glideTo = (h, ms) => { const c = want.card, from = curLift(), t0 = performance.now(); cancelAnimationFrame(glide);
+    c.classList.add('kbfollow');
+    const step = now => { const el = typingIn(); if (!el) { c.classList.remove('kbfollow'); return; }
+      const ot = window.visualViewport ? window.visualViewport.offsetTop : 0;
+      const to = vh() / 2 + fieldOffset(el) - h() / 2;                    /* where the field's centre meets the middle of the visible space */
+      const k = Math.min(1, (now - t0) / ms), L = from + (to - from) * easeOut(k) - ot;
+      c.style.setProperty('--lift', L.toFixed(1) + 'px');
+      if (k < 1 || now - t0 < 1500) glide = requestAnimationFrame(step); else c.classList.remove('kbfollow'); };
+    glide = requestAnimationFrame(step); };
+  /* the first glide aims for this phone's real keyboard: remembered from the last time it opened, else a close guess */
+  const kbRatio = () => { try { return parseFloat(localStorage.getItem('kb-visible')) || .58; } catch (e) { return .58; } };
+  const planned = () => vh() * kbRatio(), real = () => (kbOpen() ? window.visualViewport.height : planned());
+  /* the phone does not lift a floating frame by itself (tested v1.144–1.145: the field stayed under the keyboard), so we always glide it */
+  const NATIVE_KB = false;
+  want.card.addEventListener('focusin', e => { if (!e.target.matches('textarea,input[type=email]') || !matchMedia('(pointer: coarse)').matches) return;
+    if (NATIVE_KB && !kbOpen()) return;   /* keyboard opening: let the phone lift the field itself; keyboard already up (field to field): our glide, which feels right */
+    if (kbOpen()) glideTo(real, 650); else glideTo(planned, 420); });   /* keyboard already up (moving between fields): one slow, even slide */
+  /* once the keyboard has settled, ease into the exact spot if the plan was a little off */
+  let settle; window.visualViewport?.addEventListener('resize', () => { clearTimeout(settle); if (NATIVE_KB) return;
+    settle = setTimeout(() => { if (!typingIn() || !kbOpen()) return;
+      try { localStorage.setItem('kb-visible', (window.visualViewport.height / vh()).toFixed(3)); } catch (e) {}
+      const el = typingIn(), off = vh() / 2 + fieldOffset(el) - window.visualViewport.height / 2 - window.visualViewport.offsetTop - curLift();
+      if (Math.abs(off) > 14) glideTo(real, 420);   /* only a real miss gets a (gentle) correction */
+    }, 260); });
+  const lift = () => { if (!NATIVE_KB && typingIn() && kbOpen()) glideTo(real, 260); };
+  const liftSoon = lift;
+  want.card.addEventListener('focusout', () => setTimeout(() => { if (!typingIn()) { cancelAnimationFrame(glide); want.card.classList.remove('kbfollow'); want.card.style.setProperty('--lift', '0px'); } }, 120));
+  $('wantForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = $('wantText').value.trim(), save = $('wantSave').checked, email = $('wantEmail').value.trim();
+    if (save && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      /* no focus here (that lifts the frame for a keyboard): the field glows pink and the note eases in below it */
+      const m = $('wantEmail'); m.classList.remove('bad'); m.offsetWidth; m.classList.add('bad');
+      ease(() => { $('wantErr').textContent = email ? 'That email doesn’t look quite right.' : 'Add your email to save your answers.'; }); liftSoon(); setTimeout(lift, 700); return; }
+    /* kept for this visit either way, so a later frame can still save it; kept on the device only once they choose to save */
+    try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
+    /* signs them up for the mini course; later cards then say it’s on its way instead of asking. To do: saving also creates their Meadow account and stores the answer there */
+    if (save && window.mmMiniSignup) window.mmMiniSignup(email, text);
+    seedWant(text);
+    track('want_begin', { wrote: !!text, saved: save });
+    if (!save) return closeWant(true);
+    /* saved: the frame settles down to a short note, then they begin */
+    $('wantEmail').blur();
+    ease(() => { want.card.classList.add('saved'); $('wantDone').hidden = false; });
+    setTimeout(() => $('wantBegin').focus({ preventScroll: true }), 400);
+  });
+  $('wantBegin').addEventListener('click', () => closeWant(true));
+  /* tapping Save and continue while typing keeps the keyboard up, so the frame doesn't drop and come back */
+  /* tapping Save and continue, or the Save my answers box, while typing keeps the keyboard up, so the frame doesn't drop and come back */
+  want.card.querySelectorAll('#wantGo,.wsave').forEach(b => b.addEventListener('mousedown', e => { if (document.activeElement?.matches?.('#wantEmail,#wantText')) e.preventDefault(); }));
+  /* ticking Save while typing: the cursor moves straight to the email field and the frame slides to centre it */
+  let lastTyped = 0; want.card.addEventListener('focusout', e => { if (e.target.matches('textarea,input[type=email]')) lastTyped = performance.now(); });
+  $('wantSave').addEventListener('change', e => { if (!typingIn() && performance.now() - lastTyped > 700) return;
+    if (e.target.checked) { $('wantEmail').tabIndex = 0; $('wantEmail').focus({ preventScroll: true }); } else if (kbOpen()) glideTo(real, 650); });
+  $('wantEmail').addEventListener('input', () => { if (!$('wantErr').textContent) return; $('wantEmail').classList.remove('bad'); ease(() => { $('wantErr').textContent = ''; }); });
+  $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
+  want.veil.addEventListener('click', () => closeWant(false));
+  $('play').addEventListener('click', () => { if (!playing && !wantAsked) return openWant(); setPlaying(!playing); });
   /* “Give feedback” stays on this page: the three buttons become the three answers, and an answer opens the note */
   const onList = () => { try { return localStorage.getItem('mm-mini-course') === '1' || localStorage.getItem('mm-breathe') === '1'; } catch (e) { return false; } };
   let wrapped = false;   // they've given feedback or skipped it
@@ -1722,7 +1952,11 @@ footer a{color:var(--muted)}
         return `<p style="--tc:${stepColor(i)}"><span>Step ${i + 1}</span>${esc([(x.tags || []).join(', '), x.text].filter(Boolean).join(' · '))}</p>`; }).join('');
       return rows ? `<div class="eday"><b>${dt.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</b>${rows}</div>` : ''; }).join('');
   }
-  function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
+  /* what they named in the opening frame becomes today’s Step 1 note (“What do you want?”), ready to edit; never over their own writing */
+  function seedWant(text) { if (!text) return; const [all, k, d] = today(), e = d[0];
+    if (e && e.text && !e.fromWant) return;
+    d[0] = { tags: (e && e.tags) || [], text, fromWant: true }; all[k] = d; nSave(all); noteDots(); }
+  function nPut(fn) { const [all, k, d] = today(); const e = d[nStep] || { tags: [], text: '' }; fn(e); if (nStep === 0) delete e.fromWant; d[nStep] = e; all[k] = d; nSave(all); noteDots(); }
   /* writing pauses the meditation: the sound fades out in under a second and everything holds, so nothing drifts apart; closing
      the notes picks it up again where it stopped, fading back in */
   let notesHeld = false; const holds = new Set(); let songHeld = null;
@@ -2231,12 +2465,12 @@ footer a{color:var(--muted)}
   const joined = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const done = () => document.getElementById('console').classList.contains('final');
   const acctUrl = () => 'https://app.mysticmethod.com/learn/#email=' + encodeURIComponent(saved());
-  const thanks = box => (box && box.dataset.again ? 'Sent. <b>Check your email</b> for the next step.' : 'You’re in. <b>Check your email</b> for the next step.') + (box && box.closest('#kumara') ? `<br><a class="acct" href="${acctUrl()}" target="_blank" rel="noopener">Create your free account →</a>` : '');
+  const thanks = box => (box && box.dataset.again ? 'Sent. <b>Check your email</b> for the next step.' : 'You’re in. <b>Check your email</b> for the next step.');   /* no account link here: the email guides them to create it */
   const settle = fresh => document.querySelectorAll('[data-mini-course]').forEach(box => {
     if (!joined()) return; if (box.id === 'freeCard' && !fresh) return; const form = box.querySelector('.mform'); if (!form) return;
     if (!fresh && box.closest('#kumara')) {   /* already signed up: a way to get the emails again, in case they never arrived or got lost */
       box.dataset.again = '1'; box.querySelector('.kmt').textContent = 'You’re signed up.';
-      box.querySelector('.kms').textContent = 'Not seeing the emails? Check your spam or promotions folder, or send them again.';
+      box.querySelector('.kms').textContent = 'Check your email after the meditation.';
       form.elements.email.value = saved(); form.querySelector('button').textContent = 'Send again'; box.querySelector('.mfine').remove(); return;
     }
     const msg = document.createElement('p'); msg.className = 'mdone'; msg.innerHTML = fresh ? thanks(box) : 'You’re signed up. <b>Check your email</b> for the next step.';
@@ -2261,6 +2495,16 @@ footer a{color:var(--muted)}
     if (box.id === 'endCard') { swapToNote(); return; }   /* the card stays until they close it: crossfade to the same note a returning visitor sees */
     settle(true);
   }));
+  /* the opening frame (“What do you want?”) signs them up too: same list, same source tag, and every later card then knows */
+  window.mmMiniSignup = async (v, want) => {
+    if (!stage) { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', 'kum_want_frame' + (window.ATTR || ''));
+      if (want) d.append('fields[want_2027]', want.slice(0, 240));   /* what they named, kept on their Kit record (custom field “Want 2027”) */
+      const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+      fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: d }).catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: d })).catch(() => {}); }
+    try { localStorage.setItem(KEY, '1'); localStorage.setItem(MAIL, v); } catch (x) {}
+    track('mini_course_signup', { from: 'want_frame', during: 'start' });
+    settle(false);
+  };
   document.querySelectorAll('[data-mini-course]').forEach(box => box.addEventListener('click', e => e.stopPropagation()));
   const card = $('endCard'), note = $('endNote'), veil = $('endVeil');
   let dismissed = false;
