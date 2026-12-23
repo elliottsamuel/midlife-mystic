@@ -884,7 +884,7 @@ footer a{color:var(--muted)}
 #wantCard .merr:empty{display:none}
 #wantCard .merr:not(:empty){animation:wdoneIn .4s ease both}
 #wantEmail{text-align:center}
-#wantCard.looking.kbfollow{transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top 0s}
+#wantCard.looking.kbfollow.panning{transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top 0s}
 html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
 #wantEmail.bad{border-color:#FF7CB8!important;animation:wantNudge .4s ease}
 @keyframes wantNudge{25%{translate:-4px 0}50%{translate:4px 0}75%{translate:-2px 0}}
@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.140</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.142</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1772,7 +1772,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; $('wantEmail').classList.remove('bad'); track('want_save_toggled', { on }); });
   /* when a phone keyboard opens, move the frame so the field sits in the middle of what is still visible above it */
   /* Keyboard handling, worked out from the frame's own layout.
-     1. The moment a finger touches a field, the frame glides up to where that field will sit above the keyboard,
+     1. As soon as a tap has focused a field, the frame glides up to where that field will sit above the keyboard,
         so the phone sees it already in view and doesn't scroll the page itself.
      2. Once the keyboard has settled, any scroll the phone did anyway is undone and the frame makes one small correction if needed.
      3. When the keyboard closes, it glides back. */
@@ -1784,19 +1784,20 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   const lift = () => { const el = document.activeElement, c = want.card, full = document.documentElement.clientHeight, vv = window.visualViewport;
     if (!c.contains(el) || !el.matches('textarea,input[type=email]')) { setLift(0); return; }
     if (!kbOpen()) return;                                                   /* keyboard still on its way: keep the early move */
-    setLift(full / 2 + fieldOffset(el) - (vv.offsetTop + vv.height / 2), c.classList.contains('kbfollow') ? .5 : 4); };
+    c.classList.toggle('panning', !!vv.offsetTop || lift.ot !== vv.offsetTop); lift.ot = vv.offsetTop;
+    const h = c.classList.contains('kbfollow') ? full * .54 : vv.height;   /* while opening: hold the planned spot; settled: the real visible height */
+    setLift(full / 2 + fieldOffset(el) - (vv.offsetTop + h / 2), c.classList.contains('kbfollow') ? .5 : 3); };
   /* while the keyboard opens or closes, follow the visible area every frame and cancel the phone's own scrolling as it happens */
   const follow = () => { const c = want.card; c.classList.add('kbfollow'); const end = performance.now() + 1400; cancelAnimationFrame(follow.r);
-    const step = () => { lift(); if (performance.now() < end) follow.r = requestAnimationFrame(step); else c.classList.remove('kbfollow'); }; follow.r = requestAnimationFrame(step); };
+    const step = () => { lift(); if (performance.now() < end) follow.r = requestAnimationFrame(step); else { c.classList.remove('kbfollow'); lift(); } }; follow.r = requestAnimationFrame(step); };
   const liftSoon = () => { if (kbOpen()) follow(); };
   window.visualViewport?.addEventListener('resize', () => { if (want.card.classList.contains('open')) follow(); });
   window.visualViewport?.addEventListener('scroll', () => { if (want.card.classList.contains('open') && !want.card.classList.contains('kbfollow') && kbOpen()) follow(); });
-  want.card.addEventListener('pointerdown', e => {
-    const el = e.target.closest?.('textarea,input[type=email]'); if (!el || e.pointerType !== 'touch' || kbOpen()) return;
-    const full = document.documentElement.clientHeight;
-    setLift(full / 2 + fieldOffset(el) - full * .27);                       /* where the field lands above a phone keyboard */
-  });
-  want.card.addEventListener('focusin', () => follow());
+  /* once the tap has focused the field (so the keyboard is sure to open), glide the frame to its planned spot above the keyboard */
+  want.card.addEventListener('focusin', e => { const el = e.target;
+    if (el.matches('textarea,input[type=email]') && matchMedia('(pointer: coarse)').matches && !kbOpen()) { const full = document.documentElement.clientHeight;
+      want.card.classList.remove('panning'); setLift(full / 2 + fieldOffset(el) - full * .27); }
+    follow(); });
   want.card.addEventListener('focusout', () => setTimeout(() => { if (!want.card.contains(document.activeElement)) setLift(0); }, 120));
   $('wantForm').addEventListener('submit', e => {
     e.preventDefault();
