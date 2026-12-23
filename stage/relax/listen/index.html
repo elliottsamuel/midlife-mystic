@@ -817,21 +817,23 @@ footer a{color:var(--muted)}
 #wantCard textarea::placeholder{color:rgba(244,237,227,.45)}
 #wantCard .whelp{position:absolute;right:.5rem;bottom:.45rem;padding:.3rem .65rem;border:1px solid rgba(255,124,184,.45);border-radius:999px;background:rgba(255,79,154,.12);color:#FFB4D6;font:500 .74rem/1 var(--body);cursor:pointer}
 #wantCard .whelp[aria-expanded=true]{background:rgba(255,79,154,.25)}
-#wantCard .wideas{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
-#wantCard .wideas>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:.32rem}
-#wantCard.helping .wideas{grid-template-rows:1fr}
-#wantCard .wideas p{margin:.55rem 0 .1rem!important;font-size:.74rem!important;color:rgba(244,237,227,.7)}
-#wantCard .wideas button{display:flex;flex-direction:column;align-items:flex-start;gap:.12rem;width:100%;padding:.42rem .75rem;border:1px solid rgba(244,237,227,.18);border-radius:12px;background:rgba(14,10,18,.5);color:var(--ink);font:400 .8rem/1.3 var(--body);text-align:left;cursor:pointer;opacity:0;translate:0 6px;transition:opacity .4s ease,translate .5s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s}
-#wantCard .wideas button::before{content:attr(data-c);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#FFB4D6}
-#wantCard.helping .wideas button{opacity:1;translate:none}
-#wantCard.helping .wideas button:nth-of-type(2){transition-delay:.05s}#wantCard.helping .wideas button:nth-of-type(3){transition-delay:.1s}#wantCard.helping .wideas button:nth-of-type(4){transition-delay:.15s}#wantCard.helping .wideas button:nth-of-type(5){transition-delay:.2s}
-#wantCard .wideas button.on{background:rgba(255,79,154,.3);border-color:#FF4F9A}
-#wantCard .inner>.kmk,#wantCard .inner>h2,#wantCard .inner>.wl{overflow:hidden;max-height:7em}
-#wantCard.open .inner>.kmk,#wantCard.open .inner>h2,#wantCard.open .inner>.wl{transition:opacity .45s ease,max-height .5s cubic-bezier(.22,1,.36,1),margin .5s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
-#wantCard.helping .inner>.kmk,#wantCard.helping .inner>h2,#wantCard.helping .inner>.wl{max-height:0;opacity:0;margin:0!important}
+/* Help me takes over the glass for a moment: five ideas, plainly, then back to the field */
+#wantCard>.wpick{position:absolute;inset:26px;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:0 9%;background:rgba(4,9,8,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .45s ease}
+#wantCard.helping>.wpick{opacity:1;pointer-events:auto}
+#wantCard.helping>.inner{opacity:0;pointer-events:none}
+#wantCard>.inner{transition:opacity .45s ease}
+#wantCard .wpick .kmk{margin:0 0 .4rem!important;font-size:.62rem}
+#wantCard .wpick .wpl{margin:0 0 1rem;font-size:.8rem;color:rgba(244,237,227,.72);text-align:center}
+#wantCard .wlist{width:100%;display:flex;flex-direction:column}
+#wantCard .wlist button{padding:.85rem .2rem;border:0;border-top:1px solid rgba(244,237,227,.12);background:none;color:var(--ink);font:400 .95rem/1.35 var(--display);text-align:center;cursor:pointer;opacity:0;translate:0 8px;transition:opacity .5s ease,translate .6s cubic-bezier(.22,1,.36,1),color .2s}
+#wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
+#wantCard .wlist button:hover,#wantCard .wlist button.on{color:#FF7CB8}
+#wantCard.helping .wlist button{opacity:1;translate:none}
+#wantCard.helping .wlist button:nth-child(1){transition-delay:.12s}#wantCard.helping .wlist button:nth-child(2){transition-delay:.18s}#wantCard.helping .wlist button:nth-child(3){transition-delay:.24s}#wantCard.helping .wlist button:nth-child(4){transition-delay:.3s}#wantCard.helping .wlist button:nth-child(5){transition-delay:.36s}
+#wantCard .wback{margin-top:1.1rem;padding:.4rem .9rem;border:0;background:none;color:rgba(244,237,227,.7);font:500 .8rem/1 var(--body);cursor:pointer}
 #wantCard.looking .inner{top:8%;bottom:calc(26px + 4.5%);justify-content:flex-end}
 #wantCard>.glass::after{box-shadow:inset 0 0 0 999px rgba(4,9,8,0);transition:box-shadow .5s ease,background-position 1.6s ease .5s}
-#wantCard.saving>.glass::after,#wantCard.helping>.glass::after{box-shadow:inset 0 0 0 999px rgba(4,9,8,.45)}
+#wantCard.saving>.glass::after{box-shadow:inset 0 0 0 999px rgba(4,9,8,.45)}
 #wantCard .inner h2{font-size:1.5rem;margin-bottom:.45rem}
 #wantCard .inner p.wl{text-wrap:balance;font-size:.84rem;line-height:1.38;color:rgba(244,237,227,.86)}
 #wantCard .wf{width:100%;margin:.8rem 0 0;display:flex;flex-direction:column;align-items:center}
@@ -1021,6 +1023,18 @@ footer a{color:var(--muted)}
       <div class="shade" aria-hidden="true"></div>
       <div class="bframe" aria-hidden="true"></div>
       <button class="kx" type="button" id="wantClose" aria-label="Close">×</button>
+      <div class="wpick" id="wantIdeas" aria-hidden="true">
+        <p class="kmk">A few ideas</p>
+        <p class="wpl">Tap one to start from it, then make it yours.</p>
+        <div class="wlist">
+          <button type="button" data-c="self" tabindex="-1">To feel calm and at home in my own body</button>
+          <button type="button" data-c="ohana" tabindex="-1">Deeper, easier connection with the people I love</button>
+          <button type="button" data-c="collective" tabindex="-1">Creative, meaningful work that pays me well</button>
+          <button type="button" data-c="afterglow" tabindex="-1">To build something that outlasts me</button>
+          <button type="button" data-c="kumara" tabindex="-1">To trust my intuition and follow what lights me up</button>
+        </div>
+        <button class="wback" type="button" id="wantBack" tabindex="-1">Back</button>
+      </div>
       <div class="inner">
         <p class="kmk">Before you begin</p>
         <h2 id="wantTitle">What do you <em>want?</em></h2>
@@ -1030,14 +1044,6 @@ footer a{color:var(--muted)}
             <textarea name="want" id="wantText" rows="3" maxlength="240" placeholder="I want…" aria-label="What you want"></textarea>
             <button class="whelp" type="button" id="wantHelp" aria-expanded="false" aria-controls="wantIdeas">✦ Help me</button>
           </div>
-          <div class="wideas" id="wantIdeas"><div>
-            <p>Tap one to start from it, then make it yours.</p>
-            <button type="button" data-c="Self">To feel calm and at home in my own body</button>
-            <button type="button" data-c="Ohana">Deeper, easier connection with the people I love</button>
-            <button type="button" data-c="Collective">Creative, meaningful work that pays me well</button>
-            <button type="button" data-c="After Glow">To build something that outlasts me</button>
-            <button type="button" data-c="Kumara">To trust my intuition and follow what lights me up</button>
-          </div></div>
           <label class="wsave"><input type="checkbox" id="wantSave"> Save my answers</label>
           <div class="wmail"><div>
             <input type="email" name="email" id="wantEmail" autocomplete="email" inputmode="email" placeholder="Your email" aria-label="Your email" tabindex="-1">
@@ -1708,9 +1714,10 @@ footer a{color:var(--muted)}
   }
   const wfit = () => { const f = Math.min(1, (innerWidth - 28) / 360, (innerHeight - 70) / (360 * 1100 / 640)); document.documentElement.style.setProperty('--wfit', f.toFixed(3)); };
   wfit(); addEventListener('resize', wfit);
-  const helpOpen = on => { want.card.classList.toggle('helping', on); $('wantHelp').setAttribute('aria-expanded', on); };
+  const helpOpen = on => { want.card.classList.toggle('helping', on); $('wantHelp').setAttribute('aria-expanded', on); $('wantIdeas').setAttribute('aria-hidden', !on); $('wantIdeas').querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); want.card.querySelectorAll('.inner input,.inner textarea,.inner button').forEach(b => b.tabIndex = on ? -1 : (b.id === 'wantEmail' && !$('wantSave').checked ? -1 : 0)); if (on) setTimeout(() => $('wantIdeas').querySelector('button').focus({ preventScroll: true }), 300); };
+  $('wantBack').addEventListener('click', () => { helpOpen(false); $('wantHelp').focus(); });
   $('wantHelp').addEventListener('click', () => { const on = !want.card.classList.contains('helping'); helpOpen(on); track('want_help', { on }); });
-  $('wantIdeas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  $('wantIdeas').addEventListener('click', e => { const b = e.target.closest('.wlist button'); if (!b) return;
     $('wantIdeas').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
     $('wantText').value = b.textContent.trim(); track('want_idea', { circle: b.dataset.c });
     setTimeout(() => { helpOpen(false); const t = $('wantText'); t.focus(); t.setSelectionRange(t.value.length, t.value.length); }, 350); });
