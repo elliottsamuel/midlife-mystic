@@ -884,6 +884,7 @@ footer a{color:var(--muted)}
 #wantCard .merr:empty{display:none}
 #wantCard .merr:not(:empty){animation:wdoneIn .4s ease both}
 #wantEmail{text-align:center}
+html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
 #wantEmail.bad{border-color:#FF7CB8!important;animation:wantNudge .4s ease}
 @keyframes wantNudge{25%{translate:-4px 0}50%{translate:4px 0}75%{translate:-2px 0}}
 /* on a phone, the frame rises when the keyboard opens so the field and button stay in view */
@@ -1745,11 +1746,11 @@ footer a{color:var(--muted)}
   function openWant() {
     wantAsked = true; track('want_opened');
     try { $('wantText').value = sessionStorage.getItem('kum-want') ?? localStorage.getItem('kum-want') ?? ''; } catch (e) {}
-    want.card.hidden = want.veil.hidden = false;
+    want.card.hidden = want.veil.hidden = false; document.documentElement.classList.add('want-open');
     requestAnimationFrame(() => requestAnimationFrame(() => { want.card.classList.add('open'); want.veil.classList.add('open'); want.card.focus({ preventScroll: true }); }));
   }
   function closeWant(go) {
-    want.card.classList.remove('open', 'helping'); want.card.style.setProperty('--lift', '0px'); want.veil.classList.remove('open');
+    want.card.classList.remove('open', 'helping'); want.card.style.setProperty('--lift', '0px'); document.documentElement.classList.remove('want-open'); want.veil.classList.remove('open');
     setTimeout(() => { want.card.hidden = want.veil.hidden = true; }, 600);
     if (go) setPlaying(true);
   }
@@ -1769,16 +1770,21 @@ footer a{color:var(--muted)}
     setTimeout(() => $('wantIdeas').classList.remove('picked'), 1400); });
   $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; $('wantEmail').classList.remove('bad'); track('want_save_toggled', { on }); });
   /* when a phone keyboard opens, move the frame so the field sits in the middle of what is still visible above it */
+  /* Worked out from the frame's own layout, not from where the browser says the field is mid-scroll,
+     so the keyboard animation and the phone's own scrolling can't pull it back down. */
   const lift = () => { const vv = window.visualViewport, el = document.activeElement, c = want.card, full = document.documentElement.clientHeight;
     const typing = vv && c.contains(el) && el.matches('textarea,input[type=email]') && vv.height < full * .85;
     if (!typing) { c.style.setProperty('--lift', '0px'); return; }
-    const now = full / 2 - parseFloat(getComputedStyle(c).top);   /* how far the frame is lifted at this moment, mid-move included */
-    const r = el.getBoundingClientRect(), mid = r.top + r.height / 2 + now;
-    c.style.setProperty('--lift', Math.round(mid - (vv.offsetTop + vv.height / 2)) + 'px'); };
-  window.visualViewport?.addEventListener('resize', () => setTimeout(lift, 60));
-  window.visualViewport?.addEventListener('scroll', () => setTimeout(lift, 60));
-  want.card.addEventListener('focusin', () => { setTimeout(lift, 120); setTimeout(lift, 450); });
-  want.card.addEventListener('focusout', () => setTimeout(lift, 80));
+    let y = 0; for (let n = el; n && n !== c; n = n.offsetParent) y += n.offsetTop;
+    const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wfit')) || 1;
+    const d = (y + el.offsetHeight / 2 - c.offsetHeight / 2) * k;            /* field's centre, measured from the frame's centre */
+    const L = Math.round(full / 2 + d - (vv.offsetTop + vv.height / 2));     /* lift that puts it mid-way down the visible space */
+    c.style.setProperty('--lift', L + 'px'); };
+  const liftSoon = () => { clearTimeout(liftSoon.t); liftSoon.t = setTimeout(lift, 90); };
+  window.visualViewport?.addEventListener('resize', liftSoon);
+  window.visualViewport?.addEventListener('scroll', liftSoon);
+  want.card.addEventListener('focusin', () => { liftSoon(); setTimeout(lift, 500); });
+  want.card.addEventListener('focusout', liftSoon);
   $('wantForm').addEventListener('submit', e => {
     e.preventDefault();
     const text = $('wantText').value.trim(), save = $('wantSave').checked, email = $('wantEmail').value.trim();
