@@ -830,8 +830,8 @@ footer a{color:var(--muted)}
 #wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
 #wantCard .wlist{counter-reset:idea}
 
-#wantCard .wlist button{display:flex;align-items:center;gap:.6rem;padding-left:.5rem;padding-right:.5rem;counter-increment:idea}
-#wantCard .wlist button span{flex:1;text-align:center;text-wrap:balance}
+#wantCard .wlist button{display:flex;justify-content:center;align-items:center;gap:.6rem;padding-left:.5rem;padding-right:.5rem;counter-increment:idea}
+#wantCard .wlist button span{flex:0 1 auto;text-align:center;text-wrap:balance}
 #wantCard .wlist button::before{content:counter(idea);flex:none;width:1em;text-align:center;font:italic 400 1.05rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
 #wantCard .wlist button::after{content:"";flex:none;width:.38em;height:.38em;margin:0 .3em 0 .2em;border:solid #FF7CB8;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 0;opacity:.8;transition:opacity .2s,translate .25s}
 #wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;translate:.18em 0}
@@ -1740,7 +1740,11 @@ footer a{color:var(--muted)}
   const ease = change => { const c = want.card, h0 = c.offsetHeight; change(); const h1 = c.offsetHeight; if (h0 === h1) return;
     c.style.height = h0 + 'px'; c.offsetHeight; c.style.height = h1 + 'px';
     clearTimeout(ease.t); ease.t = setTimeout(() => { c.style.height = ''; }, 650); };
-  const helpOpen = on => { ease(() => want.card.classList.toggle('helping', on)); $('wantHelp').setAttribute('aria-expanded', on); $('wantIdeas').setAttribute('aria-hidden', !on); $('wantIdeas').querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); want.card.querySelectorAll('.inner input,.inner textarea,.inner button').forEach(b => b.tabIndex = on ? -1 : (b.id === 'wantEmail' && !$('wantSave').checked ? -1 : 0)); if (on) setTimeout(() => $('wantIdeas').querySelector('button').focus({ preventScroll: true }), 300); };
+  /* each idea hugs its own lines, so its number and chevron sit the same distance from its words */
+  const hug = () => $('wantIdeas').querySelectorAll('.wlist span').forEach(sp => { sp.style.width = ''; const r = document.createRange(); r.selectNodeContents(sp);
+    const w = Math.max(...[...r.getClientRects()].map(x => x.width)); if (w > 0) sp.style.width = Math.ceil(w + 1) + 'px'; });
+  addEventListener('resize', () => { if (want.card.classList.contains('helping')) hug(); });
+  const helpOpen = on => { ease(() => { want.card.classList.toggle('helping', on); if (on) hug(); }); $('wantHelp').setAttribute('aria-expanded', on); $('wantIdeas').setAttribute('aria-hidden', !on); $('wantIdeas').querySelectorAll('button').forEach(b => b.tabIndex = on ? 0 : -1); want.card.querySelectorAll('.inner input,.inner textarea,.inner button').forEach(b => b.tabIndex = on ? -1 : (b.id === 'wantEmail' && !$('wantSave').checked ? -1 : 0)); if (on) setTimeout(() => $('wantIdeas').querySelector('button').focus({ preventScroll: true }), 300); };
   $('wantBack').addEventListener('click', () => { helpOpen(false); $('wantHelp').focus(); });
   $('wantHelp').addEventListener('click', () => { const on = !want.card.classList.contains('helping'); helpOpen(on); track('want_help', { on }); });
   $('wantIdeas').addEventListener('click', e => { const b = e.target.closest('.wlist button'); if (!b) return;
