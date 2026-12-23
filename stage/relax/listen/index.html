@@ -878,6 +878,8 @@ footer a{color:var(--muted)}
 #wantCard .gotit{display:inline-block;width:auto;margin-top:.7rem;flex:none;padding:.72rem 1.7rem;background:linear-gradient(160deg,#FF7CB8,#FF4F9A);color:#fff}
 #wantCard .wf .gotit{min-width:0;transition:min-width .55s cubic-bezier(.22,1,.36,1),filter .2s}
 #wantCard.saving .wf .gotit{min-width:100%}
+/* the pink buttons match the fields’ height */
+#wantCard .gotit{box-sizing:border-box;height:48px;padding-top:0;padding-bottom:0;display:inline-flex;align-items:center;justify-content:center}
 #wantCard .merr{min-height:0;margin:.3rem 0 0!important;font-size:.75rem!important;color:#FFB4C9}
 #wantCard .merr:empty{display:none}
 #wantCard .merr:not(:empty){animation:wdoneIn .4s ease both}
