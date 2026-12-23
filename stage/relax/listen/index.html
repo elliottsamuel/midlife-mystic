@@ -830,10 +830,10 @@ footer a{color:var(--muted)}
 #wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
 #wantCard .wlist{counter-reset:idea}
 
-#wantCard .wlist button{position:relative;padding-left:2.3rem;padding-right:.6rem;text-align:left;text-wrap:balance;counter-increment:idea}
-#wantCard .wlist button::before{content:counter(idea);position:absolute;left:.55rem;top:50%;translate:0 -50%;font:italic 400 1.05rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
-#wantCard .wlist button::after{content:"";display:inline-block;width:.38em;height:.38em;margin-left:.45em;border:solid #FF7CB8;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -.12em;opacity:.8;transition:opacity .2s,translate .25s}
-#wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;translate:.18em -.12em}
+#wantCard .wlist button{display:block;text-align:center;text-wrap:balance;padding-left:.6rem;padding-right:.6rem;counter-increment:idea}
+#wantCard .wlist button::before{content:counter(idea);display:inline-block;margin-right:.5em;font:italic 400 1.05rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
+#wantCard .wlist button span::after{content:"";display:inline-block;width:.38em;height:.38em;margin-left:.45em;border:solid #FF7CB8;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -.12em;opacity:.8;transition:opacity .2s,translate .25s}
+#wantCard .wlist button:hover span::after,#wantCard .wlist button.on span::after{opacity:1;translate:.18em -.12em}
 #wantCard .wlist button:hover,#wantCard .wlist button.on{color:#FF7CB8}
 #wantCard.helping .wlist button{opacity:1;translate:none}
 #wantCard.helping .wlist button:nth-child(1){transition-delay:.12s}#wantCard.helping .wlist button:nth-child(2){transition-delay:.18s}#wantCard.helping .wlist button:nth-child(3){transition-delay:.24s}#wantCard.helping .wlist button:nth-child(4){transition-delay:.3s}#wantCard.helping .wlist button:nth-child(5){transition-delay:.36s}
@@ -1034,11 +1034,11 @@ footer a{color:var(--muted)}
         <p class="kmk">A few ideas</p>
         <p class="wpl">Tap one to start from it, then make it yours.</p>
         <div class="wlist">
-          <button type="button" data-c="self" tabindex="-1">To feel calm and at home in my own body</button>
-          <button type="button" data-c="ohana" tabindex="-1">Deeper, easier connection with the people I love</button>
-          <button type="button" data-c="collective" tabindex="-1">Creative, meaningful work that pays me well</button>
-          <button type="button" data-c="afterglow" tabindex="-1">To build something that outlasts me</button>
-          <button type="button" data-c="kumara" tabindex="-1">To trust my intuition and follow what lights me up</button>
+          <button type="button" data-c="self" tabindex="-1"><span>To feel calm and at home in my own body</span></button>
+          <button type="button" data-c="ohana" tabindex="-1"><span>Deeper, easier connection with the people I love</span></button>
+          <button type="button" data-c="collective" tabindex="-1"><span>Creative, meaningful work that pays me well</span></button>
+          <button type="button" data-c="afterglow" tabindex="-1"><span>To build something that outlasts me</span></button>
+          <button type="button" data-c="kumara" tabindex="-1"><span>To trust my intuition and follow what lights me up</span></button>
         </div>
         <button class="wback" type="button" id="wantBack" tabindex="-1">Back</button>
       </div>
