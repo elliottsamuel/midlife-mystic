@@ -879,6 +879,10 @@ footer a{color:var(--muted)}
 #wantCard .wf .gotit{min-width:0;transition:min-width .55s cubic-bezier(.22,1,.36,1),filter .2s}
 #wantCard.saving .wf .gotit{min-width:100%}
 #wantCard .merr{min-height:0;margin:.3rem 0 0!important;font-size:.75rem!important;color:#FFB4C9}
+#wantCard .merr:empty{display:none}
+#wantCard .merr:not(:empty){animation:wdoneIn .4s ease both}
+#wantEmail.bad{border-color:#FF7CB8!important;animation:wantNudge .4s ease}
+@keyframes wantNudge{25%{translate:-4px 0}50%{translate:4px 0}75%{translate:-2px 0}}
 /* on a phone, the frame rises when the keyboard opens so the field and button stay in view */
 #wantCard.looking{top:calc(50% - var(--lift,0px));transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1)}
 </style>
@@ -1760,7 +1764,7 @@ footer a{color:var(--muted)}
     $('wantIdeas').classList.add('picked');
     setTimeout(() => { helpOpen(false); const t = $('wantText'); t.classList.remove('arrive'); t.offsetWidth; t.classList.add('arrive'); }, 650);
     setTimeout(() => $('wantIdeas').classList.remove('picked'), 1400); });
-  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; track('want_save_toggled', { on }); });
+  $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; $('wantEmail').classList.remove('bad'); track('want_save_toggled', { on }); });
   /* only when a phone keyboard actually covers the field: lift the frame just enough to keep the field in view */
   const lift = () => { const vv = window.visualViewport, el = document.activeElement, c = want.card;
     if (!vv || !c.contains(el) || !el.matches('textarea,input[type=email]') || vv.height > innerHeight * .85) { c.style.setProperty('--lift', '0px'); return; }
@@ -1772,7 +1776,10 @@ footer a{color:var(--muted)}
   $('wantForm').addEventListener('submit', e => {
     e.preventDefault();
     const text = $('wantText').value.trim(), save = $('wantSave').checked, email = $('wantEmail').value.trim();
-    if (save && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $('wantErr').textContent = 'Add your email to save your answers.'; $('wantEmail').focus(); return; }
+    if (save && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      /* no focus here (that lifts the frame for a keyboard): the field glows pink and the note eases in below it */
+      const m = $('wantEmail'); m.classList.remove('bad'); m.offsetWidth; m.classList.add('bad');
+      ease(() => { $('wantErr').textContent = email ? 'That email doesn’t look quite right.' : 'Add your email to save your answers.'; }); return; }
     /* kept for this visit either way, so a later frame can still save it; kept on the device only once they choose to save */
     try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
     /* to do: saving creates their Meadow account, stores the answer there, and signs them up for the mini course */
@@ -1784,6 +1791,7 @@ footer a{color:var(--muted)}
     setTimeout(() => $('wantBegin').focus({ preventScroll: true }), 400);
   });
   $('wantBegin').addEventListener('click', () => closeWant(true));
+  $('wantEmail').addEventListener('input', () => { if (!$('wantErr').textContent) return; $('wantEmail').classList.remove('bad'); ease(() => { $('wantErr').textContent = ''; }); });
   $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
   want.veil.addEventListener('click', () => closeWant(false));
   $('play').addEventListener('click', () => { if (!playing && !wantAsked) return openWant(); setPlaying(!playing); });
