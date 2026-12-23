@@ -828,11 +828,11 @@ footer a{color:var(--muted)}
 #wantCard .wlist button{padding:.85rem .2rem;border:0;border-top:1px solid rgba(244,237,227,.12);background:none;color:var(--ink);font:400 .95rem/1.35 var(--display);text-align:center;cursor:pointer;opacity:0;translate:0 8px;transition:opacity .5s ease,translate .6s cubic-bezier(.22,1,.36,1),color .2s}
 #wantCard .wlist button:last-child{border-bottom:1px solid rgba(244,237,227,.12)}
 #wantCard .wlist{counter-reset:idea}
-#wantCard .wlist button{counter-increment:idea;padding-top:.65rem}
-#wantCard .wlist button{position:relative;padding-left:1.5rem;padding-right:1.5rem;text-wrap:balance}
-#wantCard .wlist button::after{content:"";position:absolute;right:.35rem;top:50%;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -50%;opacity:.55;transition:opacity .2s,right .25s}
-#wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;right:.15rem}
-#wantCard .wlist button::before{content:counter(idea);display:block;margin:0 auto .2rem;font:italic 400 .82rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
+
+#wantCard .wlist button{position:relative;padding-left:2.3rem;padding-right:.6rem;text-align:left;text-wrap:balance;counter-increment:idea}
+#wantCard .wlist button::before{content:counter(idea);position:absolute;left:.55rem;top:50%;translate:0 -50%;font:italic 400 1.05rem/1 var(--display);color:var(--sun,#FFE36B);opacity:.85}
+#wantCard .wlist button::after{content:"";display:inline-block;width:.38em;height:.38em;margin-left:.45em;border:solid #FF7CB8;border-width:1.5px 1.5px 0 0;rotate:45deg;translate:0 -.12em;opacity:.8;transition:opacity .2s,translate .25s}
+#wantCard .wlist button:hover::after,#wantCard .wlist button.on::after{opacity:1;translate:.18em -.12em}
 #wantCard .wlist button:hover,#wantCard .wlist button.on{color:#FF7CB8}
 #wantCard.helping .wlist button{opacity:1;translate:none}
 #wantCard.helping .wlist button:nth-child(1){transition-delay:.12s}#wantCard.helping .wlist button:nth-child(2){transition-delay:.18s}#wantCard.helping .wlist button:nth-child(3){transition-delay:.24s}#wantCard.helping .wlist button:nth-child(4){transition-delay:.3s}#wantCard.helping .wlist button:nth-child(5){transition-delay:.36s}
