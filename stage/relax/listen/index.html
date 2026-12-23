@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.144</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.145</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1797,7 +1797,8 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   const planned = () => vh() * .54, real = () => (kbOpen() ? window.visualViewport.height : planned());
   /* v1.144 test: let the phone lift the field natively; the frame itself doesn't move while typing */
   const NATIVE_KB = true;
-  want.card.addEventListener('focusin', e => { if (NATIVE_KB || !e.target.matches('textarea,input[type=email]') || !matchMedia('(pointer: coarse)').matches) return;
+  want.card.addEventListener('focusin', e => { if (!e.target.matches('textarea,input[type=email]') || !matchMedia('(pointer: coarse)').matches) return;
+    if (NATIVE_KB && !kbOpen()) return;   /* keyboard opening: let the phone lift the field itself; keyboard already up (field to field): our glide, which feels right */
     if (kbOpen()) glideTo(real, 650); else glideTo(planned, 420); });   /* keyboard already up (moving between fields): one slow, even slide */
   /* once the keyboard has settled, ease into the exact spot if the plan was a little off */
   let settle; window.visualViewport?.addEventListener('resize', () => { clearTimeout(settle); if (NATIVE_KB) return;
@@ -1829,7 +1830,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   /* ticking Save while typing: the cursor moves straight to the email field and the frame slides to centre it */
   let lastTyped = 0; want.card.addEventListener('focusout', e => { if (e.target.matches('textarea,input[type=email]')) lastTyped = performance.now(); });
   $('wantSave').addEventListener('change', e => { if (!typingIn() && performance.now() - lastTyped > 700) return;
-    if (e.target.checked) { $('wantEmail').tabIndex = 0; $('wantEmail').focus(); } else if (!NATIVE_KB && kbOpen()) glideTo(real, 650); });
+    if (e.target.checked) { $('wantEmail').tabIndex = 0; $('wantEmail').focus({ preventScroll: true }); } else if (kbOpen()) glideTo(real, 650); });
   $('wantEmail').addEventListener('input', () => { if (!$('wantErr').textContent) return; $('wantEmail').classList.remove('bad'); ease(() => { $('wantErr').textContent = ''; }); });
   $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
   want.veil.addEventListener('click', () => closeWant(false));
