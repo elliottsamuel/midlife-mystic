@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.150</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.151</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -2464,7 +2464,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   const joined = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const done = () => document.getElementById('console').classList.contains('final');
   const acctUrl = () => 'https://app.mysticmethod.com/learn/#email=' + encodeURIComponent(saved());
-  const thanks = box => (box && box.dataset.again ? 'Sent. <b>Check your email</b> for the next step.' : 'You’re in. <b>Check your email</b> for the next step.') + (box && box.closest('#kumara') ? `<br><a class="acct" href="${acctUrl()}" target="_blank" rel="noopener">Create your free account →</a>` : '');
+  const thanks = box => (box && box.dataset.again ? 'Sent. <b>Check your email</b> for the next step.' : 'You’re in. <b>Check your email</b> for the next step.');   /* no account link here: the email guides them to create it */
   const settle = fresh => document.querySelectorAll('[data-mini-course]').forEach(box => {
     if (!joined()) return; if (box.id === 'freeCard' && !fresh) return; const form = box.querySelector('.mform'); if (!form) return;
     if (!fresh && box.closest('#kumara')) {   /* already signed up: a way to get the emails again, in case they never arrived or got lost */
