@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.153</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.154</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -2334,21 +2334,15 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   });
   /* the avatar maker: the library’s own (app.mysticmethod.com/learn/avatar.js), so a face drawn here looks the same there */
   const AV_URL = 'https://app.mysticmethod.com/learn/avatar.js?v=1';
-  /* five choices for each of five features, and five for each colour, picked to cover a wide range of people */
-  const AV_PARTS = [['hair', 'Hair', ['variant04', 'variant39', 'variant24', 'variant40', 'variant26']], ['eyes', 'Eyes', ['variant01', 'variant04', 'variant10', 'variant15', 'variant21']],
-    ['eyebrows', 'Brows', ['variant01', 'variant03', 'variant05', 'variant08', 'variant12']], ['mouth', 'Mouth', ['happy01', 'happy05', 'happy09', 'happy13', 'happy16']],
-    ['extra', 'Extras', ['none', 'glasses', 'earrings', 'freckles', 'beard']]];
-  const AV_EXTRA = { none: 'None', glasses: 'Glasses', earrings: 'Earrings', freckles: 'Freckles', beard: 'Beard' };
-  const AV_COLORS = { skin: ['Skin', ['f5d6c0', 'e0ac83', 'b97a4f', '8d5524', '5a3420']], hairC: ['Hair color', ['1f1512', '4a2c1c', '8a5a32', 'd8b26e', '9e9e9e']],
-    bg: ['Background', ['ffb36b', 'ff7fb6', 'a795ff', '7fe0b4', '5cc8d8']] };
+  /* its choices come from the Meadow too (avatar-kit.js), so the maker is the same everywhere: change them there */
+  const AV_KIT = 'https://app.mysticmethod.com/learn/avatar-kit.js?v=1';
+  let AV_PARTS = [], AV_EXTRA = {}, AV_COLORS = {}, avKit = null;
   let avM = null, drawn = null, sel = null;
   const avRnd = a => a[Math.floor(Math.random() * a.length)];
-  const avFace = () => { const x = sel.extra; return { hair: sel.hair, eyes: sel.eyes, eyebrows: sel.eyebrows, mouth: sel.mouth, nose: 'variant01', head: sel.head,
-    glasses: x === 'glasses' ? 'variant02' : null, earrings: x === 'earrings' ? 'variant01' : null, freckles: x === 'freckles', beard: x === 'beard' ? 'variant01' : null, skin: sel.skin, hairC: sel.hairC, bg: sel.bg }; };
-  const avShuffle = () => { sel = { head: avRnd(['variant01', 'variant02', 'variant03', 'variant04']) }; AV_PARTS.forEach(([k, , o]) => { sel[k] = k === 'extra' ? (Math.random() < .6 ? 'none' : avRnd(o.slice(1))) : avRnd(o); });
-    Object.entries(AV_COLORS).forEach(([k, [, c]]) => { sel[k] = avRnd(c); }); return (drawn = avFace()); };
+  const avFace = () => avKit.face(sel);
+  const avShuffle = () => { sel = avKit.shuffle(); return (drawn = avFace()); };
   const paintMk = () => { if (drawn) $('mkPrev').innerHTML = avM.avatarSvg(drawn); };
-  import(AV_URL).then(m => { avM = m; avShuffle(); paintMk(); }).catch(() => { $('avs').classList.add('no-mk'); const u = document.querySelector('input[name=tav][value=upload]'); if (u) u.checked = false; });
+  Promise.all([import(AV_URL), import(AV_KIT)]).then(([m, k]) => { avM = m; avKit = k; ({ AV_PARTS, AV_EXTRA, AV_COLORS } = k); avShuffle(); paintMk(); }).catch(() => { $('avs').classList.add('no-mk'); const u = document.querySelector('input[name=tav][value=upload]'); if (u) u.checked = false; });
   function avedDraw() {
     drawn = avFace(); $('avedBig').innerHTML = avM.avatarSvg(drawn);
     $('avedRows').innerHTML = AV_PARTS.map(([k, n, o]) => { const i = o.indexOf(sel[k]);
