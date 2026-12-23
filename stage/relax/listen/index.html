@@ -884,7 +884,7 @@ footer a{color:var(--muted)}
 #wantCard .merr:empty{display:none}
 #wantCard .merr:not(:empty){animation:wdoneIn .4s ease both}
 #wantEmail{text-align:center}
-#wantCard.looking.kbfollow.panning{transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top 0s}
+#wantCard.looking.kbfollow{transition:opacity .8s ease,transform 1.4s cubic-bezier(.18,1.15,.3,1),height .6s cubic-bezier(.22,1,.36,1),top 0s}
 html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
 #wantEmail.bad{border-color:#FF7CB8!important;animation:wantNudge .4s ease}
 @keyframes wantNudge{25%{translate:-4px 0}50%{translate:4px 0}75%{translate:-2px 0}}
@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.142</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.143</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1771,34 +1771,38 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     setTimeout(() => $('wantIdeas').classList.remove('picked'), 1400); });
   $('wantSave').addEventListener('change', e => { const on = e.target.checked; want.card.classList.toggle('saving', on); $('wantEmail').tabIndex = on ? 0 : -1; $('wantGo').textContent = on ? 'Save and continue' : 'Begin'; $('wantErr').textContent = ''; $('wantEmail').classList.remove('bad'); track('want_save_toggled', { on }); });
   /* when a phone keyboard opens, move the frame so the field sits in the middle of what is still visible above it */
-  /* Keyboard handling, worked out from the frame's own layout.
-     1. As soon as a tap has focused a field, the frame glides up to where that field will sit above the keyboard,
-        so the phone sees it already in view and doesn't scroll the page itself.
-     2. Once the keyboard has settled, any scroll the phone did anyway is undone and the frame makes one small correction if needed.
-     3. When the keyboard closes, it glides back. */
+  /* Keyboard handling. One thing moves the frame: a single animation, run frame by frame, that
+       • glides the field to a planned spot above the keyboard (no waiting, no second move), and
+       • cancels any scroll the phone makes while its keyboard rises, inside the same frame, so nothing jumps.
+     A gentle settle at the end fixes any small difference between the planned and the real keyboard. */
+  const vh = () => document.documentElement.clientHeight;
   const fieldOffset = el => { const c = want.card; let y = 0; for (let n = el; n && n !== c; n = n.offsetParent) y += n.offsetTop;
     const k = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wfit')) || 1;
     return (y + el.offsetHeight / 2 - c.offsetHeight / 2) * k; };           /* field's centre, measured from the frame's centre */
-  const setLift = (L, tol = 4) => { const c = want.card, now = parseFloat(c.style.getPropertyValue('--lift')) || 0; if (Math.abs(L - now) > tol) c.style.setProperty('--lift', Math.round(L) + 'px'); };
-  const kbOpen = () => { const vv = window.visualViewport; return vv && vv.height < document.documentElement.clientHeight * .85; };
-  const lift = () => { const el = document.activeElement, c = want.card, full = document.documentElement.clientHeight, vv = window.visualViewport;
-    if (!c.contains(el) || !el.matches('textarea,input[type=email]')) { setLift(0); return; }
-    if (!kbOpen()) return;                                                   /* keyboard still on its way: keep the early move */
-    c.classList.toggle('panning', !!vv.offsetTop || lift.ot !== vv.offsetTop); lift.ot = vv.offsetTop;
-    const h = c.classList.contains('kbfollow') ? full * .54 : vv.height;   /* while opening: hold the planned spot; settled: the real visible height */
-    setLift(full / 2 + fieldOffset(el) - (vv.offsetTop + h / 2), c.classList.contains('kbfollow') ? .5 : 3); };
-  /* while the keyboard opens or closes, follow the visible area every frame and cancel the phone's own scrolling as it happens */
-  const follow = () => { const c = want.card; c.classList.add('kbfollow'); const end = performance.now() + 1400; cancelAnimationFrame(follow.r);
-    const step = () => { lift(); if (performance.now() < end) follow.r = requestAnimationFrame(step); else { c.classList.remove('kbfollow'); lift(); } }; follow.r = requestAnimationFrame(step); };
-  const liftSoon = () => { if (kbOpen()) follow(); };
-  window.visualViewport?.addEventListener('resize', () => { if (want.card.classList.contains('open')) follow(); });
-  window.visualViewport?.addEventListener('scroll', () => { if (want.card.classList.contains('open') && !want.card.classList.contains('kbfollow') && kbOpen()) follow(); });
-  /* once the tap has focused the field (so the keyboard is sure to open), glide the frame to its planned spot above the keyboard */
-  want.card.addEventListener('focusin', e => { const el = e.target;
-    if (el.matches('textarea,input[type=email]') && matchMedia('(pointer: coarse)').matches && !kbOpen()) { const full = document.documentElement.clientHeight;
-      want.card.classList.remove('panning'); setLift(full / 2 + fieldOffset(el) - full * .27); }
-    follow(); });
-  want.card.addEventListener('focusout', () => setTimeout(() => { if (!want.card.contains(document.activeElement)) setLift(0); }, 120));
+  const kbOpen = () => { const vv = window.visualViewport; return vv && vv.height < vh() * .85; };
+  const typingIn = () => { const el = document.activeElement; return want.card.contains(el) && el.matches('textarea,input[type=email]') ? el : null; };
+  const curLift = () => parseFloat(want.card.style.getPropertyValue('--lift')) || 0;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  let glide = null;
+  /* move to the spot for a visible height h (planned or real) over ms, cancelling the phone's scroll every frame */
+  const glideTo = (h, ms) => { const c = want.card, from = curLift(), t0 = performance.now(); cancelAnimationFrame(glide);
+    c.classList.add('kbfollow');
+    const step = now => { const el = typingIn(); if (!el) { c.classList.remove('kbfollow'); return; }
+      const ot = window.visualViewport ? window.visualViewport.offsetTop : 0;
+      const to = vh() / 2 + fieldOffset(el) - h() / 2;                    /* where the field's centre meets the middle of the visible space */
+      const k = Math.min(1, (now - t0) / ms), L = from + (to - from) * easeOut(k) - ot;
+      c.style.setProperty('--lift', L.toFixed(1) + 'px');
+      if (k < 1 || now - t0 < 1500) glide = requestAnimationFrame(step); else c.classList.remove('kbfollow'); };
+    glide = requestAnimationFrame(step); };
+  const planned = () => vh() * .54, real = () => (kbOpen() ? window.visualViewport.height : planned());
+  want.card.addEventListener('focusin', e => { if (!e.target.matches('textarea,input[type=email]') || !matchMedia('(pointer: coarse)').matches) return;
+    if (kbOpen()) glideTo(real, 650); else glideTo(planned, 420); });   /* keyboard already up (moving between fields): one slow, even slide */
+  /* once the keyboard has settled, ease into the exact spot if the plan was a little off */
+  let settle; window.visualViewport?.addEventListener('resize', () => { clearTimeout(settle);
+    settle = setTimeout(() => { if (typingIn() && kbOpen()) glideTo(real, 260); }, 220); });
+  const lift = () => { if (typingIn() && kbOpen()) glideTo(real, 260); };
+  const liftSoon = lift;
+  want.card.addEventListener('focusout', () => setTimeout(() => { if (!typingIn()) { cancelAnimationFrame(glide); want.card.classList.remove('kbfollow'); want.card.style.setProperty('--lift', '0px'); } }, 120));
   $('wantForm').addEventListener('submit', e => {
     e.preventDefault();
     const text = $('wantText').value.trim(), save = $('wantSave').checked, email = $('wantEmail').value.trim();
@@ -1818,7 +1822,12 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   });
   $('wantBegin').addEventListener('click', () => closeWant(true));
   /* tapping Save and continue while typing keeps the keyboard up, so the frame doesn't drop and come back */
-  $('wantGo').addEventListener('mousedown', e => { if (document.activeElement?.matches?.('#wantEmail,#wantText')) e.preventDefault(); });
+  /* tapping Save and continue, or the Save my answers box, while typing keeps the keyboard up, so the frame doesn't drop and come back */
+  want.card.querySelectorAll('#wantGo,.wsave').forEach(b => b.addEventListener('mousedown', e => { if (document.activeElement?.matches?.('#wantEmail,#wantText')) e.preventDefault(); }));
+  /* ticking Save while typing: the cursor moves straight to the email field and the frame slides to centre it */
+  let lastTyped = 0; want.card.addEventListener('focusout', e => { if (e.target.matches('textarea,input[type=email]')) lastTyped = performance.now(); });
+  $('wantSave').addEventListener('change', e => { if (!typingIn() && performance.now() - lastTyped > 700) return;
+    if (e.target.checked) { $('wantEmail').tabIndex = 0; $('wantEmail').focus({ preventScroll: true }); } else if (kbOpen()) glideTo(real, 650); });
   $('wantEmail').addEventListener('input', () => { if (!$('wantErr').textContent) return; $('wantEmail').classList.remove('bad'); ease(() => { $('wantErr').textContent = ''; }); });
   $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
   want.veil.addEventListener('click', () => closeWant(false));
