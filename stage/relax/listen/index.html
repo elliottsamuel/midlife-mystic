@@ -1791,7 +1791,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     if (save && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
       /* no focus here (that lifts the frame for a keyboard): the field glows pink and the note eases in below it */
       const m = $('wantEmail'); m.classList.remove('bad'); m.offsetWidth; m.classList.add('bad');
-      ease(() => { $('wantErr').textContent = email ? 'That email doesn’t look quite right.' : 'Add your email to save your answers.'; }); return; }
+      ease(() => { $('wantErr').textContent = email ? 'That email doesn’t look quite right.' : 'Add your email to save your answers.'; }); liftSoon(); setTimeout(lift, 700); return; }
     /* kept for this visit either way, so a later frame can still save it; kept on the device only once they choose to save */
     try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
     /* to do: saving creates their Meadow account, stores the answer there, and signs them up for the mini course */
@@ -1803,6 +1803,8 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     setTimeout(() => $('wantBegin').focus({ preventScroll: true }), 400);
   });
   $('wantBegin').addEventListener('click', () => closeWant(true));
+  /* tapping Save and continue while typing keeps the keyboard up, so the frame doesn't drop and come back */
+  $('wantGo').addEventListener('mousedown', e => { if (document.activeElement?.matches?.('#wantEmail,#wantText')) e.preventDefault(); });
   $('wantEmail').addEventListener('input', () => { if (!$('wantErr').textContent) return; $('wantEmail').classList.remove('bad'); ease(() => { $('wantErr').textContent = ''; }); });
   $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
   want.veil.addEventListener('click', () => closeWant(false));
