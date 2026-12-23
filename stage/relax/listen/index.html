@@ -983,7 +983,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.151</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.152</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1822,7 +1822,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     /* kept for this visit either way, so a later frame can still save it; kept on the device only once they choose to save */
     try { sessionStorage.setItem('kum-want', text); if (save) { localStorage.setItem('kum-want', text); localStorage.setItem('kum-email', email); } } catch (e) {}
     /* signs them up for the mini course; later cards then say it’s on its way instead of asking. To do: saving also creates their Meadow account and stores the answer there */
-    if (save && window.mmMiniSignup) window.mmMiniSignup(email);
+    if (save && window.mmMiniSignup) window.mmMiniSignup(email, text);
     seedWant(text);
     track('want_begin', { wrote: !!text, saved: save });
     if (!save) return closeWant(true);
@@ -2495,8 +2495,9 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
     settle(true);
   }));
   /* the opening frame (“What do you want?”) signs them up too: same list, same source tag, and every later card then knows */
-  window.mmMiniSignup = async v => {
+  window.mmMiniSignup = async (v, want) => {
     if (!stage) { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', 'kum_want_frame' + (window.ATTR || ''));
+      if (want) d.append('fields[want_2027]', want.slice(0, 240));   /* what they named, kept on their Kit record (custom field “Want 2027”) */
       const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
       fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: d }).catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: d })).catch(() => {}); }
     try { localStorage.setItem(KEY, '1'); localStorage.setItem(MAIL, v); } catch (x) {}
