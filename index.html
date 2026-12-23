@@ -984,7 +984,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">v1.152</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">v1.153</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1747,7 +1747,7 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   const want = { card: $('wantCard'), veil: $('wantVeil') };
   function openWant() {
     wantAsked = true; track('want_opened');
-    try { $('wantText').value = sessionStorage.getItem('kum-want') ?? localStorage.getItem('kum-want') ?? ''; } catch (e) {}
+    try { $('wantText').value = sessionStorage.getItem('kum-want') ?? localStorage.getItem('kum-want') ?? ''; $('wantEmail').value ||= localStorage.getItem('kum-email') || localStorage.getItem('mm-mini-email') || ''; } catch (e) {}   /* an email they gave before is ready if they choose to save */
     want.card.hidden = want.veil.hidden = false; document.documentElement.classList.add('want-open');
     requestAnimationFrame(() => requestAnimationFrame(() => { want.card.classList.add('open'); want.veil.classList.add('open'); want.card.focus({ preventScroll: true }); }));
   }
@@ -1843,7 +1843,9 @@ html.want-open,html.want-open body{overflow:hidden;overscroll-behavior:none}
   $('wantEmail').addEventListener('input', () => { if (!$('wantErr').textContent) return; $('wantEmail').classList.remove('bad'); ease(() => { $('wantErr').textContent = ''; }); });
   $('wantClose').addEventListener('click', () => { track('want_skipped'); closeWant(true); });
   want.veil.addEventListener('click', () => closeWant(false));
-  $('play').addEventListener('click', () => { if (!playing && !wantAsked) return openWant(); setPlaying(!playing); });
+  /* they named it and saved it before (on this device, e.g. back from Kit’s confirm link): don’t ask again, carry it into today’s Step 1 note and begin */
+  const savedWant = () => { try { return localStorage.getItem('kum-want') || ''; } catch (e) { return ''; } };
+  $('play').addEventListener('click', () => { if (!playing && !wantAsked) { const w = savedWant(); if (!w) return openWant(); wantAsked = true; seedWant(w); track('want_reused'); } setPlaying(!playing); });
   /* “Give feedback” stays on this page: the three buttons become the three answers, and an answer opens the note */
   const onList = () => { try { return localStorage.getItem('mm-mini-course') === '1' || localStorage.getItem('mm-breathe') === '1'; } catch (e) { return false; } };
   let wrapped = false;   // they've given feedback or skipped it
