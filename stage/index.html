@@ -25,7 +25,10 @@
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
   @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
-  .brand{position:absolute!important;top:calc(18px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font:400 13px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(244,237,227,.85)}
+  /* a small glass badge: Mystic’s face and the name */
+  .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(22,17,27,.38);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 6px 24px rgba(0,0,0,.25);text-decoration:none;white-space:nowrap}
+  .brand img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,79,154,.75)}
+  .brand span{font:400 15px/1 var(--serif);color:#fff;letter-spacing:.01em}.brand span i{font-style:italic;color:var(--gold)}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
   .hero p{font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 26px}
@@ -83,7 +86,7 @@
 <body>
 <main>
   <header class="hero">
-    <div class="brand">Midlife Mystic</div>
+    <a class="brand" href="/about/"><img src="/avatar.jpg" alt=""><span>The Midlife <i>Mystic</i></span></a>
     <div>
       <div class="kick">A 3-step journey with Mystic</div>
       <h1>Become who you <em>already are.</em></h1>
@@ -99,7 +102,7 @@
     <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
     <p class="sig">~ Mystic</p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
-      <span class="kc-pic"><img src="https://app.mysticmethod.com/learn/img/story/lake.webp" alt=""><img class="kc-b" src="https://app.mysticmethod.com/learn/img/story/onward.webp" alt=""></span>
+      <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
   </section>
 
