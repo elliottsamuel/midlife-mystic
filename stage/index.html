@@ -20,15 +20,23 @@
   a{color:inherit}
 
   /* the meadow, with its path of lit stones, is the first thing you see */
-  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px calc(40px + var(--safe-b));overflow:hidden}
+  .hero{position:sticky;top:0;z-index:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px calc(40px + var(--safe-b));overflow:hidden}
   .hero::before{content:"";position:absolute;inset:0;background:url(/img/meadow.webp) center 70%/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
   @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
+  .hero>div:not(.veil){opacity:calc(1 - var(--p,0) * 1.6);transform:translateY(calc(var(--p,0) * -48px));filter:blur(calc(var(--p,0) * 4px))}
+  .hero .veil{position:absolute;inset:0;z-index:2;max-width:none;margin:0;background:var(--bg);opacity:calc(var(--p,0) * .95);pointer-events:none}
+  .hero .brand{opacity:calc(1 - var(--p,0) * 2)}
+  .over{position:relative;z-index:3;background:var(--bg)}
+  .over::before{content:"";position:absolute;left:0;right:0;top:-140px;height:140px;background:linear-gradient(180deg,rgba(22,17,27,0),var(--bg));pointer-events:none}
   /* a small glass badge: Mystic’s face and the name */
   .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(22,17,27,.38);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 6px 24px rgba(0,0,0,.25);text-decoration:none;white-space:nowrap}
   .brand img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,79,154,.75)}
-  .brand span{font:400 15px/1 var(--serif);color:#fff;letter-spacing:.01em}.brand span i{font-style:italic;color:var(--gold)}
+  .brand span{display:flex;flex-direction:column;gap:3px;font:400 15px/1 var(--serif);color:#fff;letter-spacing:.01em}
+  .brand b{font-weight:400;white-space:nowrap}
+  .brand small{font:500 8.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .brand img{width:32px!important;height:32px!important}.brand span i{font-style:italic;color:var(--gold)}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
   .hero p{font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 26px}
@@ -75,27 +83,46 @@
   .sframe.in{opacity:1}
   html.locked,html.locked body{overflow:hidden}
 
+  /* tapping the badge: a small prompt, like the one in Kūm */
+  #leave{width:min(92vw,400px);padding:26px 22px 20px;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  #leave::backdrop{background:rgba(10,8,14,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #leave[open]{animation:lv .35s cubic-bezier(.2,.7,.3,1)}
+  @keyframes lv{from{opacity:0;transform:translateY(12px) scale(.98)}}
+  #leave img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:2px solid rgba(255,79,154,.75)}
+  #leave h2{font-size:27px;line-height:1.15;margin-bottom:10px}#leave h2 em{color:var(--pink)}
+  #leave p{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+  #leave .row{display:grid;gap:10px}
+  #leave .close{min-height:52px;border-radius:99px;background:rgba(244,237,227,.08);color:var(--ink);border:1px solid var(--rule);font:400 16px/1 var(--sans);cursor:pointer}
+
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
   footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid rgba(255,79,154,.5)}
   footer .who{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);margin-bottom:4px}
 
   .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .rise.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){.hero>div:not(.veil){transform:none;filter:none}.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <main>
   <header class="hero">
-    <a class="brand" href="/about/"><img src="/avatar.jpg" alt=""><span>The Midlife <i>Mystic</i></span></a>
+    <a class="brand" href="/about/"><img src="/avatar.jpg" alt=""><span><small>from</small><b>The Midlife <i>Mystic</i></b></span></a>
     <div>
-      <div class="kick">A 3-step journey with Mystic</div>
+      <div class="kick">A 3-step journey</div>
       <h1>Become who you <em>already are.</em></h1>
       <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are. Let’s take it together.</p>
       <a class="btn" href="#steps" data-ev="hero_begin">Begin the journey</a>
       <svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </div>
+    <div class="veil" aria-hidden="true"></div>
   </header>
+  <dialog id="leave" aria-labelledby="leaveTitle">
+    <img src="/avatar.jpg" alt="">
+    <h2 id="leaveTitle">Learn more about<br><em>Midlife Mystic</em></h2>
+    <p>Meet the person behind this journey. It opens in a new tab, so this page will be right here when you come back.</p>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Stay here</button></div>
+  </dialog>
+  <div class="over">
 
   <section class="msg rise">
     <h2>You’re not becoming anything <em>new.</em></h2>
@@ -115,7 +142,7 @@
       <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span><span class="tag">Free</span></div>
       <div class="body">
         <h3>Learn a new way to meditate</h3>
-        <p>It takes just five minutes. A gentle first step back to the stillness of who you are.</p>
+        <p>It takes just five minutes. A gentle first step back to stillness.</p>
         <span class="go">Start meditating <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -144,10 +171,21 @@
     <div class="who">Mystic</div>
     <div>Midlife Mystic</div>
   </footer>
+  </div>
 </main>
 <script>
 /* fade each part in as it arrives */
 (() => {
+  /* the badge opens the prompt instead of leaving */
+  const dlg = document.getElementById('leave');
+  document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); if (!dlg.open) { dlg.showModal(); if (window.mmTrack) mmTrack('journey_brand_tapped'); } });
+  document.getElementById('leaveStay').addEventListener('click', () => dlg.close());
+  document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(() => dlg.close(), 150); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  /* how far past the first view they’ve scrolled, 0 to 1, drives its fade */
+  const hero = document.querySelector('.hero'); let ticking = false;
+  const paint = () => { ticking = false; hero.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (innerHeight * .9))).toFixed(3)); };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true }); paint();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
