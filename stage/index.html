@@ -21,12 +21,10 @@
 
   /* the meadow, with its path of lit stones, is the first thing you see */
   .hero{position:relative;z-index:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px calc(40px + var(--safe-b));overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-12% 0 0;background:url(/img/meadow.webp) center 70%/cover;transform:translateY(var(--y,0px)) scale(1.06);will-change:transform}
+  .hero::before{content:"";position:absolute;inset:0;background:url(/img/meadow.webp) center 70%/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
   @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
-  .hero>div:not(.brand){transform:translateY(calc(var(--p,0) * -70px));opacity:calc(1 - var(--p,0) * .9)}
-  .hero .kick{transform:translateY(calc(var(--p,0) * -30px))}
   .over{position:relative;z-index:1}
   /* a small glass badge: Mystic’s face and the name */
   .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(22,17,27,.38);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 6px 24px rgba(0,0,0,.25);text-decoration:none;white-space:nowrap}
@@ -99,7 +97,7 @@
 
   .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .rise.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.hero>div:not(.brand),.hero .kick,.hero::before{transform:none!important}.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -180,11 +178,6 @@
   document.getElementById('leaveStay').addEventListener('click', () => dlg.close());
   document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(() => dlg.close(), 150); });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  /* how far past the first view they’ve scrolled, 0 to 1, drives its fade */
-  const hero = document.querySelector('.hero'); let ticking = false;
-  const paint = () => { ticking = false; const y = Math.min(scrollY, innerHeight * 1.2);
-    hero.style.setProperty('--p', Math.min(1, y / (innerHeight * .9)).toFixed(3)); hero.style.setProperty('--y', (y * .45).toFixed(1) + 'px'); };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }, { passive: true }); paint();
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
