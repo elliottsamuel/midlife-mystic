@@ -60,7 +60,8 @@
   .step .go svg{transition:transform .25s}.step:hover .go svg{transform:translateX(3px)}
 
   /* the Kumara story: a card that opens it full screen, played from the app */
-  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:26px 0 0;padding:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit}
+  .kc-cap{margin:34px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
+  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:14px 0 0;padding:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit}
   .kc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .kc-pic .kc-b{opacity:0;animation:kcx 9s ease-in-out infinite}
   @keyframes kcx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
@@ -101,6 +102,7 @@
     <p>The world conditions us to believe there’s something different we’re meant to become. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
     <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
     <p class="sig">~ Mystic</p>
+    <p class="kc-cap">Every river finds its way home <em>to the lake.</em></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
