@@ -162,7 +162,7 @@
       </div>
     </a>
 
-    <a class="step rise" href="https://app.mysticmethod.com/?from=method" data-ev="step2_method">
+    <a class="step rise" href="https://app.mysticmethod.com/build/?from=method" data-ev="step2_mystica">
       <div class="pic" style="background-image:url(/img/mm-path.jpg)"><span class="n">2</span></div>
       <div class="body">
         <h3>Learn the Mystic Method</h3>
@@ -214,6 +214,9 @@
   document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => { if (window.mmTrack) window.mmTrack('journey_' + a.dataset.ev); }));
 })();
 </script>
+<script>/* carry where they came from (an Instagram reel, a DM…) into the Mystic Method app, so campaigns can be followed end to end */
+(function(){var q=new URLSearchParams(location.search),u=[];['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))u.push(k+'='+encodeURIComponent(q.get(k)))});
+if(u.length)document.querySelectorAll('a[href^="https://app.mysticmethod.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+u.join('&')})})();</script>
 <script src="track.js?v=6" defer></script>
 </body>
 </html>
