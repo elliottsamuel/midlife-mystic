@@ -80,7 +80,7 @@
   html.locked,html.locked body{overflow:hidden}
 
   /* tapping the badge: a small prompt, like the one in Kūm */
-  #leave{width:min(92vw,400px);padding:26px 22px 20px;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  #leave{width:min(92vw,400px);padding:0;overflow:hidden;text-align:left;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   #leave::backdrop{background:rgba(10,8,14,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   #leave[open]{animation:lv .35s cubic-bezier(.2,.7,.3,1)}
   @keyframes lv{from{opacity:0;transform:translateY(12px) scale(.98)}}
@@ -88,6 +88,24 @@
   #leave h2{font-size:27px;line-height:1.15;margin-bottom:10px}#leave h2 em{color:var(--pink)}
   #leave p{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 20px}
   #leave .row{display:grid;gap:10px}
+  /* the same window as the app’s logo: lake art, the line, a taped note */
+  .lv-art{height:84px;background:url(/img/lake.webp) 50% 62%/cover;position:relative}
+  .lv-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,24,38,0) 30%,#1F1826)}
+  .lv-in{padding:4px 22px 20px}
+  .lv-in small{display:block;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+  #leave .lv-in h2{font-size:28px;line-height:1.12;margin-bottom:12px}
+  #leave .lv-in h2 em{color:#ff8fc0;font-style:italic}
+  #leave .lv-in>p{text-wrap:pretty;margin-bottom:12px}
+  .lv-sq{position:relative;white-space:nowrap}
+  .lv-sq svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.36em;overflow:visible}
+  .lv-sq path{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1s cubic-bezier(.6,0,.2,1) .4s}
+  #leave[open] .lv-sq path{stroke-dashoffset:0}
+  #leave .lv-q{position:relative;margin:20px 4px 18px!important;padding:16px 16px 10px;background:#f3ead8;color:#2a2116!important;border-radius:4px;rotate:-1.6deg;font:italic 400 19px/1.35 var(--serif);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+  .lv-q em{color:#b8326e}
+  .lv-q span{display:block;margin-top:8px;font:500 12.5px var(--sans);font-style:normal;color:#b8326e;text-align:right}
+  .lv-q i{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;rotate:3deg;background:rgba(255,143,192,.55)}
+  #leave .row{display:flex;gap:10px}#leave .row .btn{flex:1;justify-content:center;text-align:center}
+  #leave .row .close{padding:0 22px}
   #leave .close{min-height:52px;border-radius:99px;background:rgba(244,237,227,.08);color:var(--ink);border:1px solid var(--rule);font:400 16px/1 var(--sans);cursor:pointer}
 
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
@@ -113,10 +131,12 @@
     </div>
   </header>
   <dialog id="leave" aria-labelledby="leaveTitle">
-    <img src="/avatar.jpg" alt="">
-    <h2 id="leaveTitle">Learn more about<br><em>Midlife Mystic</em></h2>
-    <p>Meet the person behind this journey. It opens in a new tab, so this page will be right here when you come back.</p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Stay here</button></div>
+    <div class="lv-art" aria-hidden="true"></div>
+    <div class="lv-in"><small>from The Midlife Mystic</small>
+    <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
+    <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
+    <p class="lv-q"><i aria-hidden="true"></i>Every river finds its way home <em>to the lake.</em><span>~ Mystic</span></p>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div></div>
   </dialog>
   <div class="over">
 
