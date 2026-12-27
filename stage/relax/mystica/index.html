@@ -969,6 +969,8 @@ html.mg-typing .mg{overflow:hidden}
 .mg-next{flex:1;height:48px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(160deg,#FF7FB6,#FF4F9A 60%,#E8367F);color:#fff;font:500 16px/1 var(--body);letter-spacing:.02em;cursor:pointer;
   box-shadow:0 10px 26px -10px rgba(255,79,154,.85),inset 0 1px 0 rgba(255,255,255,.35);transition:filter .2s,opacity .3s}
 .mg-next:active{filter:brightness(.95)}
+/* an optional question: a quiet Skip between Back and Next (never pink: the pink stays on going forward with an answer) */
+.mg-skip{flex:none;height:48px;padding:0 18px;border-radius:99px;border:1px solid rgba(244,237,227,.24);background:rgba(244,237,227,.06);color:var(--ink);font:400 15px/1 var(--body);cursor:pointer}
 .mg-next[aria-disabled="true"]{opacity:.55}
 /* what they said, shown back to them (clarify) */
 .mg-echo{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:rgba(14,10,18,.55);border:1px solid rgba(244,237,227,.2);font:italic 400 clamp(20px,5.6vw,24px)/1.28 var(--display);color:var(--ink);text-wrap:balance}
@@ -1011,11 +1013,23 @@ html.mg-typing .mg{overflow:hidden}
 .mc-tabs button[data-k="goal"][aria-selected="true"]{background:#ED3A8F}
 .mc-tabs button[data-k="river"][aria-selected="true"]{background:#4BB5C9}
 .mc-tabs button[data-k="lake"][aria-selected="true"]{background:#E8C766;color:#2a1645}
-.mc-lab{margin:16px 2px 6px;font:500 11.5px/1 var(--body);letter-spacing:.22em;text-transform:uppercase;color:rgba(244,237,227,.7)}
+.mc-lab{margin:16px 2px 6px;font:500 11.5px/1.35 var(--body);text-wrap:balance;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,237,227,.7)}
 .mc-val{margin:0 2px;min-height:3.9em;font:400 clamp(22px,6vw,26px)/1.22 var(--display);color:var(--ink);text-wrap:pretty}
 .mc-val.it{font-style:italic}
 .mc-val.empty{color:rgba(244,237,227,.45);font-style:italic}
-.mc-val.swap{animation:mgIn .45s cubic-bezier(.2,.7,.3,1) both}
+.mc-val.sm{min-height:0;font-size:clamp(18px,5vw,21px)}
+.mc-side.swap{animation:mgIn .45s cubic-bezier(.2,.7,.3,1) both}
+.mc-glass.easing{overflow:hidden}
+/* River and Lake each have two sides, on a small switch inside the card (the app’s .selftog: a thumb that slides) */
+.mc-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;width:max-content;max-width:100%;margin:14px 0 0;padding:3px;border-radius:99px;background:rgba(10,10,30,.4);border:1px solid rgba(255,255,255,.12)}
+.mc-sw button{position:relative;z-index:1;min-height:34px;padding:0 15px;border:0;background:none;color:rgba(244,237,227,.72);font:500 13px/1 var(--body);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:color .4s}
+.mc-sw button[aria-pressed="true"]{color:#fff}
+.mc-th{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:#4BB5C9;box-shadow:0 4px 16px -4px rgba(75,181,201,.7);transition:transform .55s cubic-bezier(.3,1.35,.5,1),background .5s}
+.mc-sw[data-v="a"] .mc-th{transform:translateX(100%);background:color-mix(in srgb,#4BB5C9 50%,#3a3550)}
+.mc-sw[data-k="lake"] .mc-th{background:#E8C766;box-shadow:0 4px 16px -4px rgba(232,199,102,.6)}
+.mc-sw[data-k="lake"][data-v="b"] button[aria-pressed="true"]{color:#2a1645}
+.mc-sw[data-k="lake"][data-v="a"] .mc-th{background:color-mix(in srgb,#E8C766 40%,#3a3550)}
+@media (prefers-reduced-motion:reduce){.mc-th{transition-duration:.01s}}
 .mc-keep{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:16px 0 0;padding:0 18px;border:0;border-radius:99px;box-sizing:border-box;text-decoration:none;text-align:center;
   background:linear-gradient(160deg,#FF7FB6,#FF4F9A 60%,#E8367F);color:#fff;font:500 16px/1.15 var(--body);cursor:pointer;box-shadow:0 10px 28px -8px rgba(255,79,154,.8),inset 0 1px 0 rgba(255,255,255,.35)}
 .mc-row{display:flex;gap:10px;margin-top:10px}
@@ -1119,7 +1133,7 @@ html.mg-typing .mg{overflow:hidden}
       <p class="kt" id="kTitle">What is K<span class="mu">u</span>m?</p>
       <ol class="kdots" aria-hidden="true"><li class="in">1</li><li class="in">2</li><li class="in">3</li><li>4</li><li>5</li></ol>
       <p><b>K<span class="mu">u</span>m is the first 3 steps of Kumara,</b> a simple 5-step process for attracting more of what you want into your life.</p>
-      <p class="kver" id="kver">Mystica v0.1</p>   <!-- v1.N: raise N by one with every update pushed -->
+      <p class="kver" id="kver">Mystica v0.2</p>   <!-- v1.N: raise N by one with every update pushed -->
       <div class="kmini" data-mini-course>
         <button class="kmtog" type="button" id="kmTog" aria-expanded="false" aria-controls="kmBody">What do you want in 2027? <i aria-hidden="true"></i></button>
         <div class="kmbody" id="kmBody" inert><div class="kmin">
@@ -1338,8 +1352,7 @@ html.mg-typing .mg{overflow:hidden}
       <div class="mc-tabs" role="tablist" aria-label="Your three">
         <button type="button" role="tab" data-k="goal" aria-selected="true">Goal</button><button type="button" role="tab" data-k="river" aria-selected="false">River</button><button type="button" role="tab" data-k="lake" aria-selected="false">Lake</button>
       </div>
-      <p class="mc-lab" id="mcLab">My #1 goal</p>
-      <p class="mc-val ph-no-capture" id="mcVal" role="tabpanel"></p>
+      <div class="mc-pane ph-no-capture" id="mcPane" role="tabpanel"></div>
     </div>
   </div>
   <a class="mc-keep ph-no-capture" id="mcKeep" href="https://app.mysticmethod.com/" rel="noopener">Keep this in the Mystic Method app</a>
@@ -2557,7 +2570,11 @@ html.mg-typing .mg{overflow:hidden}
    Kūm with Mystica (staging). She replaces the frames: she introduces Kūm, asks what you want, places it in a circle
    (1 Self, 2 Ohana: the people closest to you, 3 Collective: the people you want to reach), then leads the three steps:
    Clarify (the goal headline), Remember who you are (the River: how you’re seen, already having it), Feel it now (the Lake).
-   Her last tap starts the meditation; at its end a card shows the three, with a way to keep them in the Mystic Method app.
+   v0.2: River and Lake each have two sides, and the second side is always optional (a quiet Skip):
+     River: who I am (river, asked circle-aware as before) / who I was (was).
+     Lake:  Kumara, the feeling I’m creating (lake) / Aramuk, Kumara backwards: the feeling that stands in the way (aramuk).
+   Her last tap starts the meditation; at its end a card shows the three (Goal, River, Lake; River and Lake with their two
+   sides on a small switch), with a way to keep them in the Mystic Method app.
 
    ALL OF MYSTICA’S WORDS BELOW ARE DRAFTS FOR MYSTIC to change (CLAUDE.md: the words come from him).
 
@@ -2577,7 +2594,7 @@ html.mg-typing .mg{overflow:hidden}
 
   /* ---------- what they say, kept in this tab ---------- */
   const SKEY = 'kum-mystica';
-  const S = (() => { try { return Object.assign({ goal: '', idea: '', circle: 0, headline: '', river: '', lake: '', feels: [] }, JSON.parse(sessionStorage.getItem(SKEY) || '{}')); } catch (e) { return { goal: '', idea: '', circle: 0, headline: '', river: '', lake: '', feels: [] }; } })();
+  const S = (() => { try { return Object.assign({ goal: '', idea: '', circle: 0, headline: '', river: '', lake: '', feels: [], was: '', aramuk: '', afeels: [] }, JSON.parse(sessionStorage.getItem(SKEY) || '{}')); } catch (e) { return { goal: '', idea: '', circle: 0, headline: '', river: '', lake: '', feels: [], was: '', aramuk: '', afeels: [] }; } })();
   const keep = () => { try { sessionStorage.setItem(SKEY, JSON.stringify(S)); } catch (e) {} };
   const CIRCLE = { 1: 'Self', 2: 'Ohana', 3: 'Collective' };
 
@@ -2589,10 +2606,14 @@ html.mg-typing .mg{overflow:hidden}
     ['Trust my intuition', 'To trust my intuition and follow what lights me up', 1],
     ['Something that lasts', 'To build something that outlasts me', 3] ];
   const FEELS = ['Calm', 'Free', 'Proud', 'Light', 'Alive', 'Safe', 'Grateful', 'Excited'];
+  const AFEELS = ['Doubt', 'Fear', 'Tired', 'Stuck', 'Not enough', 'Overwhelmed'];   /* Aramuk: what stands in the way */
   const RIVER = {
     1: { ask: 'Picture yourself already having it. <b>How do you see yourself?</b>', ph: 'I see myself as…', starts: ['I see myself as…', 'I’m someone who…', 'I trust myself to…'], med: 'This is how you see yourself.' },
     2: { ask: 'Picture yourself already having it. <b>How do the people closest to you see you?</b>', ph: 'They see me as…', starts: ['They see me as…', 'With me, they feel…', 'They come to me for…'], med: 'This is how they see you.' },
     3: { ask: 'Picture yourself already having it. <b>How do the people you want to work with see you?</b>', ph: 'They see me as…', starts: ['They see me as…', 'They trust me to…', 'They come to me for…'], med: 'This is how they see you.' } };
+  /* the optional sides: ways to start, and which answer each screen keeps */
+  const STARTS = () => ({ river: RIVER[S.circle || 1].starts, was: ['I was someone who…', 'I used to…', 'I didn’t believe…'] });
+  const OPT = { was: 'was', aramuk: 'aramuk' };
   const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>';
 
   /* say it as if it's already true: a first draft of the headline, for them to keep or reword */
@@ -2611,8 +2632,8 @@ html.mg-typing .mg{overflow:hidden}
   }
 
   /* ---------- the screens ---------- */
-  const ORDER = ['intro', 'goal', 'circle', 'clarify', 'river', 'lake'];
-  const SCENE = { intro: 0, goal: 0, circle: 0, clarify: 1, river: 2, lake: 3 };
+  const ORDER = ['intro', 'goal', 'circle', 'clarify', 'river', 'was', 'lake', 'aramuk'];
+  const SCENE = { intro: 0, goal: 0, circle: 0, clarify: 1, river: 2, was: 2, lake: 3, aramuk: 3 };
   let cur = null, editing = false, rewording = false, via = {};
   const mg = $('mg'), stepEl = $('mgStep');
   const face = () => `<img class="mg-face" src="img/mystica-icon-288.webp" alt="Mystica" width="288" height="288">`;
@@ -2620,6 +2641,9 @@ html.mg-typing .mg{overflow:hidden}
   const field = (ph, v, label) => `<div class="mg-field" id="mgField"><textarea id="mgText" rows="3" maxlength="240" placeholder="${esc(ph)}" aria-label="${esc(label)}" class="ph-no-capture">${esc(v)}</textarea></div>
     <p class="mg-err" id="mgErr" aria-live="polite"></p>
     <button class="mg-talk" type="button" data-a="talk" ${window.VoiceCapture && VoiceCapture.can ? '' : 'hidden'}>${MIC}Or talk it through</button>`;
+  const optFoot = next => `<div class="mg-foot"><button class="mg-back" type="button" data-a="back">Back</button><button class="mg-skip" type="button" data-a="skip">Skip</button><button class="mg-next" type="button" data-a="next">${next}</button></div>`;
+  const starters = k => `<div class="mg-chips" role="group" aria-label="Ways to start">${STARTS()[k].map(x => `<button class="mg-chip" type="button" data-start="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join('')}</div>`;
+  const feelChips = (list, on) => `<div class="mg-chips" role="group" aria-label="Feelings">${list.map(f => `<button class="mg-chip" type="button" data-feel="${f}" aria-pressed="${on.includes(f)}">${f}</button>`).join('')}</div>`;
   const dots = n => `<div class="mg-dots" aria-hidden="true">${[1, 2, 3].map(i => `<i class="${i === n ? 'on' : ''}"></i>`).join('')}</div>`;
 
   function view(k) {
@@ -2647,15 +2671,20 @@ html.mg-typing .mg{overflow:hidden}
       <div class="mg-chips" ${rewording ? 'hidden' : ''}><button class="mg-chip" type="button" data-a="reword">Let me reword it</button></div>
       <div ${rewording ? '' : 'hidden'} id="mgReword">${field('I…', h, 'Your goal, as if it’s already true')}</div>
       ${foot(rewording ? (editing ? 'Save' : 'That’s it') : (editing ? 'Save' : 'Yes, that’s it'))}${dots(1)}`; }
+    const cap2 = `<p class="mg-cap">Step 2 · Remember who you are</p>${face()}<div class="mg-says">`, nx = editing ? 'Save' : 'Next';
     if (k === 'river') { const R = RIVER[c];
-      return `<p class="mg-cap">Step 2 · Remember who you are</p>${face()}<div class="mg-says">
+      return `${cap2}
         <p class="mg-bub tail">${R.ask} <span class="mg-aside">That’s who you really are.</span></p></div>
-      <div class="mg-chips" role="group" aria-label="Ways to start">${R.starts.map(x => `<button class="mg-chip" type="button" data-start="${esc(x)}" aria-pressed="false">${x}</button>`).join('')}</div>
-      ${field(R.ph, S.river, 'How you’re seen, already having it')}${foot(editing ? 'Save' : 'Next')}${dots(2)}`; }
+      ${starters('river')}${field(R.ph, S.river, 'How you’re seen, already having it')}${foot(nx)}${dots(2)}`; }
+    if (k === 'was') return `${cap2}
+        <p class="mg-bub tail">And before this, <b>who were you?</b> <span class="mg-aside">You can skip this.</span></p></div>
+      ${starters('was')}${field('I was…', S.was, 'Who you were before this')}${optFoot(nx)}${dots(2)}`;
     if (k === 'lake') return `<p class="mg-cap">Step 3 · Feel it now</p>${face()}<div class="mg-says">
-        <p class="mg-bub tail">Close your eyes for a breath. You already have it. <b>How does it feel?</b></p></div>
-      <div class="mg-chips" role="group" aria-label="Feelings">${FEELS.map(f => `<button class="mg-chip" type="button" data-feel="${f}" aria-pressed="${S.feels.includes(f)}">${f}</button>`).join('')}</div>
-      ${field('I feel…', S.lake, 'How it feels to already have it')}${foot(editing ? 'Save' : 'Feel it now')}${dots(3)}`;
+        <p class="mg-bub tail">Close your eyes for a breath. You already have it. <b>How does it feel?</b> <span class="mg-aside">This feeling is your <b>Kumara,</b> the feeling you’re creating.</span></p></div>
+      ${feelChips(FEELS, S.feels)}${field('I feel…', S.lake, 'How it feels to already have it')}${foot(nx)}${dots(3)}`;
+    if (k === 'aramuk') return `<p class="mg-cap">Step 3 · Feel it now</p>${face()}<div class="mg-says">
+        <p class="mg-bub tail">Is there a feeling that <b>stands in the way?</b> That one’s your <b>Aramuk.</b> <span class="mg-aside">You can skip this.</span></p></div>
+      ${feelChips(AFEELS, S.afeels)}${field('What stands in the way…', S.aramuk, 'The feeling that stands in the way')}${optFoot(editing ? 'Save' : 'Feel it now')}${dots(3)}`;
   }
 
   /* ---------- moving between screens ---------- */
@@ -2678,30 +2707,32 @@ html.mg-typing .mg{overflow:hidden}
   const clearErr = () => { const e = $('mgErr'); if (e && e.textContent) e.textContent = ''; const f = $('mgField'); if (f) f.classList.remove('bad'); };
   function err(msg) { const e = $('mgErr'); if (e) e.textContent = msg; const f = $('mgField'); if (f) { f.classList.remove('bad'); f.offsetWidth; f.classList.add('bad'); } }
   function wire() {
-    stepEl.querySelectorAll('.mg-next,.mg-chip,.mg-talk').forEach(b => b.addEventListener('mousedown', e => { if (document.activeElement && document.activeElement.id === 'mgText') e.preventDefault(); }));
+    stepEl.querySelectorAll('.mg-next,.mg-skip,.mg-chip,.mg-talk').forEach(b => b.addEventListener('mousedown', e => { if (document.activeElement && document.activeElement.id === 'mgText') e.preventDefault(); }));
     const t = text(); if (t) t.addEventListener('input', () => { clearErr(); via[cur] = 'typed';
       if (cur === 'goal') stepEl.querySelectorAll('[data-idea]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      if (cur === 'lake') S.lakeAuto = false; });
+      if (cur === 'lake') S.lakeAuto = false; if (cur === 'aramuk') S.aAuto = false; });
   }
   stepEl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const a = b.dataset.a;
     if (a === 'next') return next();
     if (a === 'back') return back();
+    if (a === 'skip') return skip();
     if (a === 'talk') return talk();
     if (a === 'reword') { rewording = true; track('mystica_reword'); const h = $('mgEcho').textContent; stepEl.querySelector('#mgEcho').hidden = true; b.parentElement.hidden = true; $('mgReword').hidden = false; text().value = h; stepEl.querySelector('.mg-next').textContent = editing ? 'Save' : 'That’s it'; glow(); return; }
     if (b.dataset.idea != null) { const [, full, ci] = IDEAS[+b.dataset.idea]; stepEl.querySelectorAll('[data-idea]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       text().value = full; S.idea = b.dataset.idea; S.ideaCircle = ci; via.goal = 'chip'; glow(); track('mystica_idea', { idea: +b.dataset.idea + 1, circle: ci }); return; }
     if (b.dataset.circle) { stepEl.querySelectorAll('[data-circle]').forEach(x => { x.setAttribute('aria-pressed', String(x === b)); x.setAttribute('aria-checked', String(x === b)); });
       S.circle = +b.dataset.circle; keep(); clearErr(); return; }
-    if (b.dataset.start) { const t = text(), starts = RIVER[S.circle || 1].starts, v = t.value.trim();
+    if (b.dataset.start) { const t = text(), starts = STARTS()[cur] || [], v = t.value.trim();
       stepEl.querySelectorAll('[data-start]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       const st = b.dataset.start.replace(/…$/, ' ');   /* the chip shows “…”; the field gets the words and a space, ready to go on */
       if (!v || starts.some(x => x.replace(/…$/, '').trim() === v)) t.value = st; else t.value = v.replace(/\s*$/, ' ') + st;   /* a starter never wipes what they wrote */
-      via.river = via.river === 'typed' ? 'typed' : 'chip'; glow(); return; }
-    if (b.dataset.feel) { const f = b.dataset.feel, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
-      S.feels = on ? S.feels.concat(f) : S.feels.filter(x => x !== f);
-      const t = text(); if (!t.value.trim() || S.lakeAuto !== false) { const L = S.feels.map(x => x.toLowerCase()); t.value = L.length ? 'I feel ' + (L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1] : L[0]) + '.' : ''; S.lakeAuto = true; via.lake = 'chip'; glow(); }
+      via[cur] = via[cur] === 'typed' ? 'typed' : 'chip'; glow(); return; }
+    if (b.dataset.feel) { const f = b.dataset.feel, on = b.getAttribute('aria-pressed') !== 'true', A = cur === 'aramuk', key = A ? 'afeels' : 'feels', auto = A ? 'aAuto' : 'lakeAuto';
+      b.setAttribute('aria-pressed', String(on)); S[key] = on ? S[key].concat(f) : S[key].filter(x => x !== f);
+      const t = text(); if (!t.value.trim() || S[auto] !== false) { const L = S[key].map(x => x.toLowerCase()), list = L.length > 1 ? L.slice(0, -1).join(', ') + ' and ' + L[L.length - 1] : (L[0] || '');
+        t.value = !L.length ? '' : A ? list.charAt(0).toUpperCase() + list.slice(1) + '.' : 'I feel ' + list + '.'; S[auto] = true; via[cur] = 'chip'; glow(); }
       keep(); return; }
   });
 
@@ -2713,11 +2744,21 @@ html.mg-typing .mg{overflow:hidden}
       track('mystica_goal', { via: via.goal || (S.goal ? 'kept' : 'typed') }); K && K.seedWant(v); return go(editing ? 'clarify' : 'circle'); }
     if (cur === 'circle') { if (!S.circle) return err('Tap the one that fits best.'); keep(); track('mystica_circle', { circle: S.circle }); return go('clarify'); }
     if (cur === 'clarify') { const h = rewording ? v : $('mgEcho').textContent.trim(); if (!h) return err('A few words is plenty.');
-      S.headline = h; keep(); track('mystica_clarify', { reworded: rewording }); return editing ? toCard() : go('river'); }
-    if (cur === 'river') { if (!v) return err('A few words is plenty.'); S.river = v; keep(); track('mystica_river', { via: via.river || 'typed', circle: S.circle }); return editing ? toCard() : go('lake'); }
-    if (cur === 'lake') { if (!v) return err('One word is enough. How does it feel?'); S.lake = v; keep(); track('mystica_lake', { via: via.lake || 'typed', feelings: S.feels.length });
-      if (editing) return toCard();
-      return begin(); }
+      S.headline = h; keep(); track('mystica_clarify', { reworded: rewording }); return editing ? toCard() : onward(); }
+    if (cur === 'river') { if (!v) return err('A few words is plenty.'); S.river = v; keep(); track('mystica_river', { via: via.river || 'typed', circle: S.circle }); return editing ? toCard() : onward(); }
+    if (cur === 'lake') { if (!v) return err('One word is enough. How does it feel?'); S.lake = v; keep(); track('mystica_lake', { via: via.lake || 'typed', feelings: S.feels.length }); return editing ? toCard() : onward(); }
+    /* an optional side: Next with nothing written is the same as Skip */
+    if (OPT[cur]) { if (!v) return skip(); S[OPT[cur]] = v; keep(); track('mystica_' + cur, { answered: true, via: via[cur] || 'typed', circle: S.circle }); return onward(); }
+  }
+  /* Skip leaves this one question unanswered and never touches the others */
+  function skip() {
+    if (!OPT[cur]) return;
+    S[OPT[cur]] = ''; if (cur === 'aramuk') S.afeels = []; keep(); track('mystica_' + cur, { answered: false, circle: S.circle }); onward();
+  }
+  function onward() {
+    if (editing) return toCard();
+    if (cur === 'aramuk') return begin();   /* her last tap, answered or skipped, starts the meditation */
+    go(ORDER[ORDER.indexOf(cur) + 1]);
   }
   function back() {
     track('mystica_back', { from: cur });
@@ -2730,8 +2771,8 @@ html.mg-typing .mg{overflow:hidden}
   function talk() {
     if (!window.VoiceCapture) return; const t = text(); if (!t) return; const k = cur;
     track('mystica_talk', { step: k });
-    VoiceCapture.open({ title: { goal: 'What you want', clarify: 'As if it’s already true', river: 'How you’re seen', lake: 'How it feels' }[k] || '', initial: t.value, placeholder: 'Start talking. Your words show up here.',
-      onDone: words => { if (cur !== k || !text()) return; text().value = words; via[k] = 'voice'; if (k === 'lake') S.lakeAuto = false; glow(); } });
+    VoiceCapture.open({ title: { goal: 'What you want', clarify: 'As if it’s already true', river: 'How you’re seen', was: 'Who you were', lake: 'How it feels', aramuk: 'What stands in the way' }[k] || '', initial: t.value, placeholder: 'Start talking. Your words show up here.',
+      onDone: words => { if (cur !== k || !text()) return; text().value = words; via[k] = 'voice'; if (k === 'lake') S.lakeAuto = false; if (k === 'aramuk') S.aAuto = false; glow(); } });
   }
 
   /* ---------- the keyboard: one mover, frame by frame (forms-on-phones rule 8, the #wantCard code adapted to her screen) ---------- */
@@ -2774,7 +2815,9 @@ html.mg-typing .mg{overflow:hidden}
 
   /* ---------- the meditation: her words over the music, their own beneath ---------- */
   function personalize() {
-    const P = [[1, 'Hold it as already true.', S.headline || S.goal], [2, RIVER[S.circle || 1].med, S.river], [3, 'Feel it now, in your body.', S.lake]];
+    /* the second sides, if given, only colour her line (drafts); the words beneath stay theirs and the timing doesn’t change */
+    const P = [[1, 'Hold it as already true.', S.headline || S.goal], [2, (S.was ? 'Let who you were step aside. ' : '') + RIVER[S.circle || 1].med, S.river],
+      [3, S.aramuk ? 'Let what stands in the way soften. Feel this now, in your body.' : 'Feel it now, in your body.', S.lake]];
     P.forEach(([n, line, theirs]) => { const p = document.querySelector(`.panel.p${n} .prompt`); if (!p || !theirs) return;
       p.classList.add('ph-no-capture'); p.innerHTML = `<span class="mgl">${line}</span><span class="mgq">${esc(tq('“' + theirs.replace(/^[“"]|[”"]$/g, '') + '”'))}</span>`; });
   }
@@ -2785,15 +2828,26 @@ html.mg-typing .mg{overflow:hidden}
   }
 
   /* ---------- the close: the three on one card, and the way to keep them ---------- */
-  const LAB = { goal: 'My #1 goal', river: 'How I’m seen', lake: 'How it feels' };
-  let tab = 'goal', dismissed = false;
-  function paintCard() {
+  /* Goal is one state. River and Lake each have two sides (b: where they’re going, a: where they’ve been or what’s in the way),
+     matching the app’s card; the switch shows only when the second side was given. Labels are drafts for Mystic. */
+  let tab = 'goal', dismissed = false; const side = { river: 'b', lake: 'b' };
+  function sides(k) {
+    if (k === 'goal') return { b: [['My #1 goal', S.headline || S.goal]] };
+    if (k === 'lake') return { names: ['Kumara', 'Aramuk'], b: [['The feeling I’m creating', S.lake]], a: S.aramuk ? [['What stands in the way', S.aramuk]] : null, solo: 'My Kumara' };
+    return { names: ['Who I am', 'Who I was'], b: [[S.circle > 1 ? 'How they see me' : 'How I see myself', S.river]], a: S.was ? [['Before this', S.was]] : null };
+  }
+  function paintCard(how) {
     $('mcPill').textContent = CIRCLE[S.circle || 1];
     document.querySelectorAll('.mc-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.k === tab)));
-    const v = tab === 'goal' ? (S.headline || S.goal) : S[tab], el = $('mcVal');
-    $('mcLab').textContent = LAB[tab]; el.textContent = v ? tq(v) : 'Not written yet';
-    el.className = 'mc-val ph-no-capture' + (tab === 'goal' ? '' : ' it') + (v ? '' : ' empty');
-    el.classList.remove('swap'); el.offsetWidth; el.classList.add('swap');
+    const X = sides(tab), sd = X.a ? (side[tab] || 'b') : 'b', rows = X[sd], pane = $('mcPane'), glass = pane.parentElement, h0 = glass.offsetHeight;
+    const sw = X.a ? `<div class="mc-sw" data-k="${tab}" data-v="${sd}" role="group" aria-label="${tab === 'lake' ? 'Kumara or Aramuk' : 'Who I am or Who I was'}"><i class="mc-th" aria-hidden="true"></i>${['b', 'a'].map((x, i) => `<button type="button" data-side="${x}" aria-pressed="${x === sd}">${esc(X.names[i])}</button>`).join('')}</div>` : '';
+    const body = rows.map(([l, v], i) => `<p class="mc-lab">${esc(!X.a && X.solo ? X.solo : l)}</p><p class="mc-val${tab === 'goal' ? '' : ' it'}${i ? ' sm' : ''}${v ? '' : ' empty'}">${v ? esc(tq(v)) : 'Not written yet'}</p>`).join('');
+    if (how === 'side') { pane.querySelector('.mc-sw').dataset.v = sd; pane.querySelectorAll('.mc-sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.side === sd))); pane.querySelector('.mc-side').innerHTML = body; }
+    else pane.innerHTML = `${sw}<div class="mc-side">${body}</div>`;
+    const el = pane.querySelector('.mc-side'); el.classList.remove('swap'); el.offsetWidth; el.classList.add('swap');
+    /* the card fits what it holds and eases between sizes (forms-on-phones rule 4) */
+    const h1 = glass.offsetHeight; if (how && h0 && Math.abs(h1 - h0) > 2 && glass.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      glass.classList.add('easing'); glass.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 480, easing: 'cubic-bezier(.22,1,.36,1)' }).onfinish = () => glass.classList.remove('easing'); }
   }
   function showCard(on) {
     const c = $('mc'), v = $('mcVeil');
@@ -2806,21 +2860,27 @@ html.mg-typing .mg{overflow:hidden}
   /* the meditation's end calls this (it replaces the mini-course card on this page) */
   window.mmEndInvite = on => { if (on && !dismissed) showCard(true); else if (!on) showCard(false); };
   $('mc').addEventListener('click', e => e.stopPropagation());
-  document.querySelector('.mc-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === tab) return; tab = b.dataset.k; paintCard(); track('mystica_card_tab', { tab }); });
+  document.querySelector('.mc-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === tab) return; tab = b.dataset.k; paintCard('tab'); track('mystica_card_tab', { tab }); });
+  $('mcPane').addEventListener('click', e => { const b = e.target.closest('[data-side]'); if (!b || side[tab] === b.dataset.side) return; side[tab] = b.dataset.side; paintCard('side'); track('mystica_card_side', { tab, side: b.dataset.side === 'b' ? 'first' : 'second' }); });
   const stay = why => { dismissed = true; showCard(false); track('mystica_card_closed', { how: why }); };
   $('mcClose').addEventListener('click', () => stay('x')); $('mcStay').addEventListener('click', () => stay('stay')); $('mcVeil').addEventListener('click', () => stay('veil'));
-  /* Back: to what she asked last (the Lake), to change it; Save brings them back here */
-  $('mcBack').addEventListener('click', () => { showCard(false); editing = true; track('mystica_card_back'); setTimeout(() => open(tab === 'goal' ? 'clarify' : tab), 250); });
+  /* Back: to the question behind what’s showing (the tab, and its side), to change it; Save brings them back here */
+  const askFor = () => { const a = sides(tab).a && side[tab] === 'a'; return tab === 'goal' ? 'clarify' : tab === 'lake' ? (a ? 'aramuk' : 'lake') : a ? 'was' : 'river'; };
+  $('mcBack').addEventListener('click', () => { showCard(false); editing = true; track('mystica_card_back'); const k = askFor(); setTimeout(() => open(k), 250); });
 
   /* The handoff to the app, built only at the moment they tap (so the words are never in the link that analytics sees):
        https://app.mysticmethod.com/#kum=<base64url of JSON>
-       JSON = { v: 1, src: "kum-mystica", circle: 1|2|3, goal: "…", river: "…", lake: "…", at: "<ISO time>" }   (each text ≤ 240 characters)
+       JSON = { v: 2, src: "kum-mystica", circle: 1|2|3, goal: "…", river: "…", was: "…", lake: "…", aramuk: "…", at: "<ISO time>" }
+       (each text ≤ 240 characters; a skipped one is "")
      The part after # never reaches a server. The app reads it before its analytics loads, keeps it in sessionStorage
-     ("mm-kum-handoff"), wipes it from the address bar, and after sign-in offers to save it to that circle's Lake card:
-     goal → My #1 goal, river → Who I am (How I’m seen), lake → How it feels. */
+     ("mm-kum-handoff"), wipes it from the address bar, and after sign-in offers to save it to that circle’s #1 goal:
+       goal → title, river → b_river (who I am), was → a_river (who I was), lake → b_lake (Kumara), aramuk → a_lake (Aramuk).
+     v: 1 links (goal, river, lake only) are still valid: the new fields are simply absent. */
   const b64url = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  window.__mgHandoff = () => 'https://app.mysticmethod.com/#kum=' + b64url(JSON.stringify({ v: 1, src: 'kum-mystica', circle: S.circle || 1, goal: (S.headline || S.goal).slice(0, 240), river: S.river.slice(0, 240), lake: S.lake.slice(0, 240), at: new Date().toISOString() }));
-  $('mcKeep').addEventListener('click', e => { e.preventDefault(); track('mystica_keep_in_app', { circle: S.circle, has_river: !!S.river, has_lake: !!S.lake });
+  const cut = x => String(x || '').slice(0, 240);
+  window.__mgHandoff = () => 'https://app.mysticmethod.com/#kum=' + b64url(JSON.stringify({ v: 2, src: 'kum-mystica', circle: S.circle || 1,
+    goal: cut(S.headline || S.goal), river: cut(S.river), was: cut(S.was), lake: cut(S.lake), aramuk: cut(S.aramuk), at: new Date().toISOString() }));
+  $('mcKeep').addEventListener('click', e => { e.preventDefault(); track('mystica_keep_in_app', { circle: S.circle, has_river: !!S.river, has_was: !!S.was, has_lake: !!S.lake, has_aramuk: !!S.aramuk });
     const url = window.__mgHandoff(); if (K && K.playing) K.setPlaying(false);   /* pause the music on the way out */
     const w = window.open(url, '_blank');   /* in the tap itself, or a phone blocks it; this page stays behind with the music */
     if (w) { try { w.opener = null; } catch (x) {} } else location.href = url; });
