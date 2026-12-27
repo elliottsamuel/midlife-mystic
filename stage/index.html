@@ -112,12 +112,14 @@
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
   footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid rgba(255,79,154,.5)}
   footer .home{color:rgba(244,237,227,.75);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,79,154,.7)}
+  footer .priv{margin:14px 0 0;font-size:13px}
   footer .who{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);margin-bottom:4px}
 
   .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
 </style>
+<link rel="stylesheet" href="consent.css?v=1">
 </head>
 <body>
 <main>
@@ -187,6 +189,7 @@
     <img src="/avatar.jpg" alt="Mystic">
     <div class="who">Mystic</div>
     <a class="home" href="./">Midlife Mystic</a>
+    <p class="priv"><button class="mm-privacy" type="button" data-mm-privacy>Privacy</button></p>
   </footer>
   </div>
 </main>
@@ -221,6 +224,16 @@
 <script>/* carry where they came from (an Instagram reel, a DM…) into the Mystic Method app, so campaigns can be followed end to end */
 (function(){var q=new URLSearchParams(location.search),u=[];['utm_source','utm_medium','utm_campaign'].forEach(function(k){if(q.get(k))u.push(k+'='+encodeURIComponent(q.get(k)))});
 if(u.length)document.querySelectorAll('a[href^="https://app.mysticmethod.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+u.join('&')})})();</script>
-<script src="track.js?v=6" defer></script>
+<script src="consent.js?v=1" defer></script>
+<script src="track.js?v=7" defer></script>
+<script>/* the consent card: once they’ve scrolled past the hero (or after 10 seconds), never over Meet Kumara, the story or a dialog */
+document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) return;
+  const hero = document.querySelector('.hero'), btn = document.querySelector('.hero-story');
+  MMConsent.init({ where: 'at the bottom of this page', bottom: () => 16,
+    clear: () => !document.querySelector('.sframe') && !document.querySelector('dialog[open]') && !MMConsent.covers([btn]) });
+  let asked = false; const go = () => { if (asked) return; asked = true; removeEventListener('scroll', past); MMConsent.ask(); };
+  const past = () => { if (scrollY > hero.offsetHeight * .6) go(); };
+  addEventListener('scroll', past, { passive: true }); setTimeout(go, 10000);
+});</script>
 </body>
 </html>
