@@ -73,6 +73,29 @@
     try { Object.keys(sessionStorage).forEach(function (k) { if (/^ph_/.test(k)) sessionStorage.removeItem(k); }); } catch (e) {}
     try { document.cookie.split(';').forEach(function (c) { var n = c.split('=')[0].trim(); if (/^ph_/.test(n)) { document.cookie = n + '=; Max-Age=0; path=/'; document.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.split('.').slice(-2).join('.'); } }); } catch (e) {}
   }
+  /* sign-in links carry tokens in the address (#access_token=…, ?code=…): they never leave the device */
+  var SECRET_URL = /([#?&](access_token|refresh_token|provider_token|token|code|email|e)=)[^&#\s"]*/gi;
+  function cleanUrl(v) { return typeof v === 'string' && /(access_token|refresh_token|provider_token|token|code|email|e)=/i.test(v) ? v.replace(SECRET_URL, '$1[hidden]') : v; }
+  function scrub(ev) {
+    if (!ev || !ev.properties) return ev;
+    var p = ev.properties; for (var k in p) p[k] = cleanUrl(p[k]);
+    if (ev.$set) for (var j in ev.$set) ev.$set[j] = cleanUrl(ev.$set[j]);
+    if (ev.$set_once) for (var o in ev.$set_once) ev.$set_once[o] = cleanUrl(ev.$set_once[o]);
+    var snap = p.$snapshot_data; if (Array.isArray(snap)) snap.forEach(function (x) { if (x && x.data && x.data.href) x.data.href = cleanUrl(x.data.href); });
+    return ev;
+  }
+  /* attributes can carry words too (a chip’s data-pick echoes their answer, an aria-label can name them): in recordings, every
+     data-* value is hidden except the few that only name an action, and so are labels, titles, alt text, placeholders, values,
+     and any link or picture that points at their own uploads or carries a token */
+  var SAFE_DATA = /^data-(a|act|tab|mmc|mm-privacy|ev)$/, WORDY = /^(aria-label|aria-valuetext|aria-description|title|alt|placeholder|value|label|content|srcdoc)$/;
+  function maskAttr(name, value) {
+    if (!value) return value;
+    var stars = String(value).replace(/\S/g, '*');
+    if (/^data-/.test(name) && !SAFE_DATA.test(name)) return stars;
+    if (WORDY.test(name)) return stars;
+    if (/^(src|srcset|href|style|poster)$/.test(name) && /(supabase\.co\/storage|blob:|access_token|refresh_token|[?&](code|token|email|e)=|mailto:|@)/i.test(value)) return name === 'style' ? '' : '#';
+    return value;
+  }
   /* the base settings every page shares; each page adds what to hide */
   function phConfig(o) {
     o = o || {};
@@ -88,11 +111,13 @@
       mask_all_element_attributes: o.maskAllAttributes !== false,
       disable_session_recording: read() !== 'yes',
       enable_recording_console_log: false,
+      before_send: scrub,
       session_recording: {
         maskAllInputs: true,
         maskTextSelector: o.maskTextSelector || undefined,
         blockSelector: o.blockSelector || undefined,
         blockClass: 'ph-no-capture',
+        maskAttributeFn: o.maskAttributes === false ? undefined : maskAttr,
         recordHeaders: false, recordBody: false, captureCanvas: false,
       },
       loaded: function (ph) { applyPH(ph); },
@@ -151,16 +176,18 @@
     if (inr.animate && h0 !== h1) inr.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 320, easing: 'cubic-bezier(.3,.8,.3,1)' });
     track('consent_note_' + (on ? 'opened' : 'closed'));
   }
-  function place() { if (card) card.style.setProperty('--mmc-bottom', Math.max(8, +opts.bottom() || 0) + 'px'); }
+  /* while it shows, <html> carries .mmc-on and --mmc-h (the room it takes), so a page can make space for it */
+  function place() { if (!card) return; var b = Math.max(8, +opts.bottom() || 0); card.style.setProperty('--mmc-bottom', b + 'px');
+    document.documentElement.style.setProperty('--mmc-h', (card.querySelector('.mmc-in').offsetHeight + b + 12) + 'px'); }
   function show() {
     if (!card) { card = build(); document.body.appendChild(card); }
     card.querySelector('.mmc-x').hidden = !reopened;
-    place(); card.hidden = false;
+    card.hidden = false; place(); document.documentElement.classList.add('mmc-on');
     requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add('in'); }); });
     track(reopened ? 'consent_reopened' : 'consent_shown');
   }
   function hide(dismissed) {
-    if (!card) return; var c = card; c.classList.remove('in'); c.classList.add('out');
+    if (!card) return; var c = card; c.classList.remove('in'); c.classList.add('out'); document.documentElement.classList.remove('mmc-on');
     setTimeout(function () { c.classList.remove('out'); if (!c.classList.contains('in')) c.hidden = true; if (c.classList.contains('noted')) { c.querySelector('.mmc-main').hidden = false; c.querySelector('.mmc-note').hidden = true; c.classList.remove('noted'); } }, 420);
     if (dismissed) { wanted = false; reopened = false; }
   }
@@ -173,7 +200,7 @@
   /* shown only while the page says it’s clear; tucked away if something needs the space, and back when it’s free */
   function tick() {
     clearTimeout(timer); if (!wanted) return;
-    var ok = false; try { ok = !!opts.clear(); } catch (e) {}
+    var ok = reopened; try { ok = ok || !!opts.clear(); } catch (e) {}   // asked for (the Privacy link): it shows wherever they are
     var showing = card && card.classList.contains('in');
     if (ok && !showing) show(); else if (!ok && showing) hide(); else if (showing) place();
     timer = setTimeout(tick, 700);
