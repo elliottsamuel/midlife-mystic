@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Midlife Mystic · Become who you already are</title>
-<meta name="description" content="A 3-step journey with Mystic: 5 quiet minutes, the Mystic Method, and stepping into the visionary you were born to be.">
+<meta name="description" content="A 3-step journey with Mystic: 5 quiet minutes, the Mystic Method with Mystica, and a daily practice.">
 <meta name="theme-color" content="#16111B">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -37,6 +37,7 @@
   .hero p{font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 26px}
   .btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:99px;background:var(--pink);color:#fff;text-decoration:none;font:500 17px/1 var(--sans);box-shadow:0 10px 30px rgba(255,79,154,.35);transition:transform .2s}
   .btn:active{transform:scale(.98)}
+  button.btn{width:100%;border:0;cursor:pointer}
   .scroll{display:block;margin:18px auto 0;width:24px;height:24px;opacity:.6;animation:bob 2.4s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(5px)}}
 
@@ -125,7 +126,7 @@
       <div class="kick">A 3-step journey</div>
       <h1>Become who you <em>already are.</em></h1>
       <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are. Let’s take it together.</p>
-      <a class="btn" href="#steps" data-ev="hero_begin">Begin the journey</a>
+      <button class="btn hero-story" type="button" data-ev="hero_story">Meet Kumara</button>
       <svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </div>
   </header>
@@ -163,20 +164,20 @@
     </a>
 
     <a class="step rise" href="https://app.mysticmethod.com/build/?from=method" data-ev="step2_mystica">
-      <div class="pic" style="background-image:url(/img/mm-path.jpg)"><span class="n">2</span></div>
+      <div class="pic" style="background-image:url(/img/mystica.webp);background-position:center 30%"><span class="n">2</span></div>
       <div class="body">
         <h3>Learn the Mystic Method</h3>
-        <p>Get clear on where you are, who you’re becoming, and the path between them.</p>
-        <span class="go">Start the Method <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p>Mystica helps you get clear on where you are, who you’re becoming, and the path between them.</p>
+        <span class="go">Meet Mystica <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
 
-    <a class="step rise" href="https://app.mysticmethod.com/?from=visionary" data-ev="step3_visionary">
-      <div class="pic" style="background-image:url(/img/kumara-path.jpg)"><span class="n">3</span></div>
+    <a class="step rise" href="https://app.mysticmethod.com/" data-ev="step3_app">
+      <div class="pic" style="background-image:url(/img/app-lake.webp);background-position:center 62%"><span class="n">3</span></div>
       <div class="body">
-        <h3>Step into the visionary you were born to be</h3>
-        <p>Do what you came here to do. This part is uniquely yours.</p>
-        <span class="go">Take the step <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Make it a daily practice</h3>
+        <p>The Mystic Method app keeps your goals close, one day at a time, as you become who you already are.</p>
+        <span class="go">Open the app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
   </section>
@@ -203,10 +204,12 @@
   const APP = 'https://app.mysticmethod.com';
   const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.documentElement.classList.remove('locked');
     setTimeout(() => f.remove(), 600); if (toSteps) document.getElementById('steps').scrollIntoView({ behavior: 'smooth' }); };
-  document.querySelector('.kcard').addEventListener('click', () => { if (document.querySelector('.sframe')) return;
+  const playStory = () => { if (document.querySelector('.sframe')) return;
     const f = document.createElement('iframe'); f.className = 'sframe'; f.title = 'The story of Kumara'; f.allow = 'autoplay; fullscreen';
     f.src = APP + '/learn/?embed=story&end=journey'; document.body.appendChild(f); document.documentElement.classList.add('locked');
-    setTimeout(() => f.classList.add('in'), 1500); });
+    setTimeout(() => f.classList.add('in'), 1500); };
+  document.querySelector('.kcard').addEventListener('click', playStory);
+  document.querySelector('.hero-story').addEventListener('click', playStory);
   addEventListener('message', e => { if (e.origin !== APP || !e.data || !e.data.mm) return; const f = document.querySelector('.sframe');
     if (e.data.ready && f) f.classList.add('in');
     if (e.data.story === 'begin') closeStory(true);
