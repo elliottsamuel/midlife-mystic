@@ -39,7 +39,9 @@
   .btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:99px;background:var(--pink);color:#fff;text-decoration:none;font:500 17px/1 var(--sans);box-shadow:0 10px 30px rgba(255,79,154,.35);transition:transform .2s}
   .btn:active{transform:scale(.98)}
   button.btn{width:100%;border:0;cursor:pointer}
-  .scroll{display:block;margin:18px auto 0;width:24px;height:24px;opacity:.6;animation:bob 2.4s ease-in-out infinite}
+  html{scroll-behavior:smooth}
+  .scroll-cue{display:grid;place-items:center;width:56px;height:56px;margin:22px auto 0;border-radius:50%;color:inherit;-webkit-tap-highlight-color:transparent}
+  .scroll{display:block;width:34px;height:34px;opacity:.85;animation:bob 2.4s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(5px)}}
 
   /* the message, in Mystic’s words */
@@ -129,8 +131,7 @@
       <div class="kick">A 3-step journey</div>
       <h1>Become who you <em>already are.</em></h1>
       <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are. Let’s take it together.</p>
-      <button class="btn hero-story" type="button" data-ev="hero_story">Meet Kumara</button>
-      <svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      <a class="scroll-cue" href="#more" data-ev="hero_scroll" aria-label="Scroll down"><svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </div>
   </header>
   <dialog id="leave" aria-labelledby="leaveTitle">
@@ -143,7 +144,7 @@
   </dialog>
   <div class="over">
 
-  <section class="msg rise">
+  <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
     <p>The world conditions us to believe there’s something different we’re meant to become. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
     <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
@@ -213,7 +214,6 @@
     f.src = APP + '/learn/?embed=story&end=journey'; document.body.appendChild(f); document.documentElement.classList.add('locked');
     setTimeout(() => f.classList.add('in'), 1500); };
   document.querySelector('.kcard').addEventListener('click', playStory);
-  document.querySelector('.hero-story').addEventListener('click', playStory);
   addEventListener('message', e => { if (e.origin !== APP || !e.data || !e.data.mm) return; const f = document.querySelector('.sframe');
     if (e.data.ready && f) f.classList.add('in');
     if (e.data.story === 'begin') closeStory(true);
@@ -226,9 +226,9 @@
 if(u.length)document.querySelectorAll('a[href^="https://app.mysticmethod.com"]').forEach(function(a){a.href+=(a.href.indexOf('?')<0?'?':'&')+u.join('&')})})();</script>
 <script src="consent.js?v=1" defer></script>
 <script src="track.js?v=7" defer></script>
-<script>/* the consent card: once they’ve scrolled past the hero (or after 10 seconds), never over Meet Kumara, the story or a dialog */
+<script>/* the consent card: once they’ve scrolled past the hero (or after 10 seconds), never over the scroll arrow, the story or a dialog */
 document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) return;
-  const hero = document.querySelector('.hero'), btn = document.querySelector('.hero-story');
+  const hero = document.querySelector('.hero'), btn = document.querySelector('.scroll-cue');
   MMConsent.init({ where: 'at the bottom of this page', bottom: () => 16,
     clear: () => !document.querySelector('.sframe') && !document.querySelector('dialog[open]') && !MMConsent.covers([btn]) });
   let asked = false; const go = () => { if (asked) return; asked = true; removeEventListener('scroll', past); MMConsent.ask(); };
