@@ -1,11 +1,15 @@
 /* =====================================================================
-   Midlife Mystic: visitor analytics (PostHog, cookieless)
+   Midlife Mystic: visitor analytics (PostHog)
 
-   Nothing is stored on the visitor's device: no cookies, no local storage.
-   PostHog counts unique visitors per day from a server-side hash.
-   (Requires PostHog → Settings → Project → Web analytics →
-   “Cookieless server hash mode” to be ON, or events are ignored.)
+   Until a visitor says “Sounds good” on the consent card (consent.js), and
+   after “No thanks”, PostHog runs cookieless: nothing is stored on the
+   visitor's device and nothing is recorded. PostHog counts unique visitors
+   per day from a server-side hash. (Requires PostHog → Settings → Project →
+   Web analytics → “Cookieless server hash mode” to be ON, or those events
+   are ignored.)
 
+   With their okay, cookies and session recordings turn on. Every field is
+   masked, and forms and dialogs are hidden from recordings entirely.
    Names, emails, messages and website fields are NEVER sent here.
    Add ?debug_tracking to any page URL to see every event in the console.
    ===================================================================== */
@@ -15,21 +19,43 @@
   const local = /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
   const debug = /[?&]debug_tracking\b/.test(location.search);
   const page = /\/course\/app\/?$/.test(location.pathname) ? "course_app" : /\/course\/?$/.test(location.pathname) ? "course" : /\/return\/?$/.test(location.pathname) ? "article" : /\/apply\/?$/.test(location.pathname) ? "apply" : /\/relax\/listen\/?$/.test(location.pathname) ? "relax_listen" : /\/relax\/check\/?$/.test(location.pathname) ? "relax_check" : /\/relax\/?$/.test(location.pathname) ? "relax" : "home";
+  const SELF = document.currentScript && document.currentScript.src;
   const env = /^\/stage\//.test(location.pathname) ? "staging" : local ? "local" : "live";
 
   /* PostHog loader (official snippet, condensed) */
   if (!local) {
     !function (t, e) { var o, n, p, r; e.__SV || (window.posthog && window.posthog.__loaded) || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset set_config".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    const consent = (() => { try { return localStorage.getItem("mm-consent"); } catch (e) { return null; } })();
+    try { const m = new URLSearchParams(location.search).get("me"); if (m === "0") localStorage.removeItem("mm-me"); else if (m !== null) localStorage.setItem("mm-me", "1"); } catch (e) {}
+    const me = (() => { try { return localStorage.getItem("mm-me") === "1"; } catch (e) { return false; } })();
     posthog.init(KEY, {
       api_host: HOST,
-      cookieless_mode: "always",
+      cookieless_mode: "on_reject",             /* cookieless until they say yes (and after a no) */
+      opt_out_capturing_by_default: true,       /* no choice yet counts as no */
+      opt_out_capturing_persistence_type: "localStorage",
+      persistence: "localStorage+cookie",       /* only used once they've said yes */
       person_profiles: "identified_only",
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
-      disable_session_recording: true,
+      disable_session_recording: consent !== "yes",
+      enable_recording_console_log: false,
       mask_all_element_attributes: false,
+      session_recording: {
+        maskAllInputs: true,
+        /* anything people write or that shows their words back: forms, the contact and apply dialogs, the Kūm “want” and reflection cards */
+        maskTextSelector: "form, dialog:not(#leave), #dlg, #apdlg, #wantCard, #endCard, [data-private]",
+        blockSelector: "iframe, #upPrev, .avc img",
+        blockClass: "ph-no-capture",
+        recordHeaders: false, recordBody: false, captureCanvas: false,
+      },
+      /* the choice lives in consent.js (shared with the app and Mystica's page): load it if this page doesn't already */
+      loaded: ph => {
+        if (window.MMConsent) return MMConsent.applyPostHog(ph);
+        const s = document.createElement("script"); s.src = (SELF || "/track.js").replace(/track\.js(\?.*)?$/, "consent.js?v=1"); document.head.appendChild(s);
+      },
     });
+    if (me) posthog.register({ is_mystic: true });
     posthog.register({ site_env: env, page });
   }
 
