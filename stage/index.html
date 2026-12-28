@@ -33,9 +33,9 @@
   .over{position:relative;z-index:1}
   /* a small glass badge: Mystic’s face and the name */
   /* the brand: midlife, the glowing face, mystic (in yellow) */
-  .brand{position:absolute!important;top:calc(14px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:11px;white-space:nowrap;text-decoration:none;z-index:3;font:600 20px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent;}
-  .brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
-  .brand .lg-a{color:#ff4f9a;text-shadow:0 1px 1.5px rgba(20,8,24,.75),0 1px 10px rgba(20,8,24,.55)}
+  .brand{position:absolute!important;top:calc(14px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:13px;white-space:nowrap;text-decoration:none;z-index:3;font:600 24px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent;}
+  .brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
+  .brand .lg-a{color:#ff6fb0;text-shadow:0 1px 2px rgba(20,8,24,.9),0 2px 12px rgba(20,8,24,.65)}
   .brand .lg-b{font-style:italic;font-weight:500;color:#ffe066;text-shadow:0 1px 10px rgba(20,8,24,.6),0 0 2px rgba(20,8,24,.5)}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
@@ -66,6 +66,26 @@
   .msg .pull.pl span{display:inline-block;opacity:0}
   .signoff{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px;text-align:center}
   .signoff .sig{margin:0}
+  /* his song, under the sign-off: a pink play button, a thin bar to follow or move along, and the time left */
+  .song{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(244,237,227,.06);width:min(100%,300px);text-align:left}
+  .sg-btn,.mini .sg-btn{flex:none;width:46px;height:46px;border-radius:50%;border:0;padding:0;background:var(--pink);box-shadow:0 6px 20px rgba(255,79,154,.4);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .sg-btn:active{transform:scale(.94)}
+  .sg-btn i{width:0;height:0;margin-left:4px;border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent}
+  .playing .sg-btn i{width:14px;height:16px;margin:0;border:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+  .sg-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .sg-info b{font:400 17px/1.1 var(--serif);color:var(--ink)}
+  .sg-bar{position:relative;display:block;height:4px;border-radius:4px;background:rgba(244,237,227,.18);cursor:pointer;touch-action:none}
+  .sg-bar::before{content:"";position:absolute;inset:-12px 0}
+  .sg-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px;background:var(--pink)}
+  .sg-t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  /* while it plays and the button has scrolled away, a small player waits along the top; it leaves when the song ends */
+  .mini{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;width:min(calc(100% - 24px),420px);display:flex;align-items:center;gap:12px;padding:7px 10px 7px 7px;border-radius:999px;background:rgba(22,15,28,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translate(-50%,-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;pointer-events:none}
+  .mini.in{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .mini .sg-btn{width:38px;height:38px}
+  .mini .sg-btn i{border-left-width:12px;border-top-width:7px;border-bottom-width:7px}
+  .mini.playing .sg-btn i{width:12px;height:14px}
+  .mini .sg-info b{font-size:15px}
+  .mini .sg-x{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:rgba(244,237,227,.1);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
   .signoff .thx{margin:6px 0 0;font:italic 400 21px/1.4 var(--serif);color:var(--ink);opacity:.85}
   .sig-face{display:block;flex:0 0 auto;width:212px;height:212px;aspect-ratio:1;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 52%;box-shadow:0 0 0 2px rgba(255,206,110,.55),0 10px 24px -8px rgba(0,0,0,.7);
     opacity:0;translate:0 24px;transition:opacity 1.6s ease,translate 2s cubic-bezier(.22,.61,.24,1)}
@@ -86,8 +106,7 @@
 
   /* the energy: a breath you can see, set apart from the words around it */
   /* the energy: one big glowing orb behind the words, its aura rippling outward to the edges */
-  .energy{position:relative;margin:48px 0 8px;min-height:min(100vw,640px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 26px;text-align:center;overflow:hidden;isolation:isolate;
-    background:radial-gradient(120% 90% at 50% 50%,#2a1830,#17111d 75%);border-top:1px solid rgba(255,206,110,.14);border-bottom:1px solid rgba(255,206,110,.14)}
+  .energy{position:relative;margin:48px 0 8px;min-height:min(100vw,640px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 26px;text-align:center;overflow:hidden;isolation:isolate;}
   .en-aura{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity 2.4s cubic-bezier(.33,0,.2,1) .15s;will-change:opacity}
   .energy.in .en-aura{opacity:1}
   @keyframes trip{0%,100%{filter:hue-rotate(-10deg)}50%{filter:hue-rotate(14deg)}}
@@ -110,7 +129,7 @@
   /* behind the rings, a slow painted sunburst; over everything, a little paper grain so it reads as paint, not pixels */
   .en-aura::before{content:"";position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,92,154,.22) 0 6deg,rgba(20,11,24,0) 6deg 15deg,rgba(255,201,60,.16) 15deg 21deg,rgba(20,11,24,0) 21deg 30deg);animation:spin 90s linear infinite}
   @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-  .energy::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .en-aura::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   @media (prefers-reduced-motion:reduce){.en-aura,.en-aura b,.en-aura i,.en-aura::before{animation:none}.en-aura i{opacity:.7}}
   .energy>:not(.en-aura){position:relative;z-index:1}
   .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;color:#fff;text-shadow:0 2px 24px rgba(40,10,30,.85),0 0 2px rgba(40,10,30,.6)}
@@ -126,7 +145,7 @@
 
   /* three steps */
   .steps{max-width:620px;margin:0 auto;padding:24px 24px 40px;display:grid;gap:18px}
-  .steps>h2{font-size:clamp(28px,7.5vw,40px);line-height:1.12;margin:8px 0 4px}
+  .steps>h2{font-size:clamp(28px,7.5vw,40px);line-height:1.12;margin:8px 0 14px}
   .step{position:relative;display:block;border-radius:24px;overflow:hidden;background:var(--card);text-decoration:none;border:1px solid var(--rule);transition:transform .25s,border-color .25s}
   .step:active{transform:scale(.985)}
   .step:hover{border-color:rgba(255,79,154,.5)}
@@ -228,12 +247,16 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     document.querySelectorAll('.rise:not(.in)').forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) e.classList.add('in'); }); };
   addEventListener('load', () => { settle(); setTimeout(settle, 900); setTimeout(settle, 2500); });
   addEventListener('pageshow', ev => { if (ev.persisted) settle(); }); })();</script>
-<script>(() => { const h = document.querySelectorAll('.hb'); let i = Math.floor(Math.random() * h.length); h[i].classList.add('on');
+<script>(() => { const h = document.querySelectorAll('.hb'); let i = Math.floor(Math.random() * h.length);
+  /* the first painting fades up once it has loaded, never just appears */
+  const first = h[i], url = (first.style.backgroundImage.match(/url\(["']?([^"')]+)/) || [])[1]; let shown = false;
+  const show = () => { if (shown) return; shown = true; requestAnimationFrame(() => requestAnimationFrame(() => first.classList.add('on'))); };
+  if (url) { const im = new Image(); im.onload = im.onerror = show; im.src = url; } setTimeout(show, 1500);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(() => { if (document.hidden) return; h[i].classList.remove('on'); i = (i + 1) % h.length; h[i].classList.add('on'); }, 5000); })();</script>
 <main>
   <header class="hero">
-    <a class="brand" href="/about/" aria-label="Midlife Mystic"><span class="lg-a">midlife</span><img src="/avatar.jpg" alt="" width="38" height="38"><span class="lg-b">mystic</span></a>
+    <a class="brand" href="/about/" aria-label="Midlife Mystic"><span class="lg-a">midlife</span><img src="/avatar.jpg" alt="" width="46" height="46"><span class="lg-b">mystic</span></a>
     <div>
       <h1>Have the impact you’re <em>here&nbsp;for.</em></h1>
       <p>Not the way you were taught. No hustle, no grind. A new way forward, one that starts with who you already&nbsp;are.</p>
@@ -246,20 +269,22 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.32 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.34 (staging)</p></div>
   </dialog>
   <div class="over">
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
     <p>The world conditions us to believe we have to become someone else to create the life we&nbsp;want.</p>
-    <p class="pull pl"><span>The success you’re seeking comes from becoming more fully&nbsp;yourself.</span></p>
-    <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of River and Lake">
+    <p class="pull pl"><span>The success you’re seeking comes from being more fully&nbsp;yourself.</span></p>
+    <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of River &amp; Lake">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
-      <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River and&nbsp;Lake</b><small>4 min · sound on</small></span></button>
+      <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River &amp;&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div>
+    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p>
+      <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song The Midlife Mystic"><i aria-hidden="true"></i></button>
+        <div class="sg-info"><b>The Midlife Mystic</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:40</small></div></div></div>
   </section>
 
   <section class="energy rise">
@@ -369,7 +394,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     clearInterval(sndTick); sndTick = setInterval(() => { if (!snd) return clearInterval(sndTick); sndPost(); }, 150); };
   const playStory = () => { if (document.querySelector('.sframe')) return; startSound();
     const cv = document.createElement('div'); cv.className = 'scover'; document.body.appendChild(cv); requestAnimationFrame(() => cv.classList.add('in'));
-    const f = document.createElement('iframe'); f.className = 'sframe'; f.title = 'The story of River and Lake'; f.allow = 'autoplay; fullscreen';
+    const f = document.createElement('iframe'); f.className = 'sframe'; f.title = 'The story of River & Lake'; f.allow = 'autoplay; fullscreen';
     f.src = APP + '/learn/?embed=story&end=journey&snd=parent'; document.body.appendChild(f); document.documentElement.classList.add('locked');
     /* the card breathes until the story is ready (it says so, or after 3 seconds at most), so the frame opens on the picture, never on black */
     const card = document.querySelector('.kcard'); card.classList.add('loading'); setTimeout(() => { f.classList.add('in'); card.classList.remove('loading'); }, 3000); };
@@ -407,5 +432,34 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
     const set = () => { t = 0; const h = hero.offsetHeight || innerHeight; const k = Math.min(1, Math.max(0, scrollY / (h * .85))); bg.style.opacity = (1 - k).toFixed(3); };
     addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(set); }, { passive: true }); addEventListener('resize', set); set(); })();
 </script>
+<div class="mini" id="mini" aria-hidden="true"><button type="button" class="sg-btn" aria-label="Play or pause the song"><i aria-hidden="true"></i></button>
+  <div class="sg-info"><b>The Midlife Mystic</b><span class="sg-bar"><i></i></span></div><button type="button" class="sg-x" aria-label="Stop the song">×</button></div>
+<script>/* the song: plays once, from the button under the sign-off; a small player follows along the top while it plays */
+(() => { const box = document.getElementById('song'), mini = document.getElementById('mini'); if (!box || !mini) return;
+  const a = new Audio('/audio/the-midlife-mystic.m4a'); a.preload = 'metadata'; let seen = true, started = false;
+  const fmt = t => { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  const paint = () => { const k = a.duration ? a.currentTime / a.duration : 0;
+    document.querySelectorAll('#song .sg-bar i,#mini .sg-bar i').forEach(i => i.style.width = (k * 100).toFixed(2) + '%');
+    box.querySelector('.sg-bar').setAttribute('aria-valuenow', Math.round(k * 100));
+    box.querySelector('.sg-t').textContent = started ? fmt(a.currentTime) + ' / ' + fmt(a.duration || 40) : fmt(a.duration || 40); };
+  const state = () => { const on = !a.paused; box.classList.toggle('playing', on); mini.classList.toggle('playing', on);
+    box.querySelector('.sg-btn').setAttribute('aria-label', on ? 'Pause the song' : 'Play the song The Midlife Mystic');
+    const show = started && !seen; mini.classList.toggle('in', show); mini.setAttribute('aria-hidden', show ? 'false' : 'true'); };
+  const toggle = () => { if (a.paused) { started = true; a.play().catch(() => {}); } else a.pause(); };
+  box.querySelector('.sg-btn').addEventListener('click', toggle); mini.querySelector('.sg-btn').addEventListener('click', toggle);
+  mini.querySelector('.sg-x').addEventListener('click', () => { a.pause(); a.currentTime = 0; started = false; paint(); state(); });
+  const seek = (bar, x) => { const r = bar.getBoundingClientRect(); if (!a.duration) return; a.currentTime = Math.min(1, Math.max(0, (x - r.left) / r.width)) * a.duration; paint(); };
+  document.querySelectorAll('#song .sg-bar,#mini .sg-bar').forEach(bar => { let drag = false;
+    bar.addEventListener('pointerdown', e => { drag = true; bar.setPointerCapture(e.pointerId); seek(bar, e.clientX); });
+    bar.addEventListener('pointermove', e => { if (drag) seek(bar, e.clientX); });
+    bar.addEventListener('pointerup', () => { drag = false; });
+    bar.addEventListener('keydown', e => { if (!a.duration) return; if (e.key === 'ArrowRight') a.currentTime = Math.min(a.duration, a.currentTime + 5); if (e.key === 'ArrowLeft') a.currentTime = Math.max(0, a.currentTime - 5); paint(); }); });
+  a.addEventListener('timeupdate', paint); a.addEventListener('loadedmetadata', paint);
+  a.addEventListener('play', state); a.addEventListener('pause', state);
+  a.addEventListener('ended', () => { started = false; a.currentTime = 0; paint(); state(); });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; state(); }).observe(box);
+  /* the story has its own sound: the song steps aside when it opens */
+  const card = document.querySelector('.kcard'); if (card) card.addEventListener('click', () => { if (!a.paused) a.pause(); });
+  window.mmSong = a; })();</script>
 </body>
 </html>
