@@ -23,7 +23,9 @@
   /* the meadow stays put while the page moves over it, and fades into the night as you scroll */
   body{background:transparent}
   .hero-bg{position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;will-change:opacity}
-  .hero-bg::before{content:"";position:absolute;inset:0;background:url(/img/meadow.webp) center 70%/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
+  /* three paintings take turns: a different one first on each visit, then a slow fade to the next every 5 seconds */
+  .hb{position:absolute;inset:0;background:center 40%/cover;transform:scale(1.06);opacity:0;transition:opacity 1.8s ease-in-out;animation:drift 22s ease-in-out infinite alternate}
+  .hb.on{opacity:1}
   .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
   @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
@@ -36,7 +38,7 @@
   .brand .lg-w i{font-style:italic;font-weight:500;color:#ff4f9a}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
-  .hero p{font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 26px}
+  .hero p{font-size:20.5px;line-height:1.5;color:var(--muted);margin:18px 0 26px}
   .btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:99px;background:var(--pink);color:#fff;text-decoration:none;font:500 17px/1 var(--sans);box-shadow:0 10px 30px rgba(255,79,154,.35);transition:transform .2s}
   .btn:active{transform:scale(.98)}
   button.btn{width:100%;border:0;cursor:pointer}
@@ -63,12 +65,12 @@
   .msg .pull.pl span{display:inline-block;opacity:0}
   .signoff{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px;text-align:center}
   .signoff .sig{margin:0}
-  .signoff .thx{margin:6px 0 0;font:italic 400 18px/1.4 var(--serif);color:var(--ink);opacity:.85}
-  .sig-face{display:block;flex:0 0 auto;width:178px;height:178px;aspect-ratio:1;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 52%;box-shadow:0 0 0 2px rgba(255,206,110,.55),0 10px 24px -8px rgba(0,0,0,.7);
+  .signoff .thx{margin:6px 0 0;font:italic 400 21px/1.4 var(--serif);color:var(--ink);opacity:.85}
+  .sig-face{display:block;flex:0 0 auto;width:212px;height:212px;aspect-ratio:1;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 52%;box-shadow:0 0 0 2px rgba(255,206,110,.55),0 10px 24px -8px rgba(0,0,0,.7);
     opacity:0;translate:0 24px;transition:opacity 1.6s ease,translate 2s cubic-bezier(.22,.61,.24,1)}
   .sig-face.in{opacity:1;translate:0 0}
   @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.sig-face{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
-  .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px;margin-bottom:0}
+  .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:24px;margin-top:6px;margin-bottom:0}
 
 
   /* notes from people Mystic has worked with */
@@ -133,11 +135,11 @@
 
   /* the Kumara story: a card that opens it full screen, played from the app */
   .kc-cap{margin:30px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
-  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:34px 0 30px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#080c18;color:#fff;cursor:pointer;text-align:left;font:inherit;-webkit-appearance:none;appearance:none;outline:0;box-shadow:none}
+  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:34px 0 30px;padding:0;border:0;border-radius:20px;overflow:hidden;clip-path:inset(0 round 20px);-webkit-mask-image:-webkit-radial-gradient(white,black);isolation:isolate;background:var(--bg);color:#fff;cursor:pointer;text-align:left;font:inherit;-webkit-appearance:none;appearance:none;outline:0;box-shadow:none}
   .kc-pic img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;object-position:50% 40%}
   .kc-pic .kc-b{opacity:0;animation:kcx 9s ease-in-out infinite}
   @keyframes kcx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
-  .kcard::after{content:"";position:absolute;inset:-2px;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85) 92%,#080c18)}
+  .kcard::after{content:"";position:absolute;inset:-4px;background:linear-gradient(180deg,rgba(22,17,27,0) 40%,rgba(22,17,27,.85) 90%,var(--bg) 97%)}
   .kc-play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pink);box-shadow:0 8px 30px rgba(255,79,154,.5);display:grid;place-items:center;transition:transform .2s}
   .kc-play i{width:0;height:0;margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
   .kcard:active .kc-play{transform:scale(.92)}
@@ -147,6 +149,9 @@
   .kc-t b{font:400 21px/1.15 var(--serif)}.kc-t small{font-size:13px;color:rgba(255,255,255,.75)}
   .sframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#000;opacity:0;transition:opacity .6s}
   .sframe.in{opacity:1}
+  /* behind the story, nothing of the page shows, even up in the notch */
+  .scover{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:49;background:#000;opacity:0;transition:opacity .6s;pointer-events:none}
+  .scover.in{opacity:1}
   html.locked,html.locked body{overflow:hidden}
 
   /* tapping the badge: a small prompt, like the one in Kūm */
@@ -200,15 +205,18 @@
   footer .priv{margin:14px 0 0;font-size:13px}
   footer .who{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink);margin-bottom:4px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+  .rise{opacity:0;transform:translateY(26px);transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1)}
   .rise.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.hero-bg::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){.hb,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
 footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:17px;line-height:1.55}
 </style>
 <link rel="stylesheet" href="consent.css?v=1">
 </head>
 <body>
-<div class="hero-bg" aria-hidden="true"></div>
+<div class="hero-bg" aria-hidden="true"><i class="hb" style="background-image:url(/img/hero-1.webp)"></i><i class="hb" style="background-image:url(/img/hero-2.webp)"></i><i class="hb" style="background-image:url(/img/hero-3.webp)"></i></div>
+<script>(() => { const h = document.querySelectorAll('.hb'); let i = Math.floor(Math.random() * h.length); h[i].classList.add('on');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => { if (document.hidden) return; h[i].classList.remove('on'); i = (i + 1) % h.length; h[i].classList.add('on'); }, 5000); })();</script>
 <main>
   <header class="hero">
     <a class="brand" href="/about/"><span class="lg-from">from</span><img src="/avatar.jpg" alt="" width="34" height="34"><span class="lg-w">midlife <i>mystic</i></span></a>
@@ -224,7 +232,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.13</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.21</p></div>
   </dialog>
   <div class="over">
 
@@ -237,7 +245,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" loading="lazy"><p class="thx">“Thanks for dropping&nbsp;by.”</p><p class="sig">~ Mystic</p></div>
+    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><p class="thx">“Thanks for dropping&nbsp;by.”</p><p class="sig">~ Mystic</p></div>
   </section>
 
   <section class="energy rise">
@@ -279,9 +287,9 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
 
   <section class="notes rise" aria-labelledby="notesTitle">
     <h2 id="notesTitle">Notes from <em>fellow&nbsp;travelers.</em></h2>
-    <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
-    <figure class="note"><img src="/img/q-kate.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“In just two weeks, Mystic helped me rediscover my love for&nbsp;creating.”</blockquote><figcaption><b>Kate B.</b> · Poet and artist</figcaption></div></figure>
-    <figure class="note"><img src="/img/q-becky.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic brings spirituality into business in an ethical manner. I really appreciate everything about his&nbsp;work.”</blockquote><figcaption><b>Becky F.</b> · Author</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" decoding="async"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-kate.jpg" alt="" width="240" height="240" decoding="async"><div><blockquote>“In just two weeks, Mystic helped me rediscover my love for&nbsp;creating.”</blockquote><figcaption><b>Kate B.</b> · Poet and artist</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-becky.jpg" alt="" width="240" height="240" decoding="async"><div><blockquote>“Mystic brings spirituality into business in an ethical manner. I really appreciate everything about his&nbsp;work.”</blockquote><figcaption><b>Becky F.</b> · Author</figcaption></div></figure>
   </section>
 
   <footer class="rise">
@@ -289,7 +297,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <div class="who">Hi, I’m Mystic</div>
     <p class="bio">I helped grow an early-stage startup into a $1B+ acquisition, I’m named on 100+ patents, and I’ve taught at Stanford.</p>
     <p class="bio">Now I work with founders, leaders, and artists who built their success by pushing hard, and are ready to find a more intuitive path&nbsp;forward.</p>
-    <a class="home" href="/about/">Midlife Mystic</a>
+    <a class="home" href="/about/">More about Midlife&nbsp;Mystic</a>
     <p class="priv"><button class="mm-privacy" type="button" data-mm-privacy>Privacy</button></p>
   </footer>
   </div>
@@ -305,7 +313,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   document.getElementById('leaveStay').addEventListener('click', shut);
   document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(shut, 150); });
   dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -4% 0px' });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.sig-face').forEach(el => io2.observe(el));
@@ -322,7 +330,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
       const r = el.getBoundingClientRect();
       const t = still ? 1 : Math.min(1, Math.max(0, (vh - r.top) / (vh * .8)));
       const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      el.style.opacity = Math.min(1, t * 3).toFixed(3);
+      el.style.opacity = Math.min(1, e * 1.2).toFixed(3);
       el.style.rotate = (start + (end - start) * e).toFixed(3) + 'deg';
       el.style.translate = '0 ' + ((1 - e) * 40).toFixed(1) + 'px';
       const sp = el.firstElementChild, u = Math.min(1, Math.max(0, (t - .3) / .4));
@@ -335,18 +343,34 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   drawPlanks();
   /* the story plays full screen from the app; its end button brings them back to the three steps */
   const APP = 'https://app.mysticmethod.com';
-  const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
+  const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); const cv = document.querySelector('.scover'); if (cv) { cv.classList.remove('in'); setTimeout(() => cv.remove(), 600); } if (snd) { try { snd.pause(); } catch (e) {} snd = null; } document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
     setTimeout(() => f.remove(), 600); if (toSteps) document.getElementById('steps').scrollIntoView({ behavior: 'smooth' }); };
-  const playStory = () => { if (document.querySelector('.sframe')) return;
+  /* sound on the tap: phones let sound start only inside the tap itself, and the player lives in a frame that never sees it.
+     So the story’s track is started (and unlocked) right here, and the player drives this same track through messages */
+  let snd = null, sndTick = 0;
+  const sndState = () => snd && { p: snd.paused, t: snd.currentTime, r: snd.readyState, d: snd.duration || 0 };
+  const sndPost = (extra) => { const f = document.querySelector('.sframe'); if (f && f.contentWindow && snd) f.contentWindow.postMessage(Object.assign({ mmAu: sndState() }, extra || {}), APP); };
+  const startSound = () => { try { snd = new Audio(APP + '/learn/audio/kumara-story-mix.mp3?v=4'); snd.preload = 'auto';
+      const pr = snd.play(); if (pr && pr.then) pr.then(() => { if (!snd._go) { snd.pause(); snd.currentTime = 0; } }, () => {}); } catch (e) { snd = null; }
+    clearInterval(sndTick); sndTick = setInterval(() => { if (!snd) return clearInterval(sndTick); sndPost(); }, 150); };
+  const playStory = () => { if (document.querySelector('.sframe')) return; startSound();
+    const cv = document.createElement('div'); cv.className = 'scover'; document.body.appendChild(cv); requestAnimationFrame(() => cv.classList.add('in'));
     const f = document.createElement('iframe'); f.className = 'sframe'; f.title = 'The story of Kumara'; f.allow = 'autoplay; fullscreen';
-    f.src = APP + '/learn/?embed=story&end=journey'; document.body.appendChild(f); document.documentElement.classList.add('locked');
+    f.src = APP + '/learn/?embed=story&end=journey&snd=parent'; document.body.appendChild(f); document.documentElement.classList.add('locked');
     /* the card breathes until the story is ready (it says so, or after 3 seconds at most), so the frame opens on the picture, never on black */
     const card = document.querySelector('.kcard'); card.classList.add('loading'); setTimeout(() => { f.classList.add('in'); card.classList.remove('loading'); }, 3000); };
   document.querySelector('.kcard').addEventListener('click', playStory);
   addEventListener('message', e => { if (e.origin !== APP || !e.data || !e.data.mm) return; const f = document.querySelector('.sframe');
     if (e.data.ready && f) { f.classList.add('in'); document.querySelector('.kcard').classList.remove('loading'); }
     if (e.data.story === 'begin') closeStory(true);
-    if (e.data.close) closeStory(false); });
+    if (e.data.close) closeStory(false);
+    /* the player asks for play, pause, a seek or a volume; this page does it on the track it started in the tap */
+    if (e.data.au && snd) { const a = e.data.au;
+      if (a.vol != null) { try { snd.volume = Math.max(0, Math.min(1, a.vol)); } catch (x) {} }
+      if (a.seek != null) { try { snd.currentTime = a.seek; } catch (x) {} }
+      if (a.cmd === 'pause') snd.pause();
+      if (a.cmd === 'play') { snd._go = true; const pr = snd.play(); if (pr && pr.then) pr.then(() => sndPost({ ok: a.id }), () => sndPost({ no: a.id })); else sndPost({ ok: a.id }); }
+      sndPost(); } });
   document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => { if (window.mmTrack) window.mmTrack('journey_' + a.dataset.ev); }));
 })();
 </script>
