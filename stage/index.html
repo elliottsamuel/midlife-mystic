@@ -51,16 +51,16 @@
   .msg h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin-bottom:20px}
   .msg p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 16px}
   .msg .hl{color:var(--gold)}
-  /* a small stone tablet: weathered surface, the words carved into it */
-  .msg .pull{margin:22px 0 26px;padding:14px 18px;border-radius:7px 10px 8px 11px;color:#f1d48a;text-wrap:balance;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#3a3140,#2a2330 60%,#241e29);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.35),0 6px 14px -8px rgba(0,0,0,.7);
-    text-shadow:0 -1px 0 rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.06)}
+  /* a small stone tablet, set down at a slight angle, the words carved into it */
+  .msg .pull{margin:24px 4px 28px;padding:20px 30px 19px;rotate:-1.6deg;color:#1f2426;font:italic 400 19px/1.4 var(--serif);text-wrap:balance;
+    background:url(/img/tablet.webp) 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));
+    text-shadow:0 1px 0 rgba(255,255,255,.28),0 -1px 0 rgba(0,0,0,.35)}
+  .msg .pull+.pull,.msg .pull.r{rotate:1.4deg}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px;margin-bottom:0}
 
 
   /* notes from people Mystic has worked with */
-  .notes{max-width:620px;margin:0 auto;padding:16px 24px 40px;display:grid;gap:14px}
+  .notes{max-width:620px;margin:0 auto;padding:44px 24px 40px;display:grid;gap:14px}
   .notes>h2{font-size:clamp(28px,7.5vw,40px);line-height:1.12;margin:8px 0 6px}
   .note{margin:0;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px}
   .note img{width:56px;height:56px;border-radius:50%;object-fit:cover}
@@ -70,13 +70,26 @@
 
 
   /* the energy: a breath you can see, set apart from the words around it */
-  .energy{position:relative;max-width:572px;margin:12px auto 8px;padding:64px 26px 60px;text-align:center;border-radius:28px;overflow:hidden;isolation:isolate;
-    background:#1d1624 url(/img/energy-aura-7.webp) 50% 100%/cover no-repeat;border:1px solid rgba(255,206,110,.22);box-shadow:0 24px 60px -30px rgba(255,79,154,.55)}
-  .energy::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 45%,rgba(22,17,27,.78),rgba(22,17,27,.45) 70%,rgba(22,17,27,.25))}
-  @media (max-width:620px){.energy{margin-left:16px;margin-right:16px}}
-  .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-  .energy h2 em{color:#ffe08a}
-  .energy p{font-size:18px;line-height:1.65;color:#f4ede3;margin:0 auto;max-width:30ch;text-wrap:pretty;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+  /* the energy: one big glowing orb behind the words, its aura rippling outward to the edges */
+  .energy{position:relative;margin:48px 0 8px;min-height:min(100vw,640px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 26px;text-align:center;overflow:hidden;isolation:isolate;
+    background:radial-gradient(120% 90% at 50% 50%,#2a1830,#17111d 75%);border-top:1px solid rgba(255,206,110,.14);border-bottom:1px solid rgba(255,206,110,.14)}
+  .en-aura{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .en-aura b,.en-aura i{position:absolute;left:50%;top:50%;width:min(96vw,600px);height:min(96vw,600px);border-radius:50%;transform:translate(-50%,-50%)}
+  .en-aura b{background:radial-gradient(circle,rgba(255,226,150,.95) 0%,rgba(255,170,120,.75) 22%,rgba(255,79,154,.45) 46%,rgba(155,92,255,.18) 64%,rgba(155,92,255,0) 72%);filter:blur(2px);animation:orb 8s ease-in-out infinite}
+  .en-aura i{border:2px solid;opacity:0;animation:ripple 14s linear infinite}
+  .en-aura i:nth-child(1){border-color:#ffd36e;box-shadow:0 0 18px #ffd36e55,inset 0 0 18px #ffd36e33;animation-delay:0s}
+  .en-aura i:nth-child(2){border-color:#ff9a4a;box-shadow:0 0 18px #ff9a4a55,inset 0 0 18px #ff9a4a33;animation-delay:-2s}
+  .en-aura i:nth-child(3){border-color:#ff4f9a;box-shadow:0 0 18px #ff4f9a55,inset 0 0 18px #ff4f9a33;animation-delay:-4s}
+  .en-aura i:nth-child(4){border-color:#e0409e;box-shadow:0 0 18px #e0409e55,inset 0 0 18px #e0409e33;animation-delay:-6s}
+  .en-aura i:nth-child(5){border-color:#9b5cff;box-shadow:0 0 18px #9b5cff55,inset 0 0 18px #9b5cff33;animation-delay:-8s}
+  .en-aura i:nth-child(6){border-color:#3fd6d0;box-shadow:0 0 18px #3fd6d055,inset 0 0 18px #3fd6d033;animation-delay:-10s}
+  .en-aura i:nth-child(7){border-color:#5b6cff;box-shadow:0 0 18px #5b6cff55,inset 0 0 18px #5b6cff33;animation-delay:-12s}
+  @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(.9)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.45);opacity:0}12%{opacity:.85}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.en-aura b,.en-aura i{animation:none}.en-aura i{opacity:.35}}
+  .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;color:#fff;text-shadow:0 2px 24px rgba(40,10,30,.85),0 0 2px rgba(40,10,30,.6)}
+  .energy h2 em{color:#fff3c4}
+  .energy p{font-size:18px;line-height:1.65;color:#fff;margin:0 auto;max-width:30ch;text-wrap:pretty;text-shadow:0 1px 16px rgba(40,10,30,.95),0 0 2px rgba(40,10,30,.7)}
   .en-orb{position:relative;width:92px;height:92px;margin:0 auto 22px}
   .en-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,224,150,.95),rgba(255,140,190,.55) 45%,rgba(255,79,154,0) 72%);animation:breathe 8s ease-in-out infinite}
   .en-orb i:nth-child(2){inset:-18px;opacity:.45;animation-delay:.25s}
@@ -84,8 +97,6 @@
   @keyframes breathe{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){.en-orb i{animation:none}}
 
-  .divider{display:flex;justify-content:center;margin:-4px 0 8px}
-  .divider svg{max-width:60%;height:auto;overflow:visible}
 
   /* three steps */
   .steps{max-width:620px;margin:0 auto;padding:24px 24px 40px;display:grid;gap:18px}
@@ -162,7 +173,12 @@
   #leave .close{min-height:52px;border-radius:99px;background:rgba(244,237,227,.08);color:var(--ink);border:1px solid var(--rule);font:400 16px/1 var(--sans);cursor:pointer}
 
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
-  footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid rgba(255,79,154,.5)}
+  /* the avatar and the real face fade into each other, five seconds each */
+  footer .faces{position:relative;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,79,154,.5)}
+  footer .faces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  footer .faces .real{object-position:50% 32%;animation:faceSwap 10s ease-in-out infinite}
+  @keyframes faceSwap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){footer .faces .real{animation:none;opacity:0}}
   footer .home{color:rgba(244,237,227,.75);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,79,154,.7)}
   footer .priv{margin:14px 0 0;font-size:13px}
   footer .who{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);margin-bottom:4px}
@@ -203,11 +219,12 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
-    <p class="pull"><span>What you build next flows from The&nbsp;Lake.</span></p>
+    <p class="pull r"><span>What you build next flows from The&nbsp;Lake.</span></p>
     <p class="sig">~ Mystic</p>
   </section>
 
   <section class="energy rise">
+    <div class="en-aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
     <h2>Success starts with <em>your energy.</em></h2>
     <p>That’s why we start with breath instead of strategy. When you come home to yourself, what’s been in front of you all along comes into&nbsp;view.</p>
   </section>
@@ -243,7 +260,6 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     </a>
   </section>
 
-  <div class="divider rise" aria-hidden="true"><svg viewBox="0 0 220 24" width="220" height="24"><defs><linearGradient id="dvL" x1="0" x2="1"><stop offset="0" stop-color="#ff4f9a" stop-opacity="0"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient><linearGradient id="dvR" x1="1" x2="0"><stop offset="0" stop-color="#ff4f9a" stop-opacity="0"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient><radialGradient id="dvC"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#ffce6e" stop-opacity=".9"/><stop offset="1" stop-color="#ff4f9a" stop-opacity="0"/></radialGradient></defs><path d="M4 12c12-6 22 6 34 0s22-6 34 0 18 4 24 0" fill="none" stroke="url(#dvL)" stroke-width="1.6" stroke-linecap="round"/><path d="M216 12c-12-6-22 6-34 0s-22-6-34 0-18 4-24 0" fill="none" stroke="url(#dvR)" stroke-width="1.6" stroke-linecap="round"/><circle cx="110" cy="12" r="11" fill="url(#dvC)" opacity=".55"/><circle cx="110" cy="12" r="4.2" fill="#ffce6e"/></svg></div>
   <section class="notes rise" aria-labelledby="notesTitle">
     <h2 id="notesTitle">Notes from <em>fellow&nbsp;travelers.</em></h2>
     <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
@@ -252,8 +268,8 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   </section>
 
   <footer class="rise">
-    <img src="/avatar.jpg" alt="Mystic">
-    <div class="who">Mystic</div>
+    <div class="faces"><img src="/avatar.jpg" alt="Mystic’s avatar"><img class="real" src="/img/face.jpg" alt="Mystic"></div>
+    <div class="who">Hi, I’m Mystic</div>
     <p class="bio">I helped grow an early-stage startup into a $1B+ acquisition, I’m named on 100+ patents, and I’ve taught at Stanford.</p>
     <p class="bio">Now I work with founders, leaders, and artists who built their success by pushing hard, and are ready to find a more intuitive path&nbsp;forward.</p>
     <a class="home" href="/about/">Midlife Mystic</a>
