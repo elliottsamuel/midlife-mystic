@@ -169,6 +169,7 @@
 
   /* three steps */
   .steps{max-width:620px;margin:0 auto;padding:24px 24px 40px;display:grid;gap:18px}
+  .sfade{opacity:0;will-change:opacity,transform}
   .steps>h2{font-size:clamp(28px,7.5vw,40px);line-height:1.12;margin:8px 0 14px}
   .step{position:relative;display:block;border-radius:24px;overflow:hidden;background:var(--card);text-decoration:none;border:1px solid var(--rule);transition:transform .25s,border-color .25s}
   .step:active{transform:scale(.985)}
@@ -293,7 +294,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.45</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.46</p></div>
   </dialog>
   <div class="over">
 
@@ -318,7 +319,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   </section>
 
   <section class="steps" id="steps">
-    <h2 class="rise">3 steps, <em>one at a&nbsp;time.</em></h2>
+    <h2 class="sfade">3 steps, <em>one at a&nbsp;time.</em></h2>
 
     <a class="step rise" href="/relax/listen/" data-ev="step1_meditate">
       <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span></div>
@@ -500,5 +501,11 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
   let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); if (!a.paused) lyRaf = requestAnimationFrame(lyLoop); };
   a.addEventListener('play', lyLoop); a.addEventListener('seeked', lyTick); a.addEventListener('pause', lyTick); a.addEventListener('ended', () => { lyLine = -2; lyTick(); });
   window.mmSong = a; })();</script>
+<script>/* the steps heading fades in with the scroll itself, so it can never just appear (iPhone can skip a timed fade while it is busy painting the rings above) */
+(() => { const els = [...document.querySelectorAll('.sfade')]; if (!els.length) return; let q = 0;
+  const paint = () => { q = 0; const vh = innerHeight; els.forEach(e => { const t = e.getBoundingClientRect().top, k = Math.min(1, Math.max(0, (vh - t) / (vh * .32)));
+    const ease = 1 - Math.pow(1 - k, 2); e.style.opacity = ease.toFixed(3); e.style.transform = 'translateY(' + ((1 - ease) * 22).toFixed(1) + 'px)'; }); };
+  const ask = () => { if (!q) q = requestAnimationFrame(paint); };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('pageshow', ask); paint(); })();</script>
 </body>
 </html>
