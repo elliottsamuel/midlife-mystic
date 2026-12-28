@@ -27,12 +27,11 @@
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
   .over{position:relative;z-index:1}
   /* a small glass badge: Mystic’s face and the name */
-  .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(22,17,27,.38);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 6px 24px rgba(0,0,0,.25);text-decoration:none;white-space:nowrap}
-  .brand img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,79,154,.75)}
-  .brand span{display:flex;flex-direction:column;gap:3px;font:400 15px/1 var(--serif);color:#fff;letter-spacing:.01em}
-  .brand b{font-weight:400;white-space:nowrap}
-  .brand small{font:500 8.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-  .brand img{width:32px!important;height:32px!important}.brand span i{font-style:italic;color:var(--gold)}
+  /* the brand, in Mystica’s treatment: “from”, the glowing face, midlife mystic */
+  .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;z-index:3;font:600 21px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent}
+  .brand .lg-from{font:italic 400 15px/1 var(--serif);color:rgba(254,241,248,.72);margin-right:-1px}
+  .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
+  .brand .lg-w i{font-style:italic;font-weight:500;color:#ff4f9a}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
   .hero p{font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 26px}
@@ -49,6 +48,16 @@
   .msg h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin-bottom:20px}
   .msg p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 16px}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px}
+
+
+  /* notes from people Mystic has worked with */
+  .notes{max-width:620px;margin:0 auto;padding:16px 24px 40px;display:grid;gap:14px}
+  .notes>h2{font-size:clamp(28px,7.5vw,40px);line-height:1.12;margin:8px 0 6px}
+  .note{margin:0;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px}
+  .note img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .note blockquote{margin:0;font-family:var(--serif);font-size:18px;line-height:1.45;text-wrap:pretty}
+  .note figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+  .note figcaption b{color:var(--ink);font-weight:500}
 
   /* three steps */
   .steps{max-width:620px;margin:0 auto;padding:24px 24px 40px;display:grid;gap:18px}
@@ -129,10 +138,10 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
 <body>
 <main>
   <header class="hero">
-    <a class="brand" href="/about/"><img src="/avatar.jpg" alt=""><span><small>from</small><b>The Midlife <i>Mystic</i></b></span></a>
+    <a class="brand" href="/about/"><span class="lg-from">from</span><img src="/avatar.jpg" alt="" width="34" height="34"><span class="lg-w">midlife <i>mystic</i></span></a>
     <div>
-      <h1>Become who you <em>already are.</em></h1>
-      <p>It’s not going to be as hard as you think. You don’t have to sacrifice yourself to succeed. You just have to become who you really and already are. Let’s take it together.</p>
+      <h1>Have the impact you’re <em>here to&nbsp;have.</em></h1>
+      <p>Not the way you were taught. No hustle, no grind. A new way forward, one that starts with who you already&nbsp;are.</p>
       <a class="scroll-cue" href="#more" data-ev="hero_scroll" aria-label="Scroll down"><svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </div>
   </header>
@@ -148,29 +157,29 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
-    <p>The world conditions us to believe we have to give ourselves up and become someone else to make it. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
+    <p>The world conditions us to believe we have to give ourselves up and become someone else to make it. But the success you’re seeking next comes from becoming more fully&nbsp;yourself.</p>
     <p class="kc-cap">Every river finds its way home <em>to the lake.</em></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
-    <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And the thing you’re building is an expression of that.</p>
+    <p>The River is your story and how you show up in the world. The Lake is who you really are. What you build next flows from the&nbsp;Lake.</p>
     <p class="sig">~ Mystic</p>
   </section>
 
   <section class="msg rise">
     <h2>Success starts with <em>your energy.</em></h2>
-    <p>That’s why we start with the breath, not the strategy. When you change how you feel, what’s been in front of you all along comes into view.</p>
+    <p>That’s why we start with breath instead of strategy. When you come home to yourself, what’s been in front of you all along comes into&nbsp;view.</p>
   </section>
 
   <section class="steps" id="steps">
-    <h2 class="rise">Three steps, <em>one at a time.</em></h2>
+    <h2 class="rise">3 steps, <em>one at a&nbsp;time.</em></h2>
 
     <a class="step rise" href="/stage/relax/listen/" data-ev="step1_meditate">
       <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span><span class="tag">Free</span></div>
       <div class="body">
         <h3>Feel it first</h3>
-        <p>Five minutes to slow down, breathe, and feel the version of you who already has it.</p>
-        <span class="go">Start meditating <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <p>5 minutes to slow down, breathe, and feel the version of you who already has it.</p>
+        <span class="go">Take 5 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
 
@@ -178,7 +187,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
       <div class="pic" style="background-image:url(/img/mystica.webp);background-position:center 30%"><span class="n">2</span></div>
       <div class="body">
         <h3>Get clear</h3>
-        <p>Mystica helps you see who your work is for, what they’re struggling with, and the first thing to offer them.</p>
+        <p>Mystica helps you see who your work is for, what they’re challenged with, and the first thing to offer them.</p>
         <span class="go">Meet Mystica <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -193,11 +202,19 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     </a>
   </section>
 
+  <section class="notes rise" aria-labelledby="notesTitle">
+    <h2 id="notesTitle">Notes from <em>fellow&nbsp;travelers.</em></h2>
+    <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-kate.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“In just two weeks, Mystic helped me rediscover my love for&nbsp;creating.”</blockquote><figcaption><b>Kate B.</b> · Poet and artist</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-becky.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic brings spirituality into business in an ethical manner. I really appreciate everything about his&nbsp;work.”</blockquote><figcaption><b>Becky F.</b> · Author</figcaption></div></figure>
+  </section>
+
   <footer class="rise">
     <img src="/avatar.jpg" alt="Mystic">
     <div class="who">Mystic</div>
-    <p class="bio">I spent seven years helping some people in my neighborhood build a gadget that was bought for a billion dollars. All I see in anything is possibility. And I see a ton of it in you.</p>
-    <a class="home" href="./">Midlife Mystic</a>
+    <p class="bio">I helped grow an early-stage startup into a $1B+ acquisition, I’m named on 100+ patents, and I’ve taught at Stanford.</p>
+    <p class="bio">Now I work with founders, leaders, and artists who built their success by pushing hard, and are ready to find a more intuitive path&nbsp;forward.</p>
+    <a class="home" href="/about/">Midlife Mystic</a>
     <p class="priv"><button class="mm-privacy" type="button" data-mm-privacy>Privacy</button></p>
   </footer>
   </div>
