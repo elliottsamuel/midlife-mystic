@@ -74,19 +74,20 @@
   .energy{position:relative;margin:48px 0 8px;min-height:min(100vw,640px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 26px;text-align:center;overflow:hidden;isolation:isolate;
     background:radial-gradient(120% 90% at 50% 50%,#2a1830,#17111d 75%);border-top:1px solid rgba(255,206,110,.14);border-bottom:1px solid rgba(255,206,110,.14)}
   .en-aura{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .en-aura b,.en-aura i{position:absolute;left:50%;top:50%;width:min(96vw,600px);height:min(96vw,600px);border-radius:50%;transform:translate(-50%,-50%)}
-  .en-aura b{background:radial-gradient(circle,rgba(255,226,150,.95) 0%,rgba(255,170,120,.75) 22%,rgba(255,79,154,.45) 46%,rgba(155,92,255,.18) 64%,rgba(155,92,255,0) 72%);filter:blur(2px);animation:orb 8s ease-in-out infinite}
-  .en-aura i{border:2px solid;opacity:0;animation:ripple 14s linear infinite}
-  .en-aura i:nth-child(1){border-color:#ffd36e;box-shadow:0 0 18px #ffd36e55,inset 0 0 18px #ffd36e33;animation-delay:0s}
-  .en-aura i:nth-child(2){border-color:#ff9a4a;box-shadow:0 0 18px #ff9a4a55,inset 0 0 18px #ff9a4a33;animation-delay:-2s}
-  .en-aura i:nth-child(3){border-color:#ff4f9a;box-shadow:0 0 18px #ff4f9a55,inset 0 0 18px #ff4f9a33;animation-delay:-4s}
-  .en-aura i:nth-child(4){border-color:#e0409e;box-shadow:0 0 18px #e0409e55,inset 0 0 18px #e0409e33;animation-delay:-6s}
-  .en-aura i:nth-child(5){border-color:#9b5cff;box-shadow:0 0 18px #9b5cff55,inset 0 0 18px #9b5cff33;animation-delay:-8s}
-  .en-aura i:nth-child(6){border-color:#3fd6d0;box-shadow:0 0 18px #3fd6d055,inset 0 0 18px #3fd6d033;animation-delay:-10s}
-  .en-aura i:nth-child(7){border-color:#5b6cff;box-shadow:0 0 18px #5b6cff55,inset 0 0 18px #5b6cff33;animation-delay:-12s}
-  @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(.9)}50%{transform:translate(-50%,-50%) scale(1.06)}}
-  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.45);opacity:0}12%{opacity:.85}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
-  @media (prefers-reduced-motion:reduce){.en-aura b,.en-aura i{animation:none}.en-aura i{opacity:.35}}
+  .en-aura b,.en-aura i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+  /* solid bands of colour travel outward around the words; the middle stays dark and still */
+  .en-aura i{width:min(96vw,600px);height:min(96vw,600px);border:30px solid;opacity:0;animation:ripple 14s linear infinite}
+  .en-aura i:nth-child(1){border-color:#ffd36e;animation-delay:0s}
+  .en-aura i:nth-child(2){border-color:#ff9a4a;animation-delay:-2s}
+  .en-aura i:nth-child(3){border-color:#ff4f9a;animation-delay:-4s}
+  .en-aura i:nth-child(4){border-color:#d6409e;animation-delay:-6s}
+  .en-aura i:nth-child(5){border-color:#9b5cff;animation-delay:-8s}
+  .en-aura i:nth-child(6){border-color:#3fc8d6;animation-delay:-10s}
+  .en-aura i:nth-child(7){border-color:#4f63e8;animation-delay:-12s}
+  .en-aura b{width:min(118vw,720px);height:min(118vw,720px);background:radial-gradient(closest-side,#120c17 0%,#120c17 52%,rgba(18,12,23,.85) 64%,rgba(18,12,23,0) 82%);animation:orb 9s ease-in-out infinite}
+  @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-50%) scale(1.03)}}
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.55);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.en-aura b,.en-aura i{animation:none}.en-aura i{opacity:.8}}
   .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;color:#fff;text-shadow:0 2px 24px rgba(40,10,30,.85),0 0 2px rgba(40,10,30,.6)}
   .energy h2 em{color:#fff3c4}
   .energy p{font-size:18px;line-height:1.65;color:#fff;margin:0 auto;max-width:30ch;text-wrap:pretty;text-shadow:0 1px 16px rgba(40,10,30,.95),0 0 2px rgba(40,10,30,.7)}
@@ -174,19 +175,19 @@
 
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
   /* the avatar and the real face fade into each other, five seconds each */
-  footer .faces{position:relative;width:64px;height:64px;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,79,154,.5)}
+  footer .faces{position:relative;width:96px;height:96px;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,79,154,.5)}
   footer .faces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   footer .faces .real{object-position:50% 32%;animation:faceSwap 10s ease-in-out infinite}
   @keyframes faceSwap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
   @media (prefers-reduced-motion:reduce){footer .faces .real{animation:none;opacity:0}}
   footer .home{color:rgba(244,237,227,.75);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,79,154,.7)}
   footer .priv{margin:14px 0 0;font-size:13px}
-  footer .who{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);margin-bottom:4px}
+  footer .who{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink);margin-bottom:4px}
 
   .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.hero-bg::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
-footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:15px;line-height:1.55}
+footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:17px;line-height:1.55}
 </style>
 <link rel="stylesheet" href="consent.css?v=1">
 </head>

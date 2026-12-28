@@ -20,18 +20,20 @@
 
   /* the meadow, with its path of lit stones, is the first thing you see */
   .hero{position:relative;z-index:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px calc(40px + var(--safe-b));overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background:url(/img/meadow.webp) center 70%/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
+  /* the meadow stays put while the page moves over it, and fades into the night as you scroll */
+  body{background:transparent}
+  .hero-bg{position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;will-change:opacity}
+  .hero-bg::before{content:"";position:absolute;inset:0;background:url(/img/meadow.webp) center 70%/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
   @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
   .over{position:relative;z-index:1}
   /* a small glass badge: Mystic’s face and the name */
-  .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;padding:5px 14px 5px 5px;border-radius:99px;background:rgba(22,17,27,.38);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 6px 24px rgba(0,0,0,.25);text-decoration:none;white-space:nowrap}
-  .brand img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,79,154,.75)}
-  .brand span{display:flex;flex-direction:column;gap:3px;font:400 15px/1 var(--serif);color:#fff;letter-spacing:.01em}
-  .brand b{font-weight:400;white-space:nowrap}
-  .brand small{font:500 8.5px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-  .brand img{width:32px!important;height:32px!important}.brand span i{font-style:italic;color:var(--gold)}
+  /* the brand, in Mystica’s treatment: “from”, the glowing face, midlife mystic */
+  .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;z-index:3;font:600 21px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent}
+  .brand .lg-from{font:italic 400 15px/1 var(--serif);color:rgba(254,241,248,.72);margin-right:-1px}
+  .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
+  .brand .lg-w i{font-style:italic;font-weight:500;color:#ff4f9a}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
   .hero p{font-size:18px;line-height:1.55;color:var(--muted);margin:18px 0 26px}
@@ -47,7 +49,54 @@
   .msg{max-width:620px;margin:0 auto;padding:56px 24px 24px}
   .msg h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin-bottom:20px}
   .msg p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 16px}
-  .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px}
+  .msg .hl{color:var(--gold)}
+  /* a small stone tablet, set down at a slight angle, the words carved into it */
+  .msg .pull{margin:24px 4px 28px;padding:20px 30px 19px;rotate:-1.6deg;color:#1f2426;font:italic 400 19px/1.4 var(--serif);text-wrap:balance;
+    background:url(/img/tablet.webp) 50% 50%/100% 100% no-repeat;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));
+    text-shadow:0 1px 0 rgba(255,255,255,.28),0 -1px 0 rgba(0,0,0,.35)}
+  .msg .pull+.pull,.msg .pull.r{rotate:1.4deg}
+  .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px;margin-bottom:0}
+
+
+  /* notes from people Mystic has worked with */
+  .notes{max-width:620px;margin:0 auto;padding:44px 24px 40px;display:grid;gap:14px}
+  .notes>h2{font-size:clamp(28px,7.5vw,40px);line-height:1.12;margin:8px 0 6px}
+  .note{margin:0;display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px}
+  .note img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+  .note blockquote{margin:0;font-family:var(--serif);font-size:18px;line-height:1.45;text-wrap:pretty}
+  .note figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+  .note figcaption b{color:var(--ink);font-weight:500}
+
+
+  /* the energy: a breath you can see, set apart from the words around it */
+  /* the energy: one big glowing orb behind the words, its aura rippling outward to the edges */
+  .energy{position:relative;margin:48px 0 8px;min-height:min(100vw,640px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 26px;text-align:center;overflow:hidden;isolation:isolate;
+    background:radial-gradient(120% 90% at 50% 50%,#2a1830,#17111d 75%);border-top:1px solid rgba(255,206,110,.14);border-bottom:1px solid rgba(255,206,110,.14)}
+  .en-aura{position:absolute;inset:0;z-index:-1;pointer-events:none}
+  .en-aura b,.en-aura i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+  /* solid bands of colour travel outward around the words; the middle stays dark and still */
+  .en-aura i{width:min(96vw,600px);height:min(96vw,600px);border:30px solid;opacity:0;animation:ripple 14s linear infinite}
+  .en-aura i:nth-child(1){border-color:#ffd36e;animation-delay:0s}
+  .en-aura i:nth-child(2){border-color:#ff9a4a;animation-delay:-2s}
+  .en-aura i:nth-child(3){border-color:#ff4f9a;animation-delay:-4s}
+  .en-aura i:nth-child(4){border-color:#d6409e;animation-delay:-6s}
+  .en-aura i:nth-child(5){border-color:#9b5cff;animation-delay:-8s}
+  .en-aura i:nth-child(6){border-color:#3fc8d6;animation-delay:-10s}
+  .en-aura i:nth-child(7){border-color:#4f63e8;animation-delay:-12s}
+  .en-aura b{width:min(118vw,720px);height:min(118vw,720px);background:radial-gradient(closest-side,#120c17 0%,#120c17 52%,rgba(18,12,23,.85) 64%,rgba(18,12,23,0) 82%);animation:orb 9s ease-in-out infinite}
+  @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-50%) scale(1.03)}}
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.55);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.en-aura b,.en-aura i{animation:none}.en-aura i{opacity:.8}}
+  .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;color:#fff;text-shadow:0 2px 24px rgba(40,10,30,.85),0 0 2px rgba(40,10,30,.6)}
+  .energy h2 em{color:#fff3c4}
+  .energy p{font-size:18px;line-height:1.65;color:#fff;margin:0 auto;max-width:30ch;text-wrap:pretty;text-shadow:0 1px 16px rgba(40,10,30,.95),0 0 2px rgba(40,10,30,.7)}
+  .en-orb{position:relative;width:92px;height:92px;margin:0 auto 22px}
+  .en-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,224,150,.95),rgba(255,140,190,.55) 45%,rgba(255,79,154,0) 72%);animation:breathe 8s ease-in-out infinite}
+  .en-orb i:nth-child(2){inset:-18px;opacity:.45;animation-delay:.25s}
+  .en-orb i:nth-child(3){inset:-40px;opacity:.2;animation-delay:.5s}
+  @keyframes breathe{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.en-orb i{animation:none}}
+
 
   /* three steps */
   .steps{max-width:620px;margin:0 auto;padding:24px 24px 40px;display:grid;gap:18px}
@@ -67,11 +116,11 @@
 
   /* the Kumara story: a card that opens it full screen, played from the app */
   .kc-cap{margin:30px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
-  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:14px 0 30px;padding:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit}
-  .kc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:34px 0 30px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#080c18;color:#fff;cursor:pointer;text-align:left;font:inherit;-webkit-appearance:none;appearance:none;outline:0;box-shadow:none}
+  .kc-pic img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;object-position:50% 40%}
   .kc-pic .kc-b{opacity:0;animation:kcx 9s ease-in-out infinite}
   @keyframes kcx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
-  .kcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85))}
+  .kcard::after{content:"";position:absolute;inset:-2px;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85) 92%,#080c18)}
   .kc-play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pink);box-shadow:0 8px 30px rgba(255,79,154,.5);display:grid;place-items:center;transition:transform .2s}
   .kc-play i{width:0;height:0;margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
   .kcard:active .kc-play{transform:scale(.92)}
@@ -84,54 +133,71 @@
   html.locked,html.locked body{overflow:hidden}
 
   /* tapping the badge: a small prompt, like the one in Kūm */
-  #leave{width:min(92vw,400px);padding:0;overflow:hidden;text-align:left;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  #leave{width:min(92vw,420px);padding:0;overflow:hidden;text-align:left;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   #leave::backdrop{background:rgba(10,8,14,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  #leave[open]{animation:lv .35s cubic-bezier(.2,.7,.3,1)}
-  @keyframes lv{from{opacity:0;transform:translateY(12px) scale(.98)}}
+  /* the window floats up softly and settles; closing, it sinks and fades (the backdrop follows) */
+  #leave[open]{animation:lvIn .6s cubic-bezier(.22,1,.36,1) both}
+  #leave[open]::backdrop{animation:lvBg .45s ease both}
+  #leave.out{animation:lvOut .42s cubic-bezier(.55,0,.75,.2) both}
+  #leave.out::backdrop{animation:lvBgOut .42s ease both}
+  @keyframes lvIn{from{transform:translateX(110vw) rotate(4deg)}70%{transform:translateX(-6px) rotate(-.4deg)}to{transform:none}}
+  @keyframes lvOut{from{transform:none}to{transform:translateX(-110vw) rotate(-4deg)}}
+  @keyframes lvBg{from{opacity:0}}
+  @keyframes lvBgOut{to{opacity:0}}
+  @media (prefers-reduced-motion:reduce){#leave[open],#leave.out,#leave[open]::backdrop,#leave.out::backdrop{animation-duration:.01s}}
   #leave img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:2px solid rgba(255,79,154,.75)}
   #leave h2{font-size:27px;line-height:1.15;margin-bottom:10px}#leave h2 em{color:var(--pink)}
   #leave p{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 20px}
   #leave .row{display:grid;gap:10px}
   /* the same window as the app’s logo: lake art, the line, a taped note */
-  .lv-art{height:84px;background:url(/img/lake.webp) 50% 62%/cover;position:relative}
+  .lv-art{height:112px;background:url(/img/lake.webp) 50% 62%/cover;position:relative}
   .lv-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,24,38,0) 30%,#1F1826)}
-  .lv-in{padding:4px 22px 20px}
-  .lv-in small{display:block;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
-  #leave .lv-in h2{font-size:28px;line-height:1.12;margin-bottom:12px}
+  .lv-in{padding:6px 28px 28px}
+  .lv-in small{display:block;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  #leave .lv-in h2{font-size:28px;line-height:1.14;margin-bottom:16px}
   #leave .lv-in h2 em{color:#ff8fc0;font-style:italic}
-  #leave .lv-in>p{text-wrap:pretty;margin-bottom:12px}
+  #leave .lv-in>p{text-wrap:pretty;line-height:1.55;margin-bottom:12px}
   .lv-sq{position:relative;white-space:nowrap}
   .lv-sq svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.36em;overflow:visible}
   .lv-sq path{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1s cubic-bezier(.6,0,.2,1) .4s}
   #leave[open] .lv-sq path{stroke-dashoffset:0}
-  #leave .lv-q{position:relative;margin:20px 4px 18px!important;padding:16px 16px 10px;background:#f3ead8;color:#2a2116!important;border-radius:4px;rotate:-1.6deg;font:italic 400 19px/1.35 var(--serif);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+  #leave .lv-q{position:relative;margin:30px 8px 30px!important;padding:22px 20px 14px;background:#f3ead8;color:#2a2116!important;border-radius:4px;rotate:-1.6deg;font:italic 400 19px/1.35 var(--serif);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
   .lv-q em{color:#b8326e}
-  .lv-q span{display:block;margin-top:8px;font:500 12.5px var(--sans);font-style:normal;color:#b8326e;text-align:right}
+  .lv-q span{display:block;margin-top:12px;font:500 12.5px var(--sans);font-style:normal;color:#b8326e;text-align:right}
   .lv-q i{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;rotate:3deg;background:rgba(255,143,192,.55)}
   #leave .row{display:flex;gap:10px}#leave .row .btn{flex:1;justify-content:center;text-align:center}
-  #leave .row .close{padding:0 22px}
+  #leave .lv-ver{margin:16px 0 -10px!important;font:400 10.5px/1 var(--sans)!important;letter-spacing:.08em;color:rgba(244,237,227,.32)!important;text-align:center}
+  #leave .row .close{padding:0 20px}
+  #leave .row .btn,#leave .row .close{min-height:44px;font-size:15px}
+  #leave .row .btn{box-shadow:0 6px 18px rgba(255,79,154,.3)}
   #leave .close{min-height:52px;border-radius:99px;background:rgba(244,237,227,.08);color:var(--ink);border:1px solid var(--rule);font:400 16px/1 var(--sans);cursor:pointer}
 
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
-  footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid rgba(255,79,154,.5)}
+  /* the avatar and the real face fade into each other, five seconds each */
+  footer .faces{position:relative;width:96px;height:96px;margin:0 auto 12px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,79,154,.5)}
+  footer .faces img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  footer .faces .real{object-position:50% 32%;animation:faceSwap 10s ease-in-out infinite}
+  @keyframes faceSwap{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){footer .faces .real{animation:none;opacity:0}}
   footer .home{color:rgba(244,237,227,.75);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,79,154,.7)}
   footer .priv{margin:14px 0 0;font-size:13px}
-  footer .who{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);margin-bottom:4px}
+  footer .who{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink);margin-bottom:4px}
 
   .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .rise.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){.hero-bg::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:17px;line-height:1.55}
 </style>
 <link rel="stylesheet" href="consent.css?v=1">
 </head>
 <body>
+<div class="hero-bg" aria-hidden="true"></div>
 <main>
   <header class="hero">
-    <a class="brand" href="/about/"><img src="/avatar.jpg" alt=""><span><small>from</small><b>The Midlife <i>Mystic</i></b></span></a>
+    <a class="brand" href="/about/"><span class="lg-from">from</span><img src="/avatar.jpg" alt="" width="34" height="34"><span class="lg-w">midlife <i>mystic</i></span></a>
     <div>
-      <div class="kick">A 3-step journey</div>
-      <h1>Become who you <em>already are.</em></h1>
-      <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are. Let’s take it together.</p>
+      <h1>Have the impact you’re <em>here to&nbsp;have.</em></h1>
+      <p>Not the way you were taught. No hustle, no grind. A new way forward, one that starts with who you already&nbsp;are.</p>
       <a class="scroll-cue" href="#more" data-ev="hero_scroll" aria-label="Scroll down"><svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </div>
   </header>
@@ -140,39 +206,46 @@
     <div class="lv-in"><small>from The Midlife Mystic</small>
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
-    <p class="lv-q"><i aria-hidden="true"></i>Every river finds its way home <em>to the lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div></div>
+    <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v2.1</p></div>
   </dialog>
   <div class="over">
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
-    <p>The world conditions us to believe there’s something different we’re meant to become. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
-    <p class="kc-cap">Every river finds its way home <em>to the lake.</em></p>
+    <p>The world conditions us to believe we have to give ourselves up and become someone else to make&nbsp;it.</p>
+    <p class="pull"><span>The success you’re seeking next comes from becoming more fully&nbsp;yourself.</span></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
-    <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
+    <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
+    <p class="pull r"><span>What you build next flows from The&nbsp;Lake.</span></p>
     <p class="sig">~ Mystic</p>
   </section>
 
+  <section class="energy rise">
+    <div class="en-aura" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <h2>Success starts with <em>your energy.</em></h2>
+    <p>That’s why we start with breath instead of strategy. When you come home to yourself, what’s been in front of you all along comes into&nbsp;view.</p>
+  </section>
+
   <section class="steps" id="steps">
-    <h2 class="rise">Three steps, <em>one at a time.</em></h2>
+    <h2 class="rise">3 steps, <em>one at a&nbsp;time.</em></h2>
 
     <a class="step rise" href="/relax/listen/" data-ev="step1_meditate">
-      <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span><span class="tag">Free</span></div>
+      <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span></div>
       <div class="body">
-        <h3>Give yourself 5 quiet minutes</h3>
-        <p>A simple 5-minute practice to help you slow down and reconnect.</p>
-        <span class="go">Start meditating <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <h3>Feel it first</h3>
+        <p>5 minutes to slow down, breathe, and feel the version of you who already has it.</p>
+        <span class="go">Take 5 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
 
     <a class="step rise" href="https://app.mysticmethod.com/build/?from=method" data-ev="step2_mystica">
       <div class="pic" style="background-image:url(/img/mystica.webp);background-position:center 30%"><span class="n">2</span></div>
       <div class="body">
-        <h3>Learn the Mystic Method</h3>
-        <p>Mystica helps you get clear on where you are, who you’re becoming, and the path between them.</p>
+        <h3>Get clear</h3>
+        <p>Mystica helps you see who your work is for, what they’re challenged with, and the first thing to offer them.</p>
         <span class="go">Meet Mystica <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -180,17 +253,26 @@
     <a class="step rise" href="https://app.mysticmethod.com/" data-ev="step3_app">
       <div class="pic" style="background-image:url(/img/app-lake.webp);background-position:center 62%"><span class="n">3</span></div>
       <div class="body">
-        <h3>Make it a daily practice</h3>
-        <p>The Mystic Method app keeps your goals close, one day at a time, as you become who you already are.</p>
+        <h3>Keep it close</h3>
+        <p>The Mystic Method app keeps your goals in view, one day at a time, as you become who you already are.</p>
         <span class="go">Open the app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
   </section>
 
+  <section class="notes rise" aria-labelledby="notesTitle">
+    <h2 id="notesTitle">Notes from <em>fellow&nbsp;travelers.</em></h2>
+    <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-kate.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“In just two weeks, Mystic helped me rediscover my love for&nbsp;creating.”</blockquote><figcaption><b>Kate B.</b> · Poet and artist</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-becky.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic brings spirituality into business in an ethical manner. I really appreciate everything about his&nbsp;work.”</blockquote><figcaption><b>Becky F.</b> · Author</figcaption></div></figure>
+  </section>
+
   <footer class="rise">
-    <img src="/avatar.jpg" alt="Mystic">
-    <div class="who">Mystic</div>
-    <a class="home" href="./">Midlife Mystic</a>
+    <div class="faces"><img src="/avatar.jpg" alt="Mystic’s avatar"><img class="real" src="/img/face.jpg" alt="Mystic"></div>
+    <div class="who">Hi, I’m Mystic</div>
+    <p class="bio">I helped grow an early-stage startup into a $1B+ acquisition, I’m named on 100+ patents, and I’ve taught at Stanford.</p>
+    <p class="bio">Now I work with founders, leaders, and artists who built their success by pushing hard, and are ready to find a more intuitive path&nbsp;forward.</p>
+    <a class="home" href="/about/">Midlife Mystic</a>
     <p class="priv"><button class="mm-privacy" type="button" data-mm-privacy>Privacy</button></p>
   </footer>
   </div>
@@ -201,9 +283,11 @@
   /* the badge opens the prompt instead of leaving */
   const dlg = document.getElementById('leave');
   document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); if (!dlg.open) { dlg.showModal(); if (window.mmTrack) mmTrack('journey_brand_tapped'); } });
-  document.getElementById('leaveStay').addEventListener('click', () => dlg.close());
-  document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(() => dlg.close(), 150); });
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const shut = () => { if (!dlg.open || dlg.classList.contains('out')) return; dlg.classList.add('out'); setTimeout(() => { dlg.close(); dlg.classList.remove('out'); }, 420); };
+  dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  document.getElementById('leaveStay').addEventListener('click', shut);
+  document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(shut, 150); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
@@ -236,6 +320,11 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
   let asked = false; const go = () => { if (asked) return; asked = true; removeEventListener('scroll', past); MMConsent.ask(); };
   const past = () => { if (scrollY > hero.offsetHeight * .6) go(); };
   addEventListener('scroll', past, { passive: true }); setTimeout(go, 10000);
-});</script>
+});
+  /* fade the still meadow as the hero scrolls away */
+  (() => { const bg = document.querySelector('.hero-bg'), hero = document.querySelector('.hero'); let t = 0;
+    const set = () => { t = 0; const h = hero.offsetHeight || innerHeight; const k = Math.min(1, Math.max(0, scrollY / (h * .85))); bg.style.opacity = (1 - k).toFixed(3); };
+    addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(set); }, { passive: true }); addEventListener('resize', set); set(); })();
+</script>
 </body>
 </html>
