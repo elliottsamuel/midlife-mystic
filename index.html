@@ -75,7 +75,7 @@
   .sg-words>*{grid-area:1/1}
   .thanks{display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .7s ease,translate .7s ease}
   .sg-words.singing .thanks{opacity:0;translate:0 -6px;pointer-events:none}
-  .ly{position:relative;display:grid;place-items:center;width:min(15em,100%);min-height:2.6em;font:italic 400 23px/1.35 var(--serif);color:var(--ink);text-align:center;text-wrap:balance}
+  .ly{position:relative;display:grid;place-items:center;width:100%;min-height:1.4em;font:italic 400 24px/1.35 var(--serif);color:var(--ink);text-align:center;white-space:nowrap}
   .ly>span{grid-area:1/1}
   .ly b{font-weight:inherit;display:inline-block;padding:.12em .2em;margin:-.12em -.2em;transition:color .2s ease}
   .ly b.on{color:var(--pink)}
@@ -293,7 +293,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.43</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.44</p></div>
   </dialog>
   <div class="over">
 
@@ -486,7 +486,7 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
   const card = document.querySelector('.kcard'); if (card) card.addEventListener('click', () => { if (!a.paused) a.pause(); });
 
   /* the words, timed to the singing: each line is [[word, start], …, end] */
-  const LY = [[["I",0.88],["needed",1.02],["a",1.32],["song",1.7],["to",2.02],["play",2.28],3.1],[["I",3.24],["needed",3.88],["a",4.16],["song",4.6],["to",4.86],["play",5.12],5.9],[["I",6.34],["needed",6.8],["a",7.04],["song",7.6],["to",7.86],["play",8.2],["as",8.52],["The",8.78],["Mystic",8.96],9.9],[["The",10.28],["Midlife",10.44],["Mystic",11.02],12.2],[["So",13.86],["I",14.5],["took",14.76],["the",14.96],["first",15.18],["words",15.48],["that",15.88],["I",16.16],["heard",16.34],["and",16.84],["I",16.88],["wrote",17.06],["them",17.28],["down",17.68],19.0],[["And",19.76],["then",20.4],["from",20.6],["my",20.92],["guitar",21.28],["came",21.68],["a",22.02],["magnificent",22.24],["sound",23.2],25.6]], wordsBox = box.closest('.signoff').querySelector('.sg-words'), ly = wordsBox.querySelector('.ly'); let lyLine = -1;
+  const LY = [[["I",0.88],["needed",1.02],["a",1.32],["song",1.7],2.02],[["to",2.02],["play",2.28],3.1],[["I",3.24],["needed",3.88],["a",4.16],["song",4.6],4.86],[["to",4.86],["play",5.12],5.9],[["I",6.34],["needed",6.8],["a",7.04],["song",7.6],7.86],[["to",7.86],["play",8.2],["as",8.52],["The",8.78],["Mystic",8.96],9.9],[["The",10.28],["Midlife",10.44],["Mystic",11.02],12.2],[["So",13.86],["I",14.5],["took",14.76],["the",14.96],["first",15.18],15.48],[["words",15.48],["that",15.88],["I",16.16],["heard",16.34],16.84],[["and",16.84],["I",16.88],["wrote",17.06],["them",17.28],["down",17.68],19.0],[["And",19.76],["then",20.4],["from",20.6],["my",20.92],["guitar",21.28],21.68],[["came",21.68],["a",22.02],["magnificent",22.24],["sound",23.2],25.6]], wordsBox = box.closest('.signoff').querySelector('.sg-words'), ly = wordsBox.querySelector('.ly'); let lyLine = -1;
   const lyTick = () => { const t = a.currentTime + .04; let i = -1;
     if (!a.paused || a.currentTime > 0) LY.forEach((l, k) => { if (l[0][1] - .1 <= t && t < l[l.length - 1] + (LY[k + 1] && LY[k + 1][0][1] - l[l.length - 1] < 3 ? LY[k + 1][0][1] - l[l.length - 1] : 0)) i = k; });
     if (!started) i = -1;
