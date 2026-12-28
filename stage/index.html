@@ -122,6 +122,7 @@
   .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.hero::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:15px;line-height:1.55}
 </style>
 <link rel="stylesheet" href="consent.css?v=1">
 </head>
@@ -130,9 +131,9 @@
   <header class="hero">
     <a class="brand" href="/about/"><img src="/avatar.jpg" alt=""><span><small>from</small><b>The Midlife <i>Mystic</i></b></span></a>
     <div>
-      <div class="kick">A 3-step journey</div>
+      <div class="kick">For people building something of<div class="kick">For people building something of their own</div>nbsp;their<div class="kick">For people building something of their own</div>nbsp;own</div>
       <h1>Become who you <em>already are.</em></h1>
-      <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are. Let’s take it together.</p>
+      <p>It’s not going to be as hard as you think. You don’t have to sacrifice yourself to succeed. You just have to become who you really and already are. Let’s take it together.</p>
       <a class="scroll-cue" href="#more" data-ev="hero_scroll" aria-label="Scroll down"><svg class="scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </div>
   </header>
@@ -148,13 +149,18 @@
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
-    <p>The world conditions us to believe there’s something different we’re meant to become. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
+    <p>The world conditions us to believe we have to give ourselves up and become someone else to make it. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
     <p class="kc-cap">Every river finds its way home <em>to the lake.</em></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
-    <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
+    <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And the thing you’re building is an expression of that.</p>
     <p class="sig">~ Mystic</p>
+  </section>
+
+  <section class="msg rise">
+    <h2>Success starts with <em>your energy.</em></h2>
+    <p>That’s why we start with the breath, not the strategy. When you change how you feel, what’s been in front of you all along comes into view.</p>
   </section>
 
   <section class="steps" id="steps">
@@ -163,8 +169,8 @@
     <a class="step rise" href="/stage/relax/listen/" data-ev="step1_meditate">
       <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span><span class="tag">Free</span></div>
       <div class="body">
-        <h3>Give yourself 5 quiet minutes</h3>
-        <p>A simple 5-minute practice to help you slow down and reconnect.</p>
+        <h3>Feel it first</h3>
+        <p>Five minutes to slow down, breathe, and feel the version of you who already has it.</p>
         <span class="go">Start meditating <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -172,8 +178,8 @@
     <a class="step rise" href="https://app.mysticmethod.com/build/?from=method" data-ev="step2_mystica">
       <div class="pic" style="background-image:url(/img/mystica.webp);background-position:center 30%"><span class="n">2</span></div>
       <div class="body">
-        <h3>Learn the Mystic Method</h3>
-        <p>Mystica helps you get clear on where you are, who you’re becoming, and the path between them.</p>
+        <h3>Get clear</h3>
+        <p>Mystica helps you see who your work is for, what they’re struggling with, and the first thing to offer them.</p>
         <span class="go">Meet Mystica <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -181,8 +187,8 @@
     <a class="step rise" href="https://app.mysticmethod.com/" data-ev="step3_app">
       <div class="pic" style="background-image:url(/img/app-lake.webp);background-position:center 62%"><span class="n">3</span></div>
       <div class="body">
-        <h3>Make it a daily practice</h3>
-        <p>The Mystic Method app keeps your goals close, one day at a time, as you become who you already are.</p>
+        <h3>Keep it close</h3>
+        <p>The Mystic Method app keeps your goals in view, one day at a time, as you become who you already are.</p>
         <span class="go">Open the app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
@@ -191,6 +197,7 @@
   <footer class="rise">
     <img src="/avatar.jpg" alt="Mystic">
     <div class="who">Mystic</div>
+    <p class="bio">I spent seven years helping some people in my neighborhood build a gadget that was bought for a billion dollars. All I see in anything is possibility. And I see a ton of it in you.</p>
     <a class="home" href="./">Midlife Mystic</a>
     <p class="priv"><button class="mm-privacy" type="button" data-mm-privacy>Privacy</button></p>
   </footer>
