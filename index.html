@@ -31,11 +31,12 @@
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
   .over{position:relative;z-index:1}
   /* a small glass badge: Mystic’s face and the name */
-  /* the brand, in Mystica’s treatment: “from”, the glowing face, midlife mystic */
-  .brand{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;white-space:nowrap;text-decoration:none;z-index:3;font:600 21px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent}
-  .brand .lg-from{font:italic 400 15px/1 var(--serif);color:rgba(254,241,248,.72);margin-right:-1px}
-  .brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
-  .brand .lg-w i{font-style:italic;font-weight:500;color:#ff4f9a}
+  /* the brand: midlife, the glowing face, mystic, on a dark glass pill */
+  .brand{position:absolute!important;top:calc(14px + env(safe-area-inset-top,0px));left:50%!important;width:auto!important;transform:translateX(-50%);display:inline-flex;align-items:center;gap:11px;padding:5px 16px;white-space:nowrap;text-decoration:none;z-index:3;font:600 20px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent;border-radius:999px;border:0;
+    background:rgba(16,9,20,.72);-webkit-backdrop-filter:blur(10px) saturate(1.3);box-shadow:0 6px 26px rgba(20,8,24,.35),0 0 22px rgba(255,79,154,.18)}
+  .brand img{width:38px;height:38px;margin:-6px 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
+  .brand .lg-a{text-shadow:0 1px 10px rgba(20,8,24,.5)}
+  .brand .lg-b{font-style:italic;font-weight:500;color:#ff4f9a;text-shadow:0 0 14px rgba(255,79,154,.45)}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
   .hero h1{font-size:clamp(44px,12vw,76px);line-height:1.02;letter-spacing:-.01em}
   .hero p{font-size:20.5px;line-height:1.5;color:var(--muted);margin:18px 0 26px}
@@ -50,7 +51,7 @@
   /* the message, in Mystic’s words */
   .msg{max-width:620px;margin:0 auto;padding:56px 24px 24px}
   .msg h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin-bottom:20px}
-  .msg p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 16px}
+  .msg p{font-size:19.5px;line-height:1.6;color:var(--muted);margin:0 0 16px}
   .msg .hl{color:var(--gold)}
   /* a plank of reclaimed wood laid right across the page, slightly askew, the line burned into it */
   main{overflow-x:clip}
@@ -220,12 +221,19 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
 </head>
 <body>
 <div class="hero-bg" aria-hidden="true"><i class="hb" style="background-image:url(/img/hero-1.webp)"></i><i class="hb" style="background-image:url(/img/hero-2.webp)"></i><i class="hb" style="background-image:url(/img/hero-3.webp)"></i></div>
+<script>/* a reload always opens at the top, so nothing waits on Safari restoring the scroll later */
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+/* and a safety net: once the page is up (or back from the cache), anything on screen is shown and the scroll effects catch up */
+(() => { const settle = () => { dispatchEvent(new Event('scroll'));
+    document.querySelectorAll('.rise:not(.in)').forEach(e => { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) e.classList.add('in'); }); };
+  addEventListener('load', () => { settle(); setTimeout(settle, 900); setTimeout(settle, 2500); });
+  addEventListener('pageshow', ev => { if (ev.persisted) settle(); }); })();</script>
 <script>(() => { const h = document.querySelectorAll('.hb'); let i = Math.floor(Math.random() * h.length); h[i].classList.add('on');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(() => { if (document.hidden) return; h[i].classList.remove('on'); i = (i + 1) % h.length; h[i].classList.add('on'); }, 5000); })();</script>
 <main>
   <header class="hero">
-    <a class="brand" href="/about/"><span class="lg-from">from</span><img src="/avatar.jpg" alt="" width="34" height="34"><span class="lg-w">midlife <i>mystic</i></span></a>
+    <a class="brand" href="/about/" aria-label="Midlife Mystic"><span class="lg-a">midlife</span><img src="/avatar.jpg" alt="" width="38" height="38"><span class="lg-b">mystic</span></a>
     <div>
       <h1>Have the impact you’re <em>here&nbsp;for.</em></h1>
       <p>Not the way you were taught. No hustle, no grind. A new way forward, one that starts with who you already&nbsp;are.</p>
@@ -238,13 +246,13 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.24</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.30</p></div>
   </dialog>
   <div class="over">
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
-    <p>The world conditions us to believe we have to give ourselves up and become someone else to make&nbsp;it.</p>
+    <p>The world conditions us to believe we have to become someone else to create the life we&nbsp;want.</p>
     <p class="pull pl"><span>The success you’re seeking comes from becoming more fully&nbsp;yourself.</span></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of River and Lake">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
