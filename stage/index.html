@@ -82,11 +82,11 @@
   .sg-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:3px;background:var(--pink)}
   .sg-t{flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
   /* while it plays and the button has scrolled away, the same slim player waits along the top; it leaves when the song ends */
-  .mini{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;width:250px;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 5px;border-radius:999px;background:rgba(22,15,28,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translate(-50%,-140%) scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;pointer-events:none}
+  .mini{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;width:236px;display:flex;align-items:center;gap:10px;padding:5px 5px 5px 5px;border-radius:999px;background:rgba(22,15,28,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translate(-50%,-140%) scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;pointer-events:none}
   .mini.in{transform:translate(-50%,0) scale(1);opacity:1;pointer-events:auto}
   .mini .sg-btn{width:32px;height:32px}
   .mini .sg-info{opacity:1;flex-direction:column;align-items:stretch;gap:6px}
-  .mini .sg-info b{font:400 14px/1.1 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini .sg-info b{font:500 12px/1.1 var(--sans);letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mini .sg-bar{flex:none}
   .mini .sg-x{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
   .signoff .thx{margin:6px 0 0;font:italic 400 21px/1.4 var(--serif);color:var(--ink);opacity:.85}
@@ -272,7 +272,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.36 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.37 (staging)</p></div>
   </dialog>
   <div class="over">
 
