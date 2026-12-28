@@ -65,7 +65,7 @@
   .signoff{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px;text-align:center}
   .signoff .sig{margin:0}
   .signoff .thx{margin:6px 0 0;font:italic 400 18px/1.4 var(--serif);color:var(--ink);opacity:.85}
-  .sig-face{display:block;flex:0 0 auto;width:178px;height:178px;aspect-ratio:1;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 52%;box-shadow:0 0 0 2px rgba(255,206,110,.55),0 10px 24px -8px rgba(0,0,0,.7);
+  .sig-face{display:block;flex:0 0 auto;width:212px;height:212px;aspect-ratio:1;max-width:none;border-radius:50%;object-fit:cover;object-position:50% 52%;box-shadow:0 0 0 2px rgba(255,206,110,.55),0 10px 24px -8px rgba(0,0,0,.7);
     opacity:0;translate:0 24px;transition:opacity 1.6s ease,translate 2s cubic-bezier(.22,.61,.24,1)}
   .sig-face.in{opacity:1;translate:0 0}
   @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.sig-face{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
@@ -201,7 +201,7 @@
   footer .priv{margin:14px 0 0;font-size:13px}
   footer .who{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink);margin-bottom:4px}
 
-  .rise{opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+  .rise{opacity:0;transform:translateY(26px);transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1)}
   .rise.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){.hero-bg::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
 footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:17px;line-height:1.55}
@@ -225,7 +225,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.14 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.15 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -238,7 +238,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" loading="lazy"><p class="thx">“Thanks for dropping&nbsp;by.”</p><p class="sig">~ Mystic</p></div>
+    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><p class="thx">“Thanks for dropping&nbsp;by.”</p><p class="sig">~ Mystic</p></div>
   </section>
 
   <section class="energy rise">
@@ -280,9 +280,9 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
 
   <section class="notes rise" aria-labelledby="notesTitle">
     <h2 id="notesTitle">Notes from <em>fellow&nbsp;travelers.</em></h2>
-    <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
-    <figure class="note"><img src="/img/q-kate.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“In just two weeks, Mystic helped me rediscover my love for&nbsp;creating.”</blockquote><figcaption><b>Kate B.</b> · Poet and artist</figcaption></div></figure>
-    <figure class="note"><img src="/img/q-becky.jpg" alt="" width="240" height="240" loading="lazy"><div><blockquote>“Mystic brings spirituality into business in an ethical manner. I really appreciate everything about his&nbsp;work.”</blockquote><figcaption><b>Becky F.</b> · Author</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-teo.jpg?v=2" alt="" width="240" height="240" decoding="async"><div><blockquote>“Mystic helped me find the clarity to shed the pressure and anxiety of conventional business&nbsp;building.”</blockquote><figcaption><b>Teo B.</b> · Entrepreneur</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-kate.jpg" alt="" width="240" height="240" decoding="async"><div><blockquote>“In just two weeks, Mystic helped me rediscover my love for&nbsp;creating.”</blockquote><figcaption><b>Kate B.</b> · Poet and artist</figcaption></div></figure>
+    <figure class="note"><img src="/img/q-becky.jpg" alt="" width="240" height="240" decoding="async"><div><blockquote>“Mystic brings spirituality into business in an ethical manner. I really appreciate everything about his&nbsp;work.”</blockquote><figcaption><b>Becky F.</b> · Author</figcaption></div></figure>
   </section>
 
   <footer class="rise">
@@ -306,7 +306,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   document.getElementById('leaveStay').addEventListener('click', shut);
   document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(shut, 150); });
   dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -4% 0px' });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.sig-face').forEach(el => io2.observe(el));
