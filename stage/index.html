@@ -69,13 +69,15 @@
   /* his song, under the sign-off: just a small pink play button; tapped, it opens into a slim player (a bar to follow or move along, the time), and closes again when the song ends */
   .song{display:flex;align-items:center;gap:0;margin-top:14px;width:40px;height:40px;padding:0;border-radius:999px;background:rgba(244,237,227,0);overflow:hidden;
     transition:width .55s cubic-bezier(.2,.8,.2,1),padding .55s cubic-bezier(.2,.8,.2,1),gap .55s,background .4s}
-  .song.open{width:210px;padding:4px 14px 4px 4px;gap:12px;background:rgba(244,237,227,.07)}
+  .song.open{width:236px;padding:5px 14px 5px 5px;gap:12px;background:rgba(244,237,227,.07)}
   .sg-btn{flex:none;width:40px;height:40px;border-radius:50%;border:0;padding:0;background:var(--pink);box-shadow:0 4px 16px rgba(255,79,154,.4);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:width .55s,height .55s}
   .song.open .sg-btn{width:32px;height:32px}
   .sg-btn:active{transform:scale(.94)}
   .sg-btn i{width:0;height:0;margin-left:3px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
   .playing .sg-btn i{width:10px;height:12px;margin:0;border:0;background:linear-gradient(90deg,#fff 0 34%,transparent 34% 66%,#fff 66%)}
   .sg-info{flex:1;min-width:0;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .3s}
+  .song .sg-info{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:6px;column-gap:10px}
+  .song .sg-info b{grid-column:1/-1;text-align:left;font:500 11px/1.1 var(--sans);letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .song.open .sg-info{opacity:1;transition:opacity .4s .25s}
   .sg-bar{position:relative;flex:1;display:block;height:3px;border-radius:3px;background:rgba(244,237,227,.2);cursor:pointer;touch-action:none}
   .sg-bar::before{content:"";position:absolute;inset:-14px 0}
@@ -272,7 +274,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.38 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.39 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -287,7 +289,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
     <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p>
       <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song I Needed a Song to Play"><i aria-hidden="true"></i></button>
-        <div class="sg-info"><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
+        <div class="sg-info"><b>I Needed a Song to&nbsp;Play</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
   </section>
 
   <section class="energy rise">
