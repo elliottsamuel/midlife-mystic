@@ -105,11 +105,11 @@
 
   /* the Kumara story: a card that opens it full screen, played from the app */
   .kc-cap{margin:30px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
-  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:34px 0 30px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:34px 0 30px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#080c18;color:#fff;cursor:pointer;text-align:left;font:inherit;-webkit-appearance:none;appearance:none;outline:0;box-shadow:none}
   .kc-pic img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;object-position:50% 40%}
   .kc-pic .kc-b{opacity:0;animation:kcx 9s ease-in-out infinite}
   @keyframes kcx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
-  .kcard::after{content:"";position:absolute;inset:-2px;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85))}
+  .kcard::after{content:"";position:absolute;inset:-2px;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85) 92%,#080c18)}
   .kc-play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pink);box-shadow:0 8px 30px rgba(255,79,154,.5);display:grid;place-items:center;transition:transform .2s}
   .kc-play i{width:0;height:0;margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
   .kcard:active .kc-play{transform:scale(.92)}
