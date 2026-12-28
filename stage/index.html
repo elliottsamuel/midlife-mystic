@@ -152,8 +152,8 @@
   #leave[open]::backdrop{animation:lvBg .45s ease both}
   #leave.out{animation:lvOut .42s cubic-bezier(.55,0,.75,.2) both}
   #leave.out::backdrop{animation:lvBgOut .42s ease both}
-  @keyframes lvIn{from{transform:translateX(110vw) rotate(4deg)}70%{transform:translateX(-6px) rotate(-.4deg)}to{transform:none}}
-  @keyframes lvOut{from{transform:none}to{transform:translateX(-110vw) rotate(-4deg)}}
+  @keyframes lvIn{from{transform:translateX(-110vw) rotate(-4deg)}70%{transform:translateX(6px) rotate(.4deg)}to{transform:none}}
+  @keyframes lvOut{from{transform:none}to{transform:translateX(110vw) rotate(4deg)}}
   @keyframes lvBg{from{opacity:0}}
   @keyframes lvBgOut{to{opacity:0}}
   @media (prefers-reduced-motion:reduce){#leave[open],#leave.out,#leave[open]::backdrop,#leave.out::backdrop{animation-duration:.01s}}
@@ -219,7 +219,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.4 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.5 (staging)</p></div>
   </dialog>
   <div class="over">
 
