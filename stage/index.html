@@ -117,7 +117,9 @@
   @keyframes trip{0%,100%{filter:hue-rotate(-10deg)}50%{filter:hue-rotate(14deg)}}
   .en-aura b,.en-aura i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
   /* solid bands of colour travel outward around the words; the middle stays dark and still */
-  .en-aura i{width:min(96vw,600px);height:min(96vw,600px);border:60px solid;opacity:0;animation:ripple 16s linear infinite}
+  .en-aura i{width:min(96vw,600px);height:min(96vw,600px);border:60px solid;opacity:0;animation:ripple 16s linear infinite,morph 7s ease-in-out infinite}
+  .en-aura i:nth-child(even){animation-name:ripple2,morph2;animation-duration:16s,8.5s}
+  .en-aura i:nth-child(3n){animation-duration:16s,6s}
   .en-aura i:nth-child(1){border-color:#e8344e;animation-delay:-0.0s}
   .en-aura i:nth-child(2){border-color:#ff7a2e;animation-delay:-1.6s}
   .en-aura i:nth-child(3){border-color:#ffc93c;animation-delay:-3.2s}
@@ -128,9 +130,13 @@
   .en-aura i:nth-child(8){border-color:#7b3fc4;animation-delay:-11.2s}
   .en-aura i:nth-child(9){border-color:#c23f9e;animation-delay:-12.8s}
   .en-aura i:nth-child(10){border-color:#ff5c9a;animation-delay:-14.4s}
-  .en-aura b{width:min(118vw,720px);height:min(118vw,720px);background:radial-gradient(closest-side,rgba(15,10,20,.86) 0%,rgba(15,10,20,.84) 44%,rgba(15,10,20,.55) 60%,rgba(15,10,20,0) 78%);animation:orb 9s ease-in-out infinite}
+  .en-aura b{width:min(118vw,720px);height:min(118vw,720px);background:radial-gradient(closest-side,rgba(15,10,20,.86) 0%,rgba(15,10,20,.84) 44%,rgba(15,10,20,.55) 60%,rgba(15,10,20,0) 78%);animation:orb 9s ease-in-out infinite,morph 11s ease-in-out infinite}
   @keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-50%) scale(1.03)}}
-  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}12%{opacity:.95}70%{opacity:.92}100%{transform:translate(-50%,-50%) scale(2.1);opacity:0}}
+  /* each band is a wobbling, turning loop, not a perfect circle, so the ripple feels alive and groovy */
+  @keyframes ripple{0%{transform:translate(-50%,-50%) scale(.3) rotate(0deg);opacity:0}12%{opacity:.95}70%{opacity:.92}100%{transform:translate(-50%,-50%) scale(2.1) rotate(70deg);opacity:0}}
+  @keyframes ripple2{0%{transform:translate(-50%,-50%) scale(.3) rotate(20deg);opacity:0}12%{opacity:.95}70%{opacity:.92}100%{transform:translate(-50%,-50%) scale(2.1) rotate(-60deg);opacity:0}}
+  @keyframes morph{0%,100%{border-radius:58% 42% 63% 37%/41% 56% 44% 59%}33%{border-radius:40% 60% 38% 62%/60% 38% 62% 40%}66%{border-radius:63% 37% 52% 48%/37% 63% 41% 59%}}
+  @keyframes morph2{0%,100%{border-radius:44% 56% 39% 61%/58% 43% 57% 42%}50%{border-radius:61% 39% 58% 42%/42% 61% 39% 58%}}
   /* behind the rings, a slow painted sunburst; over everything, a little paper grain so it reads as paint, not pixels */
   .en-aura::before{content:"";position:absolute;left:50%;top:50%;width:220%;aspect-ratio:1;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,92,154,.22) 0 6deg,rgba(20,11,24,0) 6deg 15deg,rgba(255,201,60,.16) 15deg 21deg,rgba(20,11,24,0) 21deg 30deg);animation:spin 90s linear infinite}
   @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
@@ -274,7 +280,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.39 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.40 (staging)</p></div>
   </dialog>
   <div class="over">
 
