@@ -47,6 +47,7 @@
   .msg{max-width:620px;margin:0 auto;padding:56px 24px 24px}
   .msg h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin-bottom:20px}
   .msg p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 16px}
+  .msg .hl{color:var(--gold)}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px}
 
 
@@ -58,6 +59,19 @@
   .note blockquote{margin:0;font-family:var(--serif);font-size:18px;line-height:1.45;text-wrap:pretty}
   .note figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
   .note figcaption b{color:var(--ink);font-weight:500}
+
+
+  /* the energy: a breath you can see, set apart from the words around it */
+  .energy{position:relative;margin:48px 0 28px;padding:52px 26px 50px;text-align:center;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 0%,rgba(255,79,154,.20),rgba(255,79,154,0) 60%),radial-gradient(90% 70% at 50% 100%,rgba(255,206,110,.14),rgba(255,206,110,0) 70%),#1d1624;border-top:1px solid rgba(255,206,110,.16);border-bottom:1px solid rgba(255,206,110,.16)}
+  .energy h2{font-size:clamp(34px,9.5vw,52px);line-height:1.08;margin:0 auto 18px;max-width:12ch}
+  .energy p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:30ch;text-wrap:pretty}
+  .en-orb{position:relative;width:92px;height:92px;margin:0 auto 22px}
+  .en-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,224,150,.95),rgba(255,140,190,.55) 45%,rgba(255,79,154,0) 72%);animation:breathe 8s ease-in-out infinite}
+  .en-orb i:nth-child(2){inset:-18px;opacity:.45;animation-delay:.25s}
+  .en-orb i:nth-child(3){inset:-40px;opacity:.2;animation-delay:.5s}
+  @keyframes breathe{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.en-orb i{animation:none}}
 
   /* three steps */
   .steps{max-width:620px;margin:0 auto;padding:24px 24px 40px;display:grid;gap:18px}
@@ -77,11 +91,11 @@
 
   /* the Kumara story: a card that opens it full screen, played from the app */
   .kc-cap{margin:30px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
-  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:14px 0 30px;padding:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit}
-  .kc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:14px 0 30px;padding:0;border:0;border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
+  .kc-pic img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover}
   .kc-pic .kc-b{opacity:0;animation:kcx 9s ease-in-out infinite}
   @keyframes kcx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
-  .kcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85))}
+  .kcard::after{content:"";position:absolute;inset:-2px;background:linear-gradient(180deg,rgba(8,12,24,0) 40%,rgba(8,12,24,.85))}
   .kc-play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pink);box-shadow:0 8px 30px rgba(255,79,154,.5);display:grid;place-items:center;transition:transform .2s}
   .kc-play i{width:0;height:0;margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
   .kcard:active .kc-play{transform:scale(.92)}
@@ -94,32 +108,42 @@
   html.locked,html.locked body{overflow:hidden}
 
   /* tapping the badge: a small prompt, like the one in Kūm */
-  #leave{width:min(92vw,400px);padding:0;overflow:hidden;text-align:left;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  #leave{width:min(92vw,420px);padding:0;overflow:hidden;text-align:left;border:1px solid var(--rule);border-radius:24px;background:#1F1826;color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5)}
   #leave::backdrop{background:rgba(10,8,14,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-  #leave[open]{animation:lv .35s cubic-bezier(.2,.7,.3,1)}
-  @keyframes lv{from{opacity:0;transform:translateY(12px) scale(.98)}}
+  /* the window floats up softly and settles; closing, it sinks and fades (the backdrop follows) */
+  #leave[open]{animation:lvIn .55s cubic-bezier(.16,1,.3,1) both}
+  #leave[open]::backdrop{animation:lvBg .45s ease both}
+  #leave.out{animation:lvOut .32s cubic-bezier(.4,0,.7,.2) both}
+  #leave.out::backdrop{animation:lvBgOut .32s ease both}
+  @keyframes lvIn{from{opacity:0;transform:translateY(28px) scale(.94);filter:blur(6px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:none}}
+  @keyframes lvOut{to{opacity:0;transform:translateY(18px) scale(.96);filter:blur(4px)}}
+  @keyframes lvBg{from{opacity:0}}
+  @keyframes lvBgOut{to{opacity:0}}
+  @media (prefers-reduced-motion:reduce){#leave[open],#leave.out,#leave[open]::backdrop,#leave.out::backdrop{animation-duration:.01s}}
   #leave img{width:64px;height:64px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:2px solid rgba(255,79,154,.75)}
   #leave h2{font-size:27px;line-height:1.15;margin-bottom:10px}#leave h2 em{color:var(--pink)}
   #leave p{font-size:16px;line-height:1.5;color:var(--muted);margin:0 0 20px}
   #leave .row{display:grid;gap:10px}
   /* the same window as the app’s logo: lake art, the line, a taped note */
-  .lv-art{height:84px;background:url(/img/lake.webp) 50% 62%/cover;position:relative}
+  .lv-art{height:112px;background:url(/img/lake.webp) 50% 62%/cover;position:relative}
   .lv-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,24,38,0) 30%,#1F1826)}
-  .lv-in{padding:4px 22px 20px}
-  .lv-in small{display:block;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
-  #leave .lv-in h2{font-size:28px;line-height:1.12;margin-bottom:12px}
+  .lv-in{padding:6px 28px 28px}
+  .lv-in small{display:block;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+  #leave .lv-in h2{font-size:28px;line-height:1.14;margin-bottom:16px}
   #leave .lv-in h2 em{color:#ff8fc0;font-style:italic}
-  #leave .lv-in>p{text-wrap:pretty;margin-bottom:12px}
+  #leave .lv-in>p{text-wrap:pretty;line-height:1.55;margin-bottom:12px}
   .lv-sq{position:relative;white-space:nowrap}
   .lv-sq svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.36em;overflow:visible}
   .lv-sq path{fill:none;stroke:var(--pink);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1s cubic-bezier(.6,0,.2,1) .4s}
   #leave[open] .lv-sq path{stroke-dashoffset:0}
-  #leave .lv-q{position:relative;margin:20px 4px 18px!important;padding:16px 16px 10px;background:#f3ead8;color:#2a2116!important;border-radius:4px;rotate:-1.6deg;font:italic 400 19px/1.35 var(--serif);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+  #leave .lv-q{position:relative;margin:30px 8px 30px!important;padding:22px 20px 14px;background:#f3ead8;color:#2a2116!important;border-radius:4px;rotate:-1.6deg;font:italic 400 19px/1.35 var(--serif);box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
   .lv-q em{color:#b8326e}
-  .lv-q span{display:block;margin-top:8px;font:500 12.5px var(--sans);font-style:normal;color:#b8326e;text-align:right}
+  .lv-q span{display:block;margin-top:12px;font:500 12.5px var(--sans);font-style:normal;color:#b8326e;text-align:right}
   .lv-q i{position:absolute;left:50%;top:-9px;width:62px;height:18px;margin-left:-31px;rotate:3deg;background:rgba(255,143,192,.55)}
   #leave .row{display:flex;gap:10px}#leave .row .btn{flex:1;justify-content:center;text-align:center}
-  #leave .row .close{padding:0 22px}
+  #leave .row .close{padding:0 20px}
+  #leave .row .btn,#leave .row .close{min-height:44px;font-size:15px}
+  #leave .row .btn{box-shadow:0 6px 18px rgba(255,79,154,.3)}
   #leave .close{min-height:52px;border-radius:99px;background:rgba(244,237,227,.08);color:var(--ink);border:1px solid var(--rule);font:400 16px/1 var(--sans);cursor:pointer}
 
   footer{max-width:620px;margin:0 auto;padding:12px 24px calc(48px + var(--safe-b));text-align:center;color:rgba(244,237,227,.55);font-size:14px}
@@ -157,16 +181,17 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
-    <p>The world conditions us to believe we have to give ourselves up and become someone else to make it. But the success you’re seeking next comes from becoming more fully&nbsp;yourself.</p>
-    <p class="kc-cap">Every river finds its way home <em>to the lake.</em></p>
+    <p>The world conditions us to believe we have to give ourselves up and become someone else to make it. But <span class="hl">the success you’re seeking next comes from becoming more fully&nbsp;yourself.</span></p>
+    <p class="kc-cap">Every River finds its way home <em>to The&nbsp;Lake.</em></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
-    <p>The River is your story and how you show up in the world. The Lake is who you really are. What you build next flows from the&nbsp;Lake.</p>
+    <p>The River is your story and how you show up in the world. The Lake is who you really are. <span class="hl">What you build next flows from The&nbsp;Lake.</span></p>
     <p class="sig">~ Mystic</p>
   </section>
 
-  <section class="msg rise">
+  <section class="energy rise">
+    <div class="en-orb" aria-hidden="true"><i></i><i></i><i></i></div>
     <h2>Success starts with <em>your energy.</em></h2>
     <p>That’s why we start with breath instead of strategy. When you come home to yourself, what’s been in front of you all along comes into&nbsp;view.</p>
   </section>
@@ -175,7 +200,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 class="rise">3 steps, <em>one at a&nbsp;time.</em></h2>
 
     <a class="step rise" href="/stage/relax/listen/" data-ev="step1_meditate">
-      <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span><span class="tag">Free</span></div>
+      <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span></div>
       <div class="body">
         <h3>Feel it first</h3>
         <p>5 minutes to slow down, breathe, and feel the version of you who already has it.</p>
@@ -225,9 +250,11 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   /* the badge opens the prompt instead of leaving */
   const dlg = document.getElementById('leave');
   document.querySelector('.brand').addEventListener('click', e => { e.preventDefault(); if (!dlg.open) { dlg.showModal(); if (window.mmTrack) mmTrack('journey_brand_tapped'); } });
-  document.getElementById('leaveStay').addEventListener('click', () => dlg.close());
-  document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(() => dlg.close(), 150); });
-  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  const shut = () => { if (!dlg.open || dlg.classList.contains('out')) return; dlg.classList.add('out'); setTimeout(() => { dlg.close(); dlg.classList.remove('out'); }, 320); };
+  dlg.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+  document.getElementById('leaveStay').addEventListener('click', shut);
+  document.getElementById('leaveGo').addEventListener('click', () => { if (window.mmTrack) mmTrack('journey_brand_learn_more'); setTimeout(shut, 150); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
