@@ -59,6 +59,13 @@
     box-shadow:0 18px 34px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,230,190,.12),inset 0 -1px 0 rgba(0,0,0,.45);
     text-shadow:0 1px 2px rgba(0,0,0,.7)}
   .msg .pull.r{rotate:1.1deg;background-position:70% 50%}
+  .msg .pull.pl{opacity:0;rotate:0deg;translate:-64px 18px;transition:opacity 1s ease,translate 1.2s cubic-bezier(.2,.75,.2,1),rotate 1.4s cubic-bezier(.2,.75,.2,1)}
+  .msg .pull.r.pl{translate:64px 18px}
+  .msg .pull.pl span{display:inline-block;opacity:0;translate:0 6px;transition:opacity .9s ease .45s,translate .9s ease .45s}
+  .msg .pull.pl.in{opacity:1;translate:0 0;rotate:-1.3deg}
+  .msg .pull.r.pl.in{rotate:1.1deg}
+  .msg .pull.pl.in span{opacity:1;translate:0 0}
+  @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px;margin-bottom:0}
 
 
@@ -215,19 +222,19 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.6 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.7 (staging)</p></div>
   </dialog>
   <div class="over">
 
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
     <p>The world conditions us to believe we have to give ourselves up and become someone else to make&nbsp;it.</p>
-    <p class="pull"><span>The success you’re seeking comes from becoming more fully&nbsp;yourself.</span></p>
+    <p class="pull pl"><span>The success you’re seeking comes from becoming more fully&nbsp;yourself.</span></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
-    <p class="pull r"><span>What you build next flows from The&nbsp;Lake.</span></p>
+    <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
     <p class="sig">~ Mystic</p>
   </section>
 
@@ -298,6 +305,8 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .5 });
+  document.querySelectorAll('.pull.pl').forEach(el => io2.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
   const APP = 'https://app.mysticmethod.com';
   const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
