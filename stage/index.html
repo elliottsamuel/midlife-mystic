@@ -148,6 +148,9 @@
   .kc-t b{font:400 21px/1.15 var(--serif)}.kc-t small{font-size:13px;color:rgba(255,255,255,.75)}
   .sframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#000;opacity:0;transition:opacity .6s}
   .sframe.in{opacity:1}
+  /* behind the story, nothing of the page shows, even up in the notch */
+  .scover{position:fixed;left:0;right:0;top:-200px;bottom:-200px;z-index:49;background:#000;opacity:0;transition:opacity .6s;pointer-events:none}
+  .scover.in{opacity:1}
   html.locked,html.locked body{overflow:hidden}
 
   /* tapping the badge: a small prompt, like the one in Kūm */
@@ -225,7 +228,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.15 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.16 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -336,18 +339,34 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   drawPlanks();
   /* the story plays full screen from the app; its end button brings them back to the three steps */
   const APP = 'https://app.mysticmethod.com';
-  const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
+  const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); const cv = document.querySelector('.scover'); if (cv) { cv.classList.remove('in'); setTimeout(() => cv.remove(), 600); } if (snd) { try { snd.pause(); } catch (e) {} snd = null; } document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
     setTimeout(() => f.remove(), 600); if (toSteps) document.getElementById('steps').scrollIntoView({ behavior: 'smooth' }); };
-  const playStory = () => { if (document.querySelector('.sframe')) return;
+  /* sound on the tap: phones let sound start only inside the tap itself, and the player lives in a frame that never sees it.
+     So the story’s track is started (and unlocked) right here, and the player drives this same track through messages */
+  let snd = null, sndTick = 0;
+  const sndState = () => snd && { p: snd.paused, t: snd.currentTime, r: snd.readyState, d: snd.duration || 0 };
+  const sndPost = (extra) => { const f = document.querySelector('.sframe'); if (f && f.contentWindow && snd) f.contentWindow.postMessage(Object.assign({ mmAu: sndState() }, extra || {}), APP); };
+  const startSound = () => { try { snd = new Audio(APP + '/learn/audio/kumara-story-mix.mp3?v=4'); snd.preload = 'auto';
+      const pr = snd.play(); if (pr && pr.then) pr.then(() => { if (!snd._go) { snd.pause(); snd.currentTime = 0; } }, () => {}); } catch (e) { snd = null; }
+    clearInterval(sndTick); sndTick = setInterval(() => { if (!snd) return clearInterval(sndTick); sndPost(); }, 150); };
+  const playStory = () => { if (document.querySelector('.sframe')) return; startSound();
+    const cv = document.createElement('div'); cv.className = 'scover'; document.body.appendChild(cv); requestAnimationFrame(() => cv.classList.add('in'));
     const f = document.createElement('iframe'); f.className = 'sframe'; f.title = 'The story of Kumara'; f.allow = 'autoplay; fullscreen';
-    f.src = APP + '/learn/?embed=story&end=journey'; document.body.appendChild(f); document.documentElement.classList.add('locked');
+    f.src = APP + '/learn/?embed=story&end=journey&snd=parent'; document.body.appendChild(f); document.documentElement.classList.add('locked');
     /* the card breathes until the story is ready (it says so, or after 3 seconds at most), so the frame opens on the picture, never on black */
     const card = document.querySelector('.kcard'); card.classList.add('loading'); setTimeout(() => { f.classList.add('in'); card.classList.remove('loading'); }, 3000); };
   document.querySelector('.kcard').addEventListener('click', playStory);
   addEventListener('message', e => { if (e.origin !== APP || !e.data || !e.data.mm) return; const f = document.querySelector('.sframe');
     if (e.data.ready && f) { f.classList.add('in'); document.querySelector('.kcard').classList.remove('loading'); }
     if (e.data.story === 'begin') closeStory(true);
-    if (e.data.close) closeStory(false); });
+    if (e.data.close) closeStory(false);
+    /* the player asks for play, pause, a seek or a volume; this page does it on the track it started in the tap */
+    if (e.data.au && snd) { const a = e.data.au;
+      if (a.vol != null) { try { snd.volume = Math.max(0, Math.min(1, a.vol)); } catch (x) {} }
+      if (a.seek != null) { try { snd.currentTime = a.seek; } catch (x) {} }
+      if (a.cmd === 'pause') snd.pause();
+      if (a.cmd === 'play') { snd._go = true; const pr = snd.play(); if (pr && pr.then) pr.then(() => sndPost({ ok: a.id }), () => sndPost({ no: a.id })); else sndPost({ ok: a.id }); }
+      sndPost(); } });
   document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => { if (window.mmTrack) window.mmTrack('journey_' + a.dataset.ev); }));
 })();
 </script>
