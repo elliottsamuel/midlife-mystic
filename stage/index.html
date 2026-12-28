@@ -71,17 +71,26 @@
   .msg .pull.pl span{display:inline-block;opacity:0}
   .signoff{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px;text-align:center}
   .signoff .sig{margin:0}
+  /* while the song plays, its words take the place of the thank-you, one line at a time, each word turning pink as it is sung (as in Kūm) */
+  .sg-words{display:grid;place-items:center;width:100%}
+  .sg-words>*{grid-area:1/1}
+  .thanks{display:flex;flex-direction:column;align-items:center;gap:12px;transition:opacity .7s ease,translate .7s ease}
+  .sg-words.singing .thanks{opacity:0;translate:0 -6px;pointer-events:none}
+  .ly{position:relative;display:grid;place-items:center;width:min(15em,100%);min-height:2.6em;font:italic 400 23px/1.35 var(--serif);color:var(--ink);text-align:center;text-wrap:balance}
+  .ly>span{grid-area:1/1}
+  .ly b{font-weight:inherit;display:inline-block;padding:.12em .2em;margin:-.12em -.2em;transition:color .2s ease}
+  .ly b.on{color:var(--pink)}
   /* his song, under the sign-off: just a small pink play button; tapped, it opens into a slim player (a bar to follow or move along, the time), and closes again when the song ends */
   .song{display:flex;align-items:center;gap:0;margin-top:14px;width:40px;height:40px;padding:0;border-radius:999px;background:rgba(244,237,227,0);overflow:hidden;
     transition:width .55s cubic-bezier(.2,.8,.2,1),height .55s cubic-bezier(.2,.8,.2,1),padding .55s cubic-bezier(.2,.8,.2,1),gap .55s,background .4s}
-  .song.open{width:240px;height:52px;padding:0 16px 0 10px;gap:12px;background:rgba(244,237,227,.07)}
+  .song.open{width:236px;height:42px;padding:0 14px 0 5px;gap:12px;background:rgba(244,237,227,.07)}
   .sg-btn{flex:none;width:40px;height:40px;border-radius:50%;border:0;padding:0;background:var(--pink);box-shadow:0 4px 16px rgba(255,79,154,.4);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:width .55s,height .55s}
   .song.open .sg-btn{width:32px;height:32px}
   .sg-btn:active{transform:scale(.94)}
   .sg-btn i{width:0;height:0;margin-left:3px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
   .playing .sg-btn i{width:10px;height:12px;margin:0;border:0;background:linear-gradient(90deg,#fff 0 34%,transparent 34% 66%,#fff 66%)}
   .sg-info{flex:1;min-width:0;display:flex;align-items:center;gap:10px;opacity:0;transition:opacity .3s}
-  .song .sg-info{translate:0 2px;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:8px;column-gap:10px}
+  .song .sg-info{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:6px;column-gap:10px}
   .song .sg-info b{grid-column:1/-1;text-align:left;font:500 11px/1.1 var(--sans);letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .song.open .sg-info{opacity:1;transition:opacity .4s .25s}
   .sg-bar{position:relative;flex:1;display:block;height:3px;border-radius:3px;background:rgba(244,237,227,.2);cursor:pointer;touch-action:none}
@@ -285,7 +294,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.42 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.43 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -298,7 +307,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River &amp;&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p>
+    <div class="signoff"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
       <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song I Needed a Song to Play"><i aria-hidden="true"></i></button>
         <div class="sg-info"><b>I Needed a Song to&nbsp;Play</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
   </section>
@@ -476,6 +485,21 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
   new IntersectionObserver(es => { seen = es[0].isIntersecting; state(); }).observe(box);
   /* the story has its own sound: the song steps aside when it opens */
   const card = document.querySelector('.kcard'); if (card) card.addEventListener('click', () => { if (!a.paused) a.pause(); });
+
+  /* the words, timed to the singing: each line is [[word, start], …, end] */
+  const LY = [[["I",0.88],["needed",1.02],["a",1.32],["song",1.7],["to",2.02],["play",2.28],3.1],[["I",3.24],["needed",3.88],["a",4.16],["song",4.6],["to",4.86],["play",5.12],5.9],[["I",6.34],["needed",6.8],["a",7.04],["song",7.6],["to",7.86],["play",8.2],["as",8.52],["The",8.78],["Mystic",8.96],9.9],[["The",10.28],["Midlife",10.44],["Mystic",11.02],12.2],[["So",13.86],["I",14.5],["took",14.76],["the",14.96],["first",15.18],["words",15.48],["that",15.88],["I",16.16],["heard",16.34],["and",16.84],["I",16.88],["wrote",17.06],["them",17.28],["down",17.68],19.0],[["And",19.76],["then",20.4],["from",20.6],["my",20.92],["guitar",21.28],["came",21.68],["a",22.02],["magnificent",22.24],["sound",23.2],25.6]], wordsBox = box.closest('.signoff').querySelector('.sg-words'), ly = wordsBox.querySelector('.ly'); let lyLine = -1;
+  const lyTick = () => { const t = a.currentTime + .04; let i = -1;
+    if (!a.paused || a.currentTime > 0) LY.forEach((l, k) => { if (l[0][1] - .1 <= t && t < l[l.length - 1] + (LY[k + 1] && LY[k + 1][0][1] - l[l.length - 1] < 3 ? LY[k + 1][0][1] - l[l.length - 1] : 0)) i = k; });
+    if (!started) i = -1;
+    wordsBox.classList.toggle('singing', i >= 0 || (started && t >= LY[0][0][1] - .1 && t < LY[LY.length - 1][LY[LY.length - 1].length - 1]));
+    if (i !== lyLine) { lyLine = i;
+      ly.querySelectorAll('span:not(.out)').forEach(o => { o.classList.add('out'); o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-.3em)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }).onfinish = () => o.remove(); });
+      if (i >= 0) { ly.insertAdjacentHTML('beforeend', '<span>' + LY[i].slice(0, -1).map(w => '<b>' + w[0] + '</b>').join(' ') + '</span>');
+        ly.lastElementChild.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 130, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }); } }
+    const cur = ly.querySelector('span:not(.out)');
+    if (i >= 0 && cur) { let w = -1; LY[i].slice(0, -1).forEach((x, k) => { if (x[1] <= t) w = k; }); cur.querySelectorAll('b').forEach((b, k) => b.classList.toggle('on', k === w)); } };
+  let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); if (!a.paused) lyRaf = requestAnimationFrame(lyLoop); };
+  a.addEventListener('play', lyLoop); a.addEventListener('seeked', lyTick); a.addEventListener('pause', lyTick); a.addEventListener('ended', () => { lyLine = -2; lyTick(); });
   window.mmSong = a; })();</script>
 </body>
 </html>
