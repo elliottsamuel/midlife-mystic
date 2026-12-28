@@ -24,7 +24,9 @@
   /* the meadow stays put while the page moves over it, and fades into the night as you scroll */
   body{background:transparent}
   .hero-bg{position:fixed;left:0;right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;will-change:opacity}
-  .hero-bg::before{content:"";position:absolute;inset:0;background:url(/img/meadow.webp) center 70%/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
+  /* three paintings take turns: a different one first on each visit, then a slow fade to the next every 5 seconds */
+  .hb{position:absolute;inset:0;background:center 40%/cover;transform:scale(1.06);opacity:0;transition:opacity 1.8s ease-in-out;animation:drift 22s ease-in-out infinite alternate}
+  .hb.on{opacity:1}
   .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35) 0%,rgba(22,17,27,0) 30%,rgba(22,17,27,.55) 62%,var(--bg) 100%)}
   @keyframes drift{to{transform:scale(1.12) translateY(-1.5%)}}
   .hero>*{position:relative;z-index:1;max-width:620px;width:100%;margin:0 auto}
@@ -206,13 +208,16 @@
 
   .rise{opacity:0;transform:translateY(26px);transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1)}
   .rise.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.hero-bg::before,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
+  @media (prefers-reduced-motion:reduce){.hb,.scroll{animation:none}.rise{opacity:1;transform:none;transition:none}}
 footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pretty;color:rgba(244,237,227,.82);font-size:17px;line-height:1.55}
 </style>
 <link rel="stylesheet" href="consent.css?v=1">
 </head>
 <body>
-<div class="hero-bg" aria-hidden="true"></div>
+<div class="hero-bg" aria-hidden="true"><i class="hb" style="background-image:url(/img/hero-1.webp)"></i><i class="hb" style="background-image:url(/img/hero-2.webp)"></i><i class="hb" style="background-image:url(/img/hero-3.webp)"></i></div>
+<script>(() => { const h = document.querySelectorAll('.hb'); let i = Math.floor(Math.random() * h.length); h[i].classList.add('on');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => { if (document.hidden) return; h[i].classList.remove('on'); i = (i + 1) % h.length; h[i].classList.add('on'); }, 5000); })();</script>
 <main>
   <header class="hero">
     <a class="brand" href="/about/"><span class="lg-from">from</span><img src="/avatar.jpg" alt="" width="34" height="34"><span class="lg-w">midlife <i>mystic</i></span></a>
@@ -228,7 +233,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.16 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.17 (staging)</p></div>
   </dialog>
   <div class="over">
 
