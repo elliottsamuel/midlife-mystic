@@ -299,7 +299,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.48 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.49 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -312,7 +312,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River &amp;&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><video class="sig-vid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
+    <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><video class="sig-vid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
       <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song I Needed a Song to Play"><i aria-hidden="true"></i></button>
         <div class="sg-info"><b>I Needed a Song to&nbsp;Play</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
   </section>
@@ -503,12 +503,13 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
         ly.lastElementChild.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 130, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }); } }
     const cur = ly.querySelector('span:not(.out)');
     if (i >= 0 && cur) { let w = -1; LY[i].slice(0, -1).forEach((x, k) => { if (x[1] <= t) w = k; }); cur.querySelectorAll('b').forEach((b, k) => b.classList.toggle('on', k === w)); } };
-  /* from ‘The Midlife Mystic’ on, the photo comes to life and grooves (a looping clip in the same circle); it settles back to the photo on pause or at the end */
-  const vid = box.closest('.signoff').querySelector('.sig-vid'), GROOVE = 10.2; let vOn = false;
+  /* from ‘The Midlife Mystic’ on, the photo comes to life: Mystic starts almost still, then sways and nods a little, sped up a touch so each sway lands on two beats of the song; it settles back to the photo on pause or at the end */
+  const vid = box.closest('.signoff').querySelector('.sig-vid'), GROOVE = 10.13, RATE = 1.13, LOOP_AT = 16.62, LOOP_TO = 3.42; let vOn = false;
   const groove = () => { if (!vid) return; const want = !a.paused && started && a.currentTime >= GROOVE;
-    if (want && !vOn) { vOn = true; if (!vid.src) vid.src = '/img/mystic-groove.mp4'; vid.currentTime = 0; const go = () => vid.classList.add('on'); vid.play().then(go, go); }
+    if (want && !vOn) { vOn = true; if (!vid.src) vid.src = '/img/mystic-groove.mp4?v=2'; vid.currentTime = Math.max(0, (a.currentTime - GROOVE) * RATE); vid.playbackRate = RATE; const go = () => vid.classList.add('on'); vid.play().then(go, go); }
+    if (vOn && vid.currentTime >= LOOP_AT) vid.currentTime = LOOP_TO;   /* he starts nearly still and eases in; after that the clip runs back and forth, so it never jumps */
     if (!want && vOn) { vOn = false; vid.classList.remove('on'); setTimeout(() => { if (!vOn) vid.pause(); }, 1300); } };
-  box.querySelector('.sg-btn').addEventListener('click', () => { if (vid && !vid.src) { vid.preload = 'auto'; vid.src = '/img/mystic-groove.mp4'; vid.load(); } });
+  box.querySelector('.sg-btn').addEventListener('click', () => { if (vid && !vid.src) { vid.preload = 'auto'; vid.src = '/img/mystic-groove.mp4?v=2'; vid.load(); } });
   let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); groove(); if (!a.paused) lyRaf = requestAnimationFrame(lyLoop); };
   a.addEventListener('play', lyLoop); a.addEventListener('seeked', lyTick); a.addEventListener('pause', () => { lyTick(); lyLoop(); }); a.addEventListener('ended', () => { lyLine = -2; lyTick(); });
   window.mmSong = a; })();</script>
