@@ -66,8 +66,8 @@
   .step .go svg{transition:transform .25s}.step:hover .go svg{transform:translateX(3px)}
 
   /* the Kumara story: a card that opens it full screen, played from the app */
-  .kc-cap{margin:34px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
-  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:14px 0 0;padding:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit}
+  .kc-cap{margin:30px 0 0!important;font:italic 300 21px/1.35 var(--serif)!important;color:var(--ink)!important;text-align:center;text-wrap:balance}
+  .kcard{position:relative;display:block;width:100%;aspect-ratio:16/9;margin:14px 0 30px;padding:0;border:1px solid var(--rule);border-radius:20px;overflow:hidden;background:#0b0e1a;color:#fff;cursor:pointer;text-align:left;font:inherit}
   .kc-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .kc-pic .kc-b{opacity:0;animation:kcx 9s ease-in-out infinite}
   @keyframes kcx{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
@@ -75,6 +75,8 @@
   .kc-play{position:absolute;z-index:1;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--pink);box-shadow:0 8px 30px rgba(255,79,154,.5);display:grid;place-items:center;transition:transform .2s}
   .kc-play i{width:0;height:0;margin-left:5px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
   .kcard:active .kc-play{transform:scale(.92)}
+  .kcard.loading .kc-play{animation:kcWait 1.2s ease-in-out infinite}
+  @keyframes kcWait{50%{transform:scale(.9);box-shadow:0 0 0 12px rgba(255,79,154,.18),0 8px 30px rgba(255,79,154,.5)}}
   .kc-t{position:absolute;z-index:1;left:18px;bottom:14px;display:flex;flex-direction:column;gap:3px}
   .kc-t b{font:400 21px/1.15 var(--serif)}.kc-t small{font-size:13px;color:rgba(255,255,255,.75)}
   .sframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:50;background:#000;opacity:0;transition:opacity .6s}
@@ -146,12 +148,12 @@
   <section class="msg rise" id="more">
     <h2>You’re not becoming anything <em>new.</em></h2>
     <p>The world conditions us to believe there’s something different we’re meant to become. But the thing we’re most meant to become is who we really are: who we were before life hurt us, before we even came into this life.</p>
-    <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
-    <p class="sig">~ Mystic</p>
     <p class="kc-cap">Every river finds its way home <em>to the lake.</em></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of Kumara">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
+    <p>Your river is your story, everything you’ve lived through. Your lake is who you really are, your eternal home. And your work is an expression of that.</p>
+    <p class="sig">~ Mystic</p>
   </section>
 
   <section class="steps" id="steps">
@@ -206,15 +208,16 @@
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
   const APP = 'https://app.mysticmethod.com';
-  const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.documentElement.classList.remove('locked');
+  const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
     setTimeout(() => f.remove(), 600); if (toSteps) document.getElementById('steps').scrollIntoView({ behavior: 'smooth' }); };
   const playStory = () => { if (document.querySelector('.sframe')) return;
     const f = document.createElement('iframe'); f.className = 'sframe'; f.title = 'The story of Kumara'; f.allow = 'autoplay; fullscreen';
     f.src = APP + '/learn/?embed=story&end=journey'; document.body.appendChild(f); document.documentElement.classList.add('locked');
-    setTimeout(() => f.classList.add('in'), 1500); };
+    /* the card breathes until the story is ready (it says so, or after 3 seconds at most), so the frame opens on the picture, never on black */
+    const card = document.querySelector('.kcard'); card.classList.add('loading'); setTimeout(() => { f.classList.add('in'); card.classList.remove('loading'); }, 3000); };
   document.querySelector('.kcard').addEventListener('click', playStory);
   addEventListener('message', e => { if (e.origin !== APP || !e.data || !e.data.mm) return; const f = document.querySelector('.sframe');
-    if (e.data.ready && f) f.classList.add('in');
+    if (e.data.ready && f) { f.classList.add('in'); document.querySelector('.kcard').classList.remove('loading'); }
     if (e.data.story === 'begin') closeStory(true);
     if (e.data.close) closeStory(false); });
   document.querySelectorAll('[data-ev]').forEach(a => a.addEventListener('click', () => { if (window.mmTrack) window.mmTrack('journey_' + a.dataset.ev); }));
