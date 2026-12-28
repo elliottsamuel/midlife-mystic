@@ -51,10 +51,12 @@
   .msg h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin-bottom:20px}
   .msg p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 0 16px}
   .msg .hl{color:var(--gold)}
-  .msg .pull{position:relative;margin:26px 0 30px;padding:20px 22px 20px 24px;border-radius:16px;font:italic 400 22px/1.4 var(--serif);color:var(--gold);text-wrap:balance;
-    background:linear-gradient(135deg,rgba(255,206,110,.10),rgba(255,79,154,.07) 70%);border:1px solid rgba(255,206,110,.20);box-shadow:0 14px 40px -24px rgba(255,79,154,.5)}
-  .msg .pull::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,#ffce6e,#ff4f9a)}
-  .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px}
+  /* a small stone tablet: weathered surface, the words carved into it */
+  .msg .pull{margin:22px 0 26px;padding:14px 18px;border-radius:7px 10px 8px 11px;color:#f1d48a;text-wrap:balance;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#3a3140,#2a2330 60%,#241e29);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.35),0 6px 14px -8px rgba(0,0,0,.7);
+    text-shadow:0 -1px 0 rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.06)}
+  .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px;margin-bottom:0}
 
 
   /* notes from people Mystic has worked with */
@@ -68,11 +70,13 @@
 
 
   /* the energy: a breath you can see, set apart from the words around it */
-  .energy{position:relative;margin:48px 0 28px;padding:0 26px 50px;text-align:center;overflow:hidden;
-    background:radial-gradient(120% 80% at 50% 0%,rgba(255,79,154,.20),rgba(255,79,154,0) 60%),radial-gradient(90% 70% at 50% 100%,rgba(255,206,110,.14),rgba(255,206,110,0) 70%),#1d1624;border-top:1px solid rgba(255,206,110,.16);border-bottom:1px solid rgba(255,206,110,.16)}
-  .energy .en-art{display:block;width:min(100vw,720px);max-width:none;height:auto;margin:0 0 4px 50%;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 98%);mask-image:linear-gradient(180deg,#000 55%,transparent 98%)}
-  .energy h2{font-size:clamp(34px,9.5vw,52px);line-height:1.08;margin:0 auto 18px;max-width:12ch}
-  .energy p{font-size:18px;line-height:1.65;color:var(--muted);margin:0 auto;max-width:30ch;text-wrap:pretty}
+  .energy{position:relative;max-width:572px;margin:12px auto 8px;padding:64px 26px 60px;text-align:center;border-radius:28px;overflow:hidden;isolation:isolate;
+    background:#1d1624 url(/img/energy-aura-7.webp) 50% 100%/cover no-repeat;border:1px solid rgba(255,206,110,.22);box-shadow:0 24px 60px -30px rgba(255,79,154,.55)}
+  .energy::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 45%,rgba(22,17,27,.78),rgba(22,17,27,.45) 70%,rgba(22,17,27,.25))}
+  @media (max-width:620px){.energy{margin-left:16px;margin-right:16px}}
+  .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+  .energy h2 em{color:#ffe08a}
+  .energy p{font-size:18px;line-height:1.65;color:#f4ede3;margin:0 auto;max-width:30ch;text-wrap:pretty;text-shadow:0 1px 12px rgba(0,0,0,.7)}
   .en-orb{position:relative;width:92px;height:92px;margin:0 auto 22px}
   .en-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,224,150,.95),rgba(255,140,190,.55) 45%,rgba(255,79,154,0) 72%);animation:breathe 8s ease-in-out infinite}
   .en-orb i:nth-child(2){inset:-18px;opacity:.45;animation-delay:.25s}
@@ -80,7 +84,7 @@
   @keyframes breathe{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
   @media (prefers-reduced-motion:reduce){.en-orb i{animation:none}}
 
-  .divider{display:flex;justify-content:center;margin:56px 0 8px}
+  .divider{display:flex;justify-content:center;margin:-4px 0 8px}
   .divider svg{max-width:60%;height:auto;overflow:visible}
 
   /* three steps */
@@ -203,7 +207,6 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   </section>
 
   <section class="energy rise">
-    <img class="en-art" src="/img/energy-aura.webp" alt="" width="1200" height="900" loading="lazy">
     <h2>Success starts with <em>your energy.</em></h2>
     <p>That’s why we start with breath instead of strategy. When you come home to yourself, what’s been in front of you all along comes into&nbsp;view.</p>
   </section>
