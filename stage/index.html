@@ -111,9 +111,9 @@
   .sig-face.in{opacity:1;translate:0 0}
   /* while the song plays, the photo comes to life: Mystic grooves inside the same still circle */
   .sig-wrap{position:relative;width:212px;height:212px}
-  .sig-vid{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 50%;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
-  .sig-vid.on{transition:opacity 3.2s cubic-bezier(.4,0,.2,1)}
-  .sig-vid.on{opacity:1}
+  .sig-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .9s ease;pointer-events:none;perspective:520px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+  .sig-clip.on{opacity:1}
+  .sig-nod{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform-origin:50% 80%;scale:1.12;will-change:transform}
   @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.sig-face{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:24px;margin-top:6px;margin-bottom:0}
 
@@ -300,7 +300,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on<br>is a return to the parts<br>of yourself you’ve&nbsp;forgotten.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.52 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.53 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -313,7 +313,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River &amp;&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><video class="sig-vid" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
+    <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><span class="sig-clip" aria-hidden="true"><img class="sig-nod" src="/img/mystic-snow.webp" alt="" width="184" height="184" decoding="async"></span></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
       <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song I Needed a Song to Play"><i aria-hidden="true"></i></button>
         <div class="sg-info"><b>I Needed a Song to&nbsp;Play</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
   </section>
@@ -504,16 +504,15 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
         ly.lastElementChild.animate([{ opacity: 0, transform: 'translateY(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 130, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }); } }
     const cur = ly.querySelector('span:not(.out)');
     if (i >= 0 && cur) { let w = -1; LY[i].slice(0, -1).forEach((x, k) => { if (x[1] <= t) w = k; }); cur.querySelectorAll('b').forEach((b, k) => b.classList.toggle('on', k === w)); } };
-  /* from ‘The Midlife Mystic’ on, the photo comes to life: Mystic nods along, one nod every two beats of the song (about 170 bpm),
-     kept in step with the music; he fades in slowly, so the nod starts small. He settles back to the photo on pause or at the end */
-  const vid = box.closest('.signoff').querySelector('.sig-vid'), GROOVE = 10.13, T0 = 0.1 + 28 * 60 / 170.5, NOD = 2 * 60 / 170.5, CLIP = 243 / 24, CLIP_NOD = CLIP / 10, RATE = CLIP_NOD / NOD; let vOn = false;
-  const vAt = () => (((a.currentTime - T0) / NOD) * CLIP_NOD % CLIP + CLIP) % CLIP;   // where the clip should be so its nods land on the beat
-  const groove = () => { if (!vid) return; const want = !a.paused && started && a.currentTime >= GROOVE;
-    if (want && !vOn) { vOn = true; if (!vid.src) vid.src = '/img/mystic-groove.mp4?v=3'; vid.playbackRate = RATE; vid.currentTime = vAt(); const go = () => vid.classList.add('on'); vid.play().then(go, go); }
-    if (vOn && vid.readyState > 1) { let d = vid.currentTime - vAt(); if (d > CLIP / 2) d -= CLIP; if (d < -CLIP / 2) d += CLIP; if (Math.abs(d) > .12) vid.currentTime = vAt(); }
-    if (!want && vOn) { vOn = false; vid.classList.remove('on'); setTimeout(() => { if (!vOn) vid.pause(); }, 1300); } };
-  box.querySelector('.sg-btn').addEventListener('click', () => { if (vid && !vid.src) { vid.preload = 'auto'; vid.src = '/img/mystic-groove.mp4?v=3'; vid.load(); } });
-  let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); groove(); if (!a.paused) lyRaf = requestAnimationFrame(lyLoop); };
+  /* from ‘The Midlife Mystic’ on, Mystic nods along inside the still circle: a soft, chill head nod, chin dipping on every other beat (about 170 bpm),
+     starting tiny and growing over a few seconds; it settles back on pause or at the end */
+  const clip = box.closest('.signoff').querySelector('.sig-clip'), nod = clip && clip.firstElementChild, GROOVE = 10.13, T0 = 0.1, NOD = 2 * 60 / 170.5; let amp = 0;
+  const groove = () => { if (!nod) return; const t = a.currentTime, want = !a.paused && started && t >= GROOVE ? 1 : 0;
+    amp += (want - amp) * (want ? .012 : .06); if (amp < .003 && !want) { amp = 0; clip.classList.remove('on'); nod.style.transform = ''; return; }
+    clip.classList.add('on');
+    const p = (((t - T0) / NOD) % 1 + 1) % 1, dip = Math.pow(.5 + .5 * Math.cos(2 * Math.PI * Math.min(1, p / .9)), 1.6);   // down on the beat, easing back up
+    nod.style.transform = 'translateY(' + (dip * 6 * amp).toFixed(2) + 'px) rotateX(' + (-dip * 7 * amp).toFixed(2) + 'deg) rotate(' + (Math.sin(Math.PI * (t - T0) / NOD) * .8 * amp).toFixed(2) + 'deg)'; };
+  let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); groove(); if (!a.paused || amp > 0) lyRaf = requestAnimationFrame(lyLoop); };
   a.addEventListener('play', lyLoop); a.addEventListener('seeked', lyTick); a.addEventListener('pause', () => { lyTick(); lyLoop(); }); a.addEventListener('ended', () => { lyLine = -2; lyTick(); });
   window.mmSong = a; })();</script>
 <script>/* the steps heading fades in with the scroll itself, so it can never just appear (iPhone can skip a timed fade while it is busy painting the rings above) */
