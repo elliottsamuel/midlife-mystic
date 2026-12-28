@@ -55,17 +55,24 @@
   main{overflow-x:clip}
   .msg .pull{position:relative;width:106vw;margin:52px 0 56px calc(50% - 53vw);padding:32px calc(3vw + 30px);rotate:-1.3deg;
     color:#f6e3b4;font:italic 400 20px/1.45 var(--serif);text-align:center;text-wrap:balance;
-    background:linear-gradient(rgba(12,8,6,.12),rgba(12,8,6,.12)),url(/img/plank-walnut.webp) 50% 50%/cover no-repeat;
+    background:linear-gradient(rgba(255,228,186,.16),rgba(255,228,186,.10)),url(/img/plank-walnut.webp) 50% 50%/cover no-repeat;background-blend-mode:soft-light,normal;
     box-shadow:0 18px 34px -16px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,230,190,.12),inset 0 -1px 0 rgba(0,0,0,.45);
     text-shadow:0 1px 2px rgba(0,0,0,.7)}
   .msg .pull.r{rotate:1.1deg;background-position:70% 50%}
-  .msg .pull.pl{opacity:0;rotate:0deg;translate:-64px 18px;transition:opacity 1s ease,translate 1.2s cubic-bezier(.2,.75,.2,1),rotate 1.4s cubic-bezier(.2,.75,.2,1)}
-  .msg .pull.r.pl{translate:64px 18px}
-  .msg .pull.pl span{display:inline-block;opacity:0;translate:0 6px;transition:opacity .9s ease .45s,translate .9s ease .45s}
-  .msg .pull.pl.in{opacity:1;translate:0 0;rotate:-1.3deg}
+  .msg .pull.pl{opacity:0;rotate:-5deg;translate:-38vw 10px;filter:blur(3px);transition:opacity 1.2s ease,translate 1.8s cubic-bezier(.16,1,.3,1),rotate 2s cubic-bezier(.16,1,.3,1),filter 1.2s ease}
+  .msg .pull.r.pl{rotate:5deg;translate:38vw 10px}
+  .msg .pull.pl span{display:inline-block;opacity:0;translate:0 8px;filter:blur(4px);transition:opacity 1.2s ease .8s,translate 1.2s cubic-bezier(.16,1,.3,1) .8s,filter 1.2s ease .8s}
+  .msg .pull.pl.in{opacity:1;translate:0 0;rotate:-1.3deg;filter:none}
   .msg .pull.r.pl.in{rotate:1.1deg}
-  .msg .pull.pl.in span{opacity:1;translate:0 0}
-  @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
+  .msg .pull.pl.in span{opacity:1;translate:0 0;filter:none}
+  .signoff{display:flex;align-items:center;gap:22px;margin-top:6px}
+  .signoff .sig{margin:0}
+  .pola{position:relative;margin:0;flex:0 0 auto;width:124px;padding:7px 7px 24px;background:#f7f3ea;border-radius:2px;box-shadow:0 14px 26px -10px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.35);
+    rotate:4deg;opacity:0;translate:0 -26px;scale:.92;transition:opacity .9s ease,translate 1.4s cubic-bezier(.16,1,.3,1),rotate 1.6s cubic-bezier(.16,1,.3,1),scale 1.4s cubic-bezier(.16,1,.3,1)}
+  .pola img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+  .pola::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;translate:-50% 0;rotate:-6deg;background:rgba(255,246,220,.55);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .pola.in{opacity:1;translate:0 0;rotate:-4deg;scale:1}
+  @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.pola{transition:none;opacity:1;translate:0 0;filter:none;scale:1}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}.pola{rotate:-4deg}}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:20px;margin-top:6px;margin-bottom:0}
 
 
@@ -222,7 +229,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on, at its highest level, is a journey of becoming who you really and already are.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.7 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.8 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -235,7 +242,7 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of Kumara</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <p class="sig">~ Mystic</p>
+    <div class="signoff"><p class="sig">~ Mystic</p><figure class="pola"><img src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="240" height="240" loading="lazy"></figure></div>
   </section>
 
   <section class="energy rise">
@@ -305,8 +312,8 @@ footer .bio{max-width:30ch;margin:10px auto 18px;text-align:center;text-wrap:pre
   dlg.addEventListener('click', e => { if (e.target === dlg) shut(); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.rise').forEach(el => io.observe(el));
-  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .5 });
-  document.querySelectorAll('.pull.pl').forEach(el => io2.observe(el));
+  const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.pull.pl,.pola').forEach(el => io2.observe(el));
   /* the story plays full screen from the app; its end button brings them back to the three steps */
   const APP = 'https://app.mysticmethod.com';
   const closeStory = toSteps => { const f = document.querySelector('.sframe'); if (!f) return; f.classList.remove('in'); document.querySelector('.kcard').classList.remove('loading'); document.documentElement.classList.remove('locked');
