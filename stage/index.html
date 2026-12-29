@@ -69,9 +69,6 @@
   .msg .pull.pl{opacity:0;rotate:9deg;will-change:opacity,rotate,translate}
   .msg .pull.r.pl{rotate:-9deg}
   .msg .pull.pl span{display:inline-block;opacity:0}
-  /* the lake drawn on the beam in burned line art as you keep scrolling */
-  .pk-lake{display:block;width:min(64vw,250px);height:auto;margin:14px auto -6px;overflow:visible;fill:none;stroke:rgba(255,226,170,.78);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 rgba(20,10,4,.55))}
-  .pk-lake *{stroke-dasharray:1;stroke-dashoffset:1}
   .signoff{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:4px;text-align:center}
   .signoff .sig{margin:0}
   /* while the song plays, its words take the place of the thank-you, one line at a time, each word turning pink as it is sung (as in Kūm) */
@@ -277,6 +274,11 @@
   @media (prefers-reduced-motion:reduce){footer .faces .real{animation:none;opacity:0}}
   footer .home{color:rgba(244,237,227,.75);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,79,154,.7)}
   footer .priv{margin:14px 0 0;font-size:13px}
+  footer .priv a{color:rgba(244,237,227,.55);text-decoration:none}
+  /* small, quiet links to Instagram and Threads, centred at the very bottom */
+  footer .social{display:flex;justify-content:center;gap:22px;margin:18px 0 0}
+  footer .social a{display:grid;place-items:center;width:40px;height:40px;color:rgba(244,237,227,.45);transition:color .2s}
+  footer .social a:hover,footer .social a:focus-visible{color:var(--pink)}
   footer .who{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink);margin-bottom:4px}
 
   .rise{opacity:0;transform:translateY(26px);transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1)}
@@ -317,7 +319,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on<br>is a return to the parts<br>of yourself you’ve&nbsp;forgotten.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.56 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.57 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -327,9 +329,9 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <p class="pull pl"><span>The success you’re seeking comes from being more fully&nbsp;yourself.</span></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of River &amp; Lake">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
-      <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River &amp;&nbsp;Lake</b><small>4 min · sound on</small></span></button>
+      <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of The River &amp; The&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
-    <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span><svg class="pk-lake" viewBox="0 0 220 56" aria-hidden="true"><path pathLength="1" d="M10 34 L34 20 L46 27 L70 9 L92 25 L104 19 L118 27 L138 15 L152 23 L164 18 L184 30 L208 34"/><circle pathLength="1" cx="186" cy="11" r="5"/><path pathLength="1" d="M4 35 C 60 33, 160 33, 216 35"/><path pathLength="1" d="M44 41 C 60 40, 80 40, 96 41 M 120 41 C 136 40, 156 40, 172 41"/><path pathLength="1" d="M70 47 C 90 46, 130 46, 150 47"/><path pathLength="1" d="M98 52 C 106 51.5, 114 51.5, 122 52"/></svg></p>
+    <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
     <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><span class="sig-clip" aria-hidden="true"><img class="sig-nod" src="/img/mystic-snow.webp" alt="" width="184" height="184" decoding="async"><span class="sig-trip"><img class="tp-a" alt="" width="212" height="212" decoding="async"><img class="tp-b" alt="" width="212" height="212" decoding="async"><i class="tp-sw"></i><i class="tp-rg"></i></span></span></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
       <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song I Needed a Song to Play"><i aria-hidden="true"></i></button>
         <div class="sg-info"><b>I Needed a Song to&nbsp;Play</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
@@ -342,7 +344,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   </section>
 
   <section class="steps" id="steps">
-    <h2 class="sfade">3 steps from the <em class="w-river">River</em> to the&nbsp;<em class="w-lake">Lake.</em></h2>
+    <h2 class="sfade">3 steps from <em class="w-river">The River</em> to <em class="w-lake">The&nbsp;Lake.</em></h2>
 
     <a class="step rise" href="/stage/relax/listen/" data-ev="step1_meditate">
       <div class="pic" style="background-image:url(/img/sky-2.jpg);background-position:center 70%"><span class="n">1</span></div>
@@ -385,7 +387,8 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <p class="bio">I helped grow an early-stage startup into a $1B+ acquisition, I’m named on 100+ patents, and I’ve taught at Stanford.</p>
     <p class="bio">Now I work with founders, leaders, and artists who built their success by pushing hard, and are ready to find a more intuitive path&nbsp;forward.</p>
     <a class="home" href="/about/">More about Midlife&nbsp;Mystic</a>
-    <p class="priv"><button class="mm-privacy" type="button" data-mm-privacy>Privacy</button></p>
+    <p class="priv"><a href="privacy/">Privacy</a></p>
+    <nav class="social" aria-label="Mystic on social media"><a href="https://instagram.com/midlife.mystic" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.net/@midlife.mystic" target="_blank" rel="noopener" aria-label="Threads"><svg viewBox="0 0 192 192" width="19" height="19" fill="currentColor"><path d="M141.5 88.9c-.8-.4-1.7-.8-2.5-1.1-1.5-27.1-16.3-42.6-41.1-42.8h-.3c-14.8 0-27.2 6.3-34.8 17.9l13.6 9.4c5.7-8.6 14.6-10.4 21.2-10.4h.2c8.2.1 14.4 2.5 18.4 7.1 2.9 3.4 4.9 8.1 5.9 14-7.3-1.2-15.2-1.6-23.6-1.1-23.8 1.4-39.1 15.3-38 34.5.5 9.8 5.4 18.2 13.7 23.6 7 4.6 16 6.9 25.4 6.4 12.4-.7 22.1-5.4 28.9-14.1 5.2-6.6 8.4-15.1 9.9-25.9 5.9 3.6 10.3 8.3 12.7 14 4.1 9.7 4.4 25.6-8.6 38.6-11.4 11.4-25.1 16.3-45.8 16.4-23-.2-40.3-7.5-51.6-21.8C34.6 140.6 29.1 121.3 28.9 96c.2-25.3 5.7-44.6 16.3-57.6C56.5 24.1 73.8 16.8 96.8 16.6c23.2.2 40.9 7.5 52.7 21.8 5.8 7 10.1 15.8 13 26.1l16-4.3c-3.5-12.8-8.9-23.8-16.3-32.9C147.4 9.1 125.2-.2 96.9 0h-.1C68.5.2 46.7 9.5 32.2 27.8 19.2 44.1 12.5 66.7 12.3 95.9v.2c.2 29.2 6.9 51.8 19.9 68.1 14.5 18.3 36.3 27.6 64.6 27.8h.1c25.2-.2 42.9-6.8 57.5-21.4 19.1-19.1 18.5-43 12.2-57.7-4.5-10.5-13.1-19-24.9-24.5l-.2.5zM98.4 129.5c-10.4.6-21.3-4.1-21.8-14.1-.4-7.4 5.3-15.7 22.4-16.7 2-.1 3.9-.2 5.8-.2 6.2 0 12 .6 17.3 1.8-2 24.6-13.5 28.6-23.7 29.2z"/></svg></a></nav>
   </footer>
   </div>
 </main>
@@ -438,9 +441,6 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
       const dir = el.classList.contains('r') ? 1 : -1, v = Math.min(1, Math.max(0, (t - .22) / .55)), ev = ease(v);   // the words slide in along the bar as it settles
       sp.style.opacity = Math.min(1, ev * 1.4).toFixed(3);
       sp.style.translate = (dir * (1 - ev) * 90).toFixed(1) + 'px 0';
-      const lk = el.querySelector('.pk-lake');
-      if (lk) { const raw = still ? 9 : (vh - r.top) / (vh * .8);   // keeps counting after the beam has settled
-        [...lk.children].forEach((c, n) => { const q = Math.min(1, Math.max(0, (raw - .95 - n * .07) / .32)); c.style.strokeDashoffset = (1 - ease(q)).toFixed(3); }); }
     });
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drawPlanks); } }, { passive: true });
