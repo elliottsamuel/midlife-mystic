@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16111B">
-<title>Privacy · Midlife Mystic</title>
+<title>[STAGING] Privacy · Midlife Mystic</title>
 <link rel="canonical" href="https://midlife-mystic.com/privacy/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,38 @@
   a{color:var(--ink);text-decoration-color:rgba(237,36,142,.7);text-underline-offset:4px}
   .cookie{margin-top:6px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--rule);background:rgba(244,237,227,.08);color:var(--ink);font:400 15px/1 var(--sans);cursor:pointer}
   .sign{margin-top:36px;font:italic 400 20px/1.4 var(--serif);color:var(--ink)}
+  /* the message form: a small sheet that rises from the bottom */
+  html.msg-open{overflow:hidden}
+  #msg{position:fixed;inset:auto 0 0 0;margin:0;width:100%;max-width:none;border:0;padding:0;background:transparent;color:var(--ink);max-height:100dvh}
+  #msg::backdrop{background:rgba(10,6,14,.6);opacity:0;transition:opacity .35s ease}
+  #msg.in::backdrop{opacity:1}
+  #msg .sheet{max-width:560px;margin:0 auto;background:#211A28;border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.4);translate:0 100%;transition:translate .45s cubic-bezier(.22,1,.36,1)}
+  #msg.in .sheet{translate:0 0}
+  #msg h2{margin:4px 0 6px}
+  #msg h2 em{color:var(--pink)}
+  #msg .lead{font-size:15px;margin:0 0 16px}
+  #msg .fld{margin:0 0 12px;padding:0 6px;margin-inline:-6px}
+  #msg label{display:block;font:400 13px/1 var(--sans);color:rgba(244,237,227,.6);margin:0 0 7px}
+  #msg .box{border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:#2A2232;transition:border-color .2s,box-shadow .2s}
+  #msg input,#msg textarea{display:block;width:100%;border:0;border-radius:inherit;background:transparent;color:var(--ink);font:400 16px/1.4 var(--sans);padding:13px 14px;outline:none}
+  #msg input{height:48px}
+  #msg textarea{min-height:120px;resize:vertical}
+  #msg input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #2A2232 inset;-webkit-text-fill-color:var(--ink);transition:background-color 99999s}
+  #msg .box:focus-within{border-color:rgba(237,36,142,.6)}
+  #msg .bad .box{border-color:var(--pink);box-shadow:0 0 0 3px rgba(237,36,142,.25);animation:nudge .32s ease}
+  @keyframes nudge{25%{translate:-5px 0}75%{translate:5px 0}}
+  #msg .note{font-size:13.5px;color:#ff9ccc;margin:7px 2px 0;display:none}
+  #msg .bad .note{display:block}
+  #msg .row{display:flex;gap:10px;margin-top:16px}
+  #msg .row button{min-height:48px;border-radius:99px;font:500 16px/1 var(--sans);cursor:pointer}
+  #msg .bk{padding:0 20px;border:1px solid var(--rule);background:transparent;color:var(--ink)}
+  #msg .go{flex:1;border:0;background:var(--pink);color:#fff;box-shadow:0 6px 18px rgba(237,36,142,.3)}
+  #msg .go[disabled]{opacity:.7}
+  #msg .err{font-size:14px;color:#ff9ccc;margin:12px 0 0;display:none}
+  #msg .done{display:none;text-align:center;padding:10px 0 4px}
+  #msg.sent form{display:none}
+  #msg.sent .done{display:block}
+  @media (prefers-reduced-motion:reduce){#msg .sheet,#msg::backdrop{transition:none}}
 </style>
 </head>
 <body>
@@ -63,14 +95,59 @@
   <p>I don’t sell your information, and I don’t share it with anyone except the services above, which help me run the&nbsp;site.</p>
 
   <h2>Your choices</h2>
-  <p>You can ask to see what I have about you, correct it, or have it deleted. Just <a href="../about/#talk">send me a message</a> and I’ll take care of&nbsp;it.</p>
+  <p>You can ask to see what I have about you, correct it, or have it deleted. Just <a href="#message" data-msg>send me a message</a> and I’ll take care of&nbsp;it.</p>
 
   <p class="sign">~ Mystic</p>
 </main>
+<dialog id="msg" aria-labelledby="msgTitle">
+  <div class="sheet">
+    <form novalidate>
+      <h2 id="msgTitle">Send me <em>a message</em></h2>
+      <p class="lead">Tell me what you’d like to see, correct or delete, and I’ll get back to&nbsp;you.</p>
+      <div class="fld" id="fEmail"><label for="mEmail">Your email</label><div class="box"><input id="mEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></div><p class="note">Please add your email, so I can reply.</p></div>
+      <div class="fld" id="fText"><label for="mText">Your message</label><div class="box"><textarea id="mText" name="message"></textarea></div><p class="note">Please write a few words.</p></div>
+      <div class="row"><button type="button" class="bk" data-close>Back</button><button type="submit" class="go">Send</button></div>
+      <p class="err" role="alert">That didn’t send. Please try again in a&nbsp;moment.</p>
+    </form>
+    <div class="done" aria-live="polite">
+      <h2>Thank <em>you.</em></h2>
+      <p class="lead">Your message is on its way to me. I’ll reply by&nbsp;email.</p>
+      <div class="row"><button type="button" class="go" data-close>Back to the page</button></div>
+    </div>
+  </div>
+</dialog>
 <script src="../consent.js?v=1" defer></script>
 <script>
   /* Back returns to wherever they came from on this site, or to the homepage */
   document.getElementById('back').addEventListener('click', e => { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } });
+  /* the message form: sends to Mystic’s email (Formspree), tagged as a privacy message */
+  (() => {
+    const d = document.getElementById('msg'), f = d.querySelector('form'), go = f.querySelector('.go'), err = f.querySelector('.err');
+    const em = document.getElementById('mEmail'), tx = document.getElementById('mText');
+    const open = e => { e.preventDefault(); d.classList.remove('sent'); err.style.display = 'none'; document.documentElement.classList.add('msg-open'); d.showModal(); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('in'))); };
+    const close = () => { d.classList.remove('in'); setTimeout(() => { d.close(); document.documentElement.classList.remove('msg-open'); }, 380); };
+    document.querySelectorAll('[data-msg]').forEach(a => a.addEventListener('click', open));
+    d.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
+    d.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    d.addEventListener('click', e => { if (e.target === d) close(); });
+    d.querySelectorAll('button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));   // keep the keyboard up
+    const bad = (el, on) => { const w = el.closest('.fld'); w.classList.remove('bad'); if (on) { void w.offsetWidth; w.classList.add('bad'); } };
+    [em, tx].forEach(el => el.addEventListener('input', () => bad(el, false)));
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); err.style.display = 'none';
+      const okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim()), okT = tx.value.trim().length > 1;
+      bad(em, !okE); bad(tx, !okT); if (!okE || !okT) return;
+      go.disabled = true; go.textContent = 'Sending…';
+      try {
+        const r = await fetch('https://formspree.io/f/xzegdrar', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: em.value.trim(), message: tx.value.trim(), source: 'privacy page', _subject: 'Midlife Mystic: privacy message', _replyto: em.value.trim() }) });
+        if (!r.ok) throw 0;
+        f.reset(); d.classList.add('sent');
+      } catch (_) { err.style.display = 'block'; }
+      go.disabled = false; go.textContent = 'Send';
+    });
+    if (location.hash === '#message') addEventListener('DOMContentLoaded', () => document.querySelector('[data-msg]').click());
+  })();
   addEventListener('DOMContentLoaded', () => { if (window.MMConsent) MMConsent.init({ where: 'at the bottom of this page', bottom: () => 16, clear: () => true }); });
 </script>
 </body>
