@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16111B">
+<title>Privacy · Midlife Mystic</title>
+<link rel="canonical" href="https://midlife-mystic.com/privacy/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../consent.css?v=1">
+<style>
+  :root{--bg:#16111B;--ink:#F4EDE3;--muted:#C9BFCC;--pink:#ED248E;--rule:rgba(244,237,227,.14);--serif:"Fraunces",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased}
+  main{max-width:620px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) 24px calc(56px + env(safe-area-inset-bottom,0px))}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:99px;background:var(--pink);color:#fff;font:500 15px/1 var(--sans);text-decoration:none;box-shadow:0 6px 18px rgba(237,36,142,.3)}
+  h1{font:400 clamp(34px,9vw,46px)/1.1 var(--serif);margin:34px 0 8px;text-wrap:balance}
+  h1 em{color:var(--pink)}
+  .upd{color:rgba(244,237,227,.45);font-size:13px;margin:0 0 30px}
+  h2{font:400 22px/1.25 var(--serif);margin:34px 0 8px;text-wrap:balance}
+  p,li{font-size:16.5px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+  p{margin:0 0 14px}
+  ul{margin:0 0 14px;padding-left:20px}
+  li{margin:0 0 8px}
+  a{color:var(--ink);text-decoration-color:rgba(237,36,142,.7);text-underline-offset:4px}
+  .cookie{margin-top:6px;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--rule);background:rgba(244,237,227,.08);color:var(--ink);font:400 15px/1 var(--sans);cursor:pointer}
+  .sign{margin-top:36px;font:italic 400 20px/1.4 var(--serif);color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</a>
+
+  <h1>Your <em>privacy</em></h1>
+  <p class="upd">Last updated 29 December 2026</p>
+
+  <p>This page explains, in plain words, what <span style="white-space:nowrap">midlife-mystic.com</span> collects, why, and what you can do about it. The short version: I collect as little as I can, I never sell it, and you can ask me to delete it at any&nbsp;time.</p>
+
+  <h2>Visiting the site</h2>
+  <p>I use PostHog to understand how people use the site, such as which pages are visited and which buttons are&nbsp;tapped.</p>
+  <ul>
+    <li>Until you say yes on the cookie card, it runs without cookies: nothing is stored on your device and nothing is recorded. Visits are only counted in a way that doesn’t identify&nbsp;you.</li>
+    <li>If you say yes, PostHog sets cookies and may record how you move through the page, so I can see where things are confusing. Anything you type is hidden before it leaves your device, and forms are left out of recordings&nbsp;entirely.</li>
+    <li>You can change your mind whenever you&nbsp;like.</li>
+  </ul>
+  <button class="cookie" type="button" data-mm-privacy>Cookie settings</button>
+
+  <h2>When you get in touch or apply</h2>
+  <p>If you send a message or an application, I receive what you write, along with your name and email address. It’s delivered to me by Formspree and kept in a private database (Supabase) so I can reply and follow&nbsp;up.</p>
+
+  <h2>Emails</h2>
+  <p>If you sign up for something by email, your address is kept with Kit, the service I use to send emails. Every email has an unsubscribe link, and one tap takes you off the&nbsp;list.</p>
+
+  <h2>Payments, Mystica and the app</h2>
+  <p>Payments are handled by Stripe. I never see or store your card details. Mystica and the Mystic Method app live at app.mysticmethod.com, and what you share there is used to guide you and keep your progress, never for&nbsp;advertising.</p>
+
+  <h2>Other services</h2>
+  <p>The site’s fonts load from Google Fonts, which means your browser connects to Google to fetch&nbsp;them.</p>
+
+  <h2>What I never do</h2>
+  <p>I don’t sell your information, and I don’t share it with anyone except the services above, which help me run the&nbsp;site.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask to see what I have about you, correct it, or have it deleted. Just <a href="../about/#talk">send me a message</a> and I’ll take care of&nbsp;it.</p>
+
+  <p class="sign">~ Mystic</p>
+</main>
+<script src="../consent.js?v=1" defer></script>
+<script>
+  /* Back returns to wherever they came from on this site, or to the homepage */
+  document.getElementById('back').addEventListener('click', e => { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } });
+  addEventListener('DOMContentLoaded', () => { if (window.MMConsent) MMConsent.init({ where: 'at the bottom of this page', bottom: () => 16, clear: () => true }); });
+</script>
+</body>
+</html>
