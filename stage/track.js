@@ -13,6 +13,30 @@
    Names, emails, messages and website fields are NEVER sent here.
    Add ?debug_tracking to any page URL to see every event in the console.
    ===================================================================== */
+/* Where visitors came from, so a form can say so (Mystic asked, 29 Dec 2026).
+   Kept only on this device (localStorage “mm-origin”, 30 days) and sent nowhere,
+   except inside a form the visitor chooses to send. No names, nothing personal:
+   the page, the site that linked here (host only) and any link tag (?c= / ?s= / utm_). */
+(function () {
+  try {
+    const K = "mm-origin", now = Date.now(), q = new URLSearchParams(location.search);
+    let ref = ""; try { const r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.host; } catch (e) {}
+    const c = q.get("c") || q.get("utm_campaign") || "", s = q.get("s") || q.get("utm_source") || q.get("from") || "";
+    const touch = { at: new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC", page: location.pathname, ref, c, s };
+    let o = null; try { o = JSON.parse(localStorage.getItem(K) || "null"); } catch (e) {}
+    if (!o || now - o.t > 30 * 864e5) o = { t: now, first: touch, last: touch };
+    else if (ref || c || s) o.last = touch;
+    localStorage.setItem(K, JSON.stringify(o));
+  } catch (e) {}
+  const say = t => !t ? "" : [t.s || t.ref || "direct", t.c ? "(" + t.c + ")" : "", "→ " + t.page, "at " + t.at].filter(Boolean).join(" ");
+  window.mmOriginText = () => {
+    try { const o = JSON.parse(localStorage.getItem("mm-origin") || "null"); if (!o) return "sent from " + location.pathname;
+      const same = JSON.stringify(o.first) === JSON.stringify(o.last);
+      return "First came: " + say(o.first) + (same ? "" : " · Latest visit: " + say(o.last)) + " · Sent from: " + location.pathname;
+    } catch (e) { return "sent from " + location.pathname; }
+  };
+})();
+
 (function () {
   const KEY = "phc_mdjgWfGZWMyprfHCdDmA6xRMRrBnrfAeQSL5723iyooc";
   const HOST = "https://us.i.posthog.com";
