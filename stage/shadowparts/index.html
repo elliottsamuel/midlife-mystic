@@ -14,16 +14,16 @@
 html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font:400 16px/1.45 Jost,system-ui,sans-serif}
 h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100;font-weight:400;text-wrap:balance}
 p{text-wrap:pretty}
-#board{position:fixed;inset:0;touch-action:none;cursor:grab;background:radial-gradient(ellipse 70% 55% at 50% 45%,#fffaf4 0%,var(--paper) 60%,#efe4da 100%)}
+#board{position:fixed;inset:0;touch-action:none;cursor:grab;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse 70% 55% at 50% 45%,#fffaf4 0%,var(--paper) 60%,#efe4da 100%)}
 #board.drag{cursor:grabbing}
 #board svg{width:100%;height:100%;display:block}
-.fig{fill:var(--wash)}
-.fig-edge{fill:none;stroke:#d5c6c8;stroke-width:3}
+.fig{fill:#e3d8d4}
+.fig-edge{fill:none;stroke:#bfb0ae;stroke-width:4;stroke-linejoin:round}
 .region{fill:var(--pink);opacity:0;transition:opacity .5s}
-.region.on{opacity:.10}
+.region.on{opacity:.22}
 .part{cursor:pointer}
 .ink{fill:var(--ink);stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}.ink.st{fill:none}
-.part .ink{opacity:.86}
+.part .ink{opacity:.8}
 .part.on .ink{fill:var(--pink);stroke:var(--pink);opacity:1}.part.on .ink.st{fill:none}
 .fresh{animation:bloom 1.4s cubic-bezier(.2,.8,.2,1) both}
 @keyframes bloom{0%{opacity:0;transform:scale(2.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
@@ -50,10 +50,12 @@ p{text-wrap:pretty}
 .btn.pink{background:var(--pink);color:#fff;box-shadow:0 6px 22px rgba(237,36,142,.28)}
 .btn.quiet{background:transparent;border:1px solid #cdbfc2;color:var(--ink)}
 .btn[disabled]{opacity:.45}
-.help{font-size:12px;color:var(--soft);text-align:center;max-width:34em}
+.help{text-wrap:balance;font-size:12px;color:var(--soft);text-align:center;max-width:34em}
 .help a{color:var(--soft)}
 .ver{position:fixed;left:10px;bottom:calc(env(safe-area-inset-bottom) + 4px);font-size:10px;color:#b9aeb2}
-.empty{text-wrap:balance;position:fixed;left:50%;top:52%;transform:translate(-50%,-50%);text-align:center;color:var(--soft);font-family:Fraunces,serif;font-size:19px;pointer-events:none;width:15em}
+.first{margin:0;font:italic 16px Fraunces,serif;color:var(--soft);text-wrap:balance;text-align:center}
+.actions{display:flex;gap:10px}
+.actions .btn.quiet{background:rgba(255,255,255,.8)}
 /* the reading card */
 .card{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);max-width:460px;margin:0 auto;background:#fff;border-radius:22px;padding:20px 20px 16px;box-shadow:0 14px 50px rgba(40,20,40,.22);transform:translateY(130%);transition:transform .45s cubic-bezier(.2,.8,.2,1);z-index:5}
 .card.open{transform:none}
@@ -96,13 +98,18 @@ p{text-wrap:pretty}
 .review .grp{display:block;margin-top:6px;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
 .flow .bar{display:flex;gap:10px;padding:12px 22px calc(env(safe-area-inset-bottom) + 14px);max-width:520px;width:100%;margin:0 auto}
 .flow .bar .btn.pink{flex:1}
+@media (min-width:900px){.top{padding:26px 36px 12px}.top h1{font-size:58px}.top p{font-size:17px}.chips{margin:14px -36px 0;padding:2px 36px 6px}.chip{font-size:14px;padding:8px 15px}}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translate(-50%,-160%);background:var(--ink);color:#fff;border-radius:16px;padding:12px 18px;font-size:15px;max-width:min(92vw,420px);text-align:center;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:20}
 .toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div id="board" aria-label="The shadow figure. Drag to move, pinch or use the buttons to zoom."><svg id="svg" viewBox="0 0 1000 1600" preserveAspectRatio="xMidYMid meet"><g id="world"><g id="figure"></g><g id="regions"></g><g id="parts"></g></g></svg></div>
-<div class="empty" id="empty">No parts yet. Be the first to add one.</div>
+<div id="board" aria-label="The shadow figure. Drag to move, pinch or use the buttons to zoom."><svg id="svg"><defs>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="bleed" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.1"/></filter>
+<clipPath id="body"><path id="bodyPath"/></clipPath></defs>
+<g id="world"><g id="figure" filter="url(#rough)"></g><g id="regions" clip-path="url(#body)"></g><g id="parts" clip-path="url(#body)" filter="url(#bleed)"></g></g></svg></div>
+
 
 <header class="top">
   <a class="home" href="/">← Midlife Mystic</a>
@@ -114,10 +121,11 @@ p{text-wrap:pretty}
 <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zall" aria-label="See the whole figure" style="font-size:15px">⤢</button></div>
 
 <footer class="foot">
-  <button class="btn pink" id="add">Add a part</button>
+  <p class="first" id="empty">The figure is waiting for its first part.</p>
+  <div class="actions"><button class="btn pink" id="add">Add a part</button><button class="btn quiet" id="share" hidden>Share</button></div>
   <p class="help">Anonymous. Carrying something heavy? You don’t have to carry it alone: in the US, call or text 988.</p>
 </footer>
-<p class="ver">v1.0 (staging)</p>
+<p class="ver">v1.1 (staging)</p>
 
 <section class="card" id="card" aria-live="polite">
   <div class="grp" id="cGrp"></div>
@@ -185,9 +193,9 @@ const RBY = Object.fromEntries(REGIONS.map(r => [r.id, r]));
 // ---------- the figure ----------
 const fig = $('figure');
 const FIG = `M500 92c62 0 106 46 106 106 0 44-24 80-58 96v26c0 8 4 14 12 16l96 30c44 14 66 40 76 84l50 250c4 20 26 44 26 76 0 30-20 52-46 52s-40-20-42-46l-6-52-54-220-8 0c-8 30-14 64-14 104 0 60 26 130 30 190 6 80-12 170-22 260l-14 200c34 12 60 26 60 46 0 18-22 26-56 26h-78c-16 0-24-10-22-26l10-246c4-86-2-160-12-226h-8c-10 66-16 140-12 226l10 246c2 16-6 26-22 26h-78c-34 0-56-8-56-26 0-20 26-34 60-46l-14-200c-10-90-28-180-22-260 4-60 30-130 30-190 0-40-6-74-14-104l-8 0-54 220-6 52c-2 26-16 46-42 46s-46-22-46-52c0-32 22-56 26-76l50-250c10-44 32-70 76-84l96-30c8-2 12-8 12-16v-26c-34-16-58-52-58-96 0-60 44-106 106-106z`;
-el('path', { d: FIG, class: 'fig' }, fig); el('path', { d: FIG, class: 'fig-edge' }, fig);
+el('path', { d: FIG, class: 'fig' }, fig); el('path', { d: FIG, class: 'fig-edge' }, fig); $('bodyPath').setAttribute('d', FIG);
 const regG = $('regions'), regEls = {};
-for (const r of REGIONS) { const g = el('g', { class: 'region' }, regG); r.areas.forEach(a => el('ellipse', { cx: a.x, cy: a.y, rx: a.rx + 18, ry: a.ry + 18, transform: `rotate(${a.rot || 0} ${a.x} ${a.y})` }, g)); regEls[r.id] = g; }
+for (const r of REGIONS) { const g = el('g', { class: 'region' }, regG); r.areas.forEach(a => el('ellipse', { cx: a.x, cy: a.y, rx: a.rx + 60, ry: a.ry + 60, transform: `rotate(${a.rot || 0} ${a.x} ${a.y})` }, g)); regEls[r.id] = g; }
 
 // ---------- placing parts ----------
 function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -195,15 +203,15 @@ function rng(seed) { let s = seed || 1; return () => { s ^= s << 13; s ^= s >>> 
 function spot(p) {
   const R = RBY[p.region] || REGIONS[0], r = rng(hash(p.id));
   const a = R.areas[Math.floor(r() * R.areas.length)];
-  const ang = r() * Math.PI * 2, d = Math.sqrt(r()) * .92;
+  const ang = r() * Math.PI * 2, d = Math.sqrt(r()) * .8;
   let x = Math.cos(ang) * a.rx * d, y = Math.sin(ang) * a.ry * d;
   const t = (a.rot || 0) * Math.PI / 180; [x, y] = [x * Math.cos(t) - y * Math.sin(t), x * Math.sin(t) + y * Math.cos(t)];
-  return { x: a.x + x, y: a.y + y, rot: (r() - .5) * 70, s: .5 + r() * .22 };
+  return { x: a.x + x, y: a.y + y, rot: (r() - .5) * 90, s: .95 + r() * .5 };
 }
 function drawShape(g, shape) {   // shape: "f|<path>" filled, or "s|<path>" strokes, in a 100×100 box
   const mode = shape.slice(0, 1), d = shape.slice(2);
   const p = el('path', { d, class: 'ink' }, g);
-  if (mode === 's') { p.classList.add('st'); p.setAttribute('stroke-width', '7'); } else p.setAttribute('stroke-width', '0');
+  if (mode === 's') { p.classList.add('st'); p.setAttribute('stroke-width', '9'); } else p.setAttribute('stroke-width', '0');
   return p;
 }
 
@@ -248,7 +256,7 @@ function openCard(p) {
   $('cAlso').textContent = same > 0 ? `${same} other ${same === 1 ? 'person carries' : 'people carry'} something here too.` : 'The first part to live here.';
   $('cNext').style.display = same > 0 ? '' : 'none';
   $('card').classList.add('open');
-  flyTo(p.pos.x, p.pos.y, Math.max(view.s, 2.2));
+  flyTo(p.pos.x, p.pos.y, Math.max(view.s, fitView().s * 2.6));
 }
 function closeCard() { $('card').classList.remove('open'); if (active && active.el) active.el.classList.remove('on'); active = null; }
 $('cClose').onclick = closeCard;
@@ -258,17 +266,22 @@ $('cNext').onclick = () => { if (!active) return; const list = PARTS.filter(q =>
 const svg = $('svg'), world = $('world'), board = $('board');
 const view = { s: 1, x: 0, y: 0 };
 function apply() { world.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.s})`); }
-function toSvg(cx, cy) { const pt = svg.createSVGPoint(); pt.x = cx; pt.y = cy; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
-function zoomAt(px, py, k) { const ns = Math.min(8, Math.max(.6, view.s * k)); k = ns / view.s; view.x = px - (px - view.x) * k; view.y = py - (py - view.y) * k; view.s = ns; apply(); }
+function toSvg(cx, cy) { return { x: cx, y: cy }; }
+function area() { const top = document.querySelector('.top').getBoundingClientRect().bottom + 4, bot = $('add').getBoundingClientRect().top - 10; return { top, bot, w: innerWidth, h: Math.max(200, bot - top) }; }
+function sizeSvg() { svg.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`); }
+function zoomAt(px, py, k) { const f = fitView(); const ns = Math.min(f.s * 9, Math.max(f.s * .7, view.s * k)); k = ns / view.s; view.x = px - (px - view.x) * k; view.y = py - (py - view.y) * k; view.s = ns; apply(); }
 let anim = 0;
 function animateTo(t) {
-  cancelAnimationFrame(anim); const f = { ...view }, t0 = performance.now(), D = 650;
+  cancelAnimationFrame(anim); const f = { ...view }, t0 = performance.now(), D = 700;
   const step = now => { let k = Math.min(1, (now - t0) / D); k = 1 - Math.pow(1 - k, 3); view.s = f.s + (t.s - f.s) * k; view.x = f.x + (t.x - f.x) * k; view.y = f.y + (t.y - f.y) * k; apply(); if (k < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-function flyTo(x, y, s) { animateTo({ s, x: 500 - x * s, y: 900 - y * s }); }
-function fit(a) { const t = { s: 1, x: 0, y: 40 }; a ? animateTo(t) : Object.assign(view, t), apply(); }
-function focusRegion(id) { const R = RBY[id]; const xs = R.areas.map(a => a.x), ys = R.areas.map(a => a.y); const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2; const span = Math.max(Math.max(...ys) - Math.min(...ys) + 260, (Math.max(...xs) - Math.min(...xs) + 260) * 1.4); flyTo(cx, cy, Math.min(4, Math.max(1, 1100 / span))); }
+const BOX = { x0: 150, y0: 84, x1: 850, y1: 1516 };   // the figure, in its own units
+function fitView() { const a = area(), s = Math.min((a.w - 24) / (BOX.x1 - BOX.x0), a.h / (BOX.y1 - BOX.y0)); return { s, x: a.w / 2 - 500 * s, y: a.top + (a.h - (BOX.y1 - BOX.y0) * s) / 2 - BOX.y0 * s }; }
+function flyTo(x, y, s) { const a = area(); animateTo({ s, x: a.w / 2 - x * s, y: a.top + a.h / 2 - y * s }); }
+function fit(a) { const t = fitView(); if (a) animateTo(t); else { Object.assign(view, t); apply(); } }
+function focusRegion(id) { const R = RBY[id], f = fitView(); const xs = R.areas.flatMap(a => [a.x - a.rx, a.x + a.rx]), ys = R.areas.flatMap(a => [a.y - a.ry, a.y + a.ry]); const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2; const ar = area(); const s = Math.min((ar.w - 60) / (Math.max(...xs) - Math.min(...xs) + 120), ar.h / (Math.max(...ys) - Math.min(...ys) + 160), f.s * 5); flyTo(cx, cy, Math.max(f.s, s)); }
+addEventListener('resize', () => { sizeSvg(); fit(false); });
 const ptrs = new Map(); let moved = false, last = null, pinch = null;
 board.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, e); board.setPointerCapture(e.pointerId); moved = false; cancelAnimationFrame(anim); last = toSvg(e.clientX, e.clientY); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) }; } board.classList.add('drag'); });
 board.addEventListener('pointermove', e => {
@@ -282,7 +295,7 @@ const up = e => { ptrs.delete(e.pointerId); pinch = null; if (!ptrs.size) board.
 board.addEventListener('pointerup', up); board.addEventListener('pointercancel', up);
 board.addEventListener('click', () => { if (!moved) closeCard(); });
 board.addEventListener('wheel', e => { e.preventDefault(); const p = toSvg(e.clientX, e.clientY); zoomAt(p.x, p.y, Math.exp(-e.deltaY * .0015)); }, { passive: false });
-$('zin').onclick = () => zoomAt(500, 800, 1.4); $('zout').onclick = () => zoomAt(500, 800, 1 / 1.4); $('zall').onclick = () => fit(true);
+const mid = () => { const a = area(); return [a.w / 2, a.top + a.h / 2]; }; $('zin').onclick = () => zoomAt(...mid(), 1.4); $('zout').onclick = () => zoomAt(...mid(), 1 / 1.4); $('zall').onclick = () => fit(true);
 
 // ---------- adding a part ----------
 const flow = $('flow'); let step = 1, choice = null, strokes = [], madeShape = null;
@@ -296,7 +309,7 @@ function show(n) {
 function openFlow() { closeCard(); flow.classList.add('open'); show(1); history.pushState({ flow: 1 }, ''); }
 function closeFlow(fromHistory) { flow.classList.remove('open'); document.activeElement && document.activeElement.blur(); if (!fromHistory && history.state && history.state.flow) history.back(); }
 window.addEventListener('popstate', () => { if (flow.classList.contains('open')) closeFlow(true); });
-$('add').onclick = openFlow;
+$('add').onclick = () => { ev('add_open'); openFlow(); };
 $('back').onclick = () => step === 1 ? closeFlow() : show(step - 1);
 $('back').addEventListener('mousedown', e => e.preventDefault()); $('next').addEventListener('mousedown', e => e.preventDefault());
 const err = (fieldId, noteId, msg) => { const f = $(fieldId); if (f) { f.classList.remove('err'); void f.offsetWidth; f.classList.add('err'); } $(noteId).textContent = msg; };
@@ -350,21 +363,27 @@ async function send() {
     const r = await fetch(SB + 'shadow_parts', { method: 'POST', headers: { ...H, Prefer: 'return=representation' }, body: JSON.stringify(row) });
     if (!r.ok) throw new Error(await r.text());
     const [p] = await r.json();
-    PARTS.push(p); closeFlow();
+    PARTS.push(p);
+    const rv = $('rvShape'); rv.style.transition = 'transform .7s cubic-bezier(.5,0,.8,.4), opacity .7s'; rv.style.transform = 'translateY(-260px) scale(.4) rotate(-20deg)'; rv.style.opacity = '0';
+    await new Promise(r => setTimeout(r, 650)); closeFlow(); setTimeout(() => { rv.style.transition = 'none'; rv.style.transform = ''; rv.style.opacity = ''; }, 500);
     $('empty').style.display = 'none'; filter = null; renderChips(); applyFilter();
-    addPartEl(p, true); flyTo(p.pos.x, p.pos.y, 2.4);
+    addPartEl(p, true); fit(true); p.el.classList.add('on'); setTimeout(() => p.el && p.el.classList.remove('on'), 3200);
+    $('share').hidden = false; ev('part_added', { region: p.region });
     const same = PARTS.filter(q => q.region === p.region).length - 1;
     toast(same > 0 ? `It’s part of the figure now. ${same} other ${same === 1 ? 'person carries' : 'people carry'} something here too.` : 'It’s part of the figure now. The first one here.');
     $('tText').value = ''; $('tCount').textContent = '0'; choice = null; strokes = []; madeShape = null; ch.querySelectorAll('.choice').forEach(c => c.classList.remove('on'));
   } catch (e) { $('sNote').textContent = 'That didn’t go through. Check your connection and try again.'; }
   btn.disabled = false;
 }
+$('share').onclick = async () => { const url = location.origin + location.pathname, d = { title: 'Shadow parts', url }; ev('share'); try { if (navigator.share) await navigator.share(d); else { await navigator.clipboard.writeText(url); toast('Link copied.'); } } catch (e) {} };
+function ev(event, props = {}) { if (!/midlife-mystic\.com$/.test(location.hostname) || location.pathname.includes('/stage/')) return; let v; try { v = sessionStorage.getItem('sp-visit') || crypto.randomUUID(); sessionStorage.setItem('sp-visit', v); } catch (e) { v = 'anon'; }
+  fetch(SB + 'app_events', { method: 'POST', keepalive: true, headers: { ...H, Prefer: 'return=minimal' }, body: JSON.stringify({ visit: v, event: 'shadow_' + event, version: 'shadow', signed_in: false, device: innerWidth < 768 ? 'mobile' : 'desktop', props: { ...props, referrer: document.referrer ? new URL(document.referrer).hostname : '' } }) }).catch(() => {}); }
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 5200); }
 
 // ---------- load ----------
-fit(false);
+sizeSvg(); fit(false);
 fetch(SB + 'shadow_parts?select=id,created_at,region,text,shape&order=created_at.asc&limit=2000', { headers: H })
-  .then(r => r.ok ? r.json() : []).then(rows => { PARTS = rows || []; render(); })
+  .then(r => r.ok ? r.json() : []).then(rows => { PARTS = rows || []; render(); ev('view', { parts: PARTS.length }); })
   .catch(() => render());
 })();
 </script>
