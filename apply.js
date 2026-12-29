@@ -167,13 +167,14 @@
     const A = {
       brings: picked("brings").join(", "), work: picked("work").join(", "), work_more: $("#ap-more").value.trim(),
       imagine: $("#ap-imagine").value.trim(), timing: picked("timing")[0] || "",
-      name: $("#ap-name").value.trim(), email: $("#ap-email").value.trim(), link: $("#ap-link").value.trim()
+      name: $("#ap-name").value.trim(), email: $("#ap-email").value.trim(), link: $("#ap-link").value.trim(),
+      origin: window.mmOriginText ? window.mmOriginText() : location.pathname   /* where they came from (track.js) */
     };
     const btn = $("#ap-next"); btn.disabled = true; btn.innerHTML = "Sending…";
     const mail = fetch(FORM, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: `New application: ${A.name} (${A.timing})`, _replyto: A.email, form: "Private work application",
         name: A.name, email: A.email, link: A.link, "What brings them by": A.brings, "What they do": A.work, "More about their work": A.work_more,
-        "How things would look in 5 months": A.imagine, "How motivated they are": A.timing }) }).then(r => { if (!r.ok) throw new Error(r.status); });
+        "How things would look in 5 months": A.imagine, "How motivated they are": A.timing, "Came from": A.origin }) }).then(r => { if (!r.ok) throw new Error(r.status); });
     const save = fetch(SB, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + SBK, "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify(A) }).then(r => { if (!r.ok) throw new Error(r.status); });
     const [m, s] = await Promise.allSettled([mail, save]);

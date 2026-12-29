@@ -73,14 +73,14 @@
   <h2>Visiting the site</h2>
   <p>I use PostHog to understand how people use the site, such as which pages are visited and which buttons are&nbsp;tapped.</p>
   <ul>
-    <li>Until you say yes on the cookie card, it runs without cookies: nothing is stored on your device and nothing is recorded. Visits are only counted in a way that doesn’t identify&nbsp;you.</li>
+    <li>Until you say yes on the cookie card, it runs without cookies and nothing is recorded. Visits are only counted in a way that doesn’t identify&nbsp;you.</li>
     <li>If you say yes, PostHog sets cookies and may record how you move through the page, so I can see where things are confusing. Anything you type is hidden before it leaves your device, and forms are left out of recordings&nbsp;entirely.</li>
     <li>You can change your mind whenever you&nbsp;like.</li>
   </ul>
   <button class="cookie" type="button" data-mm-privacy>Cookie settings</button>
 
   <h2>When you get in touch or apply</h2>
-  <p>If you send a message or an application, I receive what you write, along with your name and email address. It’s delivered to me by Formspree and kept in a private database (Supabase) so I can reply and follow&nbsp;up.</p>
+  <p>If you send a message or an application, I receive what you write, along with your name and email address, the page you sent it from and how you first found the site (for example, a link from Instagram). Your browser keeps that last note on your device for 30 days and only sends it with a form you choose to send. It’s delivered to me by Formspree and kept in a private database (Supabase) so I can reply and follow&nbsp;up.</p>
 
   <h2>Emails</h2>
   <p>If you sign up for something by email, your address is kept with Kit, the service I use to send emails. Every email has an unsubscribe link, and one tap takes you off the&nbsp;list.</p>
@@ -117,6 +117,7 @@
   </div>
 </dialog>
 <script src="../consent.js?v=1" defer></script>
+<script src="../track.js?v=7" defer></script>
 <script>
   /* Back returns to wherever they came from on this site, or to the homepage */
   document.getElementById('back').addEventListener('click', e => { if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { e.preventDefault(); history.back(); } });
@@ -140,7 +141,7 @@
       go.disabled = true; go.textContent = 'Sending…';
       try {
         const r = await fetch('https://formspree.io/f/xzegdrar', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: em.value.trim(), message: tx.value.trim(), source: 'privacy page', _subject: 'Midlife Mystic: privacy message', _replyto: em.value.trim() }) });
+          body: JSON.stringify({ email: em.value.trim(), message: tx.value.trim(), source: 'privacy page', _subject: 'Midlife Mystic: privacy message', _replyto: em.value.trim(), 'Came from': window.mmOriginText ? window.mmOriginText() : location.pathname }) });
         if (!r.ok) throw 0;
         f.reset(); d.classList.add('sent');
       } catch (_) { err.style.display = 'block'; }
