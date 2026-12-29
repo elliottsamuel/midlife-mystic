@@ -114,17 +114,14 @@
   .sig-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .9s ease;pointer-events:none;perspective:520px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
   .sig-clip.on{opacity:1}
   .sig-nod{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform-origin:50% 80%;scale:1.12;will-change:transform}
-  /* the guitar solo: his face melts into the Mystic avatar, which trips out in colour until the song ends, then fades back to the photo */
-  .sig-trip{position:absolute;inset:0;opacity:0;transition:opacity 2.4s ease;transform-origin:50% 80%;will-change:transform}
+  /* the guitar solo: his face morphs (a real AI morph) into the Mystic avatar, which then breathes and flows in colour to the beat,
+     like seeing it on mushrooms; it fades back to the photo at the end of the song */
+  .sig-trip{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;transform-origin:50% 80%}
   .sig-trip.on{opacity:1}
-  .sig-trip.off{transition-duration:1.4s}
-  .sig-trip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:transform,filter}
-  .sig-trip .tp-b{mix-blend-mode:screen;opacity:0}
-  .sig-trip i{position:absolute;inset:-30%;border-radius:50%;pointer-events:none;will-change:transform,opacity}
-  .tp-sw{background:conic-gradient(from 0deg,#ff4f9a,#ffe066,#5ef2c2,#6aa8ff,#c77dff,#ff4f9a);mix-blend-mode:overlay;opacity:0}
-  .tp-rg{background:repeating-radial-gradient(circle,rgba(255,224,102,.0) 0 14px,rgba(255,79,154,.55) 16px,rgba(255,224,102,0) 20px);mix-blend-mode:color-dodge;opacity:0}
-  .sig-nod.melt{filter:saturate(2.2) blur(3px) hue-rotate(40deg);transition:filter 2.4s ease}
-  .sig-nod{transition:filter 1.4s ease}
+  .sig-trip.off{transition-duration:1.6s}
+  .sig-trip video,.sig-trip canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .sig-trip canvas{opacity:0;transition:opacity 1.2s ease}
+  .sig-trip canvas.on{opacity:1}
   @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.sig-face{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:24px;margin-top:6px;margin-bottom:0}
 
@@ -319,7 +316,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on<br>is a return to the parts<br>of yourself you’ve&nbsp;forgotten.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.57 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.58 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -332,7 +329,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
       <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of The River &amp; The&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
-    <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><span class="sig-clip" aria-hidden="true"><img class="sig-nod" src="/img/mystic-snow.webp" alt="" width="184" height="184" decoding="async"><span class="sig-trip"><img class="tp-a" alt="" width="212" height="212" decoding="async"><img class="tp-b" alt="" width="212" height="212" decoding="async"><i class="tp-sw"></i><i class="tp-rg"></i></span></span></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
+    <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><span class="sig-clip" aria-hidden="true"><img class="sig-nod" src="/img/mystic-snow.webp" alt="" width="184" height="184" decoding="async"><span class="sig-trip"><video class="tp-v" muted playsinline preload="none"></video><canvas class="tp-gl" width="424" height="424"></canvas></span></span></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
       <div class="song" id="song"><button type="button" class="sg-btn" data-ev="song_play" aria-label="Play the song I Needed a Song to Play"><i aria-hidden="true"></i></button>
         <div class="sg-info"><b>I Needed a Song to&nbsp;Play</b><span class="sg-bar" role="slider" aria-label="Song position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i></i></span><small class="sg-t">0:00</small></div></div></div>
   </section>
@@ -557,27 +554,46 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
     const cur = MOVES[ORDER[k % ORDER.length]](b), prev = MOVES[ORDER[Math.max(0, k - 1) % ORDER.length]](b), w = k ? Math.min(1, f / .35) : 1, sw = w * w * (3 - 2 * w);
     const v = cur.map((c, n) => (prev[n] + (c - prev[n]) * sw) * amp);
     nod.style.transform = 'translate(' + v[0].toFixed(2) + 'px,' + v[1].toFixed(2) + 'px) rotateX(' + v[2].toFixed(2) + 'deg) rotate(' + v[3].toFixed(2) + 'deg)';
-    trip(t, b, want); };
-  /* the solo: from the end of the last line (about 25.6s) to the end of the song */
-  const tr = clip && clip.querySelector('.sig-trip'), [ta, tb] = tr ? tr.querySelectorAll('img') : [], [tsw, trg] = tr ? tr.querySelectorAll('i') : [], SOLO = 25.6, END = 38.6; let tOn = false;
+  };
+  /* the solo: from the end of the last line (about 25.6s) his face morphs into the avatar (6s clip), then the avatar trips out until the end */
+  const tr = clip && clip.querySelector('.sig-trip'), mv = tr && tr.querySelector('video'), cv = tr && tr.querySelector('canvas'), SOLO = 25.6, MORPH = 5.9, END = 38.6; let tOn = false, gl = null, glU = {};
+  const glInit = () => { if (gl !== null) return; gl = cv.getContext('webgl', { premultipliedAlpha: false }) || false; if (!gl) return;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }, pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform sampler2D img;uniform float t,beat,bar,amp;
+      vec3 hue(vec3 c,float a){const vec3 k=vec3(.57735);float ca=cos(a);return c*ca+cross(k,c)*sin(a)+k*dot(k,c)*(1.-ca);}
+      void main(){vec2 c=v-.5;float r=length(c),an=atan(c.y,c.x);
+        float br=1.+.035*beat*amp+.015*sin(t*1.3);                       // the whole face breathes on the beat
+        an+=amp*(.10*sin(r*9.-t*1.6)+.05*bar)*smoothstep(.05,.5,r);        // a slow swirl that grows toward the edge
+        r+=amp*.012*sin(an*6.+t*2.)+amp*.008*sin(r*40.-t*5.);              // ripples, like the air is moving
+        vec2 u=.5+vec2(cos(an),sin(an))*r/br;
+        u+=amp*.006*vec2(sin(u.y*24.+t*3.),cos(u.x*24.+t*2.6));             // fine shimmer
+        vec3 col=texture2D(img,clamp(u,0.,1.)).rgb;
+        float w=sin(r*12.-t*2.4+beat*1.2)*.5+.5;                            // colour waves flowing out from the centre
+        col=hue(col,amp*(t*.9+w*2.2+an*.5));
+        col=mix(col,col*col*1.6,amp*.25*beat);                              // a little flash of saturation on each beat
+        col+=amp*.06*vec3(sin(t+r*8.),sin(t*1.3+r*8.+2.),sin(t*.7+r*8.+4.))*w;
+        gl_FragColor=vec4(col,1.);}`));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['t', 'beat', 'bar', 'amp'].forEach(n => glU[n] = gl.getUniformLocation(pr, n));
+    const tex = gl.createTexture(), im = new Image(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(w => gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    im.onload = () => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); }; im.src = '/img/mystic-trip.jpg'; };
   const trip = (t, b, want) => { if (!tr) return; const on = !!want && t >= SOLO && t < END;
-    if (on !== tOn) { tOn = on; if (on && !ta.src) { ta.src = tb.src = '/avatar.jpg'; } tr.classList.toggle('on', on); tr.classList.toggle('off', !on); nod.classList.toggle('melt', on); }
-    if (!tOn && !tr.classList.contains('on')) return;
+    if (on !== tOn) { tOn = on; if (on) { if (!mv.src) mv.src = '/img/mystic-morph.mp4'; glInit(); } else { mv.pause(); cv.classList.remove('on'); }
+      tr.classList.toggle('on', on); tr.classList.toggle('off', !on); }
+    if (!tOn) return;
     tr.style.transform = nod.style.transform;
-    const s = Math.max(0, t - SOLO), k = Math.floor(s / SEG) % 4, beat = dipAt(b, 1), bar = dipAt(b, 4), grow = Math.min(1, s / 3);
-    const hue = s * (k === 2 ? 90 : 38), sat = 1.15 + .5 * beat * grow;
-    ta.style.filter = 'hue-rotate(' + (hue % 360).toFixed(1) + 'deg) saturate(' + sat.toFixed(2) + ')';
-    ta.style.transform = 'scale(' + (1.02 + .05 * beat * grow).toFixed(3) + ') rotate(' + (Math.sin(s * .9) * 3 * grow).toFixed(2) + 'deg)';
-    // a mirrored ghost that drifts and spins: a kaleidoscope echo
-    tb.style.opacity = ((k === 1 || k === 3 ? .55 : .25) * grow).toFixed(2);
-    tb.style.filter = 'hue-rotate(' + ((hue + 180) % 360).toFixed(1) + 'deg) saturate(1.6)';
-    tb.style.transform = 'scaleX(-1) rotate(' + (s * (k === 3 ? -40 : 22)).toFixed(1) + 'deg) scale(' + (1.15 + .12 * bar).toFixed(3) + ')';
-    tsw.style.opacity = ((k === 0 || k === 2 ? .55 : .3) * grow).toFixed(2);
-    tsw.style.transform = 'rotate(' + (s * 60).toFixed(1) + 'deg)';
-    trg.style.opacity = ((k >= 2 ? .7 : .35) * grow * (.4 + .6 * beat)).toFixed(2);
-    trg.style.transform = 'scale(' + (.6 + ((b / 4) % 1) * .8).toFixed(3) + ')'; };
-  box.querySelector('.sg-btn').addEventListener('click', () => { if (tr && !ta.src) { const im = new Image(); im.src = '/avatar.jpg'; } }, { once: true });
-  let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); groove(); if (!a.paused || amp > 0 || (tr && tr.classList.contains('on'))) lyRaf = requestAnimationFrame(lyLoop); };
+    const m = t - SOLO;
+    if (m < MORPH) { if (Math.abs(mv.currentTime - m) > .25 && mv.readyState > 0) mv.currentTime = m; if (mv.paused) mv.play().catch(() => {}); cv.classList.remove('on'); }
+    else if (gl) { cv.classList.add('on'); const s = m - MORPH;
+      gl.uniform1f(glU.t, s); gl.uniform1f(glU.beat, dipAt(b, 1)); gl.uniform1f(glU.bar, dipAt(b, 4)); gl.uniform1f(glU.amp, Math.min(1, s / 2.5));
+      gl.viewport(0, 0, cv.width, cv.height); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } };
+  box.querySelector('.sg-btn').addEventListener('click', () => { if (mv && !mv.src) { mv.preload = 'auto'; mv.src = '/img/mystic-morph.mp4'; mv.load(); const im = new Image(); im.src = '/img/mystic-trip.jpg'; } }, { once: true });
+  let lyRaf = 0; const lyLoop = () => { cancelAnimationFrame(lyRaf); lyTick(); groove(); if (tr) trip(a.currentTime, (a.currentTime - 0.1) / (60 / 170.5), !a.paused && started); if (!a.paused || amp > 0 || (tr && tOn)) lyRaf = requestAnimationFrame(lyLoop); };
   a.addEventListener('play', lyLoop); a.addEventListener('seeked', lyTick); a.addEventListener('pause', () => { lyTick(); lyLoop(); }); a.addEventListener('ended', () => { lyLine = -2; lyTick(); });
   window.mmSong = a; })();</script>
 <script>/* the steps heading fades in with the scroll itself, so it can never just appear (iPhone can skip a timed fade while it is busy painting the rings above) */
