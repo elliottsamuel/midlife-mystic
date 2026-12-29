@@ -111,19 +111,20 @@
   .sig-face.in{opacity:1;translate:0 0}
   /* while the song plays, the photo comes to life: Mystic grooves inside the same still circle */
   .sig-wrap{position:relative;width:212px;height:212px}
-  .sig-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;transition:opacity .9s ease;pointer-events:none;perspective:520px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
-  .sig-clip.on{opacity:1}
-  .sig-nod{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform-origin:50% 80%;will-change:transform}
+  /* the moving layer always covers the photo, zoomed in a touch, so neither its edges nor a change of size ever show */
+  .sig-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;opacity:0;translate:0 24px;transition:opacity 1.6s ease,translate 2s cubic-bezier(.22,.61,.24,1);pointer-events:none;perspective:520px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+  .sig-face.in + .sig-clip{opacity:1;translate:0 0}
+  .sig-nod{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform-origin:50% 80%;scale:1.12;will-change:transform}
   /* the guitar solo: his face morphs (a real AI morph) into the Mystic avatar, which then breathes and flows in colour to the beat,
      like seeing it on mushrooms; it fades back to the photo at the end of the song */
-  .sig-trip{position:absolute;inset:0;opacity:0;transition:opacity .7s ease;transform-origin:50% 80%}
+  .sig-trip{position:absolute;inset:0;scale:1.12;opacity:0;transition:opacity .7s ease;transform-origin:50% 80%}
   .sig-trip.on{opacity:1}
   .sig-trip.off{transition-duration:.35s}
   .sig-trip video,.sig-trip canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .sig-trip canvas{opacity:0;transition:opacity 1.2s ease}
   .sig-trip canvas.on{opacity:1}
   .sig-trip .tp-back{opacity:0;z-index:2}
-  @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.sig-face{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
+  @media (prefers-reduced-motion:reduce){.msg .pull.pl,.msg .pull.pl span,.sig-face,.sig-clip{transition:none;opacity:1;translate:0 0}.msg .pull.pl{rotate:-1.3deg}.msg .pull.r.pl{rotate:1.1deg}}
   .msg .sig{font-family:var(--serif);font-style:italic;color:var(--ink);font-size:24px;margin-top:6px;margin-bottom:0}
 
 
@@ -172,7 +173,7 @@
   @media (prefers-reduced-motion:reduce){.en-aura,.en-aura b,.en-aura i,.en-aura::before{animation:none}.en-aura i{opacity:.7}}
   .energy>:not(.en-aura){position:relative;z-index:1}
   .energy h2{font-size:clamp(30px,8vw,44px);line-height:1.12;margin:0 0 16px;color:#fff;text-shadow:0 2px 24px rgba(40,10,30,.85),0 0 2px rgba(40,10,30,.6)}
-  .energy h2 em{color:#fff3c4}
+  .energy h2 em{color:#ff8fc0;text-shadow:0 1px 2px rgba(20,8,24,.7),0 0 18px rgba(20,8,24,.45)}
   .energy p{font-size:18px;line-height:1.65;color:#fff;margin:0 auto;max-width:30ch;text-wrap:pretty;text-shadow:0 1px 16px rgba(40,10,30,.95),0 0 2px rgba(40,10,30,.7)}
   .en-orb{position:relative;width:92px;height:92px;margin:0 auto 22px}
   .en-orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,224,150,.95),rgba(255,140,190,.55) 45%,rgba(255,79,154,0) 72%);animation:breathe 8s ease-in-out infinite}
@@ -319,7 +320,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on<br>is a return to the parts<br>of yourself you’ve&nbsp;forgotten.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.61 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.62 (staging)</p></div>
   </dialog>
   <div class="over">
 
