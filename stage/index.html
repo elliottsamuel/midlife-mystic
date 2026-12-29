@@ -34,7 +34,7 @@
   /* a small glass badge: Mystic’s face and the name */
   /* the brand: midlife, the glowing face, mystic (in yellow) */
   .brand{position:absolute!important;top:calc(24px + env(safe-area-inset-top,0px));left:0!important;right:0;width:auto!important;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:13px;white-space:nowrap;text-decoration:none;z-index:3;font:600 24px/1 var(--serif);letter-spacing:-.01em;color:#fff;-webkit-tap-highlight-color:transparent;}
-  .brand img{width:60px;height:60px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
+  .brand img{width:54px;height:54px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #f4ec4b,0 0 0 4px rgba(237,36,142,.35),0 0 16px rgba(237,36,142,.6)}
   .brand .lg-a{justify-self:end;color:#ff6fb0;text-shadow:0 1px 2px rgba(20,8,24,.9),0 2px 12px rgba(20,8,24,.65)}
   .brand .lg-b{justify-self:start;font-style:italic;font-weight:500;color:#ffe066;text-shadow:0 1px 10px rgba(20,8,24,.6),0 0 2px rgba(20,8,24,.5)}
   .kick{font:500 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
@@ -273,9 +273,10 @@
   footer .priv{margin:14px 0 0;font-size:13px}
   footer .priv a{color:rgba(244,237,227,.55);text-decoration:none}
   /* small, quiet links to Instagram and Threads, centred at the very bottom */
-  footer .social{display:flex;justify-content:center;gap:22px;margin:18px 0 0}
-  footer .social a{display:grid;place-items:center;width:40px;height:40px;color:rgba(244,237,227,.45);transition:color .2s}
-  footer .social a:hover,footer .social a:focus-visible{color:var(--pink)}
+  footer .social{display:flex;justify-content:center;gap:12px;margin:30px 0 0}
+  footer .social a{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#F4EDE3;color:#16111B;transition:background .2s}
+  footer .social a svg{width:22px;height:22px}
+  footer .social a:hover,footer .social a:focus-visible{background:var(--pink)}
   footer .who{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink);margin-bottom:4px}
 
   .rise{opacity:0;transform:translateY(26px);transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.7s cubic-bezier(.2,.7,.2,1)}
@@ -303,7 +304,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   setInterval(() => { if (document.hidden) return; h[i].classList.remove('on'); i = (i + 1) % h.length; h[i].classList.add('on'); }, 5000); })();</script>
 <main>
   <header class="hero">
-    <a class="brand" href="/about/" aria-label="Midlife Mystic"><span class="lg-a">midlife</span><img src="/avatar.jpg" alt="" width="60" height="60"><span class="lg-b">mystic</span></a>
+    <a class="brand" href="/about/" aria-label="Midlife Mystic"><span class="lg-a">midlife</span><img src="/avatar.jpg" alt="" width="54" height="54"><span class="lg-b">mystic</span></a>
     <div>
       <h1>Have the impact you’re <em>here&nbsp;for.</em></h1>
       <p>Not the way you were taught. No hustle, no grind. A new way forward, one that starts with who you already&nbsp;are.</p>
@@ -316,7 +317,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on<br>is a return to the parts<br>of yourself you’ve&nbsp;forgotten.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.58 (staging)</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.59 (staging)</p></div>
   </dialog>
   <div class="over">
 
@@ -326,7 +327,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <p class="pull pl"><span>The success you’re seeking comes from being more fully&nbsp;yourself.</span></p>
     <button type="button" class="kcard" data-ev="story_play" aria-label="Play the story of River &amp; Lake">
       <span class="kc-pic"><img src="/img/story-lake.webp" alt=""><img class="kc-b" src="/img/story-onward.webp" alt=""></span>
-      <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of The River &amp; The&nbsp;Lake</b><small>4 min · sound on</small></span></button>
+      <span class="kc-play" aria-hidden="true"><i></i></span><span class="kc-t"><b>The story of River &amp;&nbsp;Lake</b><small>4 min · sound on</small></span></button>
     <p>The River is your story and how you show up in the world. The Lake is who you really&nbsp;are.</p>
     <p class="pull r pl"><span>What you build next flows from The&nbsp;Lake.</span></p>
     <div class="signoff"><div class="sig-wrap"><img class="sig-face" src="/img/mystic-snow.webp" alt="Mystic smiling in the snow" width="184" height="184" decoding="async"><span class="sig-clip" aria-hidden="true"><img class="sig-nod" src="/img/mystic-snow.webp" alt="" width="184" height="184" decoding="async"><span class="sig-trip"><video class="tp-v" muted playsinline preload="none"></video><canvas class="tp-gl" width="424" height="424"></canvas></span></span></div><div class="sg-words"><div class="thanks"><p class="thx">“Thanks for your&nbsp;courage.”</p><p class="sig">~ Mystic</p></div><div class="ly" aria-hidden="true"></div></div>
