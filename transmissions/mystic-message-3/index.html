@@ -31,29 +31,9 @@ ins.sug{color:inherit}
 .top{align-items:center}.right{display:flex;gap:14px;align-items:center}
 footer{max-width:680px;margin:0 auto;padding:0 22px 50px;font:400 14px Jost,sans-serif;color:var(--muted);text-align:center}</style></head><body>
 <nav class="top"><a href="/">← Midlife Mystic</a><span class="right"><a class="here" href="../">Transmissions</a><button class="mode" aria-label="Switch light or dark"></button></span></nav>
-<main><p class="draft"><strong>Draft 3 of 3 · send 6pm Pacific</strong><br>Subject: “$25,000?”<br>Preview: “Part 3 of 3: interview me”<br>Your sentences, split three ways. Underlined pink = words I added for the split (link-backs and cliffhangers); change or cut them. The “Christmas Miracle ends today” line is out: the offer ended at midnight.</p><p class="kicker">Draft transmission · 3 of 3</p><h1 class="has-dek">$25,000?</h1><p class="dek">Part 3 of 3: interview me</p>
-<article>
-<p><ins class="sug">Today I told you <a href="/transmissions/mystic-message-1/">how I found my Mystic Message</a>, then <a href="/transmissions/mystic-message-2/">what a Mystic Message is</a>, and that I’m beginning to think more seriously about a $25,000 price for Market Like a Mystic.</ins></p>
-<p><ins class="sug">Here’s why.</ins></p>
-<p>Frankly, I have seen programs sold for similar amounts that offer far less practical business guidance from people far less qualified than me. And I also know that people who invest in $25,000 programs generally get a valuable return on their investment (unless the host is a total crook, which I have heard of).</p>
-<p>This is largely because when you sign up for a $25,000 program, you end up spending time with a group of other people who also just invested in a $25,000 program, and so the commitment and the camaraderie do much of the work.</p>
-<p><strong>One of my top priorities for this program will be fostering community and connection.</strong></p>
-<p>You will have opportunities to share your message with different members of the group who are also refining, discovering, and evolving theirs.</p>
-<p>You will have plenty of opportunities to give and receive feedback in a safe space.</p>
-<p>As a leader in the tech industry (after our startup got acquired), one of my top priorities was fostering psychological safety among over 50 people who I managed on teams around the world.</p>
-<p>I will bring that same ethos to how I run this program, ensuring everyone feels engaged and supported.</p>
-<p>I will do my best to accommodate everyone, holding calls at different times for those of you in Europe and beyond.</p>
-<p>5 months may also present more possibility for us to plan for an in-person event in both Europe, and the US, which I would LOVE!</p>
-<hr>
-<p>And lastly, because I see what we’re doing here as sort of the future of work, I want to propose something unique…</p>
-<div class="card"><p>If you’re considering the program, I want to invite you to treat this as if you’re considering hiring me as a member of your team—which I essentially will be (on a fractional basis), and interview me.</p><p><strong>I want to challenge you to ask me a difficult or challenging question about the program, in your response to this email.</strong></p></div>
-<p>I believe that whenever you’re paying, or considering paying, someone to do work for you, that you should feel empowered to ask as many questions as you need to ensure that the necessary trust exists, and that you’re clear on what you’re paying for and have realistic expectations about what you’re going to get out of it.</p>
-<p><strong>So, ask away!</strong></p>
-<p class="cta"><a class="btn" href="https://marketlikeamystic.com/enroll/">Join Market Like a Mystic</a></p>
-<p class="sign">Mystic</p>
-</article></main>
+<main id="tx"><p class="dek">Loading…</p></main>
 <footer><a href="../">More transmissions</a><small class="ver">v1.6</small></footer>
-<script>var m=document.querySelector('.mode');function lab(){m.textContent=document.documentElement.dataset.theme==='dark'?'☀︎ Light':'☾ Dark'}
+<script type="text/x-later">var m=document.querySelector('.mode');function lab(){m.textContent=document.documentElement.dataset.theme==='dark'?'☀︎ Light':'☾ Dark'}
 if(m){lab();m.onclick=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('mm-theme',t);lab()}}
 var SB='https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/app_events',K='sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3',slug=location.pathname.split('/').filter(Boolean).pop();
 document.querySelectorAll('.edit').forEach(function(e,i){var key='mm-edit-'+slug+'-'+i,c=localStorage.getItem(key);if(c)set(c,false);
@@ -62,4 +42,16 @@ document.querySelectorAll('.edit').forEach(function(e,i){var key='mm-edit-'+slug
   if(c){u=document.createElement('button');u.className='undo';u.textContent='undo';u.onclick=function(){localStorage.removeItem(key);set('',true)};e.appendChild(u)}
   if(!save)return;c?localStorage.setItem(key,c):localStorage.removeItem(key);
   fetch(SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visit:'transmissions',event:'transmission_edit',version:'transmissions',signed_in:false,device:innerWidth<768?'mobile':'desktop',props:{slug:slug,edit:i,choice:c||'undo'}})}).catch(function(){})}});</script>
+<script>
+/* the words live in the database (public.transmissions): a change shows on the next refresh, no page push */
+(function(){var SB='https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/transmissions',K='sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3',
+slug=location.pathname.split('/').filter(Boolean).pop(),m=document.getElementById('tx');
+fetch(SB+'?slug=eq.'+encodeURIComponent(slug)+'&select=*',{headers:{apikey:K,Authorization:'Bearer '+K},cache:'no-store'}).then(function(r){return r.json()}).then(function(a){
+ var t=a&&a[0];if(!t){m.innerHTML='<p class="dek">This transmission isn’t here.</p>';return}
+ document.title=t.title+' · Midlife Mystic';
+ m.innerHTML=(t.note?'<p class="draft">'+t.note+'</p>':'')+(t.kicker?'<p class="kicker">'+t.kicker+'</p>':'')+'<h1'+(t.dek?' class="has-dek"':'')+'>'+t.title+'</h1>'+(t.dek?'<p class="dek">'+t.dek+'</p>':'')+'<article>'+t.body+'</article>';
+ document.querySelectorAll('script[type="text/x-later"]').forEach(function(s){var n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n)});
+ var ns=document.createElement('script');ns.src='/transmissions/notes.js?v='+Date.now();document.body.appendChild(ns);
+}).catch(function(){m.innerHTML='<p class="dek">Couldn’t load this just now. Refresh to try again.</p>'})})();
+</script>
 </body></html>

@@ -31,34 +31,9 @@ ins.sug{color:inherit}
 .top{align-items:center}.right{display:flex;gap:14px;align-items:center}
 footer{max-width:680px;margin:0 auto;padding:0 22px 50px;font:400 14px Jost,sans-serif;color:var(--muted);text-align:center}.vid{position:relative;display:block;width:min(320px,100%);aspect-ratio:9/16;margin:1.6em auto;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 20px 50px -24px var(--shadow)}.vid img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.9)}.vid .play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#ED248E;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}.vid .play::after{content:"";position:absolute;left:30px;top:22px;border-left:24px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}.vid .vl{position:absolute;left:0;right:0;bottom:16px;text-align:center;font:500 15px Jost,sans-serif;color:#fff}</style></head><body>
 <nav class="top"><a href="/">← Midlife Mystic</a><span class="right"><a class="here" href="../">Transmissions</a><button class="mode" aria-label="Switch light or dark"></button></span></nav>
-<main><p class="draft"><strong>Draft 1 of 3 · send 9am Pacific</strong><br>Subject: “I almost gave up on Instagram”<br>Preview: “1 or 2 likes on every video”<br>Your sentences, split three ways. Underlined pink = words I added for the split (link-backs and cliffhangers); change or cut them. The “Christmas Miracle ends today” line is out: the offer ended at midnight. The video is “Welcome to the best part of your journey.” (24 Aug, 508,388 views); a tap opens the reel.</p><p class="kicker">Draft transmission · 1 of 3</p><h1 class="has-dek">I almost gave up on Instagram</h1><p class="dek">1 or 2 likes on every video</p>
-<article>
-<p>A few months back, I had under 1,000 Instagram followers and was getting 1 or 2 likes on every video I shared.</p>
-<p><ins class="sug">I was actually thinking about giving up on Instagram. Maybe I just wasn’t cool enough.</ins></p>
-<p>But then I shared a video that might have been how some of you found me.</p>
-<a class="vid" href="https://www.instagram.com/reel/DccKGfLh4-N/" aria-label="Play the video"><img src="/img/reel-best-part.jpg" alt=""><span class="play" aria-hidden="true"></span></a>
-<p><ins class="sug">The video above got over 500,000 views and brought my account thousands of new followers, many of whom have stayed to watch the videos I’ve shared since.</ins></p>
-<p>But it didn’t happen because I’d cracked a “viral content formula.”</p>
-<p><ins class="sug">It happened because, in that video, I finally tapped into a meaningful message that people needed to hear: the one I’m here to communicate.</ins></p>
-<p><ins class="sug">And since then, my account has kept growing. New people keep finding me who resonate with my message, and more and more of them are reaching out about working with me privately.</ins></p>
-<p><span class="edit"><del class="sug">And not to discount viral content formulas.</del> <span class="pick"><button data-c="yes">Use edit</button><button data-c="no">Keep mine</button></span></span></p>
-<p><span class="edit"><del class="sug">They do exist, and I’ve learned some of them, and gone viral with them.</del> <span class="pick"><button data-c="yes">Use edit</button><button data-c="no">Keep mine</button></span></span></p>
-<p><span class="edit"><del class="sug">But they’re not the way I want to get attention.</del> <span class="pick"><button data-c="yes">Use edit</button><button data-c="no">Keep mine</button></span></span></p>
-<p>And by the way, before going on, I may need to clarify something:</p>
-<h2>Wanting attention is OK.</h2>
-<p>The type of attention many of us learned growing up was in the form of superficial praise—which ultimately turned many of us off of any form of attention seeking.</p>
-<h2><ins class="sug">What is your Mystic Message?</ins></h2>
-<p>Your Mystic Message is an approach to getting attention that is more about creating an opening for connection than wanting simply to be seen, or be told, “Good job!”</p>
-<p>When you seek attention with the intention of cultivating depth, something special happens—and your interactions often lead to unexpected surprises.</p>
-<p>When I met many of you, I’d felt called to host a number of Zoom calls—not preplanning what I was going to say on any of them—and I left every one of those calls feeling more energized than when they began. And I was told the feeling was mutual.</p>
-<p>It happened because I’d found the deeper thread of what I’m here to talk about, and so the words didn’t matter as much.</p>
-<p><strong>I’d found my Mystic Message.</strong></p>
-<p><ins class="sug">So what actually is a Mystic Message? I’ll tell you in my next email, later today.</ins></p>
-<p><em>To be continued…</em></p>
-<p class="sign">Mystic</p>
-</article></main>
+<main id="tx"><p class="dek">Loading…</p></main>
 <footer><a href="../">More transmissions</a><small class="ver">v1.6</small></footer>
-<script>var m=document.querySelector('.mode');function lab(){m.textContent=document.documentElement.dataset.theme==='dark'?'☀︎ Light':'☾ Dark'}
+<script type="text/x-later">var m=document.querySelector('.mode');function lab(){m.textContent=document.documentElement.dataset.theme==='dark'?'☀︎ Light':'☾ Dark'}
 if(m){lab();m.onclick=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('mm-theme',t);lab()}}
 var SB='https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/app_events',K='sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3',slug=location.pathname.split('/').filter(Boolean).pop();
 document.querySelectorAll('.edit').forEach(function(e,i){var key='mm-edit-'+slug+'-'+i,c=localStorage.getItem(key);if(c)set(c,false);
@@ -67,4 +42,16 @@ document.querySelectorAll('.edit').forEach(function(e,i){var key='mm-edit-'+slug
   if(c){u=document.createElement('button');u.className='undo';u.textContent='undo';u.onclick=function(){localStorage.removeItem(key);set('',true)};e.appendChild(u)}
   if(!save)return;c?localStorage.setItem(key,c):localStorage.removeItem(key);
   fetch(SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visit:'transmissions',event:'transmission_edit',version:'transmissions',signed_in:false,device:innerWidth<768?'mobile':'desktop',props:{slug:slug,edit:i,choice:c||'undo'}})}).catch(function(){})}});</script>
+<script>
+/* the words live in the database (public.transmissions): a change shows on the next refresh, no page push */
+(function(){var SB='https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/transmissions',K='sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3',
+slug=location.pathname.split('/').filter(Boolean).pop(),m=document.getElementById('tx');
+fetch(SB+'?slug=eq.'+encodeURIComponent(slug)+'&select=*',{headers:{apikey:K,Authorization:'Bearer '+K},cache:'no-store'}).then(function(r){return r.json()}).then(function(a){
+ var t=a&&a[0];if(!t){m.innerHTML='<p class="dek">This transmission isn’t here.</p>';return}
+ document.title=t.title+' · Midlife Mystic';
+ m.innerHTML=(t.note?'<p class="draft">'+t.note+'</p>':'')+(t.kicker?'<p class="kicker">'+t.kicker+'</p>':'')+'<h1'+(t.dek?' class="has-dek"':'')+'>'+t.title+'</h1>'+(t.dek?'<p class="dek">'+t.dek+'</p>':'')+'<article>'+t.body+'</article>';
+ document.querySelectorAll('script[type="text/x-later"]').forEach(function(s){var n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n)});
+ var ns=document.createElement('script');ns.src='/transmissions/notes.js?v='+Date.now();document.body.appendChild(ns);
+}).catch(function(){m.innerHTML='<p class="dek">Couldn’t load this just now. Refresh to try again.</p>'})})();
+</script>
 </body></html>

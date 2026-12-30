@@ -31,26 +31,9 @@ ins.sug{color:inherit}
 .top{align-items:center}.right{display:flex;gap:14px;align-items:center}
 footer{max-width:680px;margin:0 auto;padding:0 22px 50px;font:400 14px Jost,sans-serif;color:var(--muted);text-align:center}</style></head><body>
 <nav class="top"><a href="/">← Midlife Mystic</a><span class="right"><a class="here" href="../">Transmissions</a><button class="mode" aria-label="Switch light or dark"></button></span></nav>
-<main><p class="draft"><strong>Draft 2 of 3 · send 1pm Pacific</strong><br>Subject: “What actually is your Mystic Message?”<br>Preview: “Part 2 of 3”<br>Your sentences, split three ways. Underlined pink = words I added for the split (link-backs and cliffhangers); change or cut them. The “Christmas Miracle ends today” line is out: the offer ended at midnight.</p><p class="kicker">Draft transmission · 2 of 3</p><h1 class="has-dek">What actually is your Mystic Message?</h1><p class="dek">Part 2 of 3</p>
-<article>
-<p><ins class="sug">This morning I told you how one video changed everything for me on Instagram, and that it happened because I’d found my Mystic Message. (If you missed it, <a href="/transmissions/mystic-message-1/">start here</a>.)</ins></p>
-<p><ins class="sug">Here’s what I mean by that.</ins></p>
-<p>The way your next chapter of success will feel is almost entirely the product of who you will share it with.</p>
-<p>And the way that you’ll determine who you share your next chapter with is entirely based on whose attention you’re able to get.</p>
-<p><em>(And who’s able to get your attention, but that’s another story.)</em></p>
-<div class="card"><p><strong>Your Mystic Message is a way of understanding who you are, at a deeper level, and the signal you want to send to others.</strong></p><p>This is so that your communication—whether in a social media video, on your website, or over dinner with strangers—makes it unmistakably clear, to the right people, who you are, and why they should lean in a little closer to listen to what you have to say.</p></div>
-<p>One of the reasons for exploring Market Like a Mystic as a 5-month program, instead of a 5-week program (and if you missed my earlier email about this, please <a href="/transmissions/would-you-prefer-this/">view it here</a> before reading the rest of this one), is that finding your Mystic Message is a process of refinement and iteration.</p>
-<p>If you want to get better at producing social media content that brings you more customers who value your work more deeply, I’ll have you there by mid February.</p>
-<p><strong>However…</strong></p>
-<p>If you want your professional communication to feel like a true extension of your work, and another angle of expressing your artistry—which grows as you continue to grow, and feels like another dimension of who you’re becoming—then this will take a little longer than 5 weeks.</p>
-<hr>
-<p><strong>This is also why I’m beginning to think more seriously about a $25,000 price for this program.</strong></p>
-<p><ins class="sug">Why? That’s my last email today, this evening.</ins></p>
-<p><em>To be continued…</em></p>
-<p class="sign">Mystic</p>
-</article></main>
+<main id="tx"><p class="dek">Loading…</p></main>
 <footer><a href="../">More transmissions</a><small class="ver">v1.6</small></footer>
-<script>var m=document.querySelector('.mode');function lab(){m.textContent=document.documentElement.dataset.theme==='dark'?'☀︎ Light':'☾ Dark'}
+<script type="text/x-later">var m=document.querySelector('.mode');function lab(){m.textContent=document.documentElement.dataset.theme==='dark'?'☀︎ Light':'☾ Dark'}
 if(m){lab();m.onclick=function(){var t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('mm-theme',t);lab()}}
 var SB='https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/app_events',K='sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3',slug=location.pathname.split('/').filter(Boolean).pop();
 document.querySelectorAll('.edit').forEach(function(e,i){var key='mm-edit-'+slug+'-'+i,c=localStorage.getItem(key);if(c)set(c,false);
@@ -59,4 +42,16 @@ document.querySelectorAll('.edit').forEach(function(e,i){var key='mm-edit-'+slug
   if(c){u=document.createElement('button');u.className='undo';u.textContent='undo';u.onclick=function(){localStorage.removeItem(key);set('',true)};e.appendChild(u)}
   if(!save)return;c?localStorage.setItem(key,c):localStorage.removeItem(key);
   fetch(SB,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({visit:'transmissions',event:'transmission_edit',version:'transmissions',signed_in:false,device:innerWidth<768?'mobile':'desktop',props:{slug:slug,edit:i,choice:c||'undo'}})}).catch(function(){})}});</script>
+<script>
+/* the words live in the database (public.transmissions): a change shows on the next refresh, no page push */
+(function(){var SB='https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/transmissions',K='sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3',
+slug=location.pathname.split('/').filter(Boolean).pop(),m=document.getElementById('tx');
+fetch(SB+'?slug=eq.'+encodeURIComponent(slug)+'&select=*',{headers:{apikey:K,Authorization:'Bearer '+K},cache:'no-store'}).then(function(r){return r.json()}).then(function(a){
+ var t=a&&a[0];if(!t){m.innerHTML='<p class="dek">This transmission isn’t here.</p>';return}
+ document.title=t.title+' · Midlife Mystic';
+ m.innerHTML=(t.note?'<p class="draft">'+t.note+'</p>':'')+(t.kicker?'<p class="kicker">'+t.kicker+'</p>':'')+'<h1'+(t.dek?' class="has-dek"':'')+'>'+t.title+'</h1>'+(t.dek?'<p class="dek">'+t.dek+'</p>':'')+'<article>'+t.body+'</article>';
+ document.querySelectorAll('script[type="text/x-later"]').forEach(function(s){var n=document.createElement('script');n.textContent=s.textContent;document.body.appendChild(n)});
+ var ns=document.createElement('script');ns.src='/transmissions/notes.js?v='+Date.now();document.body.appendChild(ns);
+}).catch(function(){m.innerHTML='<p class="dek">Couldn’t load this just now. Refresh to try again.</p>'})})();
+</script>
 </body></html>
