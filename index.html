@@ -321,7 +321,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
     <h2 id="leaveTitle">Become who you <em class="lv-sq">already are.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 2, 50 13, 80 7 S 140 2, 197 8"/></svg></em></h2>
     <p>The journey you’re on<br>is a return to the parts<br>of yourself you’ve&nbsp;forgotten.</p>
     <p class="lv-q"><i aria-hidden="true"></i>Every River finds its way home <em>to The&nbsp;Lake.</em><span>~ Mystic</span></p>
-    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.70</p></div>
+    <div class="row"><a class="btn" id="leaveGo" href="/about/" target="_blank" rel="noopener">Learn more</a><button class="close" type="button" id="leaveStay">Close</button></div><p class="lv-ver">v1.71</p></div>
   </dialog>
   <div class="over">
 
@@ -608,5 +608,46 @@ document.addEventListener('DOMContentLoaded', () => { if (!window.MMConsent) ret
     const ease = 1 - Math.pow(1 - k, 2); e.style.opacity = ease.toFixed(3); e.style.transform = 'translateY(' + ((1 - ease) * 22).toFixed(1) + 'px)'; }); };
   const ask = () => { if (!q) q = requestAnimationFrame(paint); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('pageshow', ask); paint(); })();</script>
+<!-- ?confirmed: Kit sends people here after they confirm their email. -->
+<div class="cfm-veil" id="cfmVeil" hidden></div>
+<div class="cfm" id="cfmNote" role="dialog" aria-modal="true" aria-labelledby="cfmTitle" tabindex="-1" hidden>
+  <button class="cfm-x" type="button" id="cfmClose" aria-label="Close">×</button>
+  <p class="cfm-kick">You’re confirmed</p>
+  <h2 id="cfmTitle" class="balance">Congratulations, you’re&nbsp;in.</h2>
+  <p>Day 1 of your free 5-day mini course is on its way to your&nbsp;inbox.</p>
+  <button class="cfm-go" type="button" id="cfmGo">Learn more about Midlife&nbsp;Mystic</button>
+</div>
+<style>
+.cfm-veil{position:fixed;inset:0;background:rgba(10,7,14,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:90;opacity:0;transition:opacity .5s}
+.cfm{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;background:#FEF1F8;color:#2a1745;border-radius:22px;padding:34px 26px 26px;text-align:center;z-index:91;opacity:0;transition:opacity .5s,transform .5s;outline:none}
+.cfm-veil.open{opacity:1}.cfm.open{opacity:1;transform:translate(-50%,-50%)}
+.cfm-kick{font:600 12px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ED248E;margin:0 0 12px}
+.cfm h2{font:400 32px/1.12 Fraunces,serif;margin:0 0 12px;color:#2a1745;text-wrap:balance}
+.cfm p:not(.cfm-kick){font:400 17px/1.5 Jost,sans-serif;margin:0 0 22px;color:#4F297C;text-wrap:pretty}
+.cfm-go{display:block;width:100%;min-height:52px;border:0;border-radius:999px;background:#ED248E;color:#fff;font:500 17px/1.2 Jost,sans-serif;cursor:pointer;padding:14px 18px}
+.cfm-close{display:block;margin:12px auto 0;background:none;border:0;color:#4F297C;font:500 15px/1 Jost,sans-serif;text-decoration:underline;text-underline-offset:4px;padding:10px;cursor:pointer}
+.cfm-x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;color:#4F297C;font-size:28px;line-height:1;cursor:pointer}
+</style>
+<script>
+(() => {
+  if (!/[?&]confirmed\b/.test(location.search)) return;
+  const $ = id => document.getElementById(id), note = $('cfmNote'), veil = $('cfmVeil');
+  try { localStorage.setItem('mm-mini-course', '1'); } catch (e) {}
+  history.replaceState(null, '', location.pathname);
+  const track = (e, p) => window.mmTrack && window.mmTrack(e, p);
+  track('mini_course_confirmed', { page: 'home' });
+  const close = learn => {
+    note.classList.remove('open'); veil.classList.remove('open');
+    setTimeout(() => { note.hidden = veil.hidden = true; }, 500);
+    if (learn) track('confirmed_learn_more');
+  };
+  note.hidden = veil.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => { note.classList.add('open'); veil.classList.add('open'); note.focus({ preventScroll: true }); }));
+  $('cfmGo').addEventListener('click', () => close(true));
+  $('cfmClose').addEventListener('click', () => close(false));
+  veil.addEventListener('click', () => close(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !note.hidden) close(false); });
+})();
+</script>
 </body>
 </html>
