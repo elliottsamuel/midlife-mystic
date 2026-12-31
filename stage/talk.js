@@ -21,6 +21,8 @@
   const chips = (type, name, list) => list.map(v => chip(type, name, v)).join("");
 
   document.body.insertAdjacentHTML("beforeend", `
+<style>/* when the phone fills a name or email, it keeps the field’s own colour and rounded shape */
+#dlg input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px var(--linen) inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 99999s}</style>
 <dialog id="dlg" aria-labelledby="dlg-title">
   <div class="dlg-head">
     <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -36,7 +38,8 @@
     </div>
     <div class="fstep" data-step="2">
       <h2 id="q-email">Where can we send you <em>more information?</em></h2>
-      <div class="field"><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-labelledby="q-email" placeholder="you@example.com" required></div>
+      <div class="field"><label for="f-first">Your first name <span class="opt">(optional)</span></label><input id="f-first" name="first_name" type="text" autocomplete="given-name" autocapitalize="words" maxlength="60"></div>
+      <div class="field"><label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required></div>
     </div>
     <div class="fstep" data-step="3">
       <h2 id="q-format">Are you interested in <em>any of the following?</em></h2>
@@ -188,11 +191,12 @@
     return true;
   }
   /* the email joins the Kit list as soon as it's entered, even if they stop before the end */
-  function addToList(email) {
-    if (!KIT_FORM_ID || email === listed) return;
-    listed = email;
+  function addToList(email, first) {
+    if (!KIT_FORM_ID || email + "|" + first === listed) return;
+    listed = email + "|" + first;
     const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
-    const body = () => { const f = new FormData(); f.append("email_address", email); return f; };
+    const body = () => { const f = new FormData(); f.append("email_address", email); f.append("fields[signup_source]", "talk_form " + location.pathname);
+      if (first) { f.append("first_name", first); f.append("fields[first_name]", first); } return f; };   /* the first name is optional: sent only when they gave one */
     fetch(url, { method: "POST", headers: { "Accept": "application/json" }, body: body() })
       .catch(() => fetch(url, { method: "POST", mode: "no-cors", body: body() })) /* Kit still records it; we just can’t read the reply */
       .then(() => document.dispatchEvent(new CustomEvent("mm:listed")))
@@ -202,7 +206,9 @@
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (busy || !validStep(cur)) return;
-    if (steps[cur] === "2" && !form.elements._gotcha.value) addToList($("#f-email").value.trim());
+    if (steps[cur] === "2" && !form.elements._gotcha.value) addToList($("#f-email").value.trim(), $("#f-first").value.trim());
+    /* the name asked at the end starts with the first name they gave, if any */
+    if (steps[cur] === "4" && !$("#f-name").value.trim()) $("#f-name").value = $("#f-first").value.trim();
     if (cur < steps.length - 1) { show(cur + 1); return; }
     const fd = new FormData(form);
     const data = Object.fromEntries(fd.entries());
@@ -211,6 +217,7 @@
     if (data._gotcha) { finish(); return; }
     delete data._gotcha;
     data.form = "Let’s talk";
+    data["Came from"] = window.mmOriginText ? window.mmOriginText() : location.pathname;   /* where they came from (track.js) */
     data._subject = `Let’s talk: ${data.name || data.email}`;
     const btn = $("#next"); btn.disabled = true; btn.textContent = "Sending…";
     try {

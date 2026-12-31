@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[STAGING] A free 5-minute meditation for clarity, direction, and focus · Midlife Mystic</title>
-<meta name="description" content="Stressed out? A free 5-minute guided meditation for clarity, direction, and focus.">
+<title>[STAGING] Learn to meditate in 3 simple steps · A free 5-minute lesson · Midlife Mystic</title>
+<meta name="description" content="A free 5-minute lesson: a simple 3-step process to meditate in a way that aligns your thoughts with your intentions.">
 <meta name="theme-color" content="#16111B">
-<meta property="og:title" content="A free 5-minute meditation for clarity, direction, and focus">
-<meta property="og:description" content="Stressed out? Start here.">
+<meta property="og:title" content="Learn to meditate in 3 simple steps">
+<meta property="og:description" content="A free 5-minute lesson.">
 <meta property="og:image" content="https://midlife-mystic.com/avatar.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,8 +64,9 @@ h2{font-size:clamp(1.9rem,6.5vw,2.5rem);line-height:1.1;margin-bottom:1.4rem}
 .get h2{margin-bottom:1.4rem}
 .get p{color:var(--muted);margin:0 0 1.4rem}
 form{display:grid;gap:10px;position:relative}
-input[type=email]{width:100%;font:400 1.1rem var(--body);color:var(--ink);background:#1d1724;border:1px solid rgba(244,237,227,.2);border-radius:999px;padding:1rem 1.3rem;outline:none;transition:border-color .2s,box-shadow .2s;text-align:center}
-input[type=email]:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(255,79,154,.15)}
+input[type=email],#fname{width:100%;font:400 1.1rem var(--body);color:var(--ink);background:#1d1724;border:1px solid rgba(244,237,227,.2);border-radius:999px;padding:1rem 1.3rem;outline:none;transition:border-color .2s,box-shadow .2s;text-align:center}
+input[type=email]:-webkit-autofill,#fname:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #1d1724 inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 99999s}   /* the phone’s autofill keeps the field’s colour and shape */
+input[type=email]:focus,#fname:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(255,79,154,.15)}
 form .btn{width:100%}
 .btn:disabled{opacity:.7;cursor:wait}
 .err{min-height:1.4em;color:var(--sun);font-size:.95rem;margin:0}
@@ -77,6 +78,30 @@ form .btn{width:100%}
 footer{text-align:center;color:var(--soft);font-size:.9rem;padding:6vh 0 8vh}
 footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.orb{animation:none}}
+.turn-p{max-width:34rem;margin:1.2rem auto 0;color:var(--muted);text-align:center}
+/* the 3 steps: cards like the Mystic Method page, with Kūm’s own scenes */
+.days{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;gap:14px;text-align:left}
+.day{position:relative;display:grid;grid-template-columns:1fr;background:var(--card);border:1px solid var(--rule);border-radius:24px;overflow:hidden;padding:0 22px}
+.day::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--c) 18%,transparent),transparent 70%);pointer-events:none}
+.day img{position:relative;width:calc(100% + 44px);height:auto;margin:0 -22px -34px;aspect-ratio:16/10;object-fit:cover;display:block;-webkit-mask:linear-gradient(#000 58%,transparent);mask:linear-gradient(#000 58%,transparent)}
+.day>div{position:relative;z-index:1;padding:0 0 22px}
+.day .badge{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.15rem .4rem;max-width:100%;padding:.42rem .8rem;margin-bottom:.75rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 12%,rgba(10,7,14,.55));font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.day .badge b{color:var(--c);font-weight:600}.day .badge i{font-style:normal;opacity:.6}
+.day h3{font:400 1.22rem/1.2 var(--display);font-variation-settings:"SOFT" 100;letter-spacing:-.01em;margin:0}
+.day p{margin:.45rem 0 0;color:var(--muted);font-size:1rem;line-height:1.45}
+@media (min-width:560px){.day img{aspect-ratio:2.2/1}}
+.get-art{display:block;width:calc(100% + 48px);margin:-30px -24px -10px;aspect-ratio:16/9;object-fit:cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+/* the sign-up box, tighter so it fits on a phone above the browser bar */
+.get{padding:24px 22px 20px}
+.get-art{aspect-ratio:2.3/1!important;margin:-24px -22px -6px!important;width:calc(100% + 44px)!important}
+.get h2{margin-bottom:1rem;font-size:clamp(1.6rem,6.4vw,2rem)}
+.get .err:empty{display:none}
+.get .fine{margin-top:.9rem!important;font-size:.82rem}
+/* a meadow at dusk behind the top of the page, fading into the night */
+body::before{content:"";position:absolute;left:0;right:0;top:0;height:min(92vh,760px);background:linear-gradient(180deg,rgba(22,17,27,.25) 0%,rgba(22,17,27,.6) 60%,rgba(22,17,27,.8) 100%),url(../img/meadow.webp) center 35%/cover no-repeat;z-index:0;pointer-events:none;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.mark-av{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,227,107,.55),0 0 14px rgba(255,138,61,.35)}
+.bq2{display:block;margin-top:.7em}
+.day .badge{font-size:.6rem;letter-spacing:.12em;padding:.32rem .65rem;margin-bottom:.6rem}
 </style>
 </head>
 <body>
@@ -85,49 +110,51 @@ footer a{color:var(--muted)}
 <div class="glow" style="width:480px;height:480px;left:-220px;top:640px;background:var(--violet)"></div>
 </div>
 <div class="wrap">
-  <header><a class="mark" href="/"><span class="sun" aria-hidden="true"></span>Midlife Mystic</a></header>
+  <header><a class="mark" href="/about/"><img class="mark-av" src="../avatar.jpg" alt="">Midlife Mystic</a></header>
 
   <div class="hero">
-    <span class="label">Free · 5-minute guided meditation</span>
-    <h1>Stressed out?<br><em>Start here.</em></h1>
-    <p class="lede">A short guided meditation for clarity, direction, and focus.</p>
-    <div class="cta"><a class="btn" href="#get">Get the meditation</a></div>
+    <span class="label">Free · 5-minute lesson</span>
+    <h1>Learn to meditate<br>in <em>3 simple steps.</em></h1>
+    <p class="lede">A simple process to help you align your thoughts with your intentions. It only takes 5 minutes.</p>
+    <div class="cta"><a class="btn" href="#get">Get the free lesson</a></div>
   </div>
 
-  <section>
-    <span class="kicker">The way through</span>
-    <h2>Peace is <em>3 steps away.</em></h2>
-    <ol class="reasons">
-      <li style="--c:var(--pink)"><b>1</b><div><strong>Get clear.</strong><span>If you could have anything, what would it be?</span></div></li>
-      <li style="--c:var(--sun)"><b>2</b><div><strong>Find your path.</strong><span>There’s a creative way forward you haven’t found yet.</span></div></li>
-      <li style="--c:var(--teal)"><b>3</b><div><strong>Let your intuition lead.</strong><span>Your best work is led by your heart, not your head.</span></div></li>
-    </ol>
+  <section class="turn">
+    <span class="kicker">What comes up</span>
+    <blockquote>When you sit with your thoughts, a lot can come up.<span class="bq2">That’s you becoming aware of <em>what’s already there.</em></span></blockquote>
+    <p class="turn-p">Seen that way, it can become a process of healing. But it isn’t enough to just sit and watch your thoughts. You need a process.</p>
   </section>
 
-  <section class="turn">
-    <span class="kicker">Start with 5 minutes</span>
-    <blockquote>Every clear decision<br>starts with <em>a quiet mind.</em></blockquote>
+  <section>
+    <span class="kicker">The lesson</span>
+    <h2>3 steps. <em>5 minutes.</em></h2>
+    <ol class="days">
+      <li class="day" style="--c:var(--sun)"><img src="../img/sky-1.jpg" alt="" loading="lazy" style="object-position:50% 40%"><div><span class="badge"><b>Step 1</b><i aria-hidden="true">·</i>Align with your desire</span><h3>Get clear on what you really want.</h3><p>As you breathe, reflect on your deepest desires.</p></div></li>
+      <li class="day" style="--c:#8DB6FF"><img src="../img/sky-2.jpg" alt="" loading="lazy" style="object-position:50% 62%"><div><span class="badge"><b>Step 2</b><i aria-hidden="true">·</i>Remember who you are</span><h3>Meet the version of you who gets it.</h3><p>Bring to mind the version of you who gets what you want.</p></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="../img/sky-3.jpg" alt="" loading="lazy" style="object-position:50% 45%"><div><span class="badge"><b>Step 3</b><i aria-hidden="true">·</i>Feel the Lake</span><h3>Feel it as if it’s already yours.</h3><p>Embody the feeling of your desire fulfilled, right now.</p></div></li>
+    </ol>
   </section>
 
   <section>
     <div class="get" id="get">
-      <div class="orb" aria-hidden="true"></div>
-      <h2>Your <em>5-minute</em> meditation</h2>
+      <img class="get-art" src="../img/kumara-path.jpg" alt="">
+      <h2>Your free <em>5-minute lesson</em></h2>
       <form id="f" novalidate>
+        <input type="text" name="first_name" id="fname" autocomplete="given-name" autocapitalize="words" maxlength="60" placeholder="First name" aria-label="Your first name (optional)">
         <input type="email" name="email" id="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Your email" required>
         <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" id="go">Send me the meditation</button>
+        <button class="btn" id="go">Teach me the 3 steps</button>
         <p class="err" id="err" role="alert"></p>
       </form>
-      <p class="fine">Free. You’ll also get occasional notes from me. Unsubscribe anytime.</p>
+      <p class="fine">Free. The guided meditation comes by email, along with occasional notes from me. Unsubscribe anytime.</p>
     </div>
   </section>
 
   <section>
-    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance for leaders who sense there’s another way to work. Strategy that starts on the inside. <a href="/" target="_blank" rel="noopener" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
+    <div class="me"><img src="../avatar.jpg" alt=""><p style="margin:0">Midlife Mystic is business guidance for leaders who sense there’s another way to work. Strategy that starts on the inside. <a href="/about/" target="_blank" rel="noopener" style="color:var(--clay)">More about Midlife Mystic</a></p></div>
   </section>
 
-  <footer>© Midlife Mystic · <a href="/">midlife-mystic.com</a></footer>
+  <footer>© Midlife Mystic · <a href="/about/">midlife-mystic.com</a></footer>
 </div>
 <script src="../track.js" defer></script>
 <script>
@@ -140,11 +167,12 @@ footer a{color:var(--muted)}
   document.querySelector('.cta a').addEventListener('click', () => track('relax_cta_click'));
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    const v = email.value.trim();
+    const v = email.value.trim(); const first = document.getElementById('fname').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(v)) { err.textContent = 'That email doesn’t look quite right.'; email.focus(); return; }
     err.textContent = ''; go.disabled = true; go.textContent = 'One moment…';
     if (KIT_FORM_ID && !stage && !f.elements.website.value) {
-      const body = () => { const d = new FormData(); d.append('email_address', v); return d; };
+      const body = () => { const d = new FormData(); d.append('email_address', v); d.append('fields[signup_source]', 'relax_page');
+        if (first) { d.append('first_name', first); d.append('fields[first_name]', first); } return d; };   /* the first name is optional: sent only when they gave one */
       const url = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
       await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: body() })
         .catch(() => fetch(url, { method: 'POST', mode: 'no-cors', body: body() })).catch(() => {});
