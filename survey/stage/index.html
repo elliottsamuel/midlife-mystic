@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>[STAGING] Five questions · Midlife Mystic</title>
+<meta name="description" content="Five quick questions, and a guided meditation as a thank-you.">
+<meta name="theme-color" content="#16111B">
+<meta property="og:title" content="Five questions, and a meditation as a thank-you">
+<meta property="og:image" content="https://midlife-mystic.com/img/og-kum.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../img/sky-2.jpg">
+<script>
+/* =====================================================================
+   THE WORDING: everything people read lives here, so it’s easy to change.
+   All of it is DRAFT wording for Mystic to change.
+   *word* shows as pink italics, | is a deliberate line break on phones.
+   ===================================================================== */
+const VERSION = 'v0.1';
+const QUESTIONS = [
+  { key: 'working_on', q: 'What are you working on, or dreaming about, *right now?*', placeholder: 'A few words is plenty' },
+  { key: 'stage', q: 'Where is it today: still a dream, just getting started, or *up and running?*',
+    chips: [['dream', 'Still a dream'], ['starting', 'Just getting started'], ['running', 'Up and running']],
+    more: { key: 'stage_more', placeholder: 'Anything to add? (optional)' } },
+  { key: 'hardest', q: 'What’s the hardest part about *getting the word out?*', placeholder: 'Whatever comes to mind' },
+  { key: 'marketing', q: 'Are you spending anything on marketing right now, or have you before? *How did it go?*', placeholder: 'Ads, a coach, an agency, nothing yet…' },
+  { key: 'help_with', q: 'If you could get help with one thing this year, *what would it be?*', placeholder: 'Just one thing' },
+];
+const COPY = {
+  welcomeTitle: 'Can I ask you|*five quick questions?*',
+  welcomeText: 'I’m shaping what I offer next, and I want it to fit what you’re really building. It takes about three minutes.',
+  welcomeGift: 'As a thank-you, I’ll give you Kūm, my six-minute guided meditation.',
+  welcomeButton: 'Begin',
+  emailTitle: 'Where should I send|*your meditation?*',
+  emailText: 'It’ll be waiting for you on the next screen too.',
+  emailButton: 'Send me the meditation',
+  thanksTitle: 'Thank you{name}.',
+  thanksText: 'Here’s Kūm. Find somewhere quiet, press play and let it carry you for six minutes.',
+  trackTitle: 'Kūm',
+  trackSub: 'A guided meditation · 6 minutes',
+  offerText: 'If you’re building something and want help sharing it, Market Like a Mystic starts\u00a0January\u00a011.',
+  offerButton: 'Take a look',
+  offerUrl: 'https://marketlikeamystic.com/?utm_source=survey&utm_medium=email&utm_campaign=survey',
+};
+const AUDIO = '../kum-meditation.mp3';
+/* responses go to Supabase (survey_responses: anyone can add, only the service key reads) */
+const SB = 'https://gnxytgyakfpplgbwnbij.supabase.co/rest/v1/survey_responses', SBK = 'sb_publishable_ZCNNbOQYQL9xx_wuzZUciA_BW7q6IH3';
+</script>
+<style>
+:root{--bg:#16111B;--ink:#F4EDE3;--muted:#C9BFCC;--soft:#9A8FA0;--rule:rgba(244,237,227,.16);
+  --pink:#ED248E;--yellow:#F4EC4B;--blush:#FEF1F8;--teal:#84CFCA;--purple:#4F297C;
+  --field:rgba(22,17,27,.62);
+  --display:"Fraunces",Georgia,serif;--body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:dark;background:var(--bg)}
+body{margin:0;min-height:100svh;color:var(--ink);font:300 1.1rem/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* the Kūm skies, one per part of the journey, crossfading */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.sky i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.2s ease}
+.sky i.on.ready{opacity:1}   /* each sky fades in once its picture has arrived */
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,17,27,.35),rgba(22,17,27,.55) 45%,rgba(22,17,27,.82))}
+.page{position:relative;z-index:1;max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 18px) clamp(1.3rem,6vw,2.2rem) calc(env(safe-area-inset-bottom) + 18px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px}
+.mark{display:inline-flex;align-items:center;gap:10px;font:italic 400 1.05rem var(--display);color:var(--ink);text-decoration:none}
+.mark img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(244,236,75,.5)}
+.count{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);opacity:0;transition:opacity .3s}
+.count.on{opacity:1}
+.bar{height:2px;margin-top:14px;background:rgba(244,237,227,.1);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .3s}
+.bar.on{opacity:1}
+.bar i{display:block;height:100%;width:0;background:var(--pink);transition:width .5s var(--ease)}
+main{flex:1;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;padding:6vh 0 3vh}
+.screen.on{display:flex}
+.screen.in{animation:rise .34s var(--ease) both}
+.screen.out{animation:fade .16s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:0}}
+h1{font:350 clamp(1.9rem,7.4vw,2.6rem)/1.14 var(--display);font-variation-settings:"SOFT" 100;letter-spacing:-.02em;margin:0 0 1.4rem;text-wrap:balance}
+h1 em{font-style:italic;font-weight:300;color:var(--pink)}
+.welcome h1{font-size:clamp(2.2rem,9vw,3rem);line-height:1.06;margin-top:6vh}
+p{margin:0 0 1rem;text-wrap:pretty}
+.lede{color:var(--muted)}
+.gift{display:flex;gap:14px;align-items:center;margin:.6rem 0 0;padding:14px 16px;border-radius:18px;background:rgba(22,17,27,.45);border:1px solid var(--rule);color:var(--ink);font-size:1rem;line-height:1.45;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.orb{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 38% 36%,#FFF7A8,#F4EC4B 35%,#ED248E 85%);box-shadow:0 0 22px rgba(237,36,142,.45);animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.88)}40%{transform:scale(1.06)}}
+/* fields */
+.field{position:relative;border-radius:20px;overflow:hidden;background:var(--field);border:1px solid rgba(244,237,227,.22);transition:border-color .2s,box-shadow .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.field:focus-within{border-color:#FF7DBE;box-shadow:0 0 0 4px rgba(237,36,142,.18)}
+.field.pill{border-radius:999px}
+textarea,input{display:block;width:100%;border:0;outline:none;background:transparent;color:var(--ink);font:400 1.1rem/1.5 var(--body);border-radius:inherit}
+textarea{padding:16px 18px;resize:none;min-height:9.5rem}
+.more textarea{min-height:5.2rem}
+input{height:54px;padding:0 20px}
+textarea::placeholder,input::placeholder{color:var(--soft);opacity:1}
+input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #231c2a inset;-webkit-text-fill-color:var(--ink);caret-color:var(--ink);transition:background-color 99999s}
+.fields{display:grid;gap:12px}
+.field.bad{border-color:var(--pink);box-shadow:0 0 0 4px rgba(237,36,142,.28);animation:nudge .36s ease}
+@keyframes nudge{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.note{min-height:0;max-height:0;overflow:hidden;color:var(--yellow);font-size:.95rem;margin:0;transition:max-height .25s var(--ease),margin .25s}
+.note.on{max-height:3em;margin:.55rem 0 0}
+/* chips */
+.chips{display:grid;gap:10px;margin:0 0 14px}
+.chip{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 20px;border-radius:999px;border:1px solid rgba(244,237,227,.24);background:var(--field);color:var(--ink);font:400 1.08rem var(--body);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .1s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chip::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(244,237,227,.45);transition:all .2s}
+.chip[aria-checked=true]{border-color:var(--pink);background:rgba(237,36,142,.2)}
+.chip[aria-checked=true]::before{border-color:var(--pink);background:var(--pink);box-shadow:inset 0 0 0 3px #2a1a26}
+.chip:active{transform:scale(.99)}
+/* the foot of each step: Back · Skip · Next */
+.foot{display:flex;align-items:center;gap:10px;margin-top:22px}
+.foot .grow{flex:1}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:52px;padding:0 1.5rem;border-radius:999px;border:0;background:var(--pink);color:#fff;font:500 1.05rem/1 var(--body);text-decoration:none;transition:filter .2s,transform .1s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.7;cursor:wait}
+.btn:focus-visible,.quiet:focus-visible,.chip:focus-visible,.back:focus-visible{outline:2px solid #FF7DBE;outline-offset:3px}
+.btn.wide{width:100%}
+.quiet{height:52px;padding:0 1.2rem;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--muted);font:400 1rem var(--body)}
+.back{display:inline-flex;align-items:center;gap:.35em;height:52px;padding:0 .4rem 0 0;border:0;background:none;color:var(--muted);font:400 1rem var(--body)}
+.back svg{width:18px;height:18px}
+.welcome .foot{margin-top:28px}
+.fine{font-size:.85rem;color:var(--soft);margin:14px 0 0;text-align:center}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* thank-you */
+.player{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:18px;border-radius:24px;background:rgba(22,17,27,.55);border:1px solid var(--rule);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.play{width:64px;height:64px;border-radius:50%;border:0;background:var(--pink);color:#fff;display:grid;place-items:center;box-shadow:0 0 30px rgba(237,36,142,.4)}
+.play svg{width:24px;height:24px}
+.track b{display:block;font:400 1.3rem/1.2 var(--display);font-variation-settings:"SOFT" 100}
+.track span{display:block;color:var(--soft);font-size:.92rem}
+.scrub{grid-column:1/-1;display:flex;align-items:center;gap:12px;font-size:.82rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.scrub input{flex:1;height:22px;padding:0;accent-color:var(--pink);-webkit-appearance:auto;appearance:auto}
+.dl{display:inline-block;margin:12px 0 0 4px;color:var(--muted);font-size:.95rem;text-underline-offset:3px}
+.offer{margin-top:34px;padding:20px 20px 18px;border-radius:22px;background:rgba(22,17,27,.45);border:1px solid var(--rule);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.offer p{color:var(--muted);margin-bottom:14px;text-wrap:balance}
+footer{text-align:center;font-size:.78rem;color:var(--soft);letter-spacing:.04em;padding-top:10px}
+@media (prefers-reduced-motion:reduce){.screen.in,.screen.out,.field.bad{animation:none}.orb{animation:none}.sky i{transition:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i data-sky="welcome"></i><i data-sky="ask"></i><i data-sky="thanks"></i></div>
+<div class="page">
+  <header>
+    <a class="mark" href="/"><img src="../../avatar.jpg" alt="">Midlife Mystic</a>
+    <span class="count" id="count" aria-live="polite"></span>
+  </header>
+  <div class="bar" id="bar" aria-hidden="true"><i></i></div>
+  <main id="main"></main>
+  <footer>Beta · draft wording · <span id="ver"></span></footer>
+</div>
+
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\|/g, '<br>');
+  const ARROW_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>';
+  $('#ver').textContent = VERSION;
+  $$('.sky i').forEach(i => { const src = `../../img/${{ welcome: 'sky-2', ask: 'sky-1', thanks: 'sky-3' }[i.dataset.sky]}.jpg`, im = new Image();
+    im.onload = () => { i.style.backgroundImage = `url(${src})`; i.classList.add('ready'); }; im.src = src; });
+
+  /* ---------- what’s kept on this device, so a reload lands where they were ---------- */
+  const KEY = 'mm-survey-1';
+  let S = { step: 0, a: {}, src: '', done: false, name: '' };
+  try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const src = (new URLSearchParams(location.search).get('src') || '').toLowerCase();
+  if (/^[a-z0-9_-]{1,40}$/.test(src)) { S.src = src; save(); }
+
+  /* ---------- the screens: welcome, one per question, name and email, thank-you ---------- */
+  const N = QUESTIONS.length, EMAIL = N + 1, THANKS = N + 2;
+  const foot = (i, { skip = true, next = 'Next' } = {}) => `<div class="foot">
+      <button class="back" type="button" data-back>${ARROW_BACK}Back</button><span class="grow"></span>
+      ${skip ? '<button class="quiet" type="button" data-skip>Skip</button>' : ''}
+      <button class="btn" type="button" data-next>${next}</button></div>`;
+  let html = `<section class="screen welcome" data-i="0" data-sky="welcome" aria-labelledby="t0">
+      <h1 id="t0">${fmt(COPY.welcomeTitle)}</h1>
+      <p class="lede">${fmt(COPY.welcomeText)}</p>
+      <div class="gift"><span class="orb" aria-hidden="true"></span><span>${fmt(COPY.welcomeGift)}</span></div>
+      <div class="foot"><button class="btn wide" type="button" data-next>${fmt(COPY.welcomeButton)}</button></div>
+    </section>`;
+  QUESTIONS.forEach((q, k) => {
+    const i = k + 1;
+    html += `<section class="screen" data-i="${i}" data-sky="ask" aria-labelledby="t${i}"><h1 id="t${i}">${fmt(q.q)}</h1>`;
+    if (q.chips) html += `<div class="chips" role="radiogroup" aria-labelledby="t${i}">${q.chips.map(([v, l]) => `<button class="chip" type="button" role="radio" aria-checked="false" data-key="${q.key}" data-val="${v}">${esc(l)}</button>`).join('')}</div>`
+      + (q.more ? `<div class="field more"><textarea rows="2" maxlength="2000" data-key="${q.more.key}" placeholder="${esc(q.more.placeholder)}" aria-label="${esc(q.more.placeholder)}"></textarea></div>` : '');
+    else html += `<div class="field"><textarea rows="5" maxlength="6000" data-key="${q.key}" placeholder="${esc(q.placeholder || '')}" aria-labelledby="t${i}"></textarea></div>`;
+    html += foot(i) + '</section>';
+  });
+  html += `<section class="screen" data-i="${EMAIL}" data-sky="ask" aria-labelledby="t${EMAIL}">
+      <h1 id="t${EMAIL}">${fmt(COPY.emailTitle)}</h1>
+      <p class="lede">${fmt(COPY.emailText)}</p>
+      <form id="form" novalidate autocomplete="on">
+        <div class="fields">
+          <div class="field pill"><input id="fname" name="given-name" type="text" autocomplete="given-name" maxlength="120" placeholder="First name (optional)" aria-label="First name (optional)" data-key="first_name"></div>
+          <div class="field pill" id="emailField"><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="320" placeholder="Email" aria-label="Email" aria-describedby="emailNote" data-key="email"></div>
+        </div>
+        <p class="note" id="emailNote" role="alert"></p>
+        <div class="hp" aria-hidden="true"><input type="text" name="website" id="hp" tabindex="-1" autocomplete="off"></div>
+        <div class="foot"><button class="back" type="button" data-back>${ARROW_BACK}Back</button><button class="btn grow" type="submit" id="send">${fmt(COPY.emailButton)}</button></div>
+      </form>
+    </section>
+    <section class="screen" data-i="${THANKS}" data-sky="thanks" aria-labelledby="t${THANKS}">
+      <h1 id="t${THANKS}"></h1>
+      <p class="lede">${fmt(COPY.thanksText)}</p>
+      <div class="player">
+        <button class="play" type="button" id="play" aria-label="Play">${PLAY}</button>
+        <div class="track"><b>${fmt(COPY.trackTitle)}</b><span>${fmt(COPY.trackSub)}</span></div>
+        <div class="scrub"><span id="cur">0:00</span><input type="range" id="seek" min="0" max="346" step="1" value="0" aria-label="Position"><span id="dur">5:46</span></div>
+      </div>
+      <a class="dl" href="${AUDIO}" download="Kum - a guided meditation - Midlife Mystic.mp3">Download it</a>
+      <div class="offer"><p>${fmt(COPY.offerText)}</p><a class="btn" href="${esc(COPY.offerUrl)}" target="_blank" rel="noopener">${fmt(COPY.offerButton)}</a></div>
+      <div class="foot"><button class="back" type="button" data-back>${ARROW_BACK}Back</button></div>
+    </section>`;
+  $('#main').innerHTML = html;
+
+  /* fill in what they already wrote */
+  $$('[data-key]').forEach(el => {
+    const v = S.a[el.dataset.key];
+    if (el.classList.contains('chip')) el.setAttribute('aria-checked', v === el.dataset.val);
+    else if (v) el.value = v;
+  });
+  $('#main').addEventListener('input', e => {
+    const el = e.target; if (!el.dataset.key) return;
+    S.a[el.dataset.key] = el.value; save();
+    if (el.id === 'email') { $('#emailField').classList.remove('bad'); $('#emailNote').classList.remove('on'); }
+  });
+  $$('.chip').forEach(c => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-checked') !== 'true';
+    $$(`.chip[data-key="${c.dataset.key}"]`).forEach(x => x.setAttribute('aria-checked', 'false'));
+    c.setAttribute('aria-checked', on);
+    S.a[c.dataset.key] = on ? c.dataset.val : ''; save();
+  }));
+  /* buttons don’t take focus from a field, so the keyboard stays up while they’re typing */
+  $$('#main button').forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+
+  /* ---------- moving between screens (the browser’s Back works too) ---------- */
+  let cur = -1, audio = null;
+  function show(i, instant) {
+    i = Math.max(0, Math.min(THANKS, i));
+    if (i === THANKS && !S.done) i = EMAIL;
+    if (i === cur) return;
+    const prev = cur >= 0 ? $(`.screen[data-i="${cur}"]`) : null, next = $(`.screen[data-i="${i}"]`);
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (i === THANKS) $(`#t${THANKS}`).innerHTML = fmt(COPY.thanksTitle.replace('{name}', S.name ? ', ' + S.name : ''));
+    if (cur === THANKS && audio && !audio.paused) audio.pause();
+    cur = i; S.step = i; save();
+    const sky = next.dataset.sky; $$('.sky i').forEach(x => x.classList.toggle('on', x.dataset.sky === sky));
+    const asking = i > 0 && i < THANKS;
+    $('#count').textContent = asking ? `${i} of ${EMAIL}` : ''; $('#count').classList.toggle('on', asking);
+    $('#bar').classList.toggle('on', asking); $('#bar i').style.width = (asking ? i / EMAIL * 100 : 0) + '%';
+    const swap = () => { if (prev) prev.classList.remove('on', 'out'); next.classList.add('on'); next.classList.toggle('in', !instant && !reduce); scrollTo(0, 0); };
+    if (prev && !instant && !reduce) { prev.classList.add('out'); setTimeout(swap, 160); } else swap();
+  }
+  function go(i) { history.pushState({ s: i, d: ((history.state && history.state.d) || 0) + 1 }, ''); show(i); }
+  function back() {
+    if (history.state && history.state.d > 0) history.back();
+    else { const i = Math.max(0, cur - 1); history.replaceState({ s: i, d: 0 }, ''); show(i); }
+  }
+  addEventListener('popstate', e => show(e.state && typeof e.state.s === 'number' ? e.state.s : 0));
+  $('#main').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-back')) back();
+    else if (b.hasAttribute('data-next')) go(cur + 1);
+    else if (b.hasAttribute('data-skip')) {   /* Skip clears only this question’s answer */
+      $$('[data-key]', $(`.screen[data-i="${cur}"]`)).forEach(el => { S.a[el.dataset.key] = ''; el.classList.contains('chip') ? el.setAttribute('aria-checked', 'false') : (el.value = ''); });
+      save(); go(cur + 1);
+    }
+  });
+  const start = history.state && typeof history.state.s === 'number' ? history.state.s : (S.done ? THANKS : S.step || 0);
+  if (!history.state) history.replaceState({ s: start, d: 0 }, '');
+  show(start, true);
+
+  /* ---------- sending ---------- */
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); }));
+  const clean = v => (v || '').trim() || null;
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('#email').value.trim(), note = $('#emailNote'), field = $('#emailField');
+    const say = msg => { note.textContent = msg; note.classList.add('on'); field.classList.remove('bad'); void field.offsetWidth; field.classList.add('bad'); };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say(email ? 'That email doesn’t look quite right.' : 'Your email, so I can send the meditation.');
+    if ($('#hp').value) { S.done = true; save(); return go(THANKS); }
+    note.classList.remove('on'); field.classList.remove('bad');
+    const btn = $('#send'), label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Sending…';
+    const a = S.a, row = {
+      id: uuid(), source: S.src || null, on_stage: /\/stage\/?$/.test(location.pathname), version: VERSION,
+      first_name: clean($('#fname').value), email,
+      working_on: clean(a.working_on), stage: ['dream', 'starting', 'running'].includes(a.stage) ? a.stage : null, stage_more: clean(a.stage_more),
+      hardest: clean(a.hardest), marketing: clean(a.marketing), help_with: clean(a.help_with) };
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await fetch(SB, { method: 'POST', signal: ctl.signal, headers: { apikey: SBK, Authorization: 'Bearer ' + SBK, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) });
+      if (!r.ok) throw new Error(r.status);
+      S.done = true; S.name = row.first_name ? row.first_name.split(/\s+/)[0] : ''; save();
+      go(THANKS);
+    } catch (err) {
+      say(err.name === 'AbortError' ? 'This is taking a while. Check your connection and try again.' : 'That didn’t go through. Please try again.');
+    } finally { clearTimeout(timer); btn.disabled = false; btn.innerHTML = label; }
+  });
+
+  /* ---------- the meditation player ---------- */
+  const t = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  function ensure() {
+    if (audio) return audio;
+    audio = new Audio(AUDIO); audio.preload = 'metadata';
+    audio.addEventListener('loadedmetadata', () => { $('#seek').max = Math.floor(audio.duration); $('#dur').textContent = t(audio.duration); });
+    audio.addEventListener('timeupdate', () => { $('#seek').value = Math.floor(audio.currentTime); $('#cur').textContent = t(audio.currentTime); });
+    const paint = () => { const p = !audio.paused; $('#play').innerHTML = p ? PAUSE : PLAY; $('#play').setAttribute('aria-label', p ? 'Pause' : 'Play'); };
+    audio.addEventListener('play', paint); audio.addEventListener('pause', paint); audio.addEventListener('ended', paint);
+    return audio;
+  }
+  $('#play').addEventListener('click', () => { const a = ensure(); a.paused ? a.play().catch(() => {}) : a.pause(); });
+  $('#seek').addEventListener('input', e => { const a = ensure(); a.currentTime = +e.target.value; $('#cur').textContent = t(a.currentTime); });
+})();
+</script>
+</body>
+</html>
